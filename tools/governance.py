@@ -20,7 +20,7 @@ OWNERS_SET = "Nov 13, 2026"     # when owners were set to the teams: Payroll and
 SCREENS = "Nov 17, 2026"       # videos added; corrections from Vanderbilt's Our Workforce screens
 REVIEWED_ON = "Nov 18, 2026"   # Vanderbilt SME review applied (tools/reviews.py)
 AUDITED = "Nov 23, 2026"       # assignment change review notes applied (tools/audit_nov23.py)
-LATEST = AUDITED            # the newest change across all courses
+LATEST = "Nov 24, 2026"     # the newest change across all courses (tools/consistency_nov24.py)
 FIRST = "October 2026"          # when the V.01 courses were first drafted
 
 # ───────────── Owners ─────────────
@@ -394,8 +394,9 @@ def changes(c):
     """What changed on a course, newest first: (date, text)."""
     import reviews
     s = c["slug"]
-    import audit_nov23
-    return ([(AUDITED, audit_nov23.NOTES[s])] if s in audit_nov23.NOTES else []) + _changes(c)
+    import audit_nov23, consistency_nov24
+    return ([(consistency_nov24.CHANGED_ON, consistency_nov24.NOTES[s])] if s in consistency_nov24.NOTES else []) + \
+        ([(AUDITED, audit_nov23.NOTES[s])] if s in audit_nov23.NOTES else []) + _changes(c)
 
 def _changes(c):
     s = c["slug"]

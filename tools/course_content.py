@@ -896,3 +896,5 @@ import restructure
 restructure.apply(COURSES, VERIFY)   # Start Here slimmed to six courses, nothing dropped (Nov 18, 2026)
 import audit_nov23
 audit_nov23.apply(COURSES)          # Assignment change review notes (Nov 23, 2026)
+import consistency_nov24
+consistency_nov24.apply(COURSES)    # Same submit, track, and verify steps across Oracle transactions (Nov 24, 2026)
