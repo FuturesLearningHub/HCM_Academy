@@ -183,8 +183,9 @@ def _add_assignment(c):
             s("Confirm the position for the new job is active.",
               "The added assignment must point to an active position. Do not reactivate an inactive position or reuse one built for a "
               "different worker type."),
-            s("Open the student's Employment Info and find an active assignment.",
-              "Our Workforce > Employment Info, search for the student, and review the assignments they have."),
+            s("Back on the student's record, pick an active assignment.",
+              "This is the Employment Info record you opened in the first step. Choose one of the student's active assignments "
+              "to start from."),
             s("From that assignment's three-dot menu, select Add Assignment.",
               "Starting from Employment Info is the recommended path."),
             s("Select the sections to include.", "Then Continue.",
