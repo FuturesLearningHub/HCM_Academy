@@ -128,7 +128,7 @@ def one_video(v):
 def page_rest(c, n, total, title_html, src, pending, intro, video):
     vf = VERIFY.get(c["slug"])
     if vf:
-        pending += f'<p class="draft"><b>Screen check</b>Confirm in Vanderbilt\'s Oracle or UKG during a recorded demo: {E("; ".join(vf))}.</p>'
+        pending += f'<p class="draft"><b>Screen check</b>Confirm in Vanderbilt\'s Oracle or UKG during a recorded demo: {E("; ".join(v.rstrip(".") for v in vf))}.</p>'
     quiz = []
     for qi, q in enumerate(c["quiz"]):
         opts = "".join(f'<label><input type="radio" name="q{qi}" value="{oi}" />{E(o)}</label>' for oi, o in enumerate(q["o"]))
