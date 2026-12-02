@@ -898,3 +898,5 @@ import audit_nov23
 audit_nov23.apply(COURSES)          # Assignment change review notes (Nov 23, 2026)
 import consistency_nov24
 consistency_nov24.apply(COURSES)    # Same submit, track, and verify steps across Oracle transactions (Nov 24, 2026)
+import students_dec02
+students_dec02.apply(COURSES, VERIFY)   # Students and Faculty section audit (Dec 2, 2026)
