@@ -69,7 +69,10 @@
     document.documentElement.classList.toggle('print-quick', quick);
     window.print();
   }); });
-  window.addEventListener('afterprint', function(){ document.documentElement.classList.remove('print-quick'); });
+  /* the job aid is collapsed on the page; open it for printing, then put it back */
+  var ja = document.querySelector('details.ja-preview'), jaWas = false;
+  window.addEventListener('beforeprint', function(){ if (ja){ jaWas = ja.open; ja.open = true; } });
+  window.addEventListener('afterprint', function(){ document.documentElement.classList.remove('print-quick'); if (ja) ja.open = jaWas; });
 
   /* highlight the part in view */
   var links = document.querySelectorAll('nav.parts a');
