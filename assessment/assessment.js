@@ -68,6 +68,28 @@
       a.href = home + '#' + m; a.textContent = BANK.topics[m] || m; li.appendChild(a); tl.appendChild(li);
     });
     tl.hidden = !tl.children.length;
+    /* the questions missed, with the answer given; the pre-assessment also shows the right answer (the final does not, so a retake still tests) */
+    var mw = document.getElementById('amissed');
+    if (mw){
+      mw.innerHTML = '';
+      var wrong = [];
+      sets.forEach(function(fs, i){ var c = fs.querySelector('input:checked'); if (c.value !== '1') wrong.push({ i: i, j: +c.dataset.j }); });
+      if (wrong.length){
+        var h = document.createElement('h3'); h.textContent = 'Questions you missed (' + wrong.length + ')'; mw.appendChild(h);
+        var ol = document.createElement('ol');
+        wrong.forEach(function(w){
+          var q = list[w.i], li = document.createElement('li');
+          function line(cls, label, text){ var p = document.createElement('p'); p.className = cls; if (label){ var b = document.createElement('b'); b.textContent = label + ' '; p.appendChild(b); } p.appendChild(document.createTextNode(text)); li.appendChild(p); }
+          line('mq', 'Q' + (w.i + 1) + '.', q.q);
+          line('mine', 'Your answer:', q.o[w.j]);
+          if (kind === 'pre') line('ans', 'Right answer:', q.o[q.a]);
+          if (kind === 'pre' && q.why) line('why', '', q.why);
+          ol.appendChild(li);
+        });
+        mw.appendChild(ol);
+      }
+      mw.hidden = !wrong.length;
+    }
     var go = document.createElement('a'); go.className = 'btn'; go.href = home; go.textContent = kind === 'pre' ? 'Start learning' : 'Back to all courses';
     acts.appendChild(go);
     if (kind === 'final' && !ok){

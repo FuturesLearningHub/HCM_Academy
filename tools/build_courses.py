@@ -151,10 +151,10 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
                          f'<h2>{E(det["title"])}</h2><p class="ja-use">Step by step with screenshots. {E(det["source"])}</p>'
                          f'<ol class="dsteps">{items}</ol>'
                          f'<div class="ja-foot"><span>{G.EDITION}, updated {G.updated(c)}.</span><span>Questions: pcb@vanderbilt.edu</span></div></article>')
-        ja_intro = "<p>Two parts: a one-page <b>quick guide</b>, then a <b>detailed job aid</b> with a screenshot for every step. Print either one, or save it as a PDF.</p>"
+        ja_intro = "<p>The same steps as this course, in a format to keep at your desk: a one-page <b>quick guide</b>, then a <b>detailed job aid</b> with a screenshot for every step. Nothing new to learn here. Open it to look it over, or print either one or save it as a PDF.</p>"
         ja_buttons = f'<button type="button" class="btn" data-print="quick">{PRINT}Print quick guide</button><button type="button" class="btn ghost" data-print>{PRINT}Print quick guide and detailed job aid</button>'
     else:
-        ja_intro = "<p>A one-page version of the steps and watch-outs. Print it or save it as a PDF.</p>"
+        ja_intro = "<p>The same steps and watch-outs as this course, on one page to keep at your desk. Nothing new to learn here. Open it to look it over, or print it or save it as a PDF.</p>"
         ja_buttons = f'<button type="button" class="btn" data-print>{PRINT}Print job aid</button>'
     st = c.get("steps_title", "Step by step")
     w = st.rsplit(" ", 1)
@@ -233,7 +233,8 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
       <h2 id="h4">Keep it <em>handy</em>.</h2>
       {ja_intro}
       <div class="acts">{ja_buttons}<a class="btn ghost" href="{back}">Back to all courses</a></div>
-      <div class="ja-preview">
+      <details class="ja-preview">
+        <summary>Show the {"quick guide and detailed job aid" if det else "job aid"}</summary>
         <article class="jobaid{" ja-b" if G.before(c["slug"]) else ""}" aria-label="{"Quick guide" if det else "Job aid"} preview">
           <div class="ja-head"><img src="../../assets/img/vu-lockup-black.png" alt="Vanderbilt University" width="100" height="26" /><span class="mono">HCM Academy {"quick guide" if det else "job aid"} &middot; {E(c["topic_label"])}</span></div>
           <h2>{E(c["name"])}</h2>
@@ -248,7 +249,7 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
           <div class="ja-foot"><span>{G.EDITION}, updated {G.updated(c)}. Owner: {E(own)}. Sources: {E(src)}.</span><span>Questions: pcb@vanderbilt.edu</span></div>
         </article>
         {detailed_html}
-      </div>
+      </details>
     </section>
     {record_html(c)}
   </div>
@@ -269,11 +270,11 @@ ASSESS = {
     "pre": dict(name="Pre-assessment", crumb="Before you begin", h1='Find your <em>starting</em> point.', time="About 5 min",
                 desc="Two questions on each topic show what you already know, so you can start where it helps most.",
                 meta=["Not graded", "Results point you to topics"],
-                lede="Answer every question, then submit. It is not graded. Your results list the topics to start with."),
+                lede="Answer every question, then submit. It is not graded. Your results show the questions you missed, with the right answers, and the topics to start with."),
     "final": dict(name="Final assessment", crumb="Finish HCM Academy", h1='Show what you <em>know</em>.', time="About 15 min",
                   desc="Questions across every topic. Score 90% or higher to complete HCM Academy.",
                   meta=["90% to pass", "Retake if you need to"],
-                  lede="Answer every question, then submit. You need 90% or higher to complete HCM Academy. If you miss it, your results list the topics to review before you retake it."),
+                  lede="Answer every question, then submit. You need 90% or higher to complete HCM Academy. If you miss it, your results show the questions you missed and the topics to review before you retake it."),
 }
 
 def ver(rel):
@@ -343,6 +344,7 @@ def assessment_page(kind, count):
       <h2 id="hr">Your <em>results</em>.</h2>
       <p class="score" id="ascore"></p>
       <ul class="topics" id="atopics"></ul>
+      <div class="missed" id="amissed" hidden></div>
       <div class="acts" id="aacts"></div>
     </section>
   </div>
@@ -384,7 +386,7 @@ def build_changes():
     bef = [c for c in COURSES if G.has_before(c["slug"])]
     rule = [c for c in COURSES if c["slug"] in G.TIME_CARD_RULE]
     counts = Counter(G.owner(c) for c in COURSES)
-    owners = "".join(f'<tr><td data-th="Owner">{E(o)}</td><td data-th="Covers">{E(G.OWNER_SCOPE[o])}</td><td data-th="Courses">{counts[o]}</td></tr>' for o in (G.PAY, G.HIRE, G.TBD) if counts[o])
+    owners = "".join(f'<tr><td data-th="Owner">{E(o)}</td><td data-th="Covers">{E(G.OWNER_SCOPE[o])}</td><td data-th="Courses">{counts[o]}</td></tr>' for o in sorted(counts, key=lambda o: (-counts[o], o)))
     unowned = f'<p class="tbc"><b>To confirm</b>An owner for the {counts[G.TBD]} courses marked To be named.</p>' if counts[G.TBD] else ""
     had_none = sum(1 for c in COURSES if G.owner_first(c) is None)
     back = "../index.html"; n_first = len(COURSES) - len(new)

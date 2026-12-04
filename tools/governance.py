@@ -20,7 +20,7 @@ OWNERS_SET = "Nov 13, 2026"     # when owners were set to the teams: Payroll and
 SCREENS = "Nov 17, 2026"       # videos added; corrections from Vanderbilt's Our Workforce screens
 REVIEWED_ON = "Nov 18, 2026"   # Vanderbilt SME review applied (tools/reviews.py)
 AUDITED = "Nov 23, 2026"       # assignment change review notes applied (tools/audit_nov23.py)
-LATEST = "Dec 2, 2026"      # the newest change across all courses (tools/students_dec02.py)
+LATEST = "Dec 3, 2026"      # the newest change across all courses (tools/feedback_dec03.py)
 FIRST = "October 2026"          # when the V.01 courses were first drafted
 
 # ───────────── Owners ─────────────
@@ -37,8 +37,13 @@ _BY_SLUG = {"shared-calendar": PAY,   # payroll dates, listed under Start Here
             "change-salary": PAY}    # a pay topic, listed under Assignment Changes since the SME review
 
 def owner(c):
-    """The team that owns a course: Payroll for payroll and financial topics, HRIS for everything else."""
+    """The team that owns a course: Payroll for payroll and financial topics, HRIS for everything else, unless a review named another team."""
     return _BY_SLUG.get(c["slug"]) or _BY_TOPIC.get(c["topic"], HIRE)
+
+_NOV13_BY_SLUG = dict(_BY_SLUG)   # owners as set on Nov 13, kept so the change log stays true
+
+def owner_nov13(c):
+    return _NOV13_BY_SLUG.get(c["slug"]) or _BY_TOPIC.get(c["topic"], HIRE)
 
 # How the V.02 draft first showed the owner on Nov 12, kept so the change log stays true. None = it had no owner yet.
 _FIRST_BY_TOPIC = {"payroll": "Payroll and Finance", "costing": "Payroll and Finance", "recruiting": "Recruiting and Hiring", "students": "Recruiting and Hiring"}
@@ -297,6 +302,8 @@ WHO_EXTRA = [
     ("Running payroll", "Never you. Do not try to run or rerun payroll.", "None.", "Payroll."),
 ]
 
+WHO_SKIP = set()   # transactions folded into another row of the Who owns what table
+
 # courses merged by the SME review keep the block of the course they absorbed
 BEFORE_ALIAS = {"ukg-time-cards": "review-approve-time-cards", "end-assignment-vs-terminate": "terminate-multiple-assignments"}
 
@@ -329,7 +336,7 @@ def docs_rows():
 
 def who_rows():
     """Rows for the Who owns what table: the work, your part, who else acts, payroll's part."""
-    rows = [[b["tx"], sentence(b["submits"]), b["approves"], b["then"]] for b in BEFORE.values()]
+    rows = [[b["tx"], sentence(b["submits"]), b["approves"], b["then"]] for s, b in BEFORE.items() if s not in WHO_SKIP]
     return rows + [list(r) for r in WHO_EXTRA]
 
 # ───────────── Change log ─────────────
@@ -394,8 +401,9 @@ def changes(c):
     """What changed on a course, newest first: (date, text)."""
     import reviews
     s = c["slug"]
-    import audit_nov23, consistency_nov24, students_dec02
-    return ([(students_dec02.CHANGED_ON, students_dec02.NOTES[s])] if s in students_dec02.NOTES else []) + \
+    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03
+    return ([(feedback_dec03.CHANGED_ON, feedback_dec03.NOTES[s])] if s in feedback_dec03.NOTES else []) + \
+        ([(students_dec02.CHANGED_ON, students_dec02.NOTES[s])] if s in students_dec02.NOTES else []) + \
         ([(consistency_nov24.CHANGED_ON, consistency_nov24.NOTES[s])] if s in consistency_nov24.NOTES else []) + \
         ([(AUDITED, audit_nov23.NOTES[s])] if s in audit_nov23.NOTES else []) + _changes(c)
 
@@ -406,7 +414,7 @@ def _changes(c):
     if s in reviews.NEW: return list(EXTRA_CHANGES.get(s, [])) + ([(REVIEWED_ON, restructure.NOTES[s])] if s in restructure.NOTES else []) + \
         [(REVIEWED_ON, reviews.NOTES.get(s, "New course."))]
     if s == restructure.ROLE["slug"]: return [(REVIEWED_ON, restructure.NOTE)]
-    own = owner(c); was = owner_first(c); out = ([(REVIEWED_ON, restructure.NOTES[s])] if s in restructure.NOTES else []) + \
+    own = owner_nov13(c); was = owner_first(c); out = ([(REVIEWED_ON, restructure.NOTES[s])] if s in restructure.NOTES else []) + \
         ([(REVIEWED_ON, reviews.NOTES[s])] if s in reviews.NOTES else []) + list(EXTRA_CHANGES.get(s, []))
     b = before(s)
     if s in PUBLISHED: out.append((OWNERS_SET, PUBLISHED[s] + (" " + _BLOCK_FIX if b and b.get("cutoff") in ("monthly", "term", "time", "offcycle") else "")))
