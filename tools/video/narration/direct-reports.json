@@ -1,59 +1,89 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs. Step 3 (Show More) was recorded later in direct-reports-show-more.mp3, when the course moved to the Direct Reports quick action.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Direct Reports, rebuilt from the HCM recording (Dec 11, 2026). Two cut points (after paragraphs 2 and 6) were set by hand at the sentence-end pauses, because the automatic cut fell on a comma.",
+  "script": [
+    "Moving direct reports in Oracle HCM. The Direct Reports action moves some or all of a manager's reports to a new manager, in one transaction.",
+    "First, decide. If only one person needs a new manager, use Change Manager on that person. If several of a manager's reports are moving, use Direct Reports on their current manager.",
+    "Before you open Oracle, get the email or document that approves the move. It should say which people move, from which manager to which manager, and why. It's required, because you'll attach it for the approvers.",
+    "On the Home page, open Our Workforce, and select Show More. Under Employment, select Direct Reports. Search for the current manager, the person whose reports are moving, and select their name.",
+    "The first page asks what to include. Select Comments and attachments, so you can add the approving email. Then select Continue.",
+    "On When and why, enter the date the new manager takes over. If the current manager is leaving, use a date on or before their last day. The way to make these changes fills in as Manager Change.",
+    "Then choose the reason. Change Line Manager fits most moves. Use End of Assignment for Manager when the manager is leaving or ending their assignment, and Correct Invalid Supervisor Assignments Process only to fix a wrong manager on record. Then select Continue.",
+    "Existing reports lists everyone who reports to this manager. Select All to move the whole team, or check only the people who move. Here, five of the seven are moving.",
+    "Below the list, search for the proposed manager, and select them. Check the job and work unit, so you pick the right person.",
+    "Proposed Managers shows the new manager with the five people you selected. If someone shouldn't move, select the delete icon next to them, and they stay with their current manager. When it's right, select Continue.",
+    "The Direct reports page adds people to the current manager. When you're only moving people away, leave it empty, and select Continue.",
+    "On Comments and attachments, add a comment, such as: Manager change for employees, effective December fourteenth. Drag in the approving email, and select Submit.",
+    "The change goes to your business unit approver, then to HRIS. Once HRIS approves it, the employees report to their new manager from the start date.",
+    "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
+    "After approval, open a few of the moved employees in Employment Info, and confirm their manager on the start date.",
+    "Three things to remember. Move the team before you terminate the manager. The approving email is required, so attach it. And Oracle moves at most fifty reports at a time, so split larger teams."
+  ],
   "clips": [
     [
       0.0,
-      11.12
+      10.79
     ],
     [
-      11.59,
-      24.65
+      11.39,
+      24.36
     ],
     [
-      25.14,
-      29.74
+      25.23,
+      38.83
     ],
     [
-      0.0,
-      5.88,
-      "direct-reports-show-more.mp3"
+      39.7,
+      51.98
     ],
     [
-      33.72,
-      39.38
+      52.23,
+      62.94
     ],
     [
-      45.53,
-      54.76
+      63.71,
+      77.67
     ],
     [
-      55.23,
-      66.11
+      78.14,
+      96.93
     ],
     [
-      66.58,
-      72.36
+      97.83,
+      106.88
     ],
     [
-      72.84,
-      79.07
+      107.34,
+      114.28
     ],
     [
-      79.55,
-      92.03
+      114.83,
+      132.09
+    ],
+    [
+      132.96,
+      141.16
+    ],
+    [
+      141.81,
+      153.42
+    ],
+    [
+      154.18,
+      164.18
+    ],
+    [
+      164.87,
+      171.78
+    ],
+    [
+      172.38,
+      180.95
+    ],
+    [
+      181.48,
+      194.43
     ]
   ],
-  "script": [
-    "Direct Reports. When a manager is leaving, moving, or handing off their team, you can move the whole team to a new manager in one transaction, from the manager's record.",
-    "First, decide. If one person needs a new manager, use Change Manager on that person. If several people report to the same manager, use Direct Reports on the manager. That's what we'll do here.",
-    "In Oracle, start on the Home page, and open the Our Workforce tab.",
-    "Select Show More. Then, under Employment, select Direct Reports.",
-    "Search for the current manager. That's the person whose reports are moving. Then select them.",
-    "Enter the date the new manager takes over. If the current manager is leaving, use a date on or before their last day. Then select Continue.",
-    "Select the reports who are moving. Then search for the new manager, and select them. You can send everyone to one manager, or split the team. Then select Continue.",
-    "Review the summary, then select Submit. You can track the approval with the notifications bell.",
-    "Finally, open a few of the moved employees in Employment Info, and check their manager on the effective date.",
-    "Remember: do this before you terminate the manager, so approvals don't land on someone who's gone. And Oracle moves at most fifty reports at a time, so split larger teams into batches."
-  ]
+  "locked": true
 }

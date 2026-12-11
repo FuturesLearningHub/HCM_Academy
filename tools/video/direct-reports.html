@@ -3,699 +3,267 @@
 <head>
 <meta charset="UTF-8" />
 <title>Direct Reports explainer</title>
-<!-- Explainer video source: a training simulation of Oracle HCM screens with fictional names.
-     Preview: open in a browser (space pauses). Render: node tools/video/render.cjs direct-reports courses/direct-reports/video/direct-reports.mp4 -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the HCM recording "Managing Direct Reports Transfers
+     in Oracle": Our Workforce, Show More, the Direct Reports search, and the Redwood pages (Info to include, When and why, Existing
+     reports, Direct reports, Comments and attachments) follow Vanderbilt's screens in that recording. Names, numbers, and dates are
+     fictional. Every caption and narration line comes from the course "Direct Reports". -->
+<link rel="stylesheet" href="engine/engine.css" />
 <style>
-@font-face{font-family:Inter;font-weight:300;src:url(fonts/inter-latin-300-normal.woff2) format('woff2');}
-@font-face{font-family:Inter;font-weight:400;src:url(../../assets/fonts/inter-latin-400-normal.woff2) format('woff2');}
-@font-face{font-family:Inter;font-weight:500;src:url(../../assets/fonts/inter-latin-500-normal.woff2) format('woff2');}
-@font-face{font-family:Inter;font-weight:600;src:url(../../assets/fonts/inter-latin-600-normal.woff2) format('woff2');}
-@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');}
-@font-face{font-family:'Libre Caslon Display';src:url(../../assets/fonts/libre-caslon-display-latin-400-normal.woff2) format('woff2');}
-@font-face{font-family:'Libre Caslon Text';font-style:italic;src:url(../../assets/fonts/libre-caslon-text-latin-400-italic.woff2) format('woff2');}
-@font-face{font-family:Antonio;font-weight:700;src:url(../../assets/fonts/antonio-latin-700-normal.woff2) format('woff2');}
-:root{ --black:#1C1C1C; --gold:#CFAE70; --oak:#946E24; --cream:#F5F3EF;
-  --o-bg:#323232; --o-tile:#4F4F4F; --o-ink:#161513; --o-ink2:rgba(22,21,19,.68); --o-line:#DCD8D3; --o-page:#FBF9F8; --o-cta:#312D2A; }
-*{ box-sizing:border-box; }
-html,body{ margin:0; background:#000; overflow:hidden; }
-body{ font-family:Inter,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-[hidden]{ display:none !important; }
-#stage{ position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--o-bg); }
-#cam{ position:absolute; left:0; top:0; width:1440px; height:1000px; transform-origin:0 0; }
-.scr{ position:absolute; inset:0; overflow:hidden; }
-.dark{ background:var(--o-bg); color:#fff; }
-.light{ background:var(--o-page); color:var(--o-ink); }
-svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
-
-/* global header */
-.gh{ position:absolute; left:0; top:0; width:1440px; height:86px; background:var(--o-bg); color:#fff; }
-.gh .menu{ position:absolute; left:12px; top:31px; width:24px; height:24px; }
-.gh .logo{ position:absolute; left:40px; top:19px; height:46px; }
-.gh .search{ position:absolute; left:431px; top:20px; width:581px; height:45px; background:#fff; border-radius:2px; display:flex; align-items:center; gap:10px; padding:0 14px; }
-.gh .search svg{ color:#C74634; width:24px; height:24px; stroke-width:2.2; }
-.gh .search span{ font-style:italic; color:#6b6b6b; font-size:15.5px; }
-.gh .ic{ position:absolute; top:31px; width:24px; height:24px; color:#fff; }
-.gh .ava{ position:absolute; left:1400px; top:26px; width:32px; height:34px; border-radius:3px; background:linear-gradient(160deg,#8a7a63,#4b4034); border:1px solid #9a9a9a; color:#fff; font:600 12px Inter; display:flex; align-items:center; justify-content:center; }
-
-/* home */
-.greet{ position:absolute; left:284px; top:108px; margin:0; font-weight:300; font-size:33px; letter-spacing:-.4px; color:#fff; }
-.tabs{ position:absolute; left:284px; top:190px; width:872px; height:38px; border-bottom:2px solid #5d5d5d; display:flex; gap:45px; font-size:16.5px; color:#d6d6d6; }
-.tabs span{ position:relative; height:38px; }
-.tabs span.on{ color:#fff; }
-.tabs span.on::after{ content:''; position:absolute; left:0; right:-14px; bottom:-2px; height:3px; background:#fff; }
-.lbl{ position:absolute; top:254px; font-weight:700; font-size:11.5px; letter-spacing:.02em; text-transform:uppercase; color:#fff; }
-.qa{ position:absolute; left:284px; top:296px; width:270px; margin:0; padding:0; list-style:none; }
-.qa li{ height:53.6px; display:flex; align-items:center; gap:13px; font-size:13.4px; color:#f2f2f2; padding-left:6px; }
-.qa li svg{ width:23px; height:23px; }
-.apps{ position:absolute; left:575px; top:295px; display:grid; grid-template-columns:repeat(4,136px); grid-auto-rows:136px; gap:9px; }
-.apps.three{ grid-template-columns:repeat(3,145px); grid-auto-rows:145px; gap:10px; }
-.tile{ background:var(--o-tile); display:flex; flex-direction:column; align-items:center; padding-top:30px; text-align:center; font-size:12.8px; line-height:1.2; color:#f3f3f3; }
-.tile svg{ width:40px; height:40px; stroke-width:2.3; margin-bottom:14px; }
-.three .tile{ padding-top:34px; }
-.tile.plus{ background:transparent; justify-content:center; padding:0; }
-.tile.plus svg{ width:44px; height:44px; stroke-width:1.5; margin:0; }
-.pill{ position:absolute; left:1384px; top:338px; width:32px; height:68px; border-radius:16px; background:#262626; box-shadow:0 2px 6px rgba(0,0,0,.4); display:flex; flex-direction:column; align-items:center; justify-content:space-around; padding:6px 0; color:#ddd; }
-.pill svg{ width:18px; height:18px; }
-.bubble{ position:absolute; left:1368px; top:694px; width:52px; height:44px; }
-.toast{ position:absolute; left:431px; top:96px; width:581px; background:#fff; color:var(--o-ink); border-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,.35); display:flex; gap:12px; align-items:center; padding:13px 16px; font-size:14px; border-left:5px solid #508223; }
-.toast svg{ color:#508223; width:22px; height:22px; stroke-width:2.2; }
-.notif{ position:absolute; left:1110px; top:76px; width:330px; background:#fff; color:var(--o-ink); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.45); padding:14px 0 6px; }
-.notif h4{ margin:0 18px 10px; font-size:16px; font-weight:600; display:flex; justify-content:space-between; }
-.notif h4 span{ font-size:13px; font-weight:500; color:#2a6bb1; }
-.notif .it{ display:flex; gap:12px; padding:12px 18px; border-top:1px solid var(--o-line); font-size:13.5px; line-height:1.4; }
-.notif .it.new{ background:#F5F1E8; }
-.notif .it b{ font-weight:600; display:block; }
-.notif .it small{ color:var(--o-ink2); font-size:12.5px; }
-.notif .dot{ width:34px; height:34px; border-radius:50%; background:#E7E2D9; flex:none; display:flex; align-items:center; justify-content:center; color:var(--o-ink); }
-.notif .dot svg{ width:18px; height:18px; }
-
-/* light pages */
-.ptitle{ position:absolute; left:150px; top:102px; display:flex; align-items:center; gap:10px; font-size:28px; font-weight:400; letter-spacing:-.2px; }
-.ptitle svg{ width:24px; height:24px; color:var(--o-ink2); }
-.psub{ position:absolute; left:186px; top:146px; font-size:14px; color:var(--o-ink2); }
-.field{ height:40px; border:1px solid #8F8A85; border-radius:4px; background:#fff; display:flex; align-items:center; gap:8px; padding:0 12px; font-size:15px; color:var(--o-ink); position:relative; }
-.field.focus{ border-color:var(--o-ink); box-shadow:0 0 0 1px var(--o-ink); }
-.field .ph{ color:rgba(22,21,19,.5); }
-.field .grow{ flex:1; white-space:nowrap; overflow:hidden; }
-.field svg{ width:18px; height:18px; color:var(--o-ink2); }
-.field.ro{ background:#F1EFED; border-color:#C9C4BE; }
-.caret{ display:inline-block; width:1.5px; height:18px; background:var(--o-ink); vertical-align:-3px; margin-left:1px; }
-.flabel{ font-size:13px; color:var(--o-ink2); margin:0 0 6px; }
-.btn{ display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 18px; border-radius:4px; font:600 14px Inter; }
-.btn.cta{ background:var(--o-cta); color:#fff; }
-.btn.sec{ background:#fff; color:var(--o-ink); border:1px solid #8F8A85; }
-.btn.off{ opacity:.4; }
-.dd{ position:absolute; left:0; right:0; top:44px; background:#fff; border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,.18); border:1px solid var(--o-line); z-index:5; padding:4px 0; }
-.dd div{ padding:9px 14px; font-size:14.5px; }
-.dd div small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
-.dd div.hov{ background:#F1EFED; }
-.av{ border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; flex:none; }
-
-/* select person */
-.ssearch{ position:absolute; left:186px; top:190px; width:600px; }
-.slist{ position:absolute; left:186px; top:268px; width:720px; }
-.slist h3{ margin:0 0 6px; font-size:15px; font-weight:600; }
-.prow{ display:flex; align-items:center; gap:14px; height:66px; border-bottom:1px solid var(--o-line); padding:0 6px; }
-.prow .av{ width:40px; height:40px; font-size:14px; }
-.prow b{ font-size:15px; font-weight:600; display:block; }
-.prow small{ font-size:13px; color:var(--o-ink2); }
-
-/* flow */
-.fbtns{ position:absolute; right:150px; top:104px; display:flex; gap:10px; }
-.pban{ position:absolute; left:150px; top:154px; display:flex; align-items:center; gap:14px; }
-.pban .av{ width:50px; height:50px; font-size:17px; background:#2F7D7A; }
-.pban b{ font-size:18px; font-weight:600; display:block; }
-.pban small{ font-size:13.5px; color:var(--o-ink2); }
-.secs{ position:absolute; left:150px; top:228px; width:1000px; border-top:1px solid var(--o-line); }
-.sec{ border-bottom:1px solid var(--o-line); padding:14px 0; }
-.sh{ display:flex; align-items:center; gap:12px; height:34px; }
-.sh .n{ width:28px; height:28px; border-radius:50%; border:1.5px solid var(--o-ink); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; }
-.sh .n.ok{ background:#508223; border-color:#508223; color:#fff; }
-.sh .n.ok svg{ width:15px; height:15px; stroke-width:3; color:#fff; }
-.sh h3{ margin:0; font-size:19px; font-weight:600; flex:1; }
-.sh .sum{ font-size:14px; color:var(--o-ink2); flex:3; }
-.sh .edit{ font-size:14px; color:#2a6bb1; font-weight:500; }
-.sec.later .sh{ color:rgba(22,21,19,.45); }
-.sec.later .sh .n{ border-color:rgba(22,21,19,.35); }
-.sb{ padding:14px 0 6px 40px; }
-.grid2{ display:grid; grid-template-columns:330px 330px 330px; gap:20px; }
-.fw{ position:relative; }
-.mgr{ display:flex; align-items:center; gap:14px; width:520px; border:1px solid var(--o-line); border-radius:6px; padding:12px 14px; background:#fff; }
-.mgr .av{ width:40px; height:40px; font-size:14px; background:#7A5C2E; }
-.mgr b{ display:block; font-size:15px; font-weight:600; }
-.mgr small{ font-size:13px; color:var(--o-ink2); }
-.mgr .k{ font-size:12px; color:var(--o-ink2); text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px; }
-.mgr .pen{ margin-left:auto; width:34px; height:34px; border-radius:4px; display:flex; align-items:center; justify-content:center; border:1px solid #C9C4BE; }
-.mgr .pen svg{ width:18px; height:18px; }
-.ta{ width:690px; height:88px; border:1px solid #8F8A85; border-radius:4px; background:#fff; padding:10px 12px; font-size:15px; line-height:1.4; }
-.ta.focus{ border-color:var(--o-ink); box-shadow:0 0 0 1px var(--o-ink); }
-.drop{ width:690px; height:62px; border:1px dashed #A9A39D; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; color:var(--o-ink2); margin-top:14px; }
-.drop svg{ width:20px; height:20px; }
-.drop u{ color:#2a6bb1; text-decoration:none; font-weight:500; }
-
-
-.amenu{ position:absolute; right:150px; top:146px; width:230px; background:#fff; border:1px solid var(--o-line); border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,.18); padding:4px 0; z-index:6; }
-.amenu div{ padding:9px 16px; font-size:14.5px; }
-.amenu div.hov{ background:#F1EFED; }
-.asof{ position:absolute; left:150px; top:222px; display:flex; align-items:center; gap:8px; font-size:14px; color:var(--o-ink2); border:1px solid #C9C4BE; border-radius:4px; padding:6px 10px; background:#fff; }
-.asof b{ color:var(--o-ink); font-weight:600; }
-.asof svg{ width:16px; height:16px; }
-.einfo{ position:absolute; left:150px; top:272px; display:flex; gap:20px; }
-.ecard{ width:480px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:18px 22px; }
-.ecard h4{ margin:0 0 12px; font-size:16px; font-weight:600; }
-.ecard dl{ display:grid; grid-template-columns:150px 1fr; gap:10px 12px; margin:0; font-size:14px; }
-.ecard dt{ color:var(--o-ink2); } .ecard dd{ margin:0; font-weight:500; }
-.dr-list{ margin:0; font-size:14px; line-height:1.5; }
-.seg{ display:inline-flex; border:1px solid #8F8A85; border-radius:4px; overflow:hidden; height:40px; }
-.seg span{ padding:0 22px; display:flex; align-items:center; font-size:14.5px; }
-.seg span.on{ background:var(--o-cta); color:#fff; }
-.rtab{ width:900px; border:1px solid var(--o-line); border-radius:6px; background:#fff; overflow:hidden; }
-.rr{ display:grid; grid-template-columns:48px 220px 260px 1fr; align-items:center; height:42px; border-top:1px solid var(--o-line); font-size:14px; }
-.rr.hd{ border-top:0; background:#F1EFED; font-weight:600; font-size:13px; color:var(--o-ink2); height:36px; }
-.rr .cb{ width:18px; height:18px; border:1.5px solid #8F8A85; border-radius:3px; margin-left:16px; display:flex; align-items:center; justify-content:center; }
-.rr .cb svg{ width:13px; height:13px; stroke-width:3; color:#fff; display:none; }
-.rr.sel{ background:#F5F1E8; }
-.rr.sel .cb{ background:var(--o-cta); border-color:var(--o-cta); }
-.rr.sel .cb svg{ display:block; }
-.rr .nm{ font-weight:600; }
-.secs .sec#s2 .sb{ padding-top:8px; }
-#qa-wf li{ height:45.4px; }
-.apps.five{ left:550px; grid-template-columns:repeat(5,115px); grid-auto-rows:115px; gap:8px; }
-.apps.five .tile{ padding-top:22px; font-size:11.4px; }
-.apps.five .tile svg{ width:32px; height:32px; margin-bottom:10px; }
-.apps.five .tile.plus{ padding:0; }
-.more{ position:absolute; left:284px; top:250px; width:880px; color:#f2f2f2; }
-.more .less{ font-size:13.4px; margin-bottom:18px; }
-.more h4{ margin:16px 0 6px; font-size:14px; font-weight:400; color:#fff; }
-.more .mg{ display:grid; grid-template-columns:repeat(4,1fr); }
-.more .mi{ display:flex; align-items:center; gap:10px; height:38px; font-size:12.6px; padding-left:4px; }
-.more .mi svg{ width:20px; height:20px; flex:none; }
-/* cursor, click, highlight */
-#cursor{ position:absolute; left:0; top:0; width:30px; height:30px; transform-origin:0 0; z-index:50; pointer-events:none; }
-#ripple{ position:absolute; border-radius:50%; border:3px solid var(--gold); z-index:49; pointer-events:none; }
-#hl{ position:absolute; border:3px solid var(--gold); border-radius:8px; box-shadow:0 0 0 6px rgba(207,174,112,.28); z-index:48; pointer-events:none; }
-
-/* overlays, at video pixels */
-.cap{ position:absolute; left:72px; bottom:58px; max-width:1260px; background:rgba(28,28,28,.95); border-left:6px solid var(--gold); padding:24px 36px 28px 32px; color:var(--cream); box-shadow:0 10px 30px rgba(0,0,0,.35); }
-.cap .e{ font:700 21px Antonio; letter-spacing:.09em; color:var(--gold); text-transform:uppercase; }
-.cap .t{ font:500 35px/1.3 Inter; margin-top:6px; letter-spacing:-.2px; }
-.tag{ position:absolute; right:40px; bottom:40px; font:700 17px Antonio; letter-spacing:.08em; text-transform:uppercase; color:var(--cream); background:rgba(28,28,28,.85); padding:8px 14px; border-radius:3px; }
-.tag b{ color:var(--gold); font-weight:700; }
-.card{ position:absolute; inset:0; background:var(--black); color:var(--cream); }
-.card .vmark{ position:absolute; right:-120px; top:150px; height:900px; opacity:.07; }
-.card .in{ position:absolute; left:150px; top:250px; width:1500px; }
-.card .e{ font:700 26px Antonio; letter-spacing:.12em; color:var(--gold); text-transform:uppercase; }
-.card h1{ font:400 128px/1.02 'Libre Caslon Display'; margin:26px 0 30px; letter-spacing:-1px; }
-.card h1 em,.card h2 em{ font-family:'Libre Caslon Text'; font-style:italic; color:var(--gold); }
-.card p{ font:400 34px/1.4 Inter; margin:0; color:rgba(245,243,239,.82); max-width:1300px; }
-.card .rule{ width:120px; height:4px; background:var(--gold); margin:44px 0 0; }
-.card .lock{ position:absolute; left:150px; bottom:90px; height:64px; }
-.card .meta{ position:absolute; right:150px; bottom:100px; font:700 22px Antonio; letter-spacing:.1em; color:rgba(245,243,239,.6); text-transform:uppercase; }
-.card h2{ font:400 96px/1.05 'Libre Caslon Display'; margin:22px 0 46px; }
-.card ol{ margin:0; padding:0; list-style:none; counter-reset:k; }
-.card ol li{ counter-increment:k; display:flex; gap:30px; align-items:baseline; font:400 36px/1.35 Inter; margin-bottom:30px; max-width:1450px; }
-.card ol li::before{ content:counter(k,decimal-leading-zero); font:700 34px Antonio; color:var(--gold); min-width:56px; }
-#out .in{ top:180px; }
-.card.pc{ background:var(--cream); color:var(--black); }
-.card.pc .vmark{ opacity:.06; filter:invert(1); }
-.card.pc .e{ color:var(--oak); }
-.card.pc h2 em{ color:var(--oak); }
-.card.pc ol li{ color:var(--black); }
-.card.pc ol li::before{ color:var(--oak); }
-.card.pc .meta{ color:rgba(28,28,28,.55); }
-.card.pc .who{ position:absolute; right:150px; top:190px; display:flex; gap:18px; }
-.card.pc .who div{ width:118px; text-align:center; font:700 19px Antonio; letter-spacing:.08em; text-transform:uppercase; color:rgba(28,28,28,.65); }
-.card.pc .who span{ display:flex; width:96px; height:96px; margin:0 auto 12px; border-radius:50%; background:var(--black); color:var(--gold); align-items:center; justify-content:center; font:400 40px 'Libre Caslon Display'; }
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+/* Terminate Employment search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood guided flow */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
+.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.side li.help{ color:#fff; border-bottom:0; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:140px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
+.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
+.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
+.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
+.gasg svg{ width:18px; height:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
+.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
+.gta.focus{ border:2px solid #1F5BA8; }
+.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
+.gatt svg{ width:20px; height:20px; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+</style>
+<style>
+.rlist{ margin:0; }
+.rsel{ display:flex; gap:12px; align-items:center; padding:10px 0 10px 4px; font-size:14.5px; border-bottom:1px solid #E6E2DD; }
+.rsel .cb{ width:18px; height:18px; border:1.5px solid #8F8A85; border-radius:3px; display:flex; align-items:center; justify-content:center; background:#fff; }
+.rsel .cb svg{ width:14px; height:14px; color:#fff; opacity:0; }
+.rsel.on{ background:#E9F0F8; } .rsel.on .cb{ background:#312D2A; border-color:#312D2A; } .rsel.on .cb svg{ opacity:1; }
+.rsel .ra{ width:34px; height:34px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+.rsel small, .pm small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.rsel.all{ border-bottom:1px solid #DCD8D3; font-weight:500; }
+.tot{ font-weight:600; font-size:14px; margin:14px 0 4px; } .totn{ font-size:15px; margin-bottom:12px; }
+.pmh{ font-size:18px; font-weight:600; margin:4px 0 10px; }
+.pm{ display:flex; gap:12px; align-items:center; padding:9px 0 9px 14px; border-bottom:1px solid #E6E2DD; font-size:14.5px; }
+.pm.mgr{ padding-left:0; font-weight:600; }
+.pm .ra{ width:30px; height:30px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; }
+.pm .del{ margin-left:auto; width:20px; height:20px; color:#555; }
+.card2{ border:1px solid #DCD8D3; border-radius:8px; background:#fff; padding:16px 18px; width:300px; font-size:14px; display:flex; gap:12px; }
+.card2.on{ border:2px solid #312D2A; padding:15px 17px; }
+.card2 b{ display:block; margin-bottom:4px; font-size:15px; }
+.card2 .cb{ width:18px; height:18px; border:1.5px solid #8F8A85; border-radius:3px; flex:none; display:flex; align-items:center; justify-content:center; }
+.card2.on .cb{ background:#312D2A; border-color:#312D2A; } .card2 .cb svg{ width:14px; height:14px; color:#fff; opacity:0; } .card2.on .cb svg{ opacity:1; }
+.mdd{ position:absolute; left:0; top:58px; width:600px; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; }
+.mdd .r{ display:grid; grid-template-columns:1.2fr 1fr 1.3fr 1.3fr; gap:10px; padding:10px 14px; font-size:13.5px; }
+.mdd .r.h{ font-weight:600; color:var(--o-ink2); font-size:12.5px; } .mdd .r.hov{ background:#EFEDEA; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
- <defs>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11v9.5h-17z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h14l-2.5 4.5L19 13H5"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 10h8M8 13h8M8 16h5"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7 13h2M11 13h2M15 13h2M7 16.5h2M11 16.5h2M15 16.5h2"/></symbol>
-  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2M11 11h2M14 11h2M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2M14 17h2"/></symbol>
-  <symbol id="i-calclock" viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="13" rx="1"/><path d="M3 8h15M6 11h9M6 14h5"/><circle cx="18" cy="17.5" r="3.5"/><path d="M18 16v1.6l1 .8"/></symbol>
-  <symbol id="i-cal2" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15.5" rx="1"/><path d="M3.5 9h17M7 12.5h4M7 15.5h7"/></symbol>
-  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5zM5 11v7M9.5 11v7M14.5 11v7M19 11v7M3 20.5h18"/></symbol>
-  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="2"/><path d="m8 21 2.5-6 2.5 2 1 4M10.5 15l.5-6.5 3 3 3 1M11 8.5 7.5 11"/><path d="M16 20h5v-4"/></symbol>
-  <symbol id="i-skill" viewBox="0 0 24 24"><circle cx="8" cy="5.5" r="2.2"/><path d="M4 21v-8a4 4 0 0 1 8 0v1M14 17l6-9M17 18l4-4"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="4" width="13" height="16" rx="1"/><path d="M8 4V2.5h13V18h-3M8 8h7M8 11h7M8 14h7"/></symbol>
-  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-3.5A5.5 5.5 0 0 1 10.5 12h3a5.5 5.5 0 0 1 5.5 5.5V21z"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 17H6a4 4 0 0 1-.5-8A6 6 0 0 1 17 8a4.5 4.5 0 0 1 1 9h-1"/><rect x="9" y="12" width="6" height="9" rx="1"/><path d="M10.5 15h3M10.5 18h3"/></symbol>
-  <symbol id="i-id" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="12" cy="9" r="2.2"/><path d="M8.5 15a3.5 3.5 0 0 1 7 0M8 18h8"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5h4"/></symbol>
-  <symbol id="i-act" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M7 21v-4a5 5 0 0 1 10 0v4M5 7a8 8 0 0 1 13-3.5M19 11a8 8 0 0 1-1 4"/></symbol>
-  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><path d="m5.2 5.2 4.6 4.6M18.8 5.2l-4.6 4.6M5.2 18.8l4.6-4.6M18.8 18.8l-4.6-4.6"/></symbol>
-  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
-  <symbol id="i-absence" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3" stroke-dasharray="2 2"/><path d="M6 21v-5a6 6 0 0 1 12 0v5z" stroke-dasharray="2 2"/></symbol>
-  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 13 5 1 3-3-6-4 2-1 8 2 3-3a1.5 1.5 0 0 1 2 2l-3 3 2 8-1 2-4-6-3 3 1 5-1.5 1-2.5-4.5L2.5 14.5z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="14" height="12"/><path d="M10 9v12M3 13h14M10 9C8 5 5 5 5 7s3 2 5 2c2 0 5 0 5-2s-3-2-5 2M15 15h6v6h-6zM16 18l1.5-1.5 1.5 3 1.5-1.5"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 21v-6h4v6zM10 21v-9h4v9zM16 21V9h4v12zM4 11l6-5 4 2 6-5M17 3h3v3"/></symbol>
-  <symbol id="i-jobs" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V4h6v3"/><circle cx="10" cy="13.5" r="3"/><path d="m12 15.5 3 3"/></symbol>
-  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M3 20v-5a4 4 0 0 1 4-4M21 20v-5a4 4 0 0 0-4-4M8 20v-5a4 4 0 0 1 8 0v5z"/></symbol>
-  <symbol id="i-hire" viewBox="0 0 24 24"><circle cx="7" cy="5" r="2.5"/><circle cx="16" cy="5" r="2.5"/><path d="M3 18v-5a4 4 0 0 1 8 0"/><circle cx="16" cy="13" r="3.5"/><path d="m18.5 15.5 3 4"/></symbol>
-  <symbol id="i-review" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><circle cx="7" cy="6.5" r="1.4"/><circle cx="17" cy="16.5" r="1.4"/></symbol>
-  <symbol id="i-badge" viewBox="0 0 24 24"><path d="m12 2 2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
-  <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><path d="M2.5 19v-4a3.5 3.5 0 0 1 7 0v4z"/><circle cx="16" cy="12" r="6"/><circle cx="16" cy="12" r="2.5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="1.5"/><path d="M5 6 17 3v3M14 13h7v4h-7a2 2 0 0 1 0-4z"/></symbol>
-  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
-  <symbol id="i-updown" viewBox="0 0 24 24"><path d="M7 21V4M4 7l3-3 3 3M15 4h4M15 8h4M17 4v13M14 20h6"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
-  <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></g></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></symbol>
- </defs>
-</svg>
-
-<template id="ghead">
- <div class="gh">
-  <svg class="i menu"><use href="#i-menu"/></svg>
-  <img class="logo" src="../../assets/img/vu-lockup-white.png" alt="" />
-  <div class="search"><svg class="i"><use href="#i-search"/></svg><span>Search for people and actions</span></div>
-  <svg class="i ic" style="left:1236px"><use href="#i-home"/></svg>
-  <svg class="i ic" style="left:1275px"><use href="#i-star"/></svg>
-  <svg class="i ic" style="left:1313px"><use href="#i-flag"/></svg>
-  <svg class="i ic bell" style="left:1352px"><use href="#i-bell"/></svg>
-  <div class="ava">JA</div>
- </div>
-</template>
-
-<div id="stage">
- <div id="cam">
-
-  <!-- HOME -->
-  <section class="scr dark" data-screen="home">
-   <div class="ghs"></div>
-   <h1 class="greet">Good afternoon, Jordan Avery</h1>
-   <nav class="tabs"><span data-cls="!tab-wf:on">Me</span><span>My Team</span><span id="tab-wf" data-cls="tab-wf:on">Our Workforce</span><span>Help Desk</span><span>Reporting</span><span>Knowledge</span><span>Tools</span><span>Others</span></nav>
-   <div class="lbl" style="left:284px">Quick Actions</div>
-   <div class="lbl" style="left:575px">Apps</div>
-   <div data-if="!tab-wf">
-    <ul class="qa">
-     <li><svg class="i"><use href="#i-doc"/></svg>My Payslips</li>
-     <li><svg class="i"><use href="#i-cal"/></svg>Add Absence</li>
-     <li><svg class="i"><use href="#i-calc"/></svg>Absence Balance</li>
-     <li><svg class="i"><use href="#i-calclock"/></svg>Existing Absences</li>
-     <li><svg class="i"><use href="#i-bank"/></svg>Payroll Payment Methods</li>
-     <li><svg class="i"><use href="#i-walk"/></svg>Grow</li>
-     <li><svg class="i"><use href="#i-skill"/></svg>Skills and Qualifications</li>
-     <li><svg class="i"><use href="#i-book"/></svg>Current Learning</li>
-     <li><svg class="i"><use href="#i-search"/></svg>Search Jobs</li>
-     <li><svg class="i"><use href="#i-person"/></svg>Personal Details</li>
-    </ul>
-    <div class="apps">
-     <div class="tile"><svg class="i"><use href="#i-clock"/></svg>UKG (Kronos)<br>Timesheets</div>
-     <div class="tile"><svg class="i"><use href="#i-act"/></svg>My Activity<br>Center</div>
-     <div class="tile"><svg class="i"><use href="#i-net"/></svg>Connections</div>
-     <div class="tile"><svg class="i"><use href="#i-compass"/></svg>Journeys</div>
-     <div class="tile"><svg class="i"><use href="#i-person"/></svg>Personal<br>Information</div>
-     <div class="tile"><svg class="i"><use href="#i-bank"/></svg>Pay</div>
-     <div class="tile"><svg class="i"><use href="#i-absence"/></svg>Absences</div>
-     <div class="tile"><svg class="i"><use href="#i-plane"/></svg>Concur Travel</div>
-     <div class="tile"><svg class="i"><use href="#i-play"/></svg>Learning Hub</div>
-     <div class="tile"><svg class="i"><use href="#i-gift"/></svg>Benefits</div>
-     <div class="tile"><svg class="i"><use href="#i-chart"/></svg>Fidelity<br>Investments</div>
-     <div class="tile"><svg class="i"><use href="#i-jobs"/></svg>Internal Jobs</div>
-     <div class="tile"><svg class="i"><use href="#i-id"/></svg></div>
-     <div class="tile"><svg class="i"><use href="#i-updown"/></svg></div>
-     <div class="tile"><svg class="i"><use href="#i-wallet"/></svg></div>
-     <div class="tile"><svg class="i"><use href="#i-help"/></svg></div>
-    </div>
-   </div>
-   <div data-if="tab-wf">
-    <ul class="qa" id="qa-wf">
-     <li id="qa-ei"><svg class="i"><use href="#i-person"/></svg><span>Employment Info</span></li>
-     <li><svg class="i"><use href="#i-person"/></svg><span>Costing for Persons</span></li>
-     <li><svg class="i"><use href="#i-skill"/></svg><span>Change Assignment</span></li>
-     <li><svg class="i"><use href="#i-wallet"/></svg><span>Individual Compensation</span></li>
-     <li><svg class="i"><use href="#i-wallet"/></svg><span>Change Salary</span></li>
-     <li><svg class="i"><use href="#i-team"/></svg><span>Add Assignment</span></li>
-     <li><svg class="i"><use href="#i-person"/></svg><span>Hire an Employee</span></li>
-     <li><svg class="i"><use href="#i-skill"/></svg><span>Pending Workers</span></li>
-     <li><svg class="i"><use href="#i-skill"/></svg><span>Create Work Relationship</span></li>
-     <li><svg class="i"><use href="#i-net"/></svg><span>Areas of Responsibility</span></li>
-     <li style="padding-left:0" id="qa-more"><span>Show More</span></li>
-    </ul>
-    <div class="apps five">
-     <div class="tile"><svg class="i"><use href="#i-hire"/></svg>Hiring</div>
-     <div class="tile"><svg class="i"><use href="#i-compass"/></svg>Journeys</div>
-     <div class="tile"><svg class="i"><use href="#i-skill"/></svg>Person<br>Management</div>
-     <div class="tile"><svg class="i"><use href="#i-skill"/></svg>HCM Activity<br>Center</div>
-     <div class="tile"><svg class="i"><use href="#i-absence"/></svg>Absences</div>
-     <div class="tile"><svg class="i"><use href="#i-wallet"/></svg>Compensation</div>
-     <div class="tile"><svg class="i"><use href="#i-goal"/></svg>Goals</div>
-     <div class="tile"><svg class="i"><use href="#i-person"/></svg>Profiles</div>
-     <div class="tile"><svg class="i"><use href="#i-updown"/></svg>Career<br>Development</div>
-     <div class="tile"><svg class="i"><use href="#i-review"/></svg>Talent Review</div>
-     <div class="tile"><svg class="i"><use href="#i-team"/></svg>Succession Plans</div>
-     <div class="tile"><svg class="i"><use href="#i-team"/></svg>Talent Pools</div>
-     <div class="tile"><svg class="i"><use href="#i-net"/></svg>Workforce<br>Structures</div>
-     <div class="tile"><svg class="i"><use href="#i-help"/></svg>Journeys Setup</div>
-     <div class="tile"><svg class="i"><use href="#i-calc"/></svg>Payroll</div>
-     <div class="tile"><svg class="i"><use href="#i-team"/></svg>Mass Updates</div>
-     <div class="tile"><svg class="i"><use href="#i-updown"/></svg>Data Exchange</div>
-     <div class="tile plus"><svg class="i"><use href="#i-plus"/></svg></div>
-    </div>
-   </div>
-   <div class="pill"><svg class="i"><use href="#i-info"/></svg><svg class="i"><use href="#i-dots"/></svg></div>
-   <svg class="bubble" viewBox="0 0 52 44"><path d="M4 4h34a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H16l-8 7v-7H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#fff"/><text x="21" y="24" text-anchor="middle" font-family="Libre Caslon Display" font-size="20" fill="#B4924A">V</text><circle cx="40" cy="30" r="11" fill="#fff" stroke="#CFAE70" stroke-width="1.5"/><circle cx="36" cy="30" r="1.6" fill="#B4924A"/><circle cx="41" cy="30" r="1.6" fill="#B4924A"/></svg>
-   <div class="toast" data-if="toast"><svg class="i"><use href="#i-checkc"/></svg><span>You submitted the Direct Reports request for Morgan Ellis.</span></div>
-   <div class="notif" data-if="notif">
-    <h4>Notifications <span>Show All</span></h4>
-    <div class="it new" id="n-item"><div class="dot"><svg class="i"><use href="#i-team"/></svg></div><div><b>Direct Reports: Morgan Ellis</b><small>Submitted by you · Just now</small></div></div>
-    <div class="it"><div class="dot"><svg class="i"><use href="#i-cal"/></svg></div><div><b>Absence request: Sam Patel</b><small>Approved · Yesterday</small></div></div>
-   </div>
-  </section>
-
-  <!-- OUR WORKFORCE, SHOW MORE (from Vanderbilt's screens) -->
-  <section class="scr dark" data-screen="more">
-   <div class="ghs"></div>
-   <nav class="tabs"><span>Me</span><span>My Team</span><span class="on">Our Workforce</span><span>Help Desk</span><span>Reporting</span><span>Knowledge</span><span>Tools</span><span>Others</span></nav>
-   <div class="more">
-    <div class="less">&larr; Show Less</div>
-    <h4>New Person</h4><div class="mg"><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>Add a Contingent Worker</span></div><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>Add a Nonworker</span></div><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>Add a Pending Worker</span></div><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>Hire an Employee</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Pending Workers</span></div></div>
-    <h4>Document Records</h4><div class="mg"><div class="mi"><svg class="i"><use href="#i-cloud"/></svg><span>Archived Document Records</span></div><div class="mi"><svg class="i"><use href="#i-doc"/></svg><span>Document Delivery Preferences</span></div><div class="mi"><svg class="i"><use href="#i-cloud"/></svg><span>Document Records</span></div><div class="mi"><svg class="i"><use href="#i-doc"/></svg><span>Mass Download of Document Records</span></div></div>
-    <h4 id="more-emp">Employment</h4><div class="mg"><div class="mi"><svg class="i"><use href="#i-team"/></svg><span>Add Assignment</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Additional Assignment Info</span></div><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>Additional Person Info</span></div><div class="mi"><svg class="i"><use href="#i-doc"/></svg><span>Allocate Checklists</span></div><div class="mi"><svg class="i"><use href="#i-net"/></svg><span>Areas of Responsibility</span></div><div class="mi"><svg class="i"><use href="#i-doc"/></svg><span>Assigned Journeys</span></div><div class="mi"><svg class="i"><use href="#i-help"/></svg><span>Assignment Flexfields Mapping</span></div><div class="mi"><svg class="i"><use href="#i-net"/></svg><span>Cancel Work Relationship</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Change Assignment</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Change Legal Employer Dashboard</span></div><div class="mi"><svg class="i"><use href="#i-id"/></svg><span>Change Location</span></div><div class="mi"><svg class="i"><use href="#i-id"/></svg><span>Change Manager</span></div><div class="mi"><svg class="i"><use href="#i-up"/></svg><span>Change Photo</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Change Worker Type</span></div><div class="mi"><svg class="i"><use href="#i-id"/></svg><span>Change Working Hours</span></div><div class="mi"><svg class="i"><use href="#i-doc"/></svg><span>Contact Info</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Create Work Relationship</span></div><div class="mi" id="more-dr"><svg class="i"><use href="#i-net"/></svg><span>Direct Reports</span></div><div class="mi"><svg class="i"><use href="#i-net"/></svg><span>Eligible Jobs</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Employment Contracts</span></div><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>Employment Info</span></div><div class="mi"><svg class="i"><use href="#i-skill"/></svg><span>Employment Start Dates</span></div><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>Family and Emergency Contacts</span></div><div class="mi"><svg class="i"><use href="#i-person"/></svg><span>HCM Professional Activity Center</span></div></div>
-   </div>
-  </section>
-
-  <!-- SELECT PERSON -->
-  <section class="scr light" data-screen="select">
-   <div class="ghs"></div>
-   <div class="ptitle" data-if="!verify"><svg class="i"><use href="#i-back"/></svg>Direct Reports</div>
-   <div class="ptitle" data-if="verify"><svg class="i"><use href="#i-back"/></svg>Employment Info</div>
-   <div class="psub">Select a person</div>
-   <div class="ssearch"><div class="field" id="sel-search" data-focus="search"><svg class="i"><use href="#i-search"/></svg><span class="grow"><span data-bind="search"></span><span class="caret" data-caret="search"></span><span class="ph" data-ph="search">Search by name or person number</span></span></div></div>
-   <div class="slist">
-    <h3 data-if="!sel-filter">Recent (4)</h3><h3 data-if="sel-filter">Results (1)</h3>
-    <div class="prow" id="row-morgan" data-if="!sel-filter"><div class="av" style="background:#7A5C2E">ME</div><div><b>Morgan Ellis</b><small>Director · Biological Sciences · Person Number 104402</small></div></div>
-    <div class="prow" id="row-morgan2" data-if="!verify sel-filter"><div class="av" style="background:#7A5C2E">ME</div><div><b>Morgan Ellis</b><small>Director · Biological Sciences · Person Number 104402</small></div></div>
-    <div class="prow" id="row-riley" data-if="verify sel-filter"><div class="av" style="background:#2F7D7A">RT</div><div><b>Riley Thompson</b><small>Program Coordinator · Biological Sciences · Person Number 104522</small></div></div>
-    <div class="prow" data-if="!sel-filter"><div class="av" style="background:#4A6FA5">DK</div><div><b>Drew Kim</b><small>Department Administrator · Chemistry · Person Number 103877</small></div></div>
-    <div class="prow" data-if="!sel-filter"><div class="av" style="background:#9C5B3B">SP</div><div><b>Sam Patel</b><small>Research Analyst · Biological Sciences · Person Number 104531</small></div></div>
-    <div class="prow" data-if="!sel-filter"><div class="av" style="background:#6B5B95">LR</div><div><b>Lee Robinson</b><small>Lab Manager · Biological Sciences · Person Number 104610</small></div></div>
-   </div>
-  </section>
-
-  <!-- EMPLOYMENT INFO -->
-  <section class="scr light" data-screen="emp">
-   <div class="ghs"></div>
-   <div class="ptitle"><svg class="i"><use href="#i-back"/></svg>Employment Info</div>
-   <div class="fbtns"><span class="btn sec" id="b-actions" data-if="!verify">Actions<svg class="i" style="width:16px;height:16px;margin-left:6px"><use href="#i-down"/></svg></span></div>
-   <div class="amenu" data-if="menu">
-    <div>Change Assignment</div><div>Change Location</div><div>Change Manager</div><div>Change Working Hours</div><div id="m-dr" class="hov">Direct Reports</div><div>Promote</div><div>Transfer</div><div>Terminate Employment</div>
-   </div>
-   <div class="pban" data-if="!verify"><div class="av" style="background:#7A5C2E">ME</div><div><b>Morgan Ellis</b><small>Director · Biological Sciences · Person Number 104402</small></div></div>
-   <div class="pban" data-if="verify"><div class="av" style="background:#2F7D7A">RT</div><div><b>Riley Thompson</b><small>Program Coordinator · Biological Sciences · Person Number 104522</small></div></div>
-   <div class="asof">As of <b data-if="!verify">11/17/2026</b><b data-if="verify" id="asof-date">12/01/2026</b><svg class="i"><use href="#i-cal"/></svg></div>
-   <div class="einfo">
-    <div class="ecard"><h4>Assignment</h4>
-     <dl data-if="!verify"><dt>Job</dt><dd>Director</dd><dt>Department</dt><dd>Biological Sciences</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd><dt>Location</dt><dd>Nashville Main Campus</dd></dl>
-     <dl data-if="verify"><dt>Job</dt><dd>Program Coordinator</dd><dt>Department</dt><dd>Biological Sciences</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd><dt>Location</dt><dd>Nashville Main Campus</dd></dl>
-    </div>
-    <div class="ecard" id="mgr-card"><h4>Managers</h4>
-     <dl data-if="!verify"><dt>Line Manager</dt><dd>Dana Price</dd></dl>
-     <dl data-if="verify"><dt>Line Manager</dt><dd id="v-mgr">Casey Nguyen</dd></dl>
-     <h4 style="margin-top:18px" data-if="!verify">Direct Reports (5)</h4>
-     <p class="dr-list" data-if="!verify">Avery Brooks, Riley Thompson, Sam Patel, Taylor Morgan, Jamie Chen</p>
-    </div>
-   </div>
-  </section>
-
-  <!-- DIRECT REPORTS FLOW -->
-  <section class="scr light" data-screen="flow">
-   <div class="ghs"></div>
-   <div class="ptitle" id="flow-top"><svg class="i"><use href="#i-back"/></svg>Direct Reports</div>
-   <div class="fbtns"><span class="btn sec">Cancel</span><span class="btn cta off" id="b-submit" data-cls="can-submit:on">Submit</span></div>
-   <div class="pban"><div class="av" style="background:#7A5C2E">ME</div><div><b>Morgan Ellis</b><small>Director · Biological Sciences · Person Number 104402</small></div></div>
-   <div class="secs">
-    <div class="sec" id="s1">
-     <div class="sh"><span class="n" data-if="!s1-done">1</span><span class="n ok" data-if="s1-done"><svg class="i"><use href="#i-check"/></svg></span><h3>When and Why</h3>
-      <span class="sum" data-if="s1-done">Starts 12/01/2026 · Same date for all reports</span><span class="edit" data-if="s1-done">Edit</span></div>
-     <div class="sb" data-if="!s1-done">
-      <div class="grid2">
-       <div class="fw"><p class="flabel">When do the changes start?</p><div class="field" id="f-date" data-focus="date"><span class="grow"><span data-bind="date"></span><span class="caret" data-caret="date"></span><span class="ph" data-ph="date">m/d/yyyy</span></span><svg class="i"><use href="#i-cal"/></svg></div></div>
-       <div class="fw"><p class="flabel">Use the same date for all reports?</p><div class="seg"><span class="on">Yes</span><span>No</span></div></div>
-      </div>
-      <div style="margin-top:20px"><span class="btn cta" id="c1">Continue</span></div>
-     </div>
-    </div>
-    <div class="sec" id="s2" data-cls="!s1-done:later">
-     <div class="sh"><span class="n" data-if="!s2-done">2</span><span class="n ok" data-if="s2-done"><svg class="i"><use href="#i-check"/></svg></span><h3>Existing Reports</h3>
-      <span class="sum" data-if="s2-done">3 of 5 reports move to Casey Nguyen</span><span class="edit" data-if="s2-done">Edit</span></div>
-     <div class="sb" data-if="s1-done !s2-done">
-      <p class="flabel">Reports to Morgan Ellis on 12/01/2026. Select the people to move.</p>
-      <div class="rtab" id="rtab">
-       <div class="rr hd"><span></span><span>Name</span><span>Job</span><span>New Manager</span></div>
-       <div class="rr"><span class="cb"></span><span>Avery Brooks</span><span>Administrative Assistant</span><span class="nm"></span></div>
-       <div class="rr" id="r-riley" data-cls="pick-riley:sel"><span class="cb"><svg class="i"><use href="#i-check"/></svg></span><span>Riley Thompson</span><span>Program Coordinator</span><span class="nm" data-if="assigned">Casey Nguyen</span></div>
-       <div class="rr" id="r-sam" data-cls="pick-sam:sel"><span class="cb"><svg class="i"><use href="#i-check"/></svg></span><span>Sam Patel</span><span>Research Analyst</span><span class="nm" data-if="assigned">Casey Nguyen</span></div>
-       <div class="rr" id="r-taylor" data-cls="pick-taylor:sel"><span class="cb"><svg class="i"><use href="#i-check"/></svg></span><span>Taylor Morgan</span><span>Financial Analyst</span><span class="nm" data-if="assigned">Casey Nguyen</span></div>
-       <div class="rr"><span class="cb"></span><span>Jamie Chen</span><span>Office Manager</span><span class="nm"></span></div>
-      </div>
-      <div class="grid2" style="margin-top:16px">
-       <div class="fw"><p class="flabel">New manager for the selected reports</p><div class="field" id="f-mgr" data-focus="mgr"><svg class="i"><use href="#i-search"/></svg><span class="grow"><span data-bind="mgr"></span><span class="caret" data-caret="mgr"></span><span class="ph" data-ph="mgr">Search for a person</span></span></div>
-        <div class="dd up" data-if="dd-mgr"><div id="opt-casey" class="hov">Casey Nguyen<small>Associate Director · Biological Sciences</small></div><div>Casey Ramirez<small>Lab Manager · Chemistry</small></div></div></div>
-      </div>
-      <div style="margin-top:18px"><span class="btn cta" id="c2">Continue</span></div>
-     </div>
-    </div>
-   </div>
-  </section>
-
-  <div id="hl" hidden></div>
-  <div id="ripple" hidden></div>
-  <svg id="cursor" viewBox="0 0 30 30"><path d="M4 2.5v21l5.4-5 3.6 8.2 3.6-1.6-3.6-8h7.5z" fill="#161513" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
- </div>
-
- <div class="cap" id="cap" hidden><div class="e" id="cap-e"></div><div class="t" id="cap-t"></div></div>
- <div class="tag" id="tag">Training simulation <b>·</b> fictional names</div>
-
- <div class="card" id="intro">
-  <img class="vmark" src="../../assets/img/vu-v-icon.png" alt="" />
-  <div class="in">
-   <div class="e">HCM Academy · Assignment Changes</div>
-   <h1>Move a manager's direct <em>reports</em>.</h1>
-   <p>A manager is leaving, moving, or handing off their team. Move the team to a new manager in one transaction, from the manager's record.</p>
-   <div class="rule"></div>
-  </div>
-  <img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" />
-  <div class="meta">Oracle HCM · Direct Reports</div>
- </div>
- <div class="card pc" id="p1">
-  <img class="vmark" src="../../assets/img/vu-v-icon.png" alt="" />
-  <div class="in">
-   <div class="e">Step 1 of 8 · Before you start</div>
-   <h2>One person, or the whole <em>team</em>?</h2>
-   <ol>
-    <li>One person needs a new manager: use Change Manager on that person.</li>
-    <li>Several people who report to the same manager: use Direct Reports on the manager. That is this video.</li>
-   </ol>
-  </div>
-  <div class="meta">Decide first</div>
- </div>
- <div class="card" id="out">
-  <img class="vmark" src="../../assets/img/vu-v-icon.png" alt="" />
-  <div class="in">
-   <div class="e">Watch-outs</div>
-   <h2>Three things to <em>remember</em>.</h2>
-   <ol>
-    <li>Do this before you terminate the manager. Reports left on a terminated manager leave approvals with no one to act on them.</li>
-    <li>If the manager is leaving, date the move on or before their last day.</li>
-    <li>Oracle moves at most 50 reports at a time. Split larger teams into batches.</li>
-   </ol>
-  </div>
-  <img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" />
-  <div class="meta">Questions: pcb@vanderbilt.edu</div>
- </div>
-</div>
-
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
 <script>
-(function(){
-'use strict';
-/* header copies */
-var tpl = document.getElementById('ghead');
-document.querySelectorAll('.ghs').forEach(function(h){ h.replaceWith(tpl.content.cloneNode(true)); });
-
-var stage = document.getElementById('stage'), cam = document.getElementById('cam');
-var OUT = 1920 / 1440, W = 1440, H = 1000;   /* pages are taller than the window, so the camera can scroll */
-
-/* ---------- timeline ---------- */
-var EV = [], T = 0;
-function ev(o){ o.t = T; EV.push(o); return o; }
-function wait(d){ T += d; }
-function scene(n){ ev({ k:'scene', v:n }); }
-function flag(f, on){ ev({ k:'flag', f:f, on:on !== false }); }
-function val(key, v){ ev({ k:'val', key:key, v:v }); }
-function fset(key){ ev({ k:'focus', v:key }); }
-function move(sel, d){ ev({ k:'move', sel:sel, d:d || 1 }); T += d || 1; }
-function click(after){ ev({ k:'click', d:.5 }); T += .22; if (after) after(); T += .2; }
-function type(key, text, d){ ev({ k:'type', key:key, text:text, d:d }); T += d; }
-function camTo(sel, s, d, dx, dy){ ev({ k:'cam', sel:sel, s:s, d:d === undefined ? .9 : d, dx:dx || 0, dy:dy || 0 }); }
-function cap(n, text){ ev({ k:'cap', n:n, text:text }); }
-function hl(sel){ ev({ k:'hl', sel:sel }); }
-function card(name, on){ ev({ k:'card', name:name, on:on }); }
-var STEPS = 8;
-/* Narration: one clip per segment, cut from the voiceover at the pauses between paragraphs.
-   NARR holds each clip's length in seconds; hold() keeps a segment on screen until its clip
-   has played, less a lead time when an action (such as Continue) should land on the last words. */
-var NARR = window.HCM_NARR || [11.12, 13.06, 4.60, 3.6, 5.66, 9.23, 10.88, 5.78, 6.23, 12.0];
-var LEAD = .2, SEGS = [], MARKS = {};
-function mark(n, sel){ MARKS[n] = { t:T - .05, hl:sel || null }; }   /* job aid stills: tools/video/stills.cjs */
-function seg(){ SEGS.push(T + LEAD); }
-function hold(early){ var i = SEGS.length - 1, end = SEGS[i] + NARR[i] - (early || 0); if (T < end) T = end; }
-function capS(n, text){ seg(); cap(n, text); }
-
-seg(); card('intro', true); scene('home'); wait(3.8); hold(-.6);
-seg(); card('p1', true); wait(.6); card('intro', false); wait(4); hold(-.6); card('p1', false); wait(.7);
-
-capS(2, 'In Oracle, start on the Home page. Open the Our Workforce tab.');
-wait(.8); move('#tab-wf', 1.2); hold(.5); click(function(){ flag('tab-wf'); }); wait(.6); mark(1); hold(-.3);
-
-capS(3, 'Select Show More. Under Employment, select Direct Reports.');
-camTo('#qa-more', 1.3, .9, 120, -120); wait(.5); move('#qa-more span', 1.0); hl('#qa-more'); wait(.4); mark(2); click(function(){ hl(null); }); wait(.3);
-camTo(null, 1, 0); scene('more'); wait(.3);
-camTo('#more-dr', 1.35, .9, 160, -60); wait(.5); move('#more-dr span', 1.0); hl('#more-dr'); wait(.4); mark(3); hold(.1); click(function(){ hl(null); }); wait(.35);
-
-camTo(null, 1, 0); scene('select');
-capS(4, 'Search for the current manager: the person whose reports are moving.');
-wait(.3); move('#sel-search', 1.0); click(function(){ fset('search'); }); type('search', 'Morgan', .9); flag('sel-filter'); wait(.4);
-move('#row-morgan2', .9); hl('#row-morgan2'); wait(.4); mark(4); hold(.1); click(function(){ hl(null); fset(null); }); wait(.35);
-
-scene('flow');
-capS(5, 'Pick the date the new manager takes over. If the current manager is leaving, use a date on or before their last day.');
-camTo('#s1', 1.3, .9, -70, 40); wait(.7); move('#f-date', 1.0); click(function(){ fset('date'); }); type('date', '12/01/2026', 1.3); wait(.6); mark(5);
-hold(1.6); move('#c1', .9); click(function(){ fset(null); flag('s1-done'); }); wait(.5); hold(-.3);
-
-capS(6, 'Select the reports to move, then assign the new manager. You can send everyone to one manager or split them.');
-camTo('#rtab', 1.2, .9, 0, 125); wait(.6);
-move('#r-riley .cb', .8); click(function(){ flag('pick-riley'); }); wait(.1);
-move('#r-sam .cb', .5); click(function(){ flag('pick-sam'); }); wait(.1);
-move('#r-taylor .cb', .5); click(function(){ flag('pick-taylor'); }); wait(.3); mark(6);
-move('#f-mgr', .8); click(function(){ fset('mgr'); }); type('mgr', 'Casey', .7); flag('dd-mgr'); wait(.4);
-move('#opt-casey', .7); click(function(){ flag('dd-mgr', false); val('mgr', 'Casey Nguyen'); fset(null); flag('assigned'); }); wait(.4); mark(7);
-hold(1.6); move('#c2', .9); click(function(){ flag('s2-done'); flag('can-submit'); }); wait(.4); hold(-.3);
-
-capS(7, 'Review, then Submit. Track the approval with the notifications bell.');
-camTo(null, 1, 1.0); wait(1.0); move('#b-submit', 1.0); hl('#b-submit'); wait(.4); mark(8); click(function(){ hl(null); }); wait(.3);
-scene('home'); flag('toast'); wait(1.0); move('.bell', 1.0); click(function(){ flag('toast', false); flag('notif'); }); wait(.3);
-camTo('.notif', 1.5, 1.0, -60, 40); wait(1.0); hl('#n-item'); wait(1.6); mark(9); hold(-.4); hl(null);
-
-camTo(null, 1, 0); flag('notif', false); flag('verify'); flag('sel-filter', false); val('search', ''); scene('select');
-capS(8, 'Then open a few of the moved employees in Employment Info and check their manager on the effective date.');
-wait(.4); move('#sel-search', .9); click(function(){ fset('search'); }); type('search', 'Riley', .8); flag('sel-filter'); wait(.4);
-move('#row-riley', .8); click(function(){ fset(null); }); wait(.3);
-scene('emp'); wait(.4); mark(10, '#mgr-card'); camTo('#mgr-card', 1.45, 1.0, -80, 0); wait(.9); hl('.asof'); wait(1.4); hl('#v-mgr'); wait(1.6); hold(-.6); hl(null);
-seg(); card('out', true); wait(2); hold(-2.2);
-window.__segs = SEGS; window.__marks = MARKS;
-var DUR = T;
-
-/* ---------- state ---------- */
-function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
-function ease(x){ return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-function compute(t){
-  var s = { scene:'home', flags:{}, vals:{}, focus:null, typing:null, cur:{ x:760, y:560 }, click:null, cam:{ x:W / 2, y:405, s:1 }, cap:null, hl:null, cards:{} };
-  for (var i = 0; i < EV.length; i++){
-    var e = EV[i]; if (e.t > t) break;
-    var p = e.d ? clamp((t - e.t) / e.d) : 1;
-    switch (e.k){
-      case 'scene': s.scene = e.v; break;
-      case 'flag': s.flags[e.f] = e.on; break;
-      case 'val': s.vals[e.key] = e.v; break;
-      case 'focus': s.focus = e.v; break;
-      case 'move': if (e.to){ var q = ease(p), f = s.cur; s.cur = { x:f.x + (e.to.x - f.x) * q, y:f.y + (e.to.y - f.y) * q }; } break;
-      case 'click': s.click = { x:s.cur.x, y:s.cur.y, p:p }; break;
-      case 'type': s.vals[e.key] = e.text.slice(0, Math.round(e.text.length * p)); s.focus = e.key; break;
-      case 'cam':
-        var tg = e.sel ? e.fc : { x:W / 2, y:405 };
-        if (tg){ var q2 = ease(p), c = s.cam; s.cam = { x:c.x + (tg.x + e.dx - c.x) * q2, y:c.y + (tg.y + e.dy - c.y) * q2, s:c.s + (e.s - c.s) * q2 }; }
-        break;
-      case 'cap': s.cap = { n:e.n, text:e.text, t0:e.t }; break;
-      case 'hl': s.hl = e.sel ? { sel:e.sel, t0:e.t } : null; break;
-      case 'card': s.cards[e.name] = { on:e.on, t0:e.t }; break;
-    }
-  }
-  return s;
+VIDEO.set({ H:1000, steps:14 });
+var I = C.I, E = C.esc;
+var TRASH = '<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+var M = { ini:'DB', name:'Dana Brooks', title:'Program Manager, Child Care Center' };
+var R = [['AP', 'Avery Price', 'Child Care Teacher', '#8A5A3C'], ['JL', 'Jamie Lee', 'Operations Support', '#7A6A9A'], ['KN', 'Kai Nguyen', 'Child Care Teacher', '#3E7C7A'],
+         ['RS', 'Rowan Shaw', 'Child Care Teacher', '#4E7A5C'], ['EM', 'Ellis Moore', 'Operations Support', '#7A6A9A'], ['TB', 'Taylor Brooks', 'Child Care Teacher', '#8A5A3C'],
+         ['QF', 'Quinn Foster', 'Child Care Teacher', '#5A6E8A']];
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
+    o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '>' +
+    '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + (o.after || '') + '</div>';
 }
-
-/* ---------- draw ---------- */
-var screens = [].slice.call(document.querySelectorAll('[data-screen]'));
-var active = screens[0];
-function q(sel){ return active.querySelector(sel) || document.querySelector(sel); }
-function on(s, expr){ return expr.split(' ').every(function(x){ return x.charAt(0) === '!' ? !s.flags[x.slice(1)] : !!s.flags[x]; }); }
-function camScale(s){ return OUT * s.cam.s; }
-function rectOf(el){
-  var c = cam.getBoundingClientRect(), r = el.getBoundingClientRect(), k = c.width / W;
-  return { x:(r.left - c.left) / k, y:(r.top - c.top) / k, w:r.width / k, h:r.height / k };
+function side(k){
+  var L = ['Info to include', 'When and why', 'Existing reports', 'Direct reports', 'Comments and attachments'];
+  return '<div class="side"><div class="ct">' + k + '<small> | 6</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>';
 }
-function center(el){ var r = rectOf(el); return { x:r.x + r.w / 2, y:r.y + r.h / 2 }; }
-var cur = document.getElementById('cursor'), rip = document.getElementById('ripple'), hlb = document.getElementById('hl');
-var capEl = document.getElementById('cap');
-var CARDS = [].map.call(document.querySelectorAll('.card'), function(c){ return c.id; });
-function draw(s, t){
-  screens.forEach(function(sc){ var me = sc.dataset.screen === s.scene; sc.hidden = !me; if (me) active = sc; });
-  document.querySelectorAll('[data-if]').forEach(function(el){ el.hidden = !on(s, el.getAttribute('data-if')); });
-  document.querySelectorAll('[data-cls]').forEach(function(el){
-    var a = el.getAttribute('data-cls').split(':'); el.classList.toggle(a[1], on(s, a[0]));
-  });
-  document.querySelectorAll('[data-bind]').forEach(function(el){ el.textContent = s.vals[el.dataset.bind] || ''; });
-  document.querySelectorAll('[data-ph]').forEach(function(el){ el.hidden = !!s.vals[el.dataset.ph] || s.focus === el.dataset.ph; });
-  document.querySelectorAll('[data-caret]').forEach(function(el){ el.hidden = s.focus !== el.dataset.caret || (Math.floor(t * 2) % 2 === 1 && s.typingDone !== false && false); });
-  document.querySelectorAll('[data-focus]').forEach(function(el){ el.classList.toggle('focus', s.focus === el.dataset.focus); });
-
-  var S = camScale(s), tx = 960 - s.cam.x * S, ty = 540 - s.cam.y * S;
-  tx = Math.min(0, Math.max(1920 - W * S, tx)); ty = Math.min(0, Math.max(1080 - H * S, ty));
-  cam.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + S.toFixed(4) + ')';
-  var inv = 1 / s.cam.s;
-  cur.style.transform = 'translate(' + (s.cur.x - 4 * inv).toFixed(2) + 'px,' + (s.cur.y - 2.5 * inv).toFixed(2) + 'px) scale(' + inv.toFixed(4) + ')';
-  if (s.click && s.click.p < 1){
-    var r = (8 + 26 * ease(s.click.p)) * inv;
-    rip.hidden = false; rip.style.opacity = (1 - s.click.p).toFixed(3);
-    rip.style.left = (s.click.x - r) + 'px'; rip.style.top = (s.click.y - r) + 'px'; rip.style.width = rip.style.height = (2 * r) + 'px';
-    rip.style.borderWidth = (3 * inv) + 'px';
-  } else rip.hidden = true;
-  var STILL = window.__stillHl, target = STILL ? q(STILL) : s.hl && q(s.hl.sel);
-  if (target && !target.hidden && target.offsetParent){
-    var b = rectOf(target), pad = 6, a = STILL ? 1 : clamp((t - s.hl.t0) / .3);
-    hlb.hidden = false; hlb.style.opacity = a;
-    hlb.style.left = (b.x - pad) + 'px'; hlb.style.top = (b.y - pad) + 'px'; hlb.style.width = (b.w + 2 * pad) + 'px'; hlb.style.height = (b.h + 2 * pad) + 'px';
-    hlb.style.borderWidth = (3 * inv) + 'px';
-  } else hlb.hidden = true;
-
-  if (s.cap){
-    var ca = clamp((t - s.cap.t0) / .35);
-    capEl.hidden = false; capEl.style.opacity = ease(ca); capEl.style.transform = 'translateY(' + (16 * (1 - ease(ca))).toFixed(1) + 'px)';
-    document.getElementById('cap-e').textContent = 'Step ' + s.cap.n + ' of ' + STEPS;
-    document.getElementById('cap-t').textContent = s.cap.text;
-  } else capEl.hidden = true;
-  if (/still/.test(location.search)) capEl.hidden = true;   /* job aid stills: no caption */
-  CARDS.forEach(function(n){
-    var c = s.cards[n], el = document.getElementById(n), o = 0;
-    if (c){ var p = clamp((t - c.t0) / .6); o = c.on ? (c.t0 === 0 ? 1 : ease(p)) : 1 - ease(p); }
-    el.style.opacity = o; el.hidden = o <= 0;
-  });
-  document.getElementById('tag').hidden = CARDS.some(function(n){ return s.cards[n] && s.cards[n].on; });
+function gpage(id, k, title, body, btns, top){
+  return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">Direct Reports</div><div class="gh2"><div class="bx" style="background:#5A7F86">' + M.ini + '</div><div><h3>' + title + '</h3><small>' + M.name + ', ' + M.title + '</small></div></div>' +
+    '<div class="gbody"' + (top ? ' style="top:' + top + 'px"' : '') + '>' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k) + '</div>');
 }
+var B = function(k, sub){ return '<span class="lk">Cancel</span><span class="sc" id="b-c' + k + '">Continue</span><span class="pr' + (sub ? '' : ' off') + '" id="b-s' + k + '">Submit</span>'; };
+var row = function(r, i){ return '<div class="rsel" id="r' + i + '" data-cls="s' + i + ':on"><span class="cb">' + I('check') + '</span><span class="ra" style="background:' + r[3] + '">' + r[0] + '</span><span>' + r[1] + '<small>' + r[2] + '</small></span></div>'; };
+var pm = function(r, i){ return '<div class="pm" id="pm' + i + '" data-if="!x' + i + '"><span class="ra" style="background:' + r[3] + '">' + r[0] + '</span><span>' + r[1] + '<small>' + r[2] + '</small></span><span class="del" id="d' + i + '">' + TRASH + '</span></div>'; };
 
-/* measure each target in the state it is reached in */
-function prime(){
-  EV.forEach(function(e){
-    if ((e.k === 'move' || (e.k === 'cam' && e.sel)) && !e.to && !e.fc){
-      draw(compute(e.t + 1e-4), e.t);
-      var el = q(e.sel);
-      if (!el) throw new Error('no element ' + e.sel);
-      if (e.k === 'move'){ var r = rectOf(el); e.to = { x:r.x + Math.min(r.w / 2, 60), y:r.y + r.h / 2 }; if (r.w < 120) e.to.x = r.x + r.w / 2; }
-      else e.fc = center(el);
-    }
-  });
-}
-function seek(t){ draw(compute(t), t); }
+VIDEO.add(C.home({ toast:'You submitted the Direct Reports change for Dana Brooks for approval.' }));
+VIDEO.add(C.more());
+VIDEO.add(C.page('search', '<div class="tbar"><div class="tt">' + I('back') + 'Direct Reports</div></div>' +
+  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, business title, work email, or person number</span></span></div></div>' +
+  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="tres" data-if="res">' + C.table({ cols:'1.3fr 2fr .9fr 1fr 1.2fr .8fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:[
+    { id:'r-m', cells:['<b id="n-m">' + M.name + '</b>', M.title, '104611', 'E104611', 'Active - Payroll Eligible', 'Employee'] }] }) + '</div>'));
+VIDEO.add(gpage('p1', 1, 'Info to include', '<div class="card2" id="k-com" data-cls="k-com:on"><span class="cb">' + I('check') + '</span><div><b>Comments and attachments</b>Add additional comments and attachments for approver.</div></div>', B(1)));
+VIDEO.add(gpage('p2', 2, 'When and why', '<div class="row2">' +
+  fl({ id:'f-when', label:'When do these changes start?', bind:'when', icon:'cal' }) + fl({ id:'f-way', label:"What's the way to make these changes?", bind:'way', icon:'down' }) +
+  fl({ id:'f-why', label:'Why are you making these changes?', bind:'why', icon:'down', ddIf:'dd-why', head:['Action Reason', 'Action Reason Code'], dd:[
+    ['o-chg', 'Change Line Manager', 'CHG_LINE_MGR'], ['o-cor', 'Correct Invalid Supervisor Assignments Process', 'CORRECT_INVALID_SUP_ASG_PROC'], ['o-end', 'End of Assignment for Manager', 'MANAGER_END_ASG']] }) + '</div>', B(2)));
+VIDEO.add(gpage('p3', 3, 'Existing reports', '<div id="ex" data-if="!pmlist"><div class="rsel all" id="r-all"><span class="cb">' + I('check') + '</span>Select All</div>' + R.map(row).join('') + '</div>' +
+  '<div data-if="!pmlist"><p class="tot">Total Reports Selected</p><p class="totn"><span data-bind="tot"></span></p></div>' +
+  '<div style="position:relative;width:300px;margin-bottom:18px"><div class="fl" id="f-pm" data-focus="pmq"><div class="lb">Search for proposed manager</div><div class="v"><span data-bind="pmq"></span><span class="caret" data-caret="pmq"></span></div>' + I('down') + '</div>' +
+  '<div class="mdd" data-if="dd-pm" style="top:auto;bottom:58px"><div class="r h"><span>Name</span><span>Assignment Number</span><span>Work Unit</span><span>Job</span></div>' +
+  '<div class="r hov" id="o-pm"><span>Morgan Ellis</span><span>E104402</span><span>Child Care Center</span><span>Program Manager</span></div>' +
+  '<div class="r"><span>Morgan Ray</span><span>E104877</span><span>Library</span><span>Library Assistant</span></div></div></div>' +
+  '<div data-if="pmlist" id="pml"><p class="pmh">Proposed Managers</p><div class="pm mgr"><span class="ra" style="background:#7A5C2E">ME</span><span>Morgan Ellis<small>Program Manager, Child Care Center</small></span></div>' +
+  R.slice(0, 5).map(pm).join('') + '</div>', B(3, true), 128));
+VIDEO.add(gpage('p4', 4, 'Direct reports', '<div class="fl empty" id="f-add" style="width:600px"><div class="lb">Search for people to add as reports</div>' + I('down') + '</div><p style="font-size:14px;font-weight:600;margin-top:14px">After you add direct reports, you can see them here.</p>', B(4, true)));
+VIDEO.add(gpage('p5', 5, 'Comments and attachments',
+  '<p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
+  '<div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div>' +
+  '<div class="gfile" data-in="att1">' + I('mail') + 'Approval email - manager change.pdf</div>', B(5, true)));
+VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.6fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>Direct Reports: Dana Brooks</b>', '12/10/2026', 'Pending approval', 'Business unit approver'] },
+    { cells:['Change Working Hours: Sam Patel', '12/3/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>'));
+VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:'AP', c:'#8A5A3C', name:'Avery Price', sub:'Employee · Child Care Teacher · Person Number 104655' }) +
+  '<div class="einfo" style="top:262px"><div class="ecard" id="mg"><h4>Managers</h4><dl><dt>Line Manager</dt><dd>Morgan Ellis</dd><dt>Effective</dt><dd>12/14/2026</dd><dt>Previous</dt><dd>Dana Brooks</dd></dl></div>' +
+  '<div class="ecard"><h4>Assignment</h4><dl><dt>Business Title</dt><dd>Child Care Teacher</dd><dt>Department</dt><dd>Child Care Center</dd></dl></div></div>'));
 
-var capture = /capture/.test(location.search);
-Promise.all([document.fonts.ready].concat([].slice.call(document.images).map(function(im){ return im.complete ? 0 : new Promise(function(r){ im.onload = im.onerror = r; }); }))).then(function(){
-  prime();
-  window.__seek = seek; window.__dur = DUR; window.__ready = true;
-  if (!capture){
-    var fit = function(){ var k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'scale(' + k + ')'; stage.style.transformOrigin = '0 0'; };
-    fit(); addEventListener('resize', fit);
-    var t0 = performance.now(), paused = false, pt = 0;
-    addEventListener('keydown', function(e){ if (e.code === 'Space'){ paused = !paused; if (!paused) t0 = performance.now() - pt * 1000; } });
-    (function loop(){ if (!paused){ pt = ((performance.now() - t0) / 1000) % (DUR + 1); seek(pt); } requestAnimationFrame(loop); })();
-  }
-});
-})();
+VIDEO.addCard('<div class="card blk" id="intro"><div class="in" style="top:190px;width:1050px"><div class="e">HCM Academy · Employee Changes</div><h1>Moving direct <em>reports</em></h1>' +
+  '<p>In Vanderbilt\'s Oracle HCM. Move some or all of a manager\'s reports to a new manager in one transaction.</p><div class="rule"></div></div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>');
+VIDEO.addCard('<div class="card gold" id="decide"><div class="in" style="top:230px;width:1500px"><div class="e">Before you start</div><h2>One person, or a team?</h2></div>' +
+  '<div class="chainx" style="top:520px"><div class="nd" data-in="dec-on" data-d=".2"><div class="k">One person</div><b>Change Manager</b><p>On that person\'s record.</p></div>' +
+  '<div class="nd" data-in="dec-on" data-d=".6"><div class="k">Several of a manager\'s reports</div><b>Direct Reports</b><p>On their current manager\'s record.</p></div></div></div>');
+VIDEO.addCard('<div class="card gold" id="letter"><div class="in" style="top:250px;width:820px"><div class="e">Before you open Oracle</div><h2>Get the approving email.</h2>' +
+  '<p>Which people move, from which manager to which manager, and why. It is required: you attach it for the approvers.</p></div>' +
+  '<div class="mail" data-in="letter-on" data-d=".3"><div class="hd"><div class="av" style="background:#4E5D7A">CD</div><div><b>Center Director</b><small>to you</small></div></div>' +
+  '<p>Please move Avery, Jamie, Kai, Rowan, and Ellis from Dana Brooks to Morgan Ellis, effective Monday, December 14. Dana is moving to a new role.</p>' +
+  '<div class="clip">' + I('clip') + 'Approval email - manager change.pdf</div></div></div>');
+VIDEO.addCard('<div class="card gold" id="appr"><div class="in" style="top:200px"><div class="e">After you submit</div><h2>Approval, then the <em>new manager</em>.</h2></div>' +
+  '<div class="chainx"><div class="nd" data-in="appr-on" data-d=".2"><div class="k">1 · You</div><b>Submit</b><p>With the approving email attached.</p></div>' +
+  '<div class="nd" data-in="appr-on" data-d=".6"><div class="k">2 · BU-E approver</div><b>Approves</b><p>Your business unit entity approver.</p></div>' +
+  '<div class="nd" data-in="appr-on" data-d="1.0"><div class="k">3 · HRIS</div><b>Approves</b><p>The reports move to the new manager from the start date.</p></div></div></div>');
+VIDEO.addCard('<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>Three things to remember.</h2><ol>' +
+  '<li>Move the team before you terminate the manager.</li><li>The approving email is required. Attach it.</li><li>At most 50 reports at a time. Split larger teams.</li></ol>' +
+  '<div class="meta" style="position:static;margin-top:40px">Questions: pcb@vanderbilt.edu</div></div><img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>');
+
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.35, .9, dx || 0, dy || 0); wait(.3); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+
+seg(); card('intro'); wait(3.5); hold(-.5);
+capS(1, 'One person: Change Manager. Several of a manager\'s reports: Direct Reports.');
+card('decide'); flag('dec-on'); card('intro', false); wait(1.4); mark(1); hold(-.4);
+capS(2, 'Get the email or document that approves the move. It is required.');
+card('letter'); flag('letter-on'); wait(.2); card('decide', false); wait(1.2); mark(2); hold(-.4);
+capS(3, 'Our Workforce, Show More, Direct Reports. Search for the current manager.');
+scene('home'); card('letter', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.4);
+camTo('#more-employment-direct-reports', 1.4, .9, 0, -40); wait(.3); press('#more-employment-direct-reports span', null, .8); camTo(null, 1, 0); scene('search'); wait(.3);
+fill('#t-search', 'ts', 'Dana Brooks', .8); flag('res'); wait(.5); hl('#r-m'); wait(.8); mark(3, '#r-m'); hold(-.3); hl(null);
+press('#n-m', null, .7); scene('p1'); wait(.3);
+capS(4, 'Info to include: select Comments and attachments, then Continue.');
+cam('#k-com', 1.5, 160, 60); press('#k-com', function(){ flag('k-com'); }, .8); wait(.5); mark(4, '#k-com'); hold(.4);
+camTo(null, 1, .7); wait(.2); press('#b-c1', null, .8); scene('p2'); wait(.3);
+capS(5, 'When do these changes start? The way fills in as Manager Change.');
+cam('#f-when', 1.45, 160, 40); fill('#f-when', 'when', '12/14/2026', .7); val('way', 'Manager Change'); wait(.4); hl('#f-way'); wait(.9); hl(null); mark(5, '#f-when'); hold(-.3);
+capS(6, 'Reason: Change Line Manager for most moves. Then Continue.');
+pickG('#f-why', 'dd-why', '#o-chg', function(){ val('why', 'Change Line Manager'); }); wait(.4); mark(6, '#f-why'); hold(.5);
+camTo(null, 1, .7); wait(.2); press('#b-c2', null, .8); scene('p3'); val('tot', '0'); wait(.3);
+capS(7, 'Existing reports: Select All, or check only the people who move.');
+cam('#ex', 1.25, 140, 40); hl('#r-all'); wait(.9); hl(null);
+for (var i = 0; i < 5; i++){ (function(i){ press('#r' + i, function(){ flag('s' + i); val('tot', String(i + 1)); }, .45); })(i); }
+wait(.4); mark(7, '#ex'); hold(-.3);
+capS(8, 'Search for the proposed manager and select them.');
+cam('#f-pm', 1.45, 160, -60); move('#f-pm', .7); click(function(){ fset('pmq'); }); type('pmq', 'Morgan', .5); flag('dd-pm'); wait(.6); move('#o-pm', .6); click(function(){ flag('dd-pm', false); fset(null); val('pmq', 'Morgan Ellis'); }); wait(.4); mark(8, '#f-pm'); hold(-.3);
+capS(9, 'Check the Proposed Managers list. Delete anyone who should stay. Then Continue.');
+flag('pmlist'); cam('#pml', 1.3, 140, 0); hl('#d4'); wait(1.0); hl(null); mark(9, '#pml'); hold(.4);
+camTo(null, 1, .7); wait(.2); press('#b-c3', null, .8); scene('p4'); wait(.3);
+capS(10, 'Direct reports: add people only if needed. Otherwise, Continue.');
+hl('#f-add'); wait(1.2); mark(10, '#f-add'); hl(null); hold(.4); press('#b-c4', null, .8); scene('p5'); wait(.3);
+capS(11, 'Add a comment, attach the approving email, and Submit.');
+cam('#f-com', 1.3, 160, 80); fill('#f-com', 'com', 'Manager change for employees, effective 12/14/2026.', 1.4); press('#f-att', function(){ flag('att1'); }, .7); wait(.5); mark(11); hold(.3);
+camTo(null, 1, .7); wait(.2); move('#b-s5', .8); hl('#b-s5'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('tab-wf'); flag('toast'); wait(1.2); hold(-.3);
+capS(12, 'Approval goes to your BU-E approver, then HRIS.');
+card('appr'); flag('appr-on'); flag('toast', false); wait(1.8); mark(12); hold(-.4);
+capS(13, 'Track the approval in Created by Me.');
+scene('cbm'); card('appr', false); wait(.6); hl('#r-tx'); wait(1.0); mark(13, '#r-tx'); hold(-.3); hl(null);
+capS(14, 'After approval, check the moved employees in Employment Info.');
+scene('emp'); wait(.6); hl('#mg'); wait(1.0); mark(14, '#mg'); hold(-.3); hl(null);
+seg(); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
 </script>
 </body>
 </html>
