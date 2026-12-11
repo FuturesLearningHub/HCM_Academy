@@ -1,0 +1,78 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Faculty early retirement (FERDC), published from the HCM process document (Dec 11, 2026).",
+  "script": [
+    "Setting up FERDC in Oracle HCM. FERDC, Faculty Early Retirement, is the status for a faculty member who fully retires and keeps health insurance for a set period. You set it up in four parts: the position, payroll, costing, and the retirement incentive.",
+    "First, confirm it's a FERDC. The faculty member is fully retiring and keeping health insurance for a set period after their retirement date. That includes faculty who get the Early Retirement Incentive, a lump payout, and those fully retiring with benefit continuation.",
+    "On the Home page, open Our Workforce, and select Show More. Under Workforce Structures, select Positions. Search for the faculty member's position, and open it.",
+    "Select Edit, then Update. The effective date is August sixteenth for the standard cycle, or January first for an off-cycle FERDC. The action reason is Assignment Category.",
+    "Update the position. The job is ninety-nine sixty, Faculty Early Retirement Participant. Enter the FERDC position name, set the assignment category to Faculty FERDC Program, and keep it full-time. Add a comment, and Submit.",
+    "Next, payroll. Open the faculty member's payroll relationship, and make sure the payroll is Regular Monthly.",
+    "Then costing. Cost one hundred percent at the assignment level, to the FERDC costing string. Leave the Account segment blank.",
+    "For a faculty member who retires on December thirty-first, add element level costing too: the element FAR Earnings Results, with account fifty-one ten.",
+    "Before you add the award, wait. The position update has to be approved and sync to the assignment first.",
+    "Then open Individual Compensation. Add Faculty Retirement, then Faculty Assisted Retirement, and date it September first, so it pays on September thirtieth. There's no award for an off-cycle FERDC.",
+    "Each change goes to your business unit approver, then to HRIS.",
+    "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
+    "After approval, open Employment Info, and confirm the FERDC position, job ninety-nine sixty, and the Faculty FERDC Program category.",
+    "Three things to remember. Leave the Account segment blank in the assignment costing. Wait for the position to sync before the award. And there's no award for an off-cycle FERDC."
+  ],
+  "clips": [
+    [
+      0.0,
+      17.74
+    ],
+    [
+      18.1,
+      39.24
+    ],
+    [
+      39.84,
+      50.87
+    ],
+    [
+      51.29,
+      64.28
+    ],
+    [
+      64.79,
+      81.11
+    ],
+    [
+      81.35,
+      89.68
+    ],
+    [
+      90.3,
+      99.22
+    ],
+    [
+      99.69,
+      110.38
+    ],
+    [
+      110.91,
+      117.32
+    ],
+    [
+      117.72,
+      132.79
+    ],
+    [
+      133.45,
+      137.91
+    ],
+    [
+      138.24,
+      146.19
+    ],
+    [
+      146.46,
+      156.19
+    ],
+    [
+      156.79,
+      168.91
+    ]
+  ]
+}

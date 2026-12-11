@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>FERDC explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the HCM process document "HCM Processing: Faculty Early
+     Retirement (FERDC)". There is no recording for this process: the Oracle pages are rebuilt from Vanderbilt's screens seen in other
+     HCM recordings and from standard Oracle pages, with the values from the process document. Names, numbers, and dates are fictional.
+     Every caption and narration line comes from the course "Faculty early retirement (FERDC)". -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+/* Terminate Employment search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood guided flow */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
+.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.side li.help{ color:#fff; border-bottom:0; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:140px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
+.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
+.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
+.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
+.gasg svg{ width:18px; height:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
+.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
+.gta.focus{ border:2px solid #1F5BA8; }
+.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
+.gatt svg{ width:20px; height:20px; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+</style>
+<style>
+.segs{ display:flex; gap:6px; align-items:flex-end; margin-top:6px; }
+.seg{ min-width:62px; height:44px; border:1px solid #CFCAC4; border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; padding:0 10px; position:relative; }
+.seg.blank{ background:#FBF6EA; border:2px dashed #B08A3E; color:#946E24; font-size:13px; }
+.seg small{ position:absolute; top:-20px; left:0; right:0; text-align:center; font-size:11.5px; color:rgba(22,21,19,.6); }
+.cpanel{ position:absolute; left:150px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:20px 26px; }
+.cpanel h4{ margin:0 0 12px; font-size:18px; font-weight:600; }
+.crow{ display:grid; grid-template-columns:140px 1fr; gap:18px; align-items:center; font-size:15px; }
+.crow .k{ color:rgba(22,21,19,.68); font-size:13.5px; }
+.kv{ display:grid; grid-template-columns:200px 1fr; row-gap:12px; font-size:15px; }
+.kv dt{ color:rgba(22,21,19,.68); } .kv dd{ margin:0; font-weight:500; }
+.tag{ display:inline-block; background:#F1E6CC; color:#6E5318; border-radius:14px; padding:3px 12px; font-size:13px; margin-left:10px; }
+.xn{ text-decoration:line-through; opacity:.7; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+
+var I = C.I, E = C.esc, F = C.field;
+var P = { ini:'CM', c:'#5A6E8A', name:'Casey Morgan', sub:'Faculty · Professor, History · Person Number 208714' };
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function positions(rowName, rowJob){ return C.page('positions', C.title('Positions') + C.btns([{ t:'Add', cta:true }]) +
+  '<div class="lp" style="top:160px"><div class="bar"><div class="field" id="p-search" data-focus="ps">' + I('search') + '<span class="grow"><span data-bind="ps"></span><span class="caret" data-caret="ps"></span><span class="ph" data-ph="ps">Search by name or code</span></span></div>' +
+  '<span class="chip">Business Unit: Arts and Science</span><span class="chip on">Status: Active</span><span class="btn sec">Search</span></div>' +
+  C.table({ cols:'1.6fr .9fr 1.7fr 1.2fr .7fr .7fr', head:['Name', 'Code', 'Job', 'Work Unit', 'Status', 'Incumbents'], rows:[
+    { id:'r-pos', cells:['<b style="color:#2a6bb1" id="n-pos">' + rowName + '</b>', 'HIS-FAC-07', rowJob, 'History', 'Active', '1'] },
+    { cells:['Associate Professor, History', 'HIS-FAC-11', 'Associate Professor', 'History', 'Active', '1'], if:'!pfilter' },
+    { cells:['Lecturer, History', 'HIS-FAC-14', 'Lecturer', 'History', 'Active', '2'], if:'!pfilter' } ] }) + '</div>'); }
+function posEdit(id, title, view, fields, sum, reasonDate){ return C.page(id, C.title(title) +
+  '<div class="fbtns" data-if="!editing"><span class="btn sec" id="b-edit">Edit' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span></div>' +
+  '<div class="fbtns" data-if="editing"><span class="btn sec">Cancel</span><span class="btn cta off" id="b-submit" data-cls="can-submit:on">Submit</span></div>' +
+  '<div class="omenu" style="right:150px;top:146px" data-if="m-edit"><div id="m-upd" class="hov">Update</div><div>Correct</div></div>' +
+  '<div style="position:absolute;left:150px;top:160px" data-if="!editing">' + view + '</div>' +
+  '<div class="secs" style="top:160px" data-if="editing">' +
+  C.sec({ id:'s1', n:1, title:'Position Details', done:'s1-done', open:'!s1-done', sum:sum, body:fields + C.cont('c1') }) +
+  C.sec({ id:'s2', n:2, title:'Comments and Attachments', done:'s2-done', open:'s1-done !s2-done', later:'!s1-done', sum:'Comment added', body:
+    '<p class="flabel">Comments</p><div class="ta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' + C.cont('c2') }) + '</div>' +
+  '<div class="scrim" data-if="dlg"></div><div class="modal" data-if="dlg" id="dlg"><h3>Update Position</h3><div class="fld2" style="grid-template-columns:260px 260px">' +
+    F({ id:'f-date', label:'Effective Start Date', bind:'date', ph:'m/d/yyyy', icon:'cal' }) +
+    F({ id:'f-reason', label:'Action Reason', bind:'reason', ph:'Select a value', icon:'down', ddIf:'dd-reason', dd:[{ id:'o-acat', t:'Assignment Category' }, { t:'Reclassification to a higher range' }, { t:'Work unit change' }, { t:'Location change' }] }) +
+    '</div><div style="margin-top:22px;text-align:right"><span class="btn sec" style="margin-right:8px">Cancel</span><span class="btn cta" id="b-ok">OK</span></div></div>'); }
+function cbm(tx, other, d){ d = d || '7/20/2027'; return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>' + tx + '</b>', d, 'Pending approval', 'Business unit approver'] },
+    { cells:[other, d, 'Pending approval', 'Business unit approver'] }] }) + '</div>'); }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+function openPositions(q){
+  press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+  camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+  camTo('#more-workforce-structures-positions', 1.3, 1.0, 120, -40); wait(.6); press('#more-workforce-structures-positions span', null, .8); camTo(null, 1, 0); scene('positions'); wait(.3);
+  fill('#p-search', 'ps', q, .9); flag('pfilter'); wait(.4); hl('#r-pos'); wait(.6); }
+function updateDlg(date){
+  press('#b-edit', function(){ flag('m-edit'); }); wait(.2); press('#m-upd', function(){ flag('m-edit', false); flag('dlg'); }, .6); wait(.3);
+  cam('#dlg', 1.35); fill('#f-date', 'date', date, .8);
+  pick('#f-reason', 'dd-reason', '#o-acat', 'reason', 'Assignment Category'); wait(.5); }
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+
+VIDEO.set({ H:1700, steps:12 });
+VIDEO.add(C.home({ toast:'You submitted the FERDC position update for approval.' }));
+VIDEO.add(C.more());
+VIDEO.add(positions('Professor, History', 'Professor'));
+var view = '<div class="ecard" style="width:560px"><h4>Position Details</h4><dl><dt>Name</dt><dd>Professor, History</dd><dt>Job</dt><dd>Professor</dd><dt>Assignment Category</dt><dd>Faculty full-time</dd><dt>FTE</dt><dd>1.0</dd></dl></div>';
+VIDEO.add(posEdit('pos', 'Professor, History', view,
+  '<div class="fld3">' + F({ id:'f-job', label:'Job', bind:'job', icon:'search', ddIf:'dd-job', dd:[{ id:'o-job', t:'9960 Faculty Early Retirement Participant' }] }) +
+  F({ id:'f-name', label:'Name', bind:'name' }) + F({ id:'f-cat', label:'Assignment Category', bind:'cat', icon:'down', ddIf:'dd-cat', dd:[{ id:'o-cat', t:'Faculty FERDC Program' }, { t:'Faculty full-time' }, { t:'Emeritus' }] }) +
+  F({ id:'f-fte', label:'Full Time or Part Time', bind:'fte', icon:'down' }) + '</div>', '9960 Faculty Early Retirement Participant · Faculty FERDC Program'));
+VIDEO.add(C.page('pay', C.title('Payroll Relationships') + C.pban(P, { style:'top:150px' }) +
+  '<div class="cpanel" style="top:250px" id="payp"><h4>Assigned Payrolls</h4><div style="width:420px">' +
+  F({ id:'f-pay', label:'Payroll', bind:'pay', icon:'down', ddIf:'dd-pay', dd:[{ id:'o-pay', t:'Regular Monthly' }, { t:'Regular Biweekly' }] }) + '</div>' +
+  '<p style="font-size:13.5px;color:rgba(22,21,19,.68);margin-top:14px">Payroll Relationship: Standard · Legal employer: Vanderbilt University</p></div>'));
+VIDEO.add(C.page('cost', C.title('Costing for Persons') + C.pban(P, { style:'top:150px' }) +
+  '<div class="cpanel" style="top:250px" id="acost"><h4>Assignment Costing<span class="tag">Assignment level</span></h4><div class="crow"><span class="k">Percentage</span><b>100%</b></div>' +
+  '<div class="crow" style="margin-top:28px"><span class="k">Costing account</span><div class="segs">' +
+  ['380', '05', '38100', null, '300', '000', '000', 'VUI'].map(function(v){ return v === null ? '<div class="seg blank" id="sg-acct"><small>Account</small>leave blank</div>' : '<div class="seg">' + v + '</div>'; }).join('') + '</div></div></div>' +
+  '<div class="cpanel" style="top:520px" id="ecost" data-in="ecost-on"><h4>Element Costing<span class="tag">12/31 retirees only</span></h4>' +
+  '<div class="kv"><dt>Element</dt><dd>FAR Earnings Results</dd><dt>Account</dt><dd>5110</dd><dt>Percentage</dt><dd>100%</dd></dl></div></div>'));
+VIDEO.add(C.page('icomp', C.title('Individual Compensation') + C.pban(P, { style:'top:150px' }) +
+  '<div class="cpanel" style="top:250px;width:760px" id="award"><h4>Add Compensation</h4><div class="fld2" style="grid-template-columns:330px 330px;row-gap:20px">' +
+  F({ id:'f-plan', label:'Plan', bind:'plan', icon:'down', ddIf:'dd-plan', dd:[{ id:'o-plan', t:'Faculty Retirement' }, { t:'One-Time Payments' }] }) +
+  F({ id:'f-opt', label:'Option', bind:'opt', icon:'down', ddIf:'dd-opt', dd:[{ id:'o-opt', t:'Faculty Assisted Retirement' }] }) +
+  F({ id:'f-adate', label:'Date', bind:'adate', ph:'m/d/yyyy', icon:'cal' }) + F({ label:'Element', ro:'FAR Earnings Results' }) + '</div>' +
+  '<p style="font-size:14px;margin-top:18px" data-in="paid">Pays on <b>9/30/2027</b>. No award for an off-cycle (01/01) FERDC.</p></div>'));
+VIDEO.add(cbm('Update Position: Professor, History', 'Individual Compensation: Casey Morgan'));
+VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban(P, { style:'top:150px' }) +
+  '<div class="einfo" style="top:262px"><div class="ecard" id="mg" style="width:560px"><h4>Assignment</h4><dl><dt>Position</dt><dd>Fclty Early Rtment Defrd, Univ</dd><dt>Job</dt><dd>9960 Faculty Early Retirement Participant</dd><dt>Assignment Category</dt><dd>Faculty FERDC Program</dd><dt>Full Time or Part Time</dt><dd>Full-Time</dd><dt>Effective</dt><dd>8/16/2027</dd></dl></div></div>'));
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Special Populations', '<h1>Setting up <em>FERDC</em></h1>', "Faculty Early Retirement in Vanderbilt's Oracle HCM: the position, payroll, costing, and the retirement incentive."));
+VIDEO.addCard(gold('who', 'Before you start', 'Is this a FERDC?', [['Fully retiring', 'Keeps health insurance', 'For a set period after the retirement date.'], ['Includes', 'Early Retirement Incentive', 'The lump payout.'], ['Also includes', 'Benefit continuation', 'Fully retiring with benefits continued.']]));
+VIDEO.addCard(gold('sync', 'Before the award', 'Wait for the position to sync.', [['1', 'Position update', 'Approved.'], ['2', 'Sync', 'It reaches the assignment.'], ['3', 'Then the award', 'Faculty Assisted Retirement.']]));
+VIDEO.addCard(gold('appr', 'After you submit', 'Approval, then the <em>record</em>.', [['1 · You', 'Submit', 'Each change.'], ['2 · BU-E approver', 'Approves', 'Your business unit entity approver.'], ['3 · HRIS', 'Approves', 'The change takes effect on its date.']]));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Leave the Account segment blank in the assignment costing.</li><li>Wait for the position to sync before the award.</li><li>No award for an off-cycle (01/01) FERDC.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: pcb@vanderbilt.edu</div>'));
+
+seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+capS(1, 'FERDC: a faculty member fully retires and keeps health insurance for a set period.');
+card('who'); flag('who-on'); card('intro', false); wait(1.6); mark(1); hold(-.4);
+capS(2, 'Our Workforce, Show More, Positions. Search for the position and open it.');
+card('who', false); wait(.4); openPositions('Professor, History'); mark(2, '#r-pos'); hold(-.3); hl(null);
+press('#n-pos', null, .7); scene('pos'); wait(.4);
+capS(3, 'Edit, Update. Date: 08/16, or 01/01 off-cycle. Reason: Assignment Category.');
+updateDlg('8/16/2027'); mark(3, '#dlg'); hold(-.2);
+press('#b-ok', function(){ flag('dlg', false); flag('editing'); val('job', 'Professor'); val('name', 'Professor, History'); val('cat', 'Faculty full-time'); val('fte', 'Full-Time'); }); camTo(null, 1, .6); wait(.2);
+capS(4, 'Job 9960, the FERDC name, Faculty FERDC Program, Full-Time. Then Submit.');
+cam('#s1', 1.15, 55, 80);
+move('#f-job', .7); click(function(){ fset('job'); val('job', ''); }); type('job', '9960', .5); flag('dd-job'); wait(.3); press('#o-job', function(){ flag('dd-job', false); val('job', '9960 Faculty Early Retirement Participant'); fset(null); }, .5);
+move('#f-name', .6); click(function(){ fset('name'); val('name', ''); }); type('name', 'Fclty Early Rtment Defrd, Univ', 1.0); fset(null);
+pick('#f-cat', 'dd-cat', '#o-cat', 'cat', 'Faculty FERDC Program'); hl('#f-fte'); wait(.8); hl(null); mark(4, '#s1'); hold(-.2);
+press('#c1', function(){ flag('s1-done'); }); cam('#s2', 1.15, 55, 150); fill('#f-com', 'com', 'FERDC effective 8/16/2027.', .8);
+press('#c2', function(){ flag('s2-done'); flag('can-submit'); }); camTo(null, 1, .7); wait(.3); press('#b-submit', null, .7);
+scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
+capS(5, 'Payroll relationship: Regular Monthly.');
+scene('pay'); wait(.4); cam('#payp', 1.1, 0, 60); pick('#f-pay', 'dd-pay', '#o-pay', 'pay', 'Regular Monthly'); wait(.5); mark(5, '#payp'); hold(-.3);
+capS(6, 'Costing: 100% at the assignment level. Leave the Account segment blank.');
+camTo(null, 1, .5); scene('cost'); wait(.4); cam('#acost', 1.1, 0, 60); hl('#sg-acct'); wait(1.2); mark(6, '#acost'); hold(-.3); hl(null);
+capS(7, '12/31 retirees: element costing too. FAR Earnings Results, account 5110.');
+flag('ecost-on'); cam('#ecost', 1.1, 0, 60); wait(1.0); mark(7, '#ecost'); hold(-.3);
+capS(8, 'Wait for the position update to sync before the award.');
+card('sync'); flag('sync-on'); wait(1.6); mark(8); hold(-.4);
+capS(9, 'Individual Compensation: Faculty Retirement, Faculty Assisted Retirement, dated September 1.');
+camTo(null, 1, 0); scene('icomp'); card('sync', false); wait(.4); cam('#award', 1.3, 140, 60);
+pick('#f-plan', 'dd-plan', '#o-plan', 'plan', 'Faculty Retirement'); pick('#f-opt', 'dd-opt', '#o-opt', 'opt', 'Faculty Assisted Retirement');
+fill('#f-adate', 'adate', '9/1/2027', .7); flag('paid'); wait(.6); mark(9, '#award'); hold(-.3);
+capS(10, 'Approval goes to your BU-E approver, then HRIS.');
+card('appr'); flag('appr-on'); wait(1.8); mark(10); hold(-.4);
+capS(11, 'Track the approval in Created by Me.');
+camTo(null, 1, 0); scene('cbm'); card('appr', false); wait(.6); hl('#r-tx'); wait(1.0); mark(11, '#r-tx'); hold(-.3); hl(null);
+capS(12, 'After approval, check the record in Employment Info.');
+scene('emp'); wait(.6); hl('#mg'); wait(1.0); mark(12, '#mg'); hold(-.3); hl(null);
+seg(); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>
