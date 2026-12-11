@@ -904,5 +904,7 @@ import feedback_dec03
 feedback_dec03.apply(COURSES, VERIFY)   # HRIS and Talent Acquisition review of every section (Dec 3, 2026)
 import resignation_dec11
 resignation_dec11.apply(COURSES, VERIFY)   # Voluntary termination rebuilt from the HCM recording (Dec 11, 2026)
+import direct_reports_dec11
+direct_reports_dec11.apply(COURSES, VERIFY)   # Direct Reports rebuilt from the HCM recording (Dec 11, 2026)
 import modules
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)
