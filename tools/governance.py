@@ -38,12 +38,12 @@ _BY_SLUG = {"shared-calendar": PAY,   # payroll dates, listed under Start Here
 
 def owner(c):
     """The team that owns a course: Payroll for payroll and financial topics, HRIS for everything else, unless a review named another team."""
-    return _BY_SLUG.get(c["slug"]) or _BY_TOPIC.get(c["topic"], HIRE)
+    return _BY_SLUG.get(c["slug"]) or _BY_TOPIC.get(c.get("topic_orig", c["topic"]), HIRE)
 
 _NOV13_BY_SLUG = dict(_BY_SLUG)   # owners as set on Nov 13, kept so the change log stays true
 
 def owner_nov13(c):
-    return _NOV13_BY_SLUG.get(c["slug"]) or _BY_TOPIC.get(c["topic"], HIRE)
+    return _NOV13_BY_SLUG.get(c["slug"]) or _BY_TOPIC.get(c.get("topic_orig", c["topic"]), HIRE)
 
 # How the V.02 draft first showed the owner on Nov 12, kept so the change log stays true. None = it had no owner yet.
 _FIRST_BY_TOPIC = {"payroll": "Payroll and Finance", "costing": "Payroll and Finance", "recruiting": "Recruiting and Hiring", "students": "Recruiting and Hiring"}
@@ -51,7 +51,7 @@ _FIRST_BY_SLUG = {"shared-calendar": "Payroll and Finance", "i9-background-by-wo
 
 def owner_first(c):
     s = c["slug"]
-    return _FIRST_BY_SLUG[s] if s in _FIRST_BY_SLUG else _FIRST_BY_TOPIC.get(c["topic"])
+    return _FIRST_BY_SLUG[s] if s in _FIRST_BY_SLUG else _FIRST_BY_TOPIC.get(c.get("topic_orig", c["topic"]))
 
 # ───────────── Cutoffs ─────────────
 PENDING = "Pending approvals do not pay. A change still waiting in approvals at the cutoff misses that payroll."

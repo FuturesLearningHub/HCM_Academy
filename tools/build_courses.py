@@ -134,7 +134,7 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
         opts = "".join(f'<label><input type="radio" name="q{qi}" value="{oi}" />{E(o)}</label>' for oi, o in enumerate(q["o"]))
         quiz.append(f'<fieldset data-a="{q["a"]}" data-why="{E(q["why"])}" data-hint="Look back at the walkthrough."><legend><span class="qn">Q{qi+1}</span>{E(q["q"])}</legend>{opts}<p class="fb" aria-live="polite"></p></fieldset>')
     watch = "".join(f"<li>{E(w)}</li>" for w in c["watch"])
-    back = f'../../index.html#{c["topic"]}'
+    m = c["module"]; back = f'../../modules/{m["slug"]}/'
     docs_box = ""
     if c.get("docs"):
         items = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(l)}<span class="sr"> (opens in a new tab)</span></a></li>' for l, u in c["docs"])
@@ -178,12 +178,12 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
 <header class="top">
   <div class="wrap">
     <a class="logo" href="{back}" aria-label="HCM Academy home"><img src="../../assets/img/vu-lockup-white.png" alt="" width="122" height="32" /><span class="mono" aria-hidden="true">HCM Academy</span></a>
-    <a class="back" href="{back}">&larr; All courses</a>
+    <a class="back" href="{back}">&larr; {E(m["title"])}</a>
   </div>
 </header>
 <section class="hero" aria-labelledby="t">
   <div class="wrap">
-    <p class="mono crumb">{E(c["topic_label"])} &middot; Course {n} of {total}</p>
+    <p class="mono crumb">{E(c["topic_label"])} &middot; {E(m["title"])} &middot; Lesson {m["slugs"].index(c["slug"]) + 1} of {len(m["slugs"])}</p>
     <h1 id="t">{title_html}</h1>
     <ul class="meta" aria-label="Course details"><li class="v">{G.EDITION}</li><li>Micro-learning</li><li>{E(c["time"])}</li>{'<li>Video</li>' if c.get("video") else ''}<li>{E(c["system"])}</li><li>{nq}-question check</li><li>Printable job aid</li></ul>
     <p class="rec"><span>Owner: <b>{E(own)}</b></span><span>Updated {E(G.updated(c))}</span><a href="#record">What changed</a></p>
@@ -198,7 +198,7 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
       <p class="mono num">Locked</p>
       <h2 id="hl">Take the <em>pre-assessment</em> first.</h2>
       <p>Courses unlock once you've taken the pre-assessment. It takes about 5 minutes, it's not graded, and your results show which topics to start with.</p>
-      <div class="acts"><a class="btn" href="../../assessment/pre/">Take the pre-assessment</a><a class="btn ghost" href="{back}">Back to all courses</a></div>
+      <div class="acts"><a class="btn" href="../../assessment/pre/">Take the pre-assessment</a><a class="btn ghost" href="{back}">Back to the module</a></div>
     </section>
     {pending}
     <section class="part" id="intro" aria-labelledby="h1">
@@ -232,7 +232,7 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
       <p class="mono num">4 &middot; Job aid</p>
       <h2 id="h4">Keep it <em>handy</em>.</h2>
       {ja_intro}
-      <div class="acts">{ja_buttons}<a class="btn ghost" href="{back}">Back to all courses</a></div>
+      <div class="acts">{ja_buttons}<a class="btn ghost" href="{back}">Back to the module</a></div>
       <details class="ja-preview">
         <summary>Show the {"quick guide and detailed job aid" if det else "job aid"}</summary>
         <article class="jobaid{" ja-b" if G.before(c["slug"]) else ""}" aria-label="{"Quick guide" if det else "Job aid"} preview">
@@ -533,6 +533,8 @@ def main():
     print(f"built {total} courses")
     build_assessments()
     build_changes()
+    import build_modules
+    build_modules.main()
     sync_landing()
 
 def sync_landing():

@@ -7,10 +7,14 @@
      as an interaction.
    - Reports passed (1.2) or completed and passed (2004), with the score, when the final assessment
      is passed. The final unlocks only when every course is complete.
-   With no LMS, progress is kept in this browser and a notice says so. */
+   With no LMS, progress is kept in this browser and a notice says so.
+   Section packages (CFG.mode 'section', one per section): no pre-assessment lock, and the package is completed when
+   every course in the section is complete. */
 (function(){
   'use strict';
   var CFG = window.HCM_SCORM_CONFIG || { version: '1.2', slugs: [], title: 'HCM Academy' };
+  var SECTION = CFG.mode === 'section';
+  function sectionDone(){ return CFG.slugs.length > 0 && CFG.slugs.every(function(s){ return S.d.indexOf(s) > -1; }); }
   var frame = document.getElementById('content'), note = document.getElementById('note');
   var started = Date.now(), lms = null, ended = false, LOCAL = 'hcm-scorm-state';
 
@@ -119,6 +123,12 @@
       lms.set(f.raw, S.b); lms.set(f.min, 0); lms.set(f.max, 100);
       if (f.scaled) lms.set(f.scaled, (S.b / 100).toFixed(2));
     }
+    if (SECTION){
+      var ok = sectionDone(), n = CFG.slugs.filter(function(s){ return S.d.indexOf(s) > -1; }).length;
+      if (lms.v === '1.2'){ var s12 = ok ? 'completed' : 'incomplete'; if (s12 !== lastStatus && lastStatus !== 'completed' && lms.set(f.status, s12)) lastStatus = s12; }
+      else { lms.set(f.completion, ok ? 'completed' : 'incomplete'); lms.set(f.progress, (CFG.slugs.length ? n / CFG.slugs.length : 0).toFixed(2)); }
+      return;
+    }
     if (lms.v === '1.2'){
       var st = S.f ? 'passed' : 'incomplete';
       var kept = lastStatus === 'passed' || (lastStatus === 'completed' && !S.f);   /* never move a learner backward */
@@ -139,7 +149,7 @@
   function slugOf(id){ return typeof id === 'string' && id.indexOf('c-') === 0 ? id.slice(2) : null; }
   window.HCM_SCORM = {
     get: function(k){
-      if (k === 'hcm-pre') return S.p ? 'true' : null;
+      if (k === 'hcm-pre') return S.p || SECTION ? 'true' : null;   /* a section file has no pre-assessment, so its courses are open */
       if (k === 'hcm-final') return S.f ? 'true' : null;
       if (k === 'hcm-done') return JSON.stringify(S.d.map(function(s){ return 'c-' + s; }));
       if (k === 'hcm-total') return String(total());
@@ -248,5 +258,5 @@
     note.hidden = false;
   }
   document.getElementById('dismiss').addEventListener('click', function(){ note.hidden = true; });
-  frame.src = resume || 'index.html';
+  frame.src = resume || CFG.start || 'index.html';
 })();
