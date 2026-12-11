@@ -902,5 +902,7 @@ import students_dec02
 students_dec02.apply(COURSES, VERIFY)   # Students and Faculty section audit (Dec 2, 2026)
 import feedback_dec03
 feedback_dec03.apply(COURSES, VERIFY)   # HRIS and Talent Acquisition review of every section (Dec 3, 2026)
+import resignation_dec11
+resignation_dec11.apply(COURSES, VERIFY)   # Voluntary termination rebuilt from the HCM recording (Dec 11, 2026)
 import modules
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)
