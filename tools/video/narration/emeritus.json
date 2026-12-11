@@ -1,0 +1,69 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course FERDC to Emeritus, published from the HCM process document (Dec 11, 2026). The cut between the \"never\" and approval paragraphs was set by hand from the ElevenLabs word timings.",
+  "script": [
+    "Moving from FERDC to Emeritus in Oracle HCM. When a faculty member's FERDC period ends, and their Emeritus appointment is approved, you move their record to Professor Emeritus. It's a position update and a Change Assignment.",
+    "Start by confirming two things: the FERDC period is ending, and the Emeritus appointment is approved. Both changes take effect the day after FERDC ends.",
+    "Check for one exception first. If the faculty member also has a second, ongoing assignment, terminate both assignments, then rehire them into the Other, ongoing, assignment only. In that case, skip the rest of these steps.",
+    "Otherwise, open Our Workforce, select Show More, and then Positions. Search for the faculty member's FERDC position, and open it.",
+    "Select Edit, then Update. The effective date is the day after FERDC ends. The action reason is Assignment Category.",
+    "Change the position to Professor Emeritus. Add a comment, and Submit.",
+    "Then open Change Assignment for the faculty member, with the same date. Set the assignment category to Emeritus, the status to Active, No Payroll, and make it part-time, with zero working hours. Then Submit.",
+    "Never move a faculty member to Emeritus by terminating and rehiring them, or by ending one assignment and adding another. Use the position update and Change Assignment.",
+    "Each change goes to your business unit approver, then to HRIS.",
+    "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
+    "After approval, open Employment Info, and confirm Professor Emeritus, Emeritus, and Active, No Payroll, from the day after FERDC ends.",
+    "Three things to remember. Use the day after FERDC ends. Use a position update and Change Assignment, never a termination and rehire. And for a second ongoing assignment, terminate both, then rehire into the Other assignment."
+  ],
+  "clips": [
+    [
+      0.0,
+      17.35
+    ],
+    [
+      17.77,
+      29.86
+    ],
+    [
+      30.5,
+      45.59
+    ],
+    [
+      46.13,
+      56.13
+    ],
+    [
+      56.53,
+      66.01
+    ],
+    [
+      66.43,
+      71.45
+    ],
+    [
+      71.95,
+      86.75
+    ],
+    [
+      87.18,
+      98.2
+    ],
+    [
+      98.5,
+      103.2
+    ],
+    [
+      103.5,
+      111.59
+    ],
+    [
+      111.87,
+      121.98
+    ],
+    [
+      122.55,
+      140.51
+    ]
+  ],
+  "locked": true
+}
