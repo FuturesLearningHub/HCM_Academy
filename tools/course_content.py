@@ -906,6 +906,8 @@ import resignation_dec11
 resignation_dec11.apply(COURSES, VERIFY)   # Voluntary termination rebuilt from the HCM recording (Dec 11, 2026)
 import direct_reports_dec11
 direct_reports_dec11.apply(COURSES, VERIFY)   # Direct Reports rebuilt from the HCM recording (Dec 11, 2026)
+import document_record_dec11
+document_record_dec11.apply(COURSES, VERIFY)   # Add a document record rebuilt from the HCM recording (Dec 11, 2026)
 import ferdc_dec11
 ferdc_dec11.apply(COURSES, VERIFY)   # FERDC and Emeritus published from the HCM process document (Dec 11, 2026)
 import modules

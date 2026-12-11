@@ -1,0 +1,78 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a document record, rebuilt from the HCM recording (Dec 11, 2026).",
+  "script": [
+    "Adding a document record in Oracle HCM. Signed documents belong in the employee's personnel file in Oracle, as document records. A document record is the file, plus its type, its name, and the dates it covers.",
+    "Before you open Oracle, save the final, signed copy to your computer. If it came by email, download it first. Dragging a file straight from an email into Oracle can give you an error.",
+    "On the Home page, open Our Workforce, and select Show More. Under Document Records, select Document Records. Search by the person's name, business title, work email, or person number, then select them.",
+    "You see the documents already on file. Select Add, to open a new document record.",
+    "Open the Document Type list, and type part of the name. For a resignation, type Resignation, and select Resignation Notice.",
+    "Oracle shows the category and subcategory, and a description of the type. Many descriptions give the naming convention. Here, it's Resignation Notice, then the month, day, and year.",
+    "Type the name exactly as the description shows. The employee gave notice on December tenth, so the name is Resignation Notice twelve ten twenty-six.",
+    "Issued On is the date the document was given. For a resignation, it's the day the employee gave notice. The required fields depend on the type. Here, Name and Issued On are required.",
+    "From Date and To Date are the dates the document is valid. Set them only when the type calls for them, like discipline or interim pay. Leave them blank for a resignation notice.",
+    "Issuing Comments are optional. Leave Context Value blank.",
+    "In Attachments, drag the file in, or select it to choose the file. Check that it shows under Attachments. Upload only the signed, final version.",
+    "Select Submit. Document records don't go through approval. The record saves when you submit.",
+    "Then check the new record in the employee's Document Records list.",
+    "Three things to remember. Follow the naming convention in the type's description. Download files from email before you upload them. And leave and accommodation records don't go in Oracle."
+  ],
+  "clips": [
+    [
+      0.0,
+      13.97
+    ],
+    [
+      14.2,
+      28.35
+    ],
+    [
+      28.98,
+      43.18
+    ],
+    [
+      43.47,
+      47.31
+    ],
+    [
+      47.73,
+      57.87
+    ],
+    [
+      58.12,
+      71.09
+    ],
+    [
+      71.31,
+      79.99
+    ],
+    [
+      80.21,
+      94.33
+    ],
+    [
+      94.75,
+      106.75
+    ],
+    [
+      107.17,
+      111.89
+    ],
+    [
+      112.29,
+      121.87
+    ],
+    [
+      122.32,
+      129.8
+    ],
+    [
+      130.12,
+      136.3
+    ],
+    [
+      136.85,
+      150.05
+    ]
+  ]
+}
