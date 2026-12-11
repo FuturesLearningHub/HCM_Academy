@@ -2,10 +2,12 @@
 """Package HCM Academy as SCORM 1.2 and SCORM 2004 (4th Edition) zip files for an LMS.
 
   python3 tools/build_courses.py      # first, so the pages are current
-  python3 tools/build_scorm.py        # writes dist/HCM_Academy_SCORM_1.2.zip and dist/HCM_Academy_SCORM_2004.zip
+  python3 tools/build_scorm.py        # writes dist/HCM_Academy_SCORM_1.2.zip and dist/HCM_Academy_SCORM_2004.zip,
+                                      # plus one file per section: dist/sections/HCM_Academy_0N_<Section>_SCORM_<version>.zip
 
-One SCO holds the whole academy: landing page, courses, pre-assessment, final assessment, Playbook and
-What changed. scorm.html is the launch page: it connects to the LMS and shows the academy in a frame.
+The full package: one SCO holds the whole academy: landing page, courses, pre-assessment, final assessment, Playbook and
+What changed. A section package (tools/modules.py) holds one section: its section page, its module pages, and their
+courses. It starts on the section page, has no pre-assessment lock, and is complete when every course in it is. scorm.html is the launch page: it connects to the LMS and shows the academy in a frame.
 Each page loads scorm/bridge.js first, which saves progress through the launch page to the LMS.
 The public site is not changed by this build: without the launch page the bridge does nothing.
 
@@ -23,7 +25,7 @@ import governance as G  # noqa: E402
 
 SRC = os.path.join(HERE, "scorm")
 DIST = os.path.join(ROOT, "dist")
-INCLUDE = ["index.html", "assets", "courses", "assessment", "changes",
+INCLUDE = ["index.html", "assets", "courses", "sections", "modules", "assessment", "changes",
            "playbook/index.html", "playbook/playbook.css", "playbook/HCM_Playbook.pdf"]
 SKIP = re.compile(r"(^|/)(__pycache__|\.DS_Store|Thumbs\.db)(/|$)|\.pyc$")
 TITLE = "HCM Academy"
@@ -40,8 +42,8 @@ def course_minutes():
     return sum(int(re.match(r"\d+", c["time"]).group()) for c in COURSES if c["slug"] in SLUGS)
 
 
-def stage_files(stage):
-    for item in INCLUDE:
+def stage_files(stage, include=None):
+    for item in include or INCLUDE:
         src = os.path.join(ROOT, item)
         if os.path.isdir(src):
             for dp, dn, fn in os.walk(src):
@@ -108,10 +110,10 @@ def check_links(stage):
     return missing
 
 
-def manifest_12(files, minutes):
+def manifest_12(files, minutes, ident=IDENT, title=None, mastery=True):
     fl = "\n".join(f'      <file href="{html.escape(f)}"/>' for f in files)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="{IDENT}" version="1.0"
+<manifest identifier="{ident}" version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -124,8 +126,8 @@ def manifest_12(files, minutes):
     <organization identifier="org-hcm-academy">
       <title>{TITLE} ({G.EDITION})</title>
       <item identifier="item-hcm-academy" identifierref="res-hcm-academy" isvisible="true">
-        <title>{TITLE}: {len(SLUGS)} courses, about {round(minutes / 60, 1)} hours</title>
-        <adlcp:masteryscore>{MASTERY}</adlcp:masteryscore>
+        <title>{title or f"{TITLE}: {len(SLUGS)} courses, about {round(minutes / 60, 1)} hours"}</title>
+{f"        <adlcp:masteryscore>{MASTERY}</adlcp:masteryscore>" if mastery else ""}
       </item>
     </organization>
   </organizations>
@@ -138,10 +140,10 @@ def manifest_12(files, minutes):
 '''
 
 
-def manifest_2004(files, minutes):
+def manifest_2004(files, minutes, ident=IDENT, title=None, mastery=True):
     fl = "\n".join(f'      <file href="{html.escape(f)}"/>' for f in files)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="{IDENT}" version="1.0"
+<manifest identifier="{ident}" version="1.0"
   xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
   xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
@@ -157,7 +159,7 @@ def manifest_2004(files, minutes):
     <organization identifier="org-hcm-academy">
       <title>{TITLE} ({G.EDITION})</title>
       <item identifier="item-hcm-academy" identifierref="res-hcm-academy" isvisible="true">
-        <title>{TITLE}: {len(SLUGS)} courses, about {round(minutes / 60, 1)} hours</title>
+        <title>{title or f"{TITLE}: {len(SLUGS)} courses, about {round(minutes / 60, 1)} hours"}</title>
         <imsss:sequencing>
           <imsss:deliveryControls tracked="true" completionSetByContent="true" objectiveSetByContent="true"/>
         </imsss:sequencing>
@@ -220,6 +222,86 @@ def build(version, minutes):
     return out
 
 
+LIVE = "https://hcmacademy-two.vercel.app/"   # pages a section package does not hold open on the public site
+
+
+def outside(stage, sec_page):
+    """In a section package: links to the landing page go to the section page; other pages it does not hold go to the public site."""
+    for dp, _, fn in os.walk(stage):
+        for f in fn:
+            if not f.endswith(".html"): continue
+            p = os.path.join(dp, f); s = open(p, encoding="utf-8").read()
+            def fix(m):
+                attr, r = m.group(1), m.group(2)
+                if re.match(r"^[a-z][a-z0-9+.-]*:|^//|^#|^$", r, re.I): return m.group(0)
+                path, _, frag = r.partition("#"); path = path.split("?")[0]
+                tgt = os.path.normpath(os.path.join(dp, path))
+                if tgt.startswith(stage) and os.path.isfile(tgt): return m.group(0)
+                rel = os.path.relpath(tgt, stage).replace(os.sep, "/")
+                if rel == "index.html": return f'{attr}="{os.path.relpath(os.path.join(stage, sec_page), dp)}"'
+                if rel.endswith("/index.html"): rel = rel[:-len("index.html")]
+                return f'{attr}="{LIVE}{rel}{"#" + frag if frag else ""}"'
+            s = re.sub(r'(href)="([^"]*)"', fix, s)
+            open(p, "w", encoding="utf-8").write(s)
+
+
+def zip_stage(stage, files, out):
+    if os.path.exists(out): os.remove(out)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        allf = ["imsmanifest.xml"] + sorted(f for f in os.listdir(stage) if f.endswith((".xsd", ".dtd"))) + files
+        for f in allf:
+            zi = zipfile.ZipInfo(f, date_time=(2026, 11, 17, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_STORED if f.endswith((".pdf", ".woff2", ".png", ".jpg")) else zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            with open(os.path.join(stage, f), "rb") as fh: z.writestr(zi, fh.read())
+
+
+def build_section(version, s):
+    from course_content import COURSES
+    tag = "1.2" if version == "1.2" else "2004"
+    slugs = [x for m in s["modules"] for x in m["slugs"]]
+    minutes = sum(int(re.match(r"\d+", c["time"]).group()) for c in COURSES if c["slug"] in slugs)
+    name = re.sub(r"[^A-Za-z0-9]+", "_", s["title"]).strip("_")
+    stage = os.path.join(DIST, "sections", f"stage-{s['no']}-{tag}")
+    if os.path.isdir(stage): shutil.rmtree(stage)
+    os.makedirs(stage)
+    include = (["assets", "courses/course.css", "courses/course.js", f"sections/{s['id']}"]
+               + [f"modules/{m['slug']}" for m in s["modules"]] + [f"courses/{x}" for x in slugs])
+    stage_files(stage, include)
+    start = f"sections/{s['id']}/index.html"
+    pages = rewrite(stage)
+    outside(stage, start)
+    sp = os.path.join(stage, start); s_ = open(sp, encoding="utf-8").read()   # the section page is the top of the package: no "All sections" link
+    s_ = re.sub(r'\s*<a class="back" href="index.html">&larr; All sections</a>', "", s_)
+    open(sp, "w", encoding="utf-8").write(s_)
+    os.makedirs(os.path.join(stage, "scorm"))
+    for f in ("runtime.js", "bridge.js"): shutil.copy2(os.path.join(SRC, f), os.path.join(stage, "scorm", f))
+    title = f"{TITLE} {s['no']}: {s['title']}"
+    cfg = dict(version=tag, mode="section", slugs=slugs, start=start, title=title, edition=G.EDITION)
+    shell = open(os.path.join(SRC, "scorm.html"), encoding="utf-8").read()
+    shell = shell.replace("<title>HCM Academy</title>", f"<title>{html.escape(title)}</title>").replace('title="HCM Academy"', f'title="{html.escape(title)}"')
+    open(os.path.join(stage, "scorm.html"), "w", encoding="utf-8").write(shell.replace("/*CONFIG*/{}", json.dumps(cfg)))
+    missing = check_links(stage)
+    if missing:
+        print("\n".join(missing[:40])); sys.exit(f"SCORM {tag} section {s['no']}: {len(missing)} links point outside the package")
+    files = []
+    for dp, _, fn in os.walk(stage):
+        for f in fn: files.append(os.path.relpath(os.path.join(dp, f), stage).replace(os.sep, "/"))
+    files.sort(key=lambda f: (f != "scorm.html", f))
+    xsd_dir = os.path.join(SRC, "xsd", "12" if tag == "1.2" else "2004")
+    for f in sorted(os.listdir(xsd_dir)): shutil.copy2(os.path.join(xsd_dir, f), os.path.join(stage, f))
+    label = f"{title}: {len(s['modules'])} modules, {len(slugs)} courses, about {minutes} min"
+    man = (manifest_12 if tag == "1.2" else manifest_2004)(files, minutes, ident=f"{IDENT}-{s['id']}", title=html.escape(label), mastery=False)
+    man = man.replace("<title>HCM Academy (", f"<title>{html.escape(title)} (", 1)
+    open(os.path.join(stage, "imsmanifest.xml"), "w", encoding="utf-8").write(man)
+    subprocess.run(["xmllint", "--noout", os.path.join(stage, "imsmanifest.xml")], check=True)
+    out = os.path.join(DIST, "sections", f"HCM_Academy_{s['no']}_{name}_SCORM_{tag}.zip")
+    zip_stage(stage, files, out)
+    shutil.rmtree(stage)
+    print(f"  {os.path.basename(out)} ({os.path.getsize(out) / 1e6:.1f} MB, {len(slugs)} courses, {len(pages)} pages)")
+    return out
+
+
 if __name__ == "__main__":
     # the longest progress record must fit SCORM 1.2's 4,096-character suspend_data
     worst = len(json.dumps({"p": 1, "f": 1, "d": SLUGS, "t": len(SLUGS), "b": 100}))
@@ -228,3 +310,8 @@ if __name__ == "__main__":
     print(f"{len(SLUGS)} courses, {minutes} minutes of courses, pass mark {MASTERY}%, progress record up to {worst} characters")
     os.makedirs(DIST, exist_ok=True)
     for v in ("1.2", "2004"): build(v, minutes)
+    from modules import SECTIONS
+    os.makedirs(os.path.join(DIST, "sections"), exist_ok=True)
+    print(f"section files ({len(SECTIONS)} sections):")
+    for v in ("1.2", "2004"):
+        for s in SECTIONS: build_section(v, s)

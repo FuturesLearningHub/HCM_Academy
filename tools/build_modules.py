@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Section and module pages, and the landing page layout, from tools/modules.py.
+
+  sections/<id>/index.html   one page per section: its modules, each with its lessons (one SCORM file per section)
+  modules/<slug>/index.html  one page per module: what it covers and its lessons
+  index.html                 the topic cards between <!--CARDS--> and <!--/CARDS--> are rewritten: one card per section,
+                             one block per module (its title links to the module page), one row per lesson.
+Run by tools/build_courses.py after the course pages, so names, times, and use-when lines come from the courses.
+"""
+import html, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from course_content import COURSES  # noqa: E402
+import governance as G  # noqa: E402
+from modules import SECTIONS, MODULES  # noqa: E402
+
+ROOT = os.path.dirname(HERE)
+E = lambda s: html.escape(str(s), quote=True)
+BY = {c["slug"]: c for c in COURSES}
+
+
+def lesson(x):
+    """A lesson as a dict: slug (or None), name, description, time."""
+    if isinstance(x, str):
+        c = BY[x]; return dict(slug=x, name=c["name"], d=c["use_when"], time=c["time"])
+    return dict(slug=None, name=x["soon"], d=x["d"], time=x["time"])
+
+
+def minutes(m):
+    return sum(int(re.match(r"\d+", lesson(x)["time"]).group()) for x in m["lessons"] if isinstance(x, str))
+
+
+# ---------------- landing page cards ----------------
+PRE_ROW = ('<li data-assess="pre"><span class="nm"><span class="tt">Pre-assessment</span><span class="ds">A few questions on each section. '
+           'Your results show which modules to start with.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span>'
+           '<span class="fm"><span class="sr-l">Format: </span>Not graded</span><span class="soon">Start</span></li>')
+ROWHEAD = '<div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>'
+
+
+def row(x):
+    l = lesson(x); dc = f' data-course="{l["slug"]}"' if l["slug"] else ""
+    return (f'<li{dc}><span class="nm"><span class="tt">{E(l["name"])}</span><span class="ds">{E(l["d"])}</span></span>'
+            f'<span class="tm"><span class="sr-l">Time: </span>{E(l["time"])}</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span>'
+            f'<span class="soon">Coming soon</span></li>')
+
+
+def cards():
+    out = []
+    for s in SECTIONS:
+        blocks = []
+        if s["id"] == "foundations":
+            blocks.append(f'''          <div class="sect">
+            <p class="lbl">Begin here</p>
+            <div class="rowhead" aria-hidden="true"><span>Assessment</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              {PRE_ROW}
+            </ul>
+          </div>''')
+        for m in s["modules"]:
+            rows = "\n              ".join(row(x) for x in m["lessons"])
+            blocks.append(f'''          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/{m["slug"]}/">{E(m["title"])}</a></h4>
+            <p class="lbl">Lessons <span class="lc">{len(m["lessons"])}</span></p>
+            {ROWHEAD}
+            <ul class="links">
+              {rows}
+            </ul>
+          </div>''')
+        out.append(f'''        <section class="card multi" id="{s["id"]}" data-short="{E(s["short"])}">
+          <span class="no" aria-hidden="true">{s["no"]}</span>
+          <h3>{E(s["title"])}</h3>
+          <p>{E(s["blurb"])} <a class="seclink" href="sections/{s["id"]}/">Open the {E(s["title"])} section page</a></p>
+{chr(10).join(blocks)}
+        </section>''')
+    return "\n\n".join(out)
+
+
+def sync_cards():
+    p = os.path.join(ROOT, "index.html"); t = open(p, encoding="utf-8").read()
+    if "<!--CARDS-->" not in t:   # first run: mark the block that holds the topic cards
+        found = list(re.finditer(r'        <section class="card[^"]*" id="[a-z]+"[^>]*>.*?\n        </section>', t, re.S))
+        a, z = found[0].start(), found[-1].end()
+        t = t[:a] + "        <!--CARDS-->\n" + t[a:z] + "\n        <!--/CARDS-->" + t[z:]
+    t = re.sub(r"<!--CARDS-->.*?<!--/CARDS-->", lambda m: "<!--CARDS-->\n" + cards() + "\n        <!--/CARDS-->", t, flags=re.S)
+    open(p, "w", encoding="utf-8").write(t)
+
+
+# ---------------- section and module pages ----------------
+def shell(title, desc, up, back_href, back_label, crumb, h1, meta, body, script):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{E(title)} · HCM Academy</title>
+<meta name="description" content="{E(desc)}" />
+<meta name="theme-color" content="#1C1C1C" />
+<link rel="icon" href="{up}assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="{up}courses/course.css" />
+<!-- Generated by tools/build_modules.py from tools/modules.py. Edit the module list there, not this page. -->
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{back_href}" aria-label="HCM Academy home"><img src="{up}assets/img/vu-lockup-white.png" alt="" width="122" height="32" /><span class="mono" aria-hidden="true">HCM Academy</span></a>
+    <a class="back" href="{back_href}">&larr; {E(back_label)}</a>
+  </div>
+</header>
+<section class="hero hub" aria-labelledby="t">
+  <div class="wrap">
+    <p class="mono crumb">{crumb}</p>
+    <h1 id="t">{h1}</h1>
+    <ul class="meta" aria-label="Details">{meta}</ul>
+  </div>
+</section>
+<main id="main" class="hub">
+  <div class="wrap">
+{body}
+  </div>
+</main>
+<footer>
+  <div class="wrap"><p>HCM Academy &middot; {G.EDITION}. Questions: <a href="mailto:pcb@vanderbilt.edu">pcb@vanderbilt.edu</a></p></div>
+</footer>
+<script>
+{script}
+</script>
+</body>
+</html>
+'''
+
+
+CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
+
+# marks each lesson done from the progress the course pages save (localStorage, or the LMS through scorm/bridge.js)
+HUB_JS = r'''(function(){
+  'use strict';
+  var store = window.HCM_STORE || { get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } } };
+  function paint(){
+    var done = store.get('hcm-done', []);
+    document.querySelectorAll('[data-lesson]').forEach(function(li){
+      var ok = done.indexOf('c-' + li.dataset.lesson) > -1; li.classList.toggle('done', ok);
+      var s = li.querySelector('.ls'); if (s) s.textContent = ok ? 'Complete' : 'Not started';
+    });
+    document.querySelectorAll('[data-progress]').forEach(function(p){
+      var ids = p.dataset.progress.split(' ').filter(Boolean), n = ids.filter(function(s){ return done.indexOf('c-' + s) > -1; }).length;
+      p.textContent = n === ids.length && ids.length ? 'Complete: all ' + ids.length + ' lessons done.' : n + ' of ' + ids.length + ' lessons complete.';
+      p.classList.toggle('pass', n === ids.length && ids.length > 0);
+    });
+  }
+  paint();
+  window.addEventListener('pageshow', function(e){ if (e.persisted) paint(); });
+  window.addEventListener('storage', paint);
+})();'''
+
+
+def lesson_list(m, up):
+    items = []
+    for x in m["lessons"]:
+        l = lesson(x)
+        if l["slug"]:
+            items.append(f'<li class="lesson" data-lesson="{l["slug"]}"><a href="{up}courses/{l["slug"]}/"><span class="ck" aria-hidden="true">{CHECK}</span>'
+                         f'<span class="lt"><b>{E(l["name"])}</b><span>{E(l["d"])}</span></span><span class="lm">{E(l["time"])}<span class="ls">Not started</span></span></a></li>')
+        else:
+            items.append(f'<li class="lesson soon"><div><span class="ck" aria-hidden="true"></span>'
+                         f'<span class="lt"><b>{E(l["name"])}</b><span>{E(l["d"])}</span></span><span class="lm">{E(l["time"])}<span class="ls">Coming soon</span></span></div></li>')
+    return f'<ol class="lessons">{"".join(items)}</ol>'
+
+
+def module_page(m):
+    s = m["section"]; up = "../../"; n = s["modules"].index(m) + 1
+    built = m["slugs"]
+    covers = "".join(f"<li>{E(c)}</li>" for c in m["covers"])
+    body = f'''    <section class="part">
+      <p class="mono num">What this module covers</p>
+      <ul class="covers">{covers}</ul>
+    </section>
+    <section class="part">
+      <p class="mono num">Lessons</p>
+      <h2>Work through the <em>lessons</em>.</h2>
+      <p>Open each lesson in order. A lesson is complete when every knowledge check answer is right.</p>
+      <p class="score" data-progress="{" ".join(built)}"></p>
+      {lesson_list(m, up)}
+      <div class="acts"><a class="btn ghost" href="{up}sections/{s["id"]}/">Back to {E(s["title"])}</a></div>
+    </section>'''
+    meta = (f'<li class="v">{G.EDITION}</li><li>Module {n} of {len(s["modules"])}</li><li>{len(m["lessons"])} lessons</li>'
+            + (f'<li>About {minutes(m)} min</li>' if built else ""))
+    w = m["title"].rsplit(" ", 1)
+    h1 = f'{E(w[0])} <em>{E(w[1])}</em>' if len(w) == 2 else E(m["title"])
+    return shell(m["title"], "; ".join(m["covers"]), up, f'{up}sections/{s["id"]}/', s["title"],
+                 f'Section {s["no"]} &middot; {E(s["title"])}', h1, meta, body, HUB_JS)
+
+
+def section_page(s):
+    up = "../../"; parts = []
+    for i, m in enumerate(s["modules"], 1):
+        parts.append(f'''    <section class="part" id="{m["slug"]}">
+      <p class="mono num">Module {i}</p>
+      <h2><a class="modlink" href="{up}modules/{m["slug"]}/">{E(m["title"])}</a></h2>
+      <p class="covers-line">{E("; ".join(m["covers"]))}.</p>
+      <p class="score" data-progress="{" ".join(m["slugs"])}"></p>
+      {lesson_list(m, up)}
+      <div class="acts"><a class="btn" href="{up}modules/{m["slug"]}/">Open the module</a></div>
+    </section>''')
+    allslugs = [x for m in s["modules"] for x in m["slugs"]]
+    body = (f'    <section class="part"><p class="mono num">This section</p><p>{E(s["blurb"])}</p>'
+            f'<p class="score" data-progress="{" ".join(allslugs)}"></p></section>\n' + "\n".join(parts))
+    meta = (f'<li class="v">{G.EDITION}</li><li>{len(s["modules"])} modules</li>'
+            f'<li>{sum(len(m["lessons"]) for m in s["modules"])} lessons</li><li>About {sum(minutes(m) for m in s["modules"])} min</li>')
+    w = s["title"].rsplit(" ", 1)
+    h1 = f'{E(w[0])} <em>{E(w[1])}</em>' if len(w) == 2 else E(s["title"])
+    return shell(s["title"], s["blurb"], up, f'{up}index.html#{s["id"]}', "All sections", f'Section {s["no"]}', h1, meta, body, HUB_JS)
+
+
+def main():
+    for s in SECTIONS:
+        d = os.path.join(ROOT, "sections", s["id"]); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(section_page(s))
+    for m in MODULES:
+        d = os.path.join(ROOT, "modules", m["slug"]); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(module_page(m))
+    sync_cards()
+    print(f"built {len(SECTIONS)} section pages and {len(MODULES)} module pages; landing has {len(SECTIONS)} section cards")
+
+
+if __name__ == "__main__":
+    main()

@@ -264,3 +264,26 @@ ul.chgl li{ break-inside:avoid; }
   table.ref.wide td::before{ content:attr(data-th); display:block; font-family:var(--cond); font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:.72rem; color:var(--muted); }
   table.ref.wide td:first-child::before{ content:none; }
 }
+
+/* section and module pages (tools/build_modules.py) */
+.hero.hub{ padding-bottom:clamp(28px,5vw,48px); }
+.covers{ margin:12px 0 0 20px; columns:2; column-gap:32px; }
+.covers li{ break-inside:avoid; margin-top:4px; }
+.covers-line{ color:var(--muted); font-size:.95rem; }
+.part h2 .modlink{ text-decoration:none; }
+.part h2 .modlink:hover{ text-decoration:underline; text-decoration-color:var(--gold); }
+.lessons{ list-style:none; margin-top:18px; display:grid; gap:10px; }
+.lessons a,.lessons .soon > div{ display:grid; grid-template-columns:28px 1fr auto; gap:14px; align-items:start; padding:14px 16px; border:1px solid var(--sand); border-radius:6px; text-decoration:none; background:#fff; }
+.lessons a:hover{ border-color:var(--oak); }
+.lessons .ck{ width:24px; height:24px; border:2px solid #B8AD98; border-radius:50%; display:grid; place-items:center; margin-top:2px; }
+.lessons .ck svg{ width:14px; height:14px; opacity:0; }
+.lessons .done .ck{ background:var(--done); border-color:var(--done); color:#fff; }
+.lessons .done .ck svg{ opacity:1; }
+.lessons .soon .ck{ border-style:dotted; opacity:.5; }
+.lessons .lt b{ display:block; }
+.lessons .lt span{ display:block; color:var(--muted); font-size:.92rem; margin-top:2px; }
+.lessons .lm{ font-size:.88rem; text-align:right; white-space:nowrap; }
+.lessons .ls{ display:block; font-size:.8rem; color:var(--muted); }
+.lessons .done .ls{ color:var(--done-ink); font-weight:600; }
+.lessons .soon .lt b{ color:var(--muted); }
+@media (max-width:640px){ .covers{ columns:1; } .lessons a,.lessons .soon > div{ grid-template-columns:28px 1fr; } .lessons .lm{ grid-column:2; text-align:left; } }

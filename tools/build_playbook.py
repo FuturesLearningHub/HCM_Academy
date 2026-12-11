@@ -170,7 +170,7 @@ doc = f'''<!DOCTYPE html>
   <p class="eyebrow">Before you start</p>
   <h2>How to use this <em>playbook</em>.</h2>
   <div class="cols">
-    <div><p class="k">01</p><h3>Find the task</h3><p>Guides are grouped into the eight HCM Academy topics. Use the contents page, or go to the topic's divider page for its list.</p></div>
+    <div><p class="k">01</p><h3>Find the task</h3><p>Guides are grouped into the seven HCM Academy sections, in module order. Use the contents page, or go to the section's divider page for its list.</p></div>
     <div><p class="k">02</p><h3>Follow the steps</h3><p>Each guide is one page: when to use it, the steps in order, and the watch-outs that cause send-backs. The same steps are in the matching micro-learning course.</p></div>
     <div><p class="k">03</p><h3>Check before you submit</h3><p>Pay-impacting guides end with Before you submit: what to attach, what to check, and the cutoff. Bad data in is bad data out: what you enter flows into pay, costing, and reports.</p></div>
   </div>

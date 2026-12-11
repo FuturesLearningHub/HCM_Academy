@@ -91,6 +91,10 @@ header .cta.ghost:hover,.hbtn.ghost:hover{ background:rgba(207,174,112,.12); }
 .card:not(.multi) > .sect:not(:has(.aids-wrap)) > .links li{ break-inside:avoid; }
 .card.multi{ grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
 .card.multi .subhead{ margin-top:18px; }
+.subhead .modlink{ text-decoration:none; }
+.subhead .modlink:hover{ text-decoration:underline; text-decoration-color:var(--gold); }
+.subhead .modlink::after{ content:' \2192'; color:var(--oak); }
+.seclink{ display:inline-block; margin-left:4px; font-weight:600; color:var(--oak); }
 .card .no{ font-family:var(--cond); font-weight:700; font-size:2rem; line-height:1; color:var(--oak); }
 .card h3{ font-size:1.4rem; margin-top:12px; }
 .card p{ color:rgba(28,28,28,.8); font-size:.95rem; margin-top:8px; }
@@ -372,10 +376,10 @@ footer a{ color:var(--gold); }
       <div class="topics-head">
         <div>
           <p class="mono eyebrow">Learn</p>
-          <h2 id="topicsTitle" tabindex="-1">Choose a <em>topic</em>.</h2>
+          <h2 id="topicsTitle" tabindex="-1">Choose a <em>section</em>.</h2>
         </div>
         <div class="search" id="finder" hidden>
-          <label class="mono" for="q">Search all topics</label>
+          <label class="mono" for="q">Search all sections</label>
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
             <input id="q" type="search" placeholder="Try salary, FMLA, or costing" autocomplete="off" />
@@ -384,7 +388,7 @@ footer a{ color:var(--gold); }
       </div>
 
       <div class="progress" id="progress" hidden>
-        <div class="prestart" id="preStart"><p id="preStartText"><b>Start with the pre-assessment.</b> Courses unlock once you've taken it. It takes about 5 minutes, it's not graded, and your results show which topics to start with.</p><a class="btn" href="assessment/pre/">Take the pre-assessment</a></div>
+        <div class="prestart" id="preStart"><p id="preStartText"><b>Start with the pre-assessment.</b> Courses unlock once you've taken it. It takes about 5 minutes, it's not graded, and your results show which sections to start with.</p><a class="btn" href="assessment/pre/">Take the pre-assessment</a></div>
         <div class="row">
           <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" id="pring"/></svg>
           <div class="pmeta">
@@ -410,25 +414,41 @@ footer a{ color:var(--gold); }
 
 
       <div class="grid">
-        <section class="card" id="start" data-short="Start Here">
-          <span class="no" aria-hidden="true">00</span>
-          <h3>Start Here: HCM Foundations</h3>
-          <p>What the HCM role is, the departments and teams HCMs serve, and the Oracle HCM basics every HCM needs first.</p>
+        <!--CARDS-->
+        <section class="card multi" id="foundations" data-short="HCM Foundations">
+          <span class="no" aria-hidden="true">01</span>
+          <h3>HCM Foundations</h3>
+          <p>What the HCM role is, the Oracle HCM basics every HCM needs first, and the compliance rules that apply to every record. <a class="seclink" href="sections/foundations/">Open the HCM Foundations section page</a></p>
           <div class="sect">
             <p class="lbl">Begin here</p>
             <div class="rowhead" aria-hidden="true"><span>Assessment</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
-              <li data-assess="pre"><span class="nm"><span class="tt">Pre-assessment</span><span class="ds">Two questions on each topic. Your results show which topics to start with.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Not graded</span><span class="soon">Start</span></li>
+              <li data-assess="pre"><span class="nm"><span class="tt">Pre-assessment</span><span class="ds">A few questions on each section. Your results show which modules to start with.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Not graded</span><span class="soon">Start</span></li>
             </ul>
           </div>
           <div class="sect">
-            <p class="lbl">Training topics <span class="lc">7</span></p>
+            <h4 class="subhead"><a class="modlink" href="modules/hcm-role/">The HCM Role</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
             <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
               <li data-course="what-is-an-hcm"><span class="nm"><span class="tt">What is an HCM?</span><span class="ds">You are new to the HCM role, or you want to see everything the role covers before you start the other courses.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="shared-calendar"><span class="nm"><span class="tt">The Shared Administrative Calendar</span><span class="ds">You are planning when to submit a transaction, or you need to know whether a change will make this payroll.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/oracle-foundations/">Oracle Foundations &amp; Data Integrity</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
               <li data-course="hcm-structure"><span class="nm"><span class="tt">Oracle HCM structure and data integrity</span><span class="ds">You are new to Oracle HCM, a screen uses a term you are not sure about, or you are entering person, position, or assignment data.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="quick-actions-person-info"><span class="nm"><span class="tt">Working in Oracle HCM: find a person, read the record, track approvals</span><span class="ds">You need to look up a person, start a transaction for someone in your area, or check where a transaction you submitted is.</span></span><span class="tm"><span class="sr-l">Time: </span>9 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="shared-calendar"><span class="nm"><span class="tt">The Shared Administrative Calendar</span><span class="ds">You are planning when to submit a transaction, or you need to know whether a change will make this payroll.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/compliance-classification/">Compliance &amp; Worker Classification</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
               <li><span class="nm"><span class="tt">Confidentiality and Secure Access Agreement (annual)</span><span class="ds">Your responsibilities for protecting employee data. Required every year.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="ferpa-for-staff"><span class="nm"><span class="tt">FERPA Tutorial for Staff</span><span class="ds">You are working with a student worker's record or someone asks you for information about a student.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="i9-background-by-worker-type"><span class="nm"><span class="tt">Worker types, classification, and required checks</span><span class="ds">You are bringing on a new person, or someone wants to pay a person through a contract or invoice instead of hiring them.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
@@ -436,205 +456,229 @@ footer a{ color:var(--gold); }
           </div>
         </section>
 
-        <section class="card multi" id="recruiting" data-short="Hiring">
-          <span class="no" aria-hidden="true">01</span>
-          <h3>Positions, Recruitment &amp; Hiring</h3>
-          <p>Everything that fills a role: the position, the compensation memo, background checks, the hire transaction, and converting the pending worker. Student and faculty hiring is in topic 06.</p>
+        <section class="card multi" id="hiring" data-short="Hiring &amp; Positions">
+          <span class="no" aria-hidden="true">02</span>
+          <h3>Hiring &amp; Position Management</h3>
+          <p>Everything that fills a role: job architecture, the compensation memo, the position, the requisition, background checks, and the hire. <a class="seclink" href="sections/hiring/">Open the Hiring &amp; Position Management section page</a></p>
           <div class="sect">
-            <h4 class="subhead">Position Management</h4>
-            <p class="lbl">Training topics <span class="lc">5</span></p>
+            <h4 class="subhead"><a class="modlink" href="modules/job-architecture-positions/">Job Architecture &amp; Position Foundations</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
             <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
               <li data-course="job-architecture"><span class="nm"><span class="tt">Job Architecture overview, Part 1: How talent is organized and how it impacts recruiting decisions</span><span class="ds">You are new to job architecture, or you need to read a job title, family, or level before you build a position or requisition.</span></span><span class="tm"><span class="sr-l">Time: </span>4 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="job-architecture-oracle"><span class="nm"><span class="tt">Job Architecture overview, Part 2: How our job architecture is set up in Oracle</span><span class="ds">You are setting up or reading a position and need to know how the job, job code, and job name work in Oracle.</span></span><span class="tm"><span class="sr-l">Time: </span>4 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/position-management/">Position Management</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
               <li data-course="compensation-memo"><span class="nm"><span class="tt">Compensation Management: Getting the Compensation Memo</span><span class="ds">You need a new staff or non-exempt position, or a reclassification.</span></span><span class="tm"><span class="sr-l">Time: </span>4 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="create-position"><span class="nm"><span class="tt">Create a position</span><span class="ds">You need a new position for a hire, or you manage positions for your business unit and want to avoid send-backs.</span></span><span class="tm"><span class="sr-l">Time: </span>11 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="update-position"><span class="nm"><span class="tt">Update a position</span><span class="ds">A position's name, job code, category, work unit, or work location changes, such as a reclassification.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
             </ul>
           </div>
           <div class="sect">
-            <h4 class="subhead">Hiring</h4>
-            <p class="lbl">Training topics <span class="lc">14</span></p>
+            <h4 class="subhead"><a class="modlink" href="modules/recruiting-setup/">Recruiting &amp; Hiring Setup</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
             <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
               <li data-course="create-requisition"><span class="nm"><span class="tt">Create a requisition</span><span class="ds">An approved position needs to be filled, including through an executive search or an outside search firm.</span></span><span class="tm"><span class="sr-l">Time: </span>11 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="background-checks"><span class="nm"><span class="tt">Background checks</span><span class="ds">You're hiring someone and need to know when they're cleared to start.</span></span><span class="tm"><span class="sr-l">Time: </span>4 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/hire-rehire/">Hire &amp; Rehire Employees</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
               <li data-course="convert-pending-worker"><span class="nm"><span class="tt">Convert a pending worker</span><span class="ds">You got the clear to start email and the new hire is in your pending workers list.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="rehire-eligibility"><span class="nm"><span class="tt">Rehires and eligibility for rehire</span><span class="ds">A candidate you want to hire used to work at Vanderbilt, or you are terminating someone and need to set the rehire field.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="group">Hiring scenarios by worker type</li>
-              <li class="sub" data-course="hire-staff"><span class="nm"><span class="tt">Staff</span><span class="ds">You need to hire a staff member and want to see every step from requisition to start date.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-see="students"><span class="nm"><span class="tt">Faculty</span><span class="ds">Hiring faculty and the steps that differ from staff hires.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-see="students"><span class="nm"><span class="tt">Emeritus</span><span class="ds">Setting up emeritus appointments correctly.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-see="students"><span class="nm"><span class="tt">FERDC</span><span class="ds">Hiring and record setup for FERDC appointments.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-see="students" data-open="student-workers"><span class="nm"><span class="tt">Student Workers</span><span class="ds">A department wants to pay an enrolled student for work and you need to set up or extend the record. Opens the Student Workers course, also listed in 06.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-see="students"><span class="nm"><span class="tt">Student Expense Only</span><span class="ds">When and how to use the Student Expense Only setup.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-see="students"><span class="nm"><span class="tt">Service Free Stipend</span><span class="ds">Setting up a service free stipend the right way.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-course="hire-interns"><span class="nm"><span class="tt">Interns (Paid and Unpaid)</span><span class="ds">Someone wants to bring on an intern, and you need to know whether the person must be paid and how to set them up.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub"><span class="nm"><span class="tt">Union Employees</span><span class="ds">Hiring into union positions and the rules that apply.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-course="hire-non-worker"><span class="nm"><span class="tt">Non-Workers</span><span class="ds">Someone needs Oracle access, isn't an employee, and won't be paid.</span></span><span class="tm"><span class="sr-l">Time: </span>3 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-          <div class="sect">
-            <h4 class="subhead">Regional and Out-of-State Hiring</h4>
-            <p class="lbl">Training topics <span class="lc">4</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li><span class="nm"><span class="tt">Out of State Risk Assessment</span><span class="ds">What to review before hiring someone who will work in another state.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li><span class="nm"><span class="tt">Pay transparency</span><span class="ds">State rules for posting pay ranges.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li><span class="nm"><span class="tt">Payroll cadence</span><span class="ds">How pay frequency rules differ by state.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li><span class="nm"><span class="tt">Regional benefits and leave</span><span class="ds">State-specific benefits and leave requirements.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="hire-staff"><span class="nm"><span class="tt">Staff</span><span class="ds">You need to hire a staff member and want to see every step from requisition to start date.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
             </ul>
           </div>
         </section>
 
-        <section class="card multi" id="payroll" data-short="Payroll">
-          <span class="no" aria-hidden="true">02</span>
-          <h3>Payroll &amp; Timecards</h3>
-          <p>Getting time approved and pay right every cycle.</p>
-          <div class="sect">
-            <p class="lbl">Training topics <span class="lc">3</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li data-course="hcm-role-in-payroll"><span class="nm"><span class="tt">Payroll essentials: your role, pay rules, and common errors</span><span class="ds">You are new to the HCM role, you are not sure whether a pay issue is yours, or you want to check your work before a cutoff.</span></span><span class="tm"><span class="sr-l">Time: </span>15 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="ukg-time-cards"><span class="nm"><span class="tt">UKG time cards: the weekly check, edits, and time off</span><span class="ds">Every week for your non-exempt employees, or when you need to enter hours or PTO for an employee who can't.</span></span><span class="tm"><span class="sr-l">Time: </span>13 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li class="sub" data-course="off-cycle-payment"><span class="nm"><span class="tt">Request an off-cycle payment</span><span class="ds">A transaction failed to pay and it was not the employee's fault.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-          <div class="sect">
-            <h4 class="subhead">Compensation Management</h4>
-            <p class="lbl">Training topics <span class="lc">3</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li data-course="net-one-time-stipend"><span class="nm"><span class="tt">Process grossed-up individual compensation</span><span class="ds">The employee should take home an exact amount of individual compensation.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="sign-on-bonus"><span class="nm"><span class="tt">Add a one-time payment (such as a sign-on bonus)</span><span class="ds">A taxable one-time payment needs to be added, such as a sign-on bonus left off the offer.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="staff-supplement"><span class="nm"><span class="tt">Add a staff supplement</span><span class="ds">Someone takes on extra duties for a period of time.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="card multi" id="positions" data-short="Assignments">
+        <section class="card multi" id="populations" data-short="Special Populations">
           <span class="no" aria-hidden="true">03</span>
-          <h3>Assignments</h3>
-          <p>Changes for people already in a job: assignment updates, transfers and promotions, and leaving.</p>
+          <h3>Special Employee Populations</h3>
+          <p>Students, faculty and academic appointments, non-workers, interns, union employees, and people with more than one assignment. <a class="seclink" href="sections/populations/">Open the Special Employee Populations section page</a></p>
           <div class="sect">
-            <h4 class="subhead">Assignment Changes</h4>
-            <p class="lbl">Training topics <span class="lc">5</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li data-course="change-assignment"><span class="nm"><span class="tt">Change Assignment</span><span class="ds">An employee's assignment needs a broader update, or several changes in one transaction. For one change that has a direct action, use that action instead.</span></span><span class="tm"><span class="sr-l">Time: </span>8 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="change-working-hours"><span class="nm"><span class="tt">Change Working Hours</span><span class="ds">An employee's scheduled hours or FTE change.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="change-salary"><span class="nm"><span class="tt">Change salary</span><span class="ds">A salary changes outside the annual increase process.</span></span><span class="tm"><span class="sr-l">Time: </span>8 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="direct-reports"><span class="nm"><span class="tt">Direct Reports</span><span class="ds">A manager is leaving, moving, or handing off their team, and their direct reports need a new manager.</span></span><span class="tm"><span class="sr-l">Time: </span>4 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="promote"><span class="nm"><span class="tt">Promote</span><span class="ds">An employee is moving up to a higher job, with or without a posted requisition.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-          <div class="sect">
-            <h4 class="subhead">Transfers and Promotions</h4>
-            <p class="lbl">Training topics <span class="lc">1</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li data-course="transfer-without-requisition"><span class="nm"><span class="tt">Transfers and promotions: with or without a requisition</span><span class="ds">An employee is moving to a new job, through recruiting or a move planned within your business unit.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-          <div class="sect">
-            <h4 class="subhead">Offboarding</h4>
-            <p class="lbl">Training topics <span class="lc">5</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li data-course="voluntary-termination"><span class="nm"><span class="tt">Voluntary termination</span><span class="ds">An employee resigns.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="reduction-in-force"><span class="nm"><span class="tt">Reduction in force (RIF)</span><span class="ds">A position is eliminated.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="involuntary-termination"><span class="nm"><span class="tt">Involuntary termination (misconduct)</span><span class="ds">An employee is terminated for misconduct.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="end-assignment-vs-terminate"><span class="nm"><span class="tt">End an assignment or terminate employment, including multiple assignments</span><span class="ds">Someone is leaving a job, and you need to decide whether they leave one job or Vanderbilt employment, including when they hold more than one job.</span></span><span class="tm"><span class="sr-l">Time: </span>8 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="offboarding-requirements"><span class="nm"><span class="tt">Offboarding process requirements</span><span class="ds">An employee is leaving and you need to make sure every offboarding step happens.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="card" id="leave" data-short="Leave">
-          <span class="no" aria-hidden="true">04</span>
-          <h3>Leave Management</h3>
-          <p>Recording time away and leaves of absence.</p>
-          <div class="sect">
-            <p class="lbl">Training topics <span class="lc">5</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li><span class="nm"><span class="tt">Leave status updates</span><span class="ds">Update leave status as a leave starts, changes, and ends.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="fmla-tmla-transactions"><span class="nm"><span class="tt">Entering and managing FMLA/TMLA absences (continuous vs. intermittent)</span><span class="ds">You have an approved FMLA or TMLA leave and need to record it in Oracle.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li><span class="nm"><span class="tt">Differences in processing leaves for Exempt vs Non-Exempt employees</span><span class="ds">How FLSA status (exempt or non-exempt) changes the way you process a leave.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="leave-workflows"><span class="nm"><span class="tt">Leave administration workflows within Oracle</span><span class="ds">You need to know who approves a leave request, where it is stuck, or how to change one that is already submitted.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="exempt-time-off"><span class="nm"><span class="tt">Managing Exempt Time Off in Oracle</span><span class="ds">You need to review, approve, enter, or correct time off for an exempt employee.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="card" id="costing" data-short="Costing">
-          <span class="no" aria-hidden="true">05</span>
-          <h3>Costing Management</h3>
-          <p>Charging each salary to the right account.</p>
-          <div class="sect">
-            <p class="lbl">Training topics <span class="lc">2</span></p>
-            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
-            <ul class="links">
-              <li data-course="costing-fundamentals"><span class="nm"><span class="tt">Costing essentials: what it is, why it matters, and when to update it</span><span class="ds">You set up or review costing for a hire, transfer, or funding change, or you need to decide whether an employee can stay on the default.</span></span><span class="tm"><span class="sr-l">Time: </span>15 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="enter-edit-costing"><span class="nm"><span class="tt">Enter costing for a person</span><span class="ds">The default won't work and a person or a payment needs specific costing, or existing costing needs to start differently, be fixed, stop, or be removed.</span></span><span class="tm"><span class="sr-l">Time: </span>12 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="card multi" id="students" data-short="Students &amp; Faculty">
-          <span class="no" aria-hidden="true">06</span>
-          <h3>Student &amp; Faculty Hiring and Assignments</h3>
-          <p>Hiring students and faculty, from choosing the worker type to changing assignments between terms.</p>
-          <div class="sect">
-            <h4 class="subhead">Students</h4>
-            <p class="lbl">Training topics <span class="lc">5</span></p>
+            <h4 class="subhead"><a class="modlink" href="modules/student-employment/">Student Employment</a></h4>
+            <p class="lbl">Lessons <span class="lc">4</span></p>
             <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
               <li data-course="student-hiring-process"><span class="nm"><span class="tt">Student hiring process and requirements</span><span class="ds">You need to bring a student onto your area's records and want to know which path and requirements apply.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="student-workers"><span class="nm"><span class="tt">Student Workers</span><span class="ds">A department wants to pay an enrolled student for work and you need to set up or extend the record.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li><span class="nm"><span class="tt">Student Expense Only</span><span class="ds">When and how to use the Student Expense Only setup.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li><span class="nm"><span class="tt">Service Free Stipend</span><span class="ds">Setting up a service free stipend the right way.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li data-course="add-assignment"><span class="nm"><span class="tt">Add Assignment, or add a work relationship?</span><span class="ds">A student already in Oracle is taking on another job, or you are setting up paid work for a student.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
             </ul>
           </div>
           <div class="sect">
-            <h4 class="subhead">Faculty</h4>
-            <p class="lbl">Training topics <span class="lc">4</span></p>
+            <h4 class="subhead"><a class="modlink" href="modules/faculty-appointments/">Faculty &amp; Academic Appointments</a></h4>
+            <p class="lbl">Lessons <span class="lc">6</span></p>
             <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
               <li><span class="nm"><span class="tt">Faculty hiring process and requirements</span><span class="ds">The full faculty hiring process and what each step requires.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li><span class="nm"><span class="tt">Faculty</span><span class="ds">Hiring faculty and the steps that differ from staff hires.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li><span class="nm"><span class="tt">Oracle transactions and approvals for faculty</span><span class="ds">The Oracle transactions and approval paths for faculty.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li><span class="nm"><span class="tt">Emeritus</span><span class="ds">Setting up emeritus appointments correctly.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li><span class="nm"><span class="tt">FERDC</span><span class="ds">Hiring and record setup for FERDC appointments.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="student-faculty-changes"><span class="nm"><span class="tt">Student and faculty assignment changes</span><span class="ds">A term is ending or starting and a student or faculty assignment needs to change or end.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
             </ul>
           </div>
           <div class="sect">
-            <h4 class="subhead">Changes and Approvals</h4>
-            <p class="lbl">Training topics <span class="lc">2</span></p>
+            <h4 class="subhead"><a class="modlink" href="modules/nonworkers-interns/">Non-Workers, Interns, &amp; Special Worker Types</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
             <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
-              <li data-course="student-faculty-changes"><span class="nm"><span class="tt">Student and faculty assignment changes</span><span class="ds">A term is ending or starting and a student or faculty assignment needs to change or end.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
-              <li><span class="nm"><span class="tt">Oracle transactions and approvals for these populations</span><span class="ds">The Oracle transactions and approval paths for students and faculty.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="hire-non-worker"><span class="nm"><span class="tt">Non-Workers</span><span class="ds">Someone needs Oracle access, isn't an employee, and won't be paid.</span></span><span class="tm"><span class="sr-l">Time: </span>3 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="hire-interns"><span class="nm"><span class="tt">Interns (Paid and Unpaid)</span><span class="ds">Someone wants to bring on an intern, and you need to know whether the person must be paid and how to set them up.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li><span class="nm"><span class="tt">Union Employees</span><span class="ds">Hiring into union positions and the rules that apply.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/multiple-assignments/">Multiple Assignments &amp; Work Relationships</a></h4>
+            <p class="lbl">Lessons <span class="lc">1</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li data-course="add-assignment"><span class="nm"><span class="tt">Add Assignment, or add a work relationship?</span><span class="ds">A student already in Oracle is taking on another job, or you are setting up paid work for a student.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
             </ul>
           </div>
         </section>
 
-        <section class="card" id="records" data-short="Records">
-          <span class="no" aria-hidden="true">07</span>
-          <h3>Document Records &amp; Reporting</h3>
-          <p>Keeping employee documents complete and pulling the reports your area needs.</p>
+        <section class="card multi" id="payroll" data-short="Payroll &amp; Comp">
+          <span class="no" aria-hidden="true">04</span>
+          <h3>Payroll &amp; Compensation</h3>
+          <p>Your part in payroll, UKG time cards, and individual compensation: one-time payments, supplements, grossed-up payments, and off-cycle requests. <a class="seclink" href="sections/payroll/">Open the Payroll &amp; Compensation section page</a></p>
           <div class="sect">
-            <p class="lbl">Training topics <span class="lc">5</span></p>
+            <h4 class="subhead"><a class="modlink" href="modules/payroll-timekeeping/">Payroll &amp; Timekeeping Fundamentals</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li data-course="hcm-role-in-payroll"><span class="nm"><span class="tt">Payroll essentials: your role, pay rules, and common errors</span><span class="ds">You are new to the HCM role, you are not sure whether a pay issue is yours, or you want to check your work before a cutoff.</span></span><span class="tm"><span class="sr-l">Time: </span>15 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="ukg-time-cards"><span class="nm"><span class="tt">UKG time cards: the weekly check, edits, and time off</span><span class="ds">Every week for your non-exempt employees, or when you need to enter hours or PTO for an employee who can't.</span></span><span class="tm"><span class="sr-l">Time: </span>13 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li><span class="nm"><span class="tt">Payroll cadence</span><span class="ds">How often each group is paid, and what that means for your cutoffs.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/individual-compensation/">Individual Compensation</a></h4>
+            <p class="lbl">Lessons <span class="lc">4</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li data-course="sign-on-bonus"><span class="nm"><span class="tt">Add a one-time payment (such as a sign-on bonus)</span><span class="ds">A taxable one-time payment needs to be added, such as a sign-on bonus left off the offer.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="staff-supplement"><span class="nm"><span class="tt">Add a staff supplement</span><span class="ds">Someone takes on extra duties for a period of time.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="net-one-time-stipend"><span class="nm"><span class="tt">Process grossed-up individual compensation</span><span class="ds">The employee should take home an exact amount of individual compensation.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="off-cycle-payment"><span class="nm"><span class="tt">Request an off-cycle payment</span><span class="ds">A transaction failed to pay and it was not the employee's fault.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card multi" id="changes" data-short="Employee Changes">
+          <span class="no" aria-hidden="true">05</span>
+          <h3>Employee Changes</h3>
+          <p>Changing an assignment, hours, salary, or manager; promotions and transfers; and separations and offboarding. <a class="seclink" href="sections/changes/">Open the Employee Changes section page</a></p>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/assignment-management/">Assignment Management</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li data-course="change-assignment"><span class="nm"><span class="tt">Change Assignment</span><span class="ds">An employee's assignment needs a broader update, or several changes in one transaction. For one change that has a direct action, use that action instead.</span></span><span class="tm"><span class="sr-l">Time: </span>8 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="change-working-hours"><span class="nm"><span class="tt">Change Working Hours</span><span class="ds">An employee's scheduled hours or FTE change.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="direct-reports"><span class="nm"><span class="tt">Direct Reports</span><span class="ds">A manager is leaving, moving, or handing off their team, and their direct reports need a new manager.</span></span><span class="tm"><span class="sr-l">Time: </span>4 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/promotions-transfers-salary/">Promotions, Transfers, &amp; Salary Changes</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li data-course="change-salary"><span class="nm"><span class="tt">Change salary</span><span class="ds">A salary changes outside the annual increase process.</span></span><span class="tm"><span class="sr-l">Time: </span>8 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="promote"><span class="nm"><span class="tt">Promote</span><span class="ds">An employee is moving up to a higher job, with or without a posted requisition.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="transfer-without-requisition"><span class="nm"><span class="tt">Transfers and promotions: with or without a requisition</span><span class="ds">An employee is moving to a new job, through recruiting or a move planned within your business unit.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/separations-offboarding/">Separations &amp; Offboarding</a></h4>
+            <p class="lbl">Lessons <span class="lc">5</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li data-course="voluntary-termination"><span class="nm"><span class="tt">Voluntary termination</span><span class="ds">An employee resigns.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="involuntary-termination"><span class="nm"><span class="tt">Involuntary termination (misconduct)</span><span class="ds">An employee is terminated for misconduct.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="reduction-in-force"><span class="nm"><span class="tt">Reduction in force (RIF)</span><span class="ds">A position is eliminated.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="end-assignment-vs-terminate"><span class="nm"><span class="tt">End an assignment or terminate employment, including multiple assignments</span><span class="ds">Someone is leaving a job, and you need to decide whether they leave one job or Vanderbilt employment, including when they hold more than one job.</span></span><span class="tm"><span class="sr-l">Time: </span>8 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="offboarding-requirements"><span class="nm"><span class="tt">Offboarding process requirements</span><span class="ds">An employee is leaving and you need to make sure every offboarding step happens.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card multi" id="leave" data-short="Leave">
+          <span class="no" aria-hidden="true">06</span>
+          <h3>Leave Administration</h3>
+          <p>Recording time away and leaves of absence in Oracle, and how FLSA status changes the way a leave is processed. <a class="seclink" href="sections/leave/">Open the Leave Administration section page</a></p>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/leave-fundamentals/">Leave Administration Fundamentals</a></h4>
+            <p class="lbl">Lessons <span class="lc">3</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li><span class="nm"><span class="tt">Leave status updates</span><span class="ds">Update leave status as a leave starts, changes, and ends.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="leave-workflows"><span class="nm"><span class="tt">Leave administration workflows within Oracle</span><span class="ds">You need to know who approves a leave request, where it is stuck, or how to change one that is already submitted.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="fmla-tmla-transactions"><span class="nm"><span class="tt">Entering and managing FMLA/TMLA absences (continuous vs. intermittent)</span><span class="ds">You have an approved FMLA or TMLA leave and need to record it in Oracle.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/leave-by-employee-type/">Leave Processing by Employee Type</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li><span class="nm"><span class="tt">Differences in processing leaves for Exempt vs Non-Exempt employees</span><span class="ds">How FLSA status (exempt or non-exempt) changes the way you process a leave.</span></span><span class="tm"><span class="sr-l">Time: </span>10 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="exempt-time-off"><span class="nm"><span class="tt">Managing Exempt Time Off in Oracle</span><span class="ds">You need to review, approve, enter, or correct time off for an exempt employee.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card multi" id="records" data-short="Costing &amp; Records">
+          <span class="no" aria-hidden="true">07</span>
+          <h3>Costing, Records, &amp; Reporting</h3>
+          <p>Where pay is charged, the documents each transaction needs, and the reports that show your area&#x27;s data. <a class="seclink" href="sections/records/">Open the Costing, Records, &amp; Reporting section page</a></p>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/costing-fundamentals-module/">Costing Fundamentals</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
+              <li data-course="costing-fundamentals"><span class="nm"><span class="tt">Costing essentials: what it is, why it matters, and when to update it</span><span class="ds">You set up or review costing for a hire, transfer, or funding change, or you need to decide whether an employee can stay on the default.</span></span><span class="tm"><span class="sr-l">Time: </span>15 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+              <li data-course="enter-edit-costing"><span class="nm"><span class="tt">Enter costing for a person</span><span class="ds">The default won't work and a person or a payment needs specific costing, or existing costing needs to start differently, be fixed, stop, or be removed.</span></span><span class="tm"><span class="sr-l">Time: </span>12 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/document-records/">Document Records &amp; Audit Requirements</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
             <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
             <ul class="links">
               <li data-course="add-document-record"><span class="nm"><span class="tt">Add a document record</span><span class="ds">You have a final, signed document to file: an employment agreement, a written or final discipline letter, a PIP document, a reclassification or compensation letter, a resignation letter or email, or a New York wage notice.</span></span><span class="tm"><span class="sr-l">Time: </span>7 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="what-to-attach"><span class="nm"><span class="tt">What to attach: documents by transaction</span><span class="ds">You are about to submit a hire, a pay change, a termination, or a costing change and want to know what goes with it.</span></span><span class="tm"><span class="sr-l">Time: </span>5 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/reporting-fundamentals/">Reporting Fundamentals</a></h4>
+            <p class="lbl">Lessons <span class="lc">1</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
               <li data-course="bi-intro-playbook"><span class="nm"><span class="tt">Reporting basics: BI reporting, the Departmental Playbook, and running reports</span><span class="ds">You need a list or check across your area, such as everyone's costing, or you need to run an existing report and trust what it shows.</span></span><span class="tm"><span class="sr-l">Time: </span>9 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
+            </ul>
+          </div>
+          <div class="sect">
+            <h4 class="subhead"><a class="modlink" href="modules/advanced-reporting/">Advanced Reporting</a></h4>
+            <p class="lbl">Lessons <span class="lc">2</span></p>
+            <div class="rowhead" aria-hidden="true"><span>Course</span><span>Time</span><span>Format</span><span>Status</span></div>
+            <ul class="links">
               <li data-course="reporting-201"><span class="nm"><span class="tt">Reporting 201</span><span class="ds">You run the same report often, need it in Excel, or want it delivered without logging in.</span></span><span class="tm"><span class="sr-l">Time: </span>6 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
               <li data-course="reporting-301"><span class="nm"><span class="tt">Reporting 301</span><span class="ds">No catalog or Playbook report gives you the columns or filters you need.</span></span><span class="tm"><span class="sr-l">Time: </span>8 min</span><span class="fm"><span class="sr-l">Format: </span>Micro-learning</span><span class="soon">Coming soon</span></li>
             </ul>
           </div>
         </section>
+        <!--/CARDS-->
       </div>
       <div class="playbook" id="playbook">
         <p><b>HCM Playbook</b><span>Every quick guide in one printable book.</span></p>
@@ -688,7 +732,11 @@ footer a{ color:var(--gold); }
     c.setAttribute('role', 'tabpanel'); c.setAttribute('aria-labelledby', 'tab-' + c.id);
   }
   cards.forEach(addChip);
-  (function(){ var h = location.hash.slice(1); if (cards.some(function(c){ return c.id === h; })) topic = h; })();
+  (function(){
+    var OLD = { start:'foundations', recruiting:'hiring', positions:'changes', costing:'records', students:'populations' };   /* topic ids before Dec 11, 2026 */
+    var h = location.hash.slice(1); h = OLD[h] || h;
+    if (cards.some(function(c){ return c.id === h; })) topic = h;
+  })();
   /* previous / next topic */
   cards.forEach(function(c, i){
     var nav = document.createElement('div'); nav.className = 'pnav';
