@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Voluntary termination explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the HCM recording "Processing Voluntary Terminations
+     in Oracle": Our Workforce, Show More, the Terminate Employment search, and the four Redwood pages (When and why, Work relationship
+     termination info, Seniority dates, Comments and attachments) follow Vanderbilt's screens in that recording. The title and closing
+     cards follow its gold title card. Names, numbers, and dates are fictional. Every caption and narration line comes from the course
+     "Voluntary termination". -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+/* Terminate Employment search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood guided flow */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
+.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.side li.help{ color:#fff; border-bottom:0; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:140px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
+.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
+.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
+.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
+.gasg svg{ width:18px; height:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
+.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
+.gta.focus{ border:2px solid #1F5BA8; }
+.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
+.gatt svg{ width:20px; height:20px; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+VIDEO.set({ H:1000, steps:14 });
+var I = C.I, E = C.esc;
+var P = { ini:'RC', name:'Riley Carter', title:'Program Coordinator', num:'104588', email:'riley.carter@example.edu' };
+
+/* a Redwood floating-label field: {id, label, bind, value, ph, icon, ro, dd:[[id, text, code]], ddIf, up, head} */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
+    o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '>' +
+    '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
+}
+function side(k){
+  var L = ['When and why', 'Work relationship termination info', 'Seniority dates', 'Comments and attachments'];
+  return '<div class="side"><div class="ct">' + k + '<small> | 4</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>';
+}
+function gpage(id, k, title, body, btns){
+  return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">Terminate Employment</div><div class="gh2"><div class="bx">' + P.ini + '</div><div><h3>' + title + '</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
+    '<div class="gbody">' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k) + '</div>');
+}
+var B = function(skip, submitOff){ return '<span class="lk">Cancel</span>' + (skip ? '<span class="lk">Skip</span>' : '') + '<span class="sc" id="b-cont' + skip + '">Continue</span><span class="pr' + (submitOff ? ' off' : '') + '" id="b-sub">Submit</span>'; };
+
+VIDEO.add(C.home({ toast:'You submitted the termination of Riley Carter for approval.' }));
+VIDEO.add(C.more());
+VIDEO.add(C.page('search', '<div class="tbar"><div class="tt">' + I('back') + 'Terminate Employment</div></div>' +
+  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, work email, or person number</span></span></div></div>' +
+  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="tres" data-if="res">' + C.table({ cols:'1.3fr 1.4fr .9fr .9fr 1.1fr .8fr 1.6fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type', 'Work Email'], rows:[
+    { id:'r-rc', cells:['<b id="n-rc">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee', P.email] }] }) + '</div>'));
+
+VIDEO.add(gpage('p1', 1, 'When and why',
+  '<div class="row2">' + fl({ id:'f-nd', label:'Termination Notification Date', bind:'nd', icon:'cal' }) + fl({ id:'f-td', label:'Termination Date', bind:'td', icon:'cal' }) + '</div>' +
+  '<div data-if="p1more"><div class="ginfo"><b>Information</b>The employee can see their termination details when the termination type is voluntary.</div>' +
+  '<p class="gq">What are you terminating?</p><div class="grad" id="f-wr"><i></i>Work relationship</div>' +
+  '<p class="gle">The Vanderbilt University</p><div class="gasg">' + I('back', 'transform:rotate(180deg)') + P.title + '</div>' +
+  '<div class="row2">' + fl({ id:'f-act', label:'Termination Action', value:'Resignation', icon:'down' }) + fl({ label:'Termination Type', value:'Voluntary', ro:true }) +
+  fl({ id:'f-rsn', label:'Termination Reason', bind:'rsn', icon:'down', ddIf:'dd-rsn', up:true, head:['Action Reason', 'Action Reason Code'], dd:[
+    [null, 'Compensation - External Offer', 'COMP_EXTERNAL'], [null, 'Resignation - Military', 'RESIGN_MILITARY'],
+    [null, 'Resignation in Lieu of Discharge for Misconduct', 'RESIGN_INLIEU_MISCONDUCT'], [null, 'Resignation in Lieu of Discharge for Performance', 'RESIGN_INLIEU_PERFORMANCE'],
+    ['o-vol', 'Voluntary Separation', 'RESIGN_VOL_SEP']] }) + '</div></div>', B('', true)));
+
+VIDEO.add(gpage('p2', 2, 'Work relationship termination info',
+  '<div class="row2">' + fl({ id:'f-rua', label:'Revoke User Access', value:'After termination', icon:'down', ddIf:'dd-rua', dd:[['o-after', 'After termination'], [null, 'Immediately']] }) +
+  fl({ id:'f-rfr', label:'Recommended for Rehire', bind:'rfr', value:'Not Specified', icon:'down', ddIf:'dd-rfr', dd:[[null, 'No'], [null, 'Not Specified'], ['o-yes', 'Yes']] }) +
+  fl({ id:'f-rab', label:'Recommendation Authorized By', icon:'down' }) +
+  fl({ id:'f-aspt', label:'Assignment Status Post Termination', value:'End - Payroll Eligible', icon:'down' }) +
+  fl({ id:'f-lwd', label:'Last Working Day', bind:'lwd', icon:'cal' }) + '</div>', B('2')));
+
+VIDEO.add(gpage('p3', 3, 'Seniority dates',
+  '<div class="ginfo"><b>Length of service is the difference between seniority date and the current application date</b></div>' +
+  '<div id="sen"><div class="sen"><div><b>Vanderbilt University</b><small>Enterprise</small></div><div><small>Worker Seniority Date</small>3/2/2021</div><div><small>Length of Service</small>5 Years 9 Months 8 Days</div></div>' +
+  '<div class="sen"><div><b>The Vanderbilt University</b><small>Legal Employer</small></div><div><small>Worker Seniority Date</small>3/2/2021</div><div><small>Length of Service</small>5 Years 9 Months 8 Days</div></div></div>', B('3')));
+
+VIDEO.add(gpage('p4', 4, 'Comments and attachments',
+  '<p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
+  '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + 'Drag and drop files here or <u>add a file</u></div>' +
+  '<div class="gfile" data-in="att1">' + I('clip') + 'Resignation letter - Riley Carter.pdf</div>', '<span class="lk">Cancel</span><span class="sc">Back</span><span class="pr" id="b-sub4">Submit</span>'));
+
+VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.6fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>Terminate Employment: Riley Carter</b>', '12/10/2026', 'Pending approval', 'Business unit approver'] },
+    { cells:['Change Working Hours: Sam Patel', '12/3/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>'));
+
+VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:'RC', c:'#4E7A5C', name:P.name, sub:'Employee · Program Coordinator · Person Number ' + P.num }) +
+  '<div class="einfo" style="top:262px"><div class="ecard" id="wr"><h4>Work Relationship</h4><dl><dt>Legal Employer</dt><dd>The Vanderbilt University</dd><dt>Termination Date</dt><dd>12/31/2026</dd><dt>Action</dt><dd>Resignation</dd><dt>Reason</dt><dd>Voluntary Separation</dd></dl></div>' +
+  '<div class="ecard"><h4>Assignment</h4><dl><dt>Business Title</dt><dd>Program Coordinator</dd><dt>Assignment Status</dt><dd>End - Payroll Eligible</dd><dt>Effective</dt><dd>12/31/2026</dd></dl></div></div>'));
+
+/* cards */
+VIDEO.addCard('<div class="card blk" id="intro"><div class="in" style="top:190px;width:1050px"><div class="e">HCM Academy · Employee Changes</div><h1>Processing employee <em>resignations</em></h1>' +
+  '<p>In Vanderbilt\'s Oracle HCM. The termination stops pay and notifies payroll, so there is no separate payroll step.</p><div class="rule"></div></div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>');
+VIDEO.addCard('<div class="card gold" id="letter"><div class="in" style="top:250px;width:820px"><div class="e">Before you open Oracle</div><h2>Get the resignation letter.</h2>' +
+  '<p>From the line manager, with the last day they will work at Vanderbilt. You attach it to the termination.</p></div>' +
+  '<div class="mail" data-in="letter-on" data-d=".3"><div class="hd"><div class="av" style="background:#7A5C2E">ME</div><div><b>Morgan Ellis</b><small>Line manager · to you</small></div></div>' +
+  '<p>Riley Carter has resigned. The resignation letter is attached.</p><div class="kv"><span>Notified</span><span>12/10/2026</span><span>Last day</span><span><b>12/31/2026</b></span></div>' +
+  '<div class="clip">' + I('clip') + 'Resignation letter - Riley Carter.pdf</div></div></div>');
+VIDEO.addCard('<div class="card gold" id="appr"><div class="in" style="top:200px"><div class="e">After you submit</div><h2>Approval, then <em>resigned</em>.</h2></div>' +
+  '<div class="chainx"><div class="nd" data-in="appr-on" data-d=".2"><div class="k">1 · You</div><b>Submit</b><p>The termination, with the resignation letter attached.</p></div>' +
+  '<div class="nd" data-in="appr-on" data-d=".6"><div class="k">2 · BU-E approver</div><b>Approves</b><p>Your business unit entity approver.</p></div>' +
+  '<div class="nd" data-in="appr-on" data-d="1.0"><div class="k">3 · HRIS</div><b>Approves</b><p>The employee is officially resigned, and payroll is notified.</p></div></div></div>');
+VIDEO.addCard('<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>Three things to remember.</h2><ol>' +
+  '<li>Change the termination date to their last day.</li><li>A No for rehire needs documentation from PCB.</li><li>The termination stops pay. No separate payroll request.</li></ol>' +
+  '<div class="meta" style="position:static;margin-top:40px">Questions: pcb@vanderbilt.edu</div></div><img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>');
+
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.35, .9, dx || 0, dy || 0); wait(.3); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+
+/* 0 intro */
+seg(); card('intro'); wait(3.5); hold(-.5);
+/* 1 resignation letter */
+capS(1, 'Get the resignation letter from the line manager. It must show their last day.');
+card('letter'); flag('letter-on'); card('intro', false); wait(1.2); mark(1); hold(-.4);
+/* 2 open Terminate Employment */
+capS(2, 'Our Workforce, Show More, Terminate Employment. Search by name, work email, or person number.');
+scene('home'); card('letter', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.4);
+camTo('#more-employment-terminate-employment', 1.4, .9, 0, -40); wait(.3); press('#more-employment-terminate-employment span', null, .8); camTo(null, 1, 0); scene('search'); wait(.3);
+fill('#t-search', 'ts', P.num, .7); flag('res'); wait(.5); hl('#r-rc'); wait(.8); mark(2, '#r-rc'); hold(-.3); hl(null);
+press('#n-rc', null, .7); scene('p1'); wait(.3);
+/* 3 notification date */
+capS(3, 'When and why: the notification date is the day they told you.');
+cam('#f-nd', 1.5, 160, 60); fill('#f-nd', 'nd', '12/10/2026', .7); val('td', '12/10/2026'); wait(.6); mark(3, '#f-nd'); hold(-.3);
+/* 4 termination date */
+capS(4, 'Oracle copies that date. Change the termination date to their last day.');
+flag('p1more'); hl('#f-td'); wait(1); hl(null); move('#f-td', .7); click(function(){ fset('td'); val('td', ''); }); type('td', '12/31/2026', .7); wait(.2); fset(null); wait(.4); mark(4, '#f-td'); hold(-.3);
+/* 5 action and reason */
+capS(5, 'Action: Resignation. Type: Voluntary. Reason: Voluntary Separation. Then Continue.');
+cam('#f-act', 1.35, 160, -40); hl('#f-act'); wait(.9); hl(null);
+pickG('#f-rsn', 'dd-rsn', '#o-vol', function(){ val('rsn', 'Voluntary Separation'); }); wait(.3); mark(5, '#f-rsn'); hold(.6);
+camTo(null, 1, .7); wait(.3); press('#b-cont', null, .8); scene('p2'); wait(.3);
+/* 6 revoke access */
+capS(6, 'Revoke User Access: After termination. Immediately only if today is their last day.');
+cam('#f-rua', 1.5, 160, 40); pickG('#f-rua', 'dd-rua', '#o-after'); wait(.3); mark(6, '#f-rua'); hold(-.3);
+/* 7 rehire */
+capS(7, 'Recommended for Rehire: Yes. A No needs official documentation from PCB.');
+cam('#f-rfr', 1.5, -120, 40); pickG('#f-rfr', 'dd-rfr', '#o-yes', function(){ val('rfr', 'Yes'); }); hl('#f-rab'); wait(.9); hl(null); mark(7, '#f-rfr'); hold(-.3);
+/* 8 assignment status */
+capS(8, 'Assignment Status Post Termination: End - Payroll Eligible.');
+hl('#f-aspt'); wait(1.2); mark(8, '#f-aspt'); hold(-.3); hl(null);
+/* 9 last working day */
+capS(9, "Last Working Day: the last day they work, from the line manager's notice. Then Continue.");
+cam('#f-lwd', 1.5, 160, 0); fill('#f-lwd', 'lwd', '12/31/2026', .7); wait(.3); mark(9, '#f-lwd'); hold(.6);
+camTo(null, 1, .7); wait(.3); press('#b-cont2', null, .8); scene('p3'); wait(.3);
+/* 10 seniority dates */
+capS(10, 'Seniority dates: review only. Select Continue.');
+hl('#sen'); wait(1.2); mark(10, '#sen'); hold(.5); hl(null); press('#b-cont3', null, .8); scene('p4'); wait(.3);
+/* 11 comment, letter, submit */
+capS(11, 'Add a comment, attach the resignation letter, and Submit.');
+cam('#f-com', 1.3, 160, 80); fill('#f-com', 'com', 'Riley Carter is resigning effective 12/31/2026.', 1.4); press('#f-att', function(){ flag('att1'); }, .7); wait(.5); mark(11); hold(.3);
+camTo(null, 1, .7); wait(.2); move('#b-sub4', .8); hl('#b-sub4'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('tab-wf'); flag('toast'); wait(1.2); hold(-.3);
+/* 12 approval */
+capS(12, 'Approval goes to your BU-E approver, then HRIS. Then they are resigned, and payroll is notified.');
+card('appr'); flag('appr-on'); flag('toast', false); wait(1.8); mark(12); hold(-.4);
+/* 13 Created by Me */
+capS(13, 'Track the approval in Created by Me.');
+scene('cbm'); card('appr', false); wait(.6); hl('#r-tx'); wait(1.0); mark(13, '#r-tx'); hold(-.3); hl(null);
+/* 14 Employment Info */
+capS(14, 'After approval, check the termination in Employment Info.');
+scene('emp'); wait(.6); hl('#wr'); wait(1.0); mark(14, '#wr'); hold(-.3); hl(null);
+/* outro */
+seg(); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>

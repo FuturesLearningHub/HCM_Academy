@@ -1,0 +1,88 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Voluntary termination, rebuilt from the HCM recording (Dec 11, 2026).",
+  "script": [
+    "Processing a resignation in Oracle HCM. When an employee resigns, you terminate their employment in Oracle. The termination stops their pay and notifies payroll, so there's no separate payroll step.",
+    "Start with the resignation letter. The line manager sends you the employee's resignation letter or email, with the last day they'll work at Vanderbilt. You'll attach it to the termination, so it's kept in their document records.",
+    "On the Home page, open Our Workforce, and select Show More. Under Employment, select Terminate Employment. Search by the person's name, work email, or person number. Check the business title, then select their name.",
+    "Terminate Employment has four pages. The first is When and why. Enter the notification date: the day the employee told you they're resigning.",
+    "Oracle copies that date into the termination date. Change it to their last day. Here, they gave three weeks' notice, so the termination date is December thirty-first.",
+    "Leave what you're terminating on Work relationship. The action fills in as Resignation, and the type as Voluntary. For the reason, select Voluntary Separation when they found another opportunity, or are leaving for personal reasons. Then select Continue.",
+    "Page two is the work relationship termination info. For Revoke User Access, keep After termination, so they keep access while they're still working. Choose Immediately only when today is their last day.",
+    "Set Recommended for Rehire to Yes. A No needs official documentation from People, Culture, and Belonging. A line manager can't make that decision alone. When it's Yes, leave Recommendation Authorized By blank.",
+    "Make sure Assignment Status Post Termination reads End, Payroll Eligible. Their pay stops after the termination date, and payroll can still process their final pay.",
+    "For Last Working Day, enter the last day they work, from the line manager's notice. Then select Continue.",
+    "Page three shows their seniority dates and length of service. It's for review only. Select Continue.",
+    "On the last page, add a comment, such as: Riley Carter is resigning effective December thirty-first. Attach the resignation letter, and select Submit.",
+    "The termination goes to your business unit approver, then to HRIS. Once HRIS approves it, the employee is officially resigned in Oracle, and payroll is notified.",
+    "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
+    "After approval, open Employment Info, and confirm the termination shows on its effective date.",
+    "Three things to remember. Change the termination date to their last day. A No for rehire needs documentation from P C B. And the termination stops pay, so don't send a separate payroll request."
+  ],
+  "clips": [
+    [
+      0.0,
+      13.95
+    ],
+    [
+      14.52,
+      27.42
+    ],
+    [
+      28.0,
+      44.16
+    ],
+    [
+      44.77,
+      54.8
+    ],
+    [
+      55.28,
+      65.94
+    ],
+    [
+      66.43,
+      83.57
+    ],
+    [
+      84.17,
+      98.17
+    ],
+    [
+      98.64,
+      113.79
+    ],
+    [
+      114.3,
+      125.43
+    ],
+    [
+      125.97,
+      132.79
+    ],
+    [
+      133.35,
+      140.11
+    ],
+    [
+      140.6,
+      150.55
+    ],
+    [
+      151.07,
+      162.38
+    ],
+    [
+      162.84,
+      171.04
+    ],
+    [
+      171.34,
+      176.13
+    ],
+    [
+      176.68,
+      191.01
+    ]
+  ]
+}
