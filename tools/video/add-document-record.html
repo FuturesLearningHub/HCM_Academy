@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Add a document record explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the HCM recording "Add a Document Record in Oracle":
+     Our Workforce, Show More, the Document Records search, the person's Document Records list, and the New Document Record page
+     (Document Type, Description, Attachments, Name, From Date, To Date, Issued On, Context Value, Issuing Comments) follow
+     Vanderbilt's screens in that recording. Title and closing cards match the Voluntary termination explainer. Names, numbers,
+     and dates are fictional. Every caption and narration line comes from the course "Add a document record". -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+/* step 1: the saved file, outside Oracle */
+.mail .dl{ margin-left:auto; display:flex; gap:6px; align-items:center; font-size:15px; font-weight:600; color:#1F5BA8; }
+.mail .dl svg{ width:18px; height:18px; transform:rotate(180deg); }
+.saved{ display:flex; gap:12px; align-items:center; margin-top:18px; padding:12px 14px; background:#F5F1E8; border-radius:8px; font-size:16px; }
+.saved svg{ width:22px; height:22px; color:#508223; }
+/* Document Records search, after the recording */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:132px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:22px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:150px; width:660px; }
+.tres{ position:absolute; left:110px; top:246px; width:1220px; }
+/* a person's Document Records, after the recording */
+.dband{ position:absolute; left:0; top:86px; width:1440px; height:250px; background:#3a3a3a; color:#fff; }
+.dhd{ position:absolute; left:250px; top:28px; display:flex; gap:14px; align-items:center; }
+.dhd .bx{ width:48px; height:48px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; }
+.dhd h3{ margin:0; font-size:26px; font-weight:600; }
+.dhd small{ display:block; font-size:13.5px; color:#ddd; margin-top:2px; }
+.dsrch{ position:absolute; left:250px; top:104px; width:560px; height:40px; border:1px solid #8a8a8a; border-radius:4px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:14px; color:#cfcfcf; }
+.dsrch svg{ width:18px; height:18px; color:#fff; }
+.chips{ position:absolute; left:250px; top:160px; display:flex; gap:10px; font-size:12.5px; }
+.chips span{ border:1px solid #8a8a8a; border-radius:4px; padding:5px 10px; }
+.chips span.on{ background:#fff; color:#312D2A; }
+.dlist{ position:absolute; left:250px; top:300px; width:940px; height:660px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.08); padding:24px 30px; }
+.badd{ display:inline-flex; gap:6px; align-items:center; border:1px solid #8F8A85; border-radius:6px; padding:7px 14px; font-size:14.5px; font-weight:600; }
+.badd svg{ width:16px; height:16px; }
+.drec{ display:grid; grid-template-columns:2fr 1.4fr 1fr; gap:16px; align-items:center; border-top:1px solid #DCD8D3; padding:18px 6px; font-size:15px; margin-top:0; }
+.drec.first{ margin-top:22px; }
+.drec b{ font-weight:600; display:block; } .drec small{ color:var(--o-ink2); font-size:13px; }
+/* New Document Record */
+.nband{ position:absolute; left:0; top:86px; width:1440px; height:200px; background:#3a3a3a; color:#fff; }
+.nband .dhd h3{ font-size:26px; }
+.nband .sub{ position:absolute; left:250px; top:92px; font-size:13.5px; font-weight:600; }
+.nbtn{ position:absolute; right:250px; top:30px; display:flex; gap:10px; }
+.nbtn span{ padding:8px 16px; border-radius:6px; font-size:14.5px; font-weight:600; border:1px solid #8a8a8a; }
+.nbtn .pr{ background:#fff; color:#312D2A; border-color:#fff; }
+.nbtn .pr.off{ background:#5a5a5a; color:#999; border-color:#5a5a5a; }
+.nsheet{ position:absolute; left:250px; top:228px; width:940px; height:772px; background:#FBFAF9; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+.nbody{ position:absolute; left:34px; top:26px; width:872px; }
+.ccs{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:20px 0 10px; font-size:15px; }
+.ccs small{ display:block; font-size:12px; color:var(--o-ink2); }
+.desc{ font-size:14.5px; line-height:1.7; padding:4px 0 6px; }
+.desc small{ display:block; font-size:12px; color:var(--o-ink2); }
+.alab{ font-size:12px; color:var(--o-ink2); margin:8px 0 6px; }
+.drop{ width:450px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; padding:12px 16px; }
+.drop b{ font-size:16px; font-weight:600; display:block; } .drop small{ font-size:12.5px; color:var(--o-ink2); }
+.urow{ display:flex; gap:10px; margin-top:10px; width:560px; }
+.urow .u{ flex:1; height:38px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:0 12px; line-height:38px; font-size:14px; color:#777; }
+.urow .ab{ border:1px solid #8F8A85; border-radius:6px; padding:0 12px; line-height:38px; font-size:13.5px; font-weight:600; background:#fff; }
+.afile{ display:flex; gap:12px; align-items:center; margin-top:10px; width:560px; padding:10px 14px; font-size:14.5px; }
+.afile svg{ width:20px; height:20px; color:#946E24; }
+.afile small{ color:var(--o-ink2); font-size:12.5px; margin-left:auto; }
+.row3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:16px; }
+.req{ font-size:11.5px; color:var(--o-ink2); text-align:right; margin-top:3px; }
+.ctext{ height:76px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:10px 14px; font-size:14px; color:#888; width:560px; }
+.tdd{ position:absolute; left:0; top:58px; width:620px; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; }
+.tdd div{ display:grid; grid-template-columns:2fr 1fr 1.2fr 1.6fr; gap:10px; padding:10px 16px; font-size:13.5px; }
+.tdd div.hd{ font-weight:600; font-size:12.5px; border-bottom:1px solid #DCD8D3; }
+.tdd div.hov{ background:#EFEDEA; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+VIDEO.set({ H:1000, steps:12 });
+var I = C.I, E = C.esc;
+var P = { ini:'JB', name:'Jamie Brooks', title:'Research Coordinator', num:'107342', email:'jamie.brooks@example.edu' };
+var FILE = 'Resignation letter - Jamie Brooks.pdf';
+
+/* a Redwood floating-label field: {id, label, bind, value, ph, icon, ro, dd:[[id, text, code]], ddIf, up, head} */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
+    o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '>' +
+    '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
+}
+function band(title, sub){ return '<div class="dhd"><div class="bx">DR</div><div><h3>' + title + '</h3><small>' + sub + '</small></div></div>'; }
+
+VIDEO.add(C.home({}));
+VIDEO.add(C.more());
+VIDEO.add(C.page('search', '<div class="tbar"><div class="tt">' + I('back') + 'Document Records</div></div>' +
+  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
+  '<div class="tres" data-if="res">' + C.table({ cols:'1.3fr 1.5fr 1fr 1fr 1.6fr', head:['Name', 'Business Title', 'Person Number', 'Worker Type', 'Work Email'], rows:[
+    { id:'r-jb', cells:['<b id="n-jb">' + P.name + '</b>', P.title, P.num, 'Employee', P.email] }] }) + '</div>'));
+
+var REC = function(id, name, type, date, extra){ return '<div class="drec' + (extra || '') + '"' + (id ? ' id="' + id + '"' : '') + '><div><b>' + name + '</b><small>' + type + '</small></div><div><small>Category</small><br>' + (type === 'Resignation Notice' ? 'Employment' : 'Compensation') + '</div><div><small>Issued On</small><br>' + date + '</div></div>'; };
+VIDEO.add(C.page('list', '<div class="dband">' + band('Document Records', P.name + ', ' + P.title) +
+  '<div class="dsrch">Search by type, name, or number' + I('search') + '</div>' +
+  '<div class="chips"><span>Category</span><span class="on">Excluded 2 &times;</span><span>Last Updated</span><span>Type</span><span>Unpublished</span><span>Filters</span><span>Clear (2)</span></div></div>' +
+  '<div class="dlist"><span class="badd" id="b-add">' + I('plus') + 'Add</span><div id="recs">' +
+  '<div data-if="saved">' + REC('r-new', 'Resignation Notice 12.10.26', 'Resignation Notice', '12/10/26', ' first') + '</div>' +
+  '<div data-if="!saved">' + REC(null, 'Salary Increase Letter 07.01.26', 'Compensation Letters', '07/01/26', ' first') + '</div>' +
+  '<div data-if="saved">' + REC(null, 'Salary Increase Letter 07.01.26', 'Compensation Letters', '07/01/26') + '</div></div></div>'));
+
+var ALL = [['1095-C', 'United States', 'Benefits', 'Enrollment/Change/Termination'], ['Absence Events DSN', 'France', 'Payroll', ''], ['Achievements - nonperformance based', '', 'Awards and recognitions', ''],
+  ['Adoption', '', 'Legal document', 'Personal'], ['Adoption certificate', '', 'Benefits', ''], ['Alliance Payments', '', 'Audit', 'Sarbanes']];
+var drow = function(r, id){ return '<div' + (id ? ' id="' + id + '" class="hov"' : '') + '><span>' + r.map(E).join('</span><span>') + '</span></div>'; };
+var HD = '<div class="hd"><span>Name</span><span>Country</span><span>Category</span><span>Subcategory</span></div>';
+VIDEO.add(C.page('new', '<div class="nband">' + band('New Document Record', P.name) + '<div class="sub">' + P.title + '</div>' +
+  '<div class="nbtn"><span>Cancel</span><span class="pr" id="b-submit" data-cls="!typed:off">Submit</span></div></div>' +
+  '<div class="nsheet"><div class="nbody">' +
+  '<div style="position:relative;width:300px">' + fl({ id:'f-dt', label:'Document Type', bind:'dt', icon:'down' }) +
+    '<div class="tdd" data-if="dd-all">' + HD + ALL.map(function(r){ return drow(r); }).join('') + '</div>' +
+    '<div class="tdd" data-if="dd-res">' + HD + drow(['Resignation Notice', '', 'Employment', 'Termination'], 'o-res') + '</div></div>' +
+  '<div data-if="typed">' +
+  '<div class="ccs"><div><small>Country</small>All Countries</div><div><small>Category</small>Employment</div><div><small>Subcategory</small>Termination</div></div>' +
+  '<div class="desc" id="desc"><small>Description</small>This document type should be used for an employee\'s resignation notice.<br>Please use the following naming convention for the "name" field:<br><b>Resignation Notice MM.DD.YY</b></div>' +
+  '<div id="f-attw"><div class="alab">Attachments</div><div class="drop" id="f-att"><b>Drag and Drop</b><small>Select or drop files here.</small></div>' +
+  '<div class="urow"><div class="u">URL</div><div class="ab">Add URL</div></div>' +
+  '<div class="afile" data-in="att1">' + I('doc') + '<span>' + E(FILE) + '</span><small>Last updated on 12/10/26</small></div></div>' +
+  '<div class="row3"><div>' + fl({ id:'f-name', label:'Name', bind:'nm', icon:null }) + '<div class="req" id="rq1">Required</div></div>' +
+  '<div id="ft" style="display:contents">' + fl({ id:'f-from', label:'From Date', icon:'cal' }) + fl({ id:'f-to', label:'To Date', icon:'cal' }) + '</div></div>' +
+  '<div class="row3"><div>' + fl({ id:'f-iss', label:'Issued On', bind:'iss', icon:'cal' }) + '<div class="req">Required</div></div>' + fl({ id:'f-ctx', label:'Context Value', icon:'down' }) + '</div>' +
+  '<div id="f-cmt"><div class="alab" style="margin-top:12px">Issuing Comments</div><div class="ctext">Issuing Comments</div></div>' +
+  '</div></div></div>'));
+
+/* cards */
+VIDEO.addCard('<div class="card blk" id="intro"><div class="in" style="top:190px;width:1050px"><div class="e">HCM Academy · Costing, Records, &amp; Reporting</div><h1>Adding a document <em>record</em></h1>' +
+  '<p>In Vanderbilt\'s Oracle HCM. Signed documents belong in the employee\'s personnel file, with the right type, name, and dates.</p><div class="rule"></div></div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>');
+VIDEO.addCard('<div class="card gold" id="save"><div class="in" style="top:250px;width:760px"><div class="e">Before you open Oracle</div><h2>Save the final signed copy.</h2>' +
+  '<p>If it came by email, download it first. Dragging a file straight from an email into Oracle can give an error.</p></div>' +
+  '<div class="mail" data-in="save-on" data-d=".3"><div class="hd"><div class="av" style="background:#7A5C2E">AM</div><div><b>Alex Moreno</b><small>Line manager · to you</small></div></div>' +
+  '<p>Jamie Brooks gave notice today. The signed resignation letter is attached.</p>' +
+  '<div class="clip">' + I('clip') + E(FILE) + '<span class="dl" id="dl">' + I('up') + 'Download</span></div>' +
+  '<div class="saved" data-in="saved-on">' + I('checkc') + 'Saved to Downloads: ' + E(FILE) + '</div></div></div>');
+VIDEO.addCard('<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>Three things to remember.</h2><ol>' +
+  '<li>Follow the naming convention in the type\'s Description.</li><li>Download files from email before you upload them.</li><li>Leave and accommodation records don\'t go in Oracle.</li></ol>' +
+  '<div class="meta" style="position:static;margin-top:40px">Which type to use? Ask your HR Consultant.</div></div><img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>');
+
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.35, .9, dx || 0, dy || 0); wait(.3); };
+
+/* 0 intro */
+seg(); card('intro'); wait(3.5); hold(-.5);
+/* 1 save the file */
+capS(1, 'Save the final signed copy to your computer. Download it from email first.');
+card('save'); flag('save-on'); card('intro', false); wait(1.2); hl('#dl'); wait(.8); flag('saved-on'); hl(null); wait(.6); mark(1); hold(-.4);
+/* 2 open Document Records */
+capS(2, 'Our Workforce, Show More, Document Records. Search by name, business title, work email, or person number.');
+scene('home'); card('save', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.4);
+camTo('#more-document-records-document-records', 1.4, .9, 0, 40); wait(.3); press('#more-document-records-document-records span', null, .8); camTo(null, 1, 0); scene('search'); wait(.3);
+fill('#t-search', 'ts', P.name, .8); flag('res'); wait(.5); hl('#r-jb'); wait(.8); mark(2, '#r-jb'); hold(-.3); hl(null);
+press('#n-jb', null, .7); scene('list'); wait(.3);
+/* 3 list, Add */
+capS(3, "Check what's on file, then select Add.");
+hl('#recs'); wait(1.2); hl('#b-add'); wait(.6); mark(3, '#b-add'); hold(.6); hl(null); press('#b-add', null, .7); scene('new'); wait(.4);
+/* 4 document type */
+capS(4, 'Document Type: type part of the name, then select it. Here, Resignation Notice.');
+cam('#f-dt', 1.45, 160, 140); move('#f-dt', .8); click(function(){ fset('dt'); flag('dd-all'); }); wait(.9);
+type('dt', 'Resignation', .9); flag('dd-all', false); flag('dd-res'); wait(.5);
+move('#o-res', .6); click(function(){ flag('dd-res', false); fset(null); val('dt', 'Resignation Notice'); flag('typed'); }); wait(.6); mark(4, '#f-dt'); hold(-.3);
+/* 5 description */
+capS(5, 'Read the Description. It gives the naming convention: Resignation Notice MM.DD.YY.');
+cam('#desc', 1.3, 0, 40); hl('#desc'); wait(1.4); mark(5, '#desc'); hold(-.3); hl(null);
+/* 6 name */
+capS(6, 'Name: follow the naming convention. Resignation Notice 12.10.26.');
+cam('#f-name', 1.45, 260, -40); fill('#f-name', 'nm', 'Resignation Notice 12.10.26', 1.2); wait(.3); mark(6, '#f-name'); hold(-.3);
+/* 7 issued on */
+capS(7, 'Issued On: the day the document was given. Name and Issued On are required here.');
+fill('#f-iss', 'iss', '12/10/26', .7); wait(.3); mark(7, '#f-iss'); hold(-.3);
+/* 8 from and to */
+capS(8, 'From Date and To Date: only when the type calls for them. Blank for a resignation notice.');
+cam('#f-from', 1.35, 120, -20); hl('#f-from'); wait(.7); hl('#f-to'); wait(.7); mark(8, '#f-to'); hold(-.3); hl(null);
+/* 9 comments and context value */
+capS(9, 'Issuing Comments are optional. Leave Context Value blank.');
+cam('#f-ctx', 1.3, 0, 60); hl('#f-cmt'); wait(.8); hl('#f-ctx'); wait(.8); mark(9, '#f-ctx'); hold(-.3); hl(null);
+/* 10 attach */
+capS(10, 'Attachments: drag the file in, or select it. Upload only the signed final copy.');
+cam('#f-att', 1.4, 200, 40); press('#f-att', function(){ flag('att1'); }, .8); wait(.6); hl('#f-attw'); wait(.8); mark(10, '#f-attw'); hold(-.3); hl(null);
+/* 11 submit */
+capS(11, "Select Submit. Document records don't go through approval.");
+camTo(null, 1, .7); wait(.3); move('#b-submit', .8); hl('#b-submit'); wait(.5); mark(11, '#b-submit'); hold(.5);
+click(function(){ hl(null); }); scene('list'); flag('saved'); wait(.6);
+/* 12 check the list */
+capS(12, "Check the new record in the employee's Document Records list.");
+hl('#r-new'); wait(1.2); mark(12, '#r-new'); hold(-.3); hl(null);
+/* outro */
+seg(); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>
