@@ -1,0 +1,74 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Transfers and promotions: with or without a requisition. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Transfers and promotions, with or without a requisition. When an employee applies for and gets a job through a requisition, the transfer or promotion flows from recruiting, and central H R processes it, not the H C M. Without a requisition, the H C M in the employee's current business unit submits the transfer.",
+    "With a requisition, recruiting sends it to central H R. After the offer is accepted and cleared, the transfer comes to P C B Internal Talent Acquisition, who submit it. It still goes through your business unit's approvers.",
+    "Why does central H R do it? Giving H C Ms access to transfer people between business units would mean access to every transfer in every business unit, so these are centralized.",
+    "Stay in touch with the recruiter. You'll get word when the person accepts and moves through the process.",
+    "If someone should start soon and you don't know where they are, ask central recruiting before you do anything. Don't create a direct hire.",
+    "No requisition. Only when no requisition is involved: go to Our Workforce, Employment Info, search for the employee, then choose Transfer.",
+    "Select extra sections if pay changes. If the move changes pay type, for example non-exempt to exempt, select Payroll details. Select Salary for a salary change, or the award section for an award. Otherwise, continue without them.",
+    "Line the effective date up with payroll. Moving an hourly, biweekly employee to monthly? Use the day after the biweekly pay period ends, and make the offer effective that date.",
+    "Pick the transfer type. Usually it's Competitive transfer. Organization transfer is planned within your business unit, such as a July first reorganization. Transfer to faculty status is when a staff member becomes faculty.",
+    "Change the position and anything else that changes. Add comments and attachments, then Submit.",
+    "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
+    "Either way, after approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+    "Three things to remember. Don't submit requisition transfers yourself, and never create a direct hire for someone already in process. Positions can't move between business units, so a new business unit needs new positions. And a transfer that came from applying for a job is processed by central H R."
+  ],
+  "clips": [
+    [
+      0,
+      22.44
+    ],
+    [
+      22.44,
+      37.16
+    ],
+    [
+      37.32,
+      50.2
+    ],
+    [
+      50.24,
+      56.36
+    ],
+    [
+      56.36,
+      65.8
+    ],
+    [
+      65.8,
+      77.24
+    ],
+    [
+      77.28,
+      94.36
+    ],
+    [
+      94.64,
+      107.48
+    ],
+    [
+      107.52,
+      122.88
+    ],
+    [
+      122.94,
+      129.48
+    ],
+    [
+      129.76,
+      139.4
+    ],
+    [
+      139.4,
+      149.24
+    ],
+    [
+      149.28,
+      170.22
+    ]
+  ],
+  "locked": true
+}

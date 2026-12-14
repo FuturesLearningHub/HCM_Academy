@@ -1,0 +1,74 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course End an assignment or terminate employment, including multiple assignments. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Ending one job, or ending employment, in Oracle HCM. Oracle has two ways to end work. End Assignment stops one job. Terminate Employment ends the whole work relationship and every assignment in it, including jobs in other areas. Picking the wrong one either leaves a job running that should have stopped, or stops a job the person is keeping.",
+    "First, count the person's assignments. Go to Our Workforce, then Employment Info. Search the person, and list their active assignments, and which one is primary.",
+    "Leaving everything? Use Terminate Employment. Terminating the work relationship ends all of its assignments. Only termination ends the work relationship. Ending an assignment never does.",
+    "Keeping at least one job? End only the job that stops. Use End Assignment on the job that is ending. The work relationship and the other assignments keep going.",
+    "Ending the only assignment? You must terminate. Oracle does not let you end the only assignment in a work relationship. You end the work relationship instead.",
+    "Ending the primary assignment? Make another one primary first. Oracle does not let you end the primary assignment directly. Set the job the person keeps as primary, then end the old one.",
+    "Now the steps. In Employment Info, list every active assignment, and note each one's business unit, manager, and which is primary.",
+    "Ask: is the person leaving all jobs, or only yours? If they keep any job, you end only your assignment, with End Assignment. If they are leaving all jobs, Terminate Employment ends them all.",
+    "Coordinate with the H C M who owns the other assignment. Tell them the date, and what you plan to submit. Agree on who submits a full termination, and on the date, so both jobs end correctly.",
+    "If your job is primary and they keep another, change primary first. Make the job they keep the primary assignment, effective on or before the end date. Oracle will not end a primary assignment otherwise.",
+    "Submit End Assignment or Terminate Employment with the right dates. For a termination, enter the notification date and the termination date, revoke access After termination, which is standard, and leave payroll eligibility as defaulted.",
+    "After approval, confirm the result in Employment Info. Check that only the intended assignments are inactive, and the remaining one is primary, and still active payroll eligible.",
+    "Three things to remember. Terminating someone who keeps another job stops pay for that job too, so check assignments before you terminate. Move any direct reports on the ending assignment to a new manager before it ends. And make the job they keep primary before you end the old one."
+  ],
+  "clips": [
+    [
+      0,
+      25.08
+    ],
+    [
+      25.16,
+      37.14
+    ],
+    [
+      37.14,
+      49.94
+    ],
+    [
+      49.94,
+      60.76
+    ],
+    [
+      60.8,
+      71.86
+    ],
+    [
+      71.86,
+      84.84
+    ],
+    [
+      84.96,
+      94.8
+    ],
+    [
+      94.8,
+      108.44
+    ],
+    [
+      108.52,
+      121.56
+    ],
+    [
+      121.56,
+      135.32
+    ],
+    [
+      135.4,
+      151.48
+    ],
+    [
+      151.52,
+      163.36
+    ],
+    [
+      163.36,
+      182.54
+    ]
+  ],
+  "locked": true
+}

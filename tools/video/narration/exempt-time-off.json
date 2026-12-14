@@ -1,0 +1,54 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Exempt Time Off in Oracle. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Managing exempt time off in Oracle. Exempt, monthly, employees' time off is managed in Oracle, not U K G. You review it, approve it or follow up on its approval, and enter it on someone's behalf when needed. Oracle gives you three quick actions for this: Add Absence, Existing Absences, and Absence Balance.",
+    "Go to Our Workforce, Quick Actions, and select Show More. Find the absence quick actions: Add Absence, Existing Absences, and Absence Balance. Search for the employee when prompted.",
+    "Check the balance with Absence Balance before you approve or enter time. It shows what the person has available in each plan. Add Absence also shows the balance once you pick an absence type.",
+    "Review what's already recorded in Existing Absences. It lists the person's absences with their status, so you can spot duplicates, overlaps, or requests still awaiting approval.",
+    "Approve requests from the notifications bell. Open the bell at the top of Oracle, open the absence request, and check the type, dates, and hours. Then approve, reject, or push it back with a comment.",
+    "When needed, enter time off for someone with Add Absence. Pick the absence type, and enter the start and end dates, and partial days if needed. Add a reason or attachment if the type requires it, and submit.",
+    "Correct mistakes in Existing Absences. Edit or withdraw, but don't double-enter. Open the absence and edit the dates, or withdraw it if it should not exist. Then confirm the status in Existing Absences.",
+    "Finish before the exempt payroll cutoff. Check the H R Payroll Calendar for the cutoff. It's the source of truth.",
+    "Three things to remember. Exempt time off belongs in Oracle. Non-exempt time off belongs in U K G. And check exempt status before you enter anything."
+  ],
+  "clips": [
+    [
+      0,
+      24.2
+    ],
+    [
+      24.28,
+      39.24
+    ],
+    [
+      39.32,
+      51.8
+    ],
+    [
+      51.88,
+      63.8
+    ],
+    [
+      63.88,
+      78.5
+    ],
+    [
+      78.5,
+      92.52
+    ],
+    [
+      92.6,
+      107.56
+    ],
+    [
+      107.64,
+      116.08
+    ],
+    [
+      116.08,
+      129.26
+    ]
+  ],
+  "locked": true
+}

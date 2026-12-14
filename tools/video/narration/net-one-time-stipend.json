@@ -1,0 +1,69 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Process grossed-up individual compensation. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Process grossed-up individual compensation. Individual compensation is Oracle's term for pay in addition to salary or an hourly rate. Grossed up means the employee takes home an exact amount: you enter the net amount, and Oracle works out the gross to cover taxes. For example, a five hundred dollar net at-home office payment. Start from the Quick Action, or search the employee's name and open the action from their record. Both reach the same screen.",
+    "Go to Our Workforce, then Show More, then Compensation, then Individual Compensation. Set the effective as-of date before you search for the employee. If you need to backdate the payment and leave it at today, the action only lets you add it as of today. Find the correct assignment. The page lists any payments already awarded.",
+    "Click Add, at the top of the payments list, then choose One-time or recurring payment. A new payment entry opens with fields for the plan, dates, and amount.",
+    "Open the plan list and pick Lump sum payment. Lump sum is the plan for this scenario; other individual compensation plans fit other situations. The plan decides which pay element is used and how it is taxed and reported.",
+    "For the start date, pick the first day of the month the payment is for, for example, November first. You can pick an earlier date only if you set the effective as-of date when you searched. If you miss the cutoff, keep the date in the right period. Retro processing should pick it up, and the record stays true to what was supposed to happen.",
+    "Enter the amount in the Net field, for example, five hundred dollars. The transaction has two value fields, Net and Amount. Net is what the employee takes home, and Oracle grosses it up to cover the taxes. Amount is the gross earnings value. Leave Amount empty: in this scenario Oracle calculates it in the payroll from the value in Net. Entering a value in both Net and Amount causes an error during payroll processing.",
+    "Leave Process separately set to Yes. Yes means Oracle calculates the payment on its own, so supplemental tax rules can apply, then pays it in the same paycheck as regular pay. It does not create a separate check. Change it only if payroll tells you to.",
+    "Click Save. Save adds the payment to the list. Check that the plan, start date, and Net amount look right in the list.",
+    "Click Continue, add comments and documentation, then Submit. Attach documentation that confirms the amount, the effective date or dates, and the reason.",
+    "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
+    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+    "Three things to remember. Set the effective as-of date in Individual Compensation before you search for the employee. Otherwise you can't pick an earlier start date. Only change Process separately if payroll tells you to. And attach the manager's request, an email or memo, and say what the payment is for, so the approver doesn't send it back."
+  ],
+  "clips": [
+    [
+      0,
+      31.3
+    ],
+    [
+      31.3,
+      54.84
+    ],
+    [
+      54.84,
+      66.12
+    ],
+    [
+      66.12,
+      81.16
+    ],
+    [
+      81.2,
+      101.72
+    ],
+    [
+      101.72,
+      130.88
+    ],
+    [
+      130.88,
+      148.36
+    ],
+    [
+      148.4,
+      157.08
+    ],
+    [
+      157.08,
+      168.04
+    ],
+    [
+      168.04,
+      177.56
+    ],
+    [
+      177.56,
+      186.04
+    ],
+    [
+      186.16,
+      209.9
+    ]
+  ],
+  "locked": true
+}

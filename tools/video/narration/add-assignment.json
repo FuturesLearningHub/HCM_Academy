@@ -1,0 +1,104 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Add Assignment, or add a work relationship?\". Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Add an assignment, or a work relationship? Add Assignment is used mainly for students, who often hold more than one job. It is not for staff. Staff can't hold more than one assignment, because of A C A calculations and how primary assignments work in Oracle. In Oracle, a person has one person record, one or more work relationships, and one or more assignments inside each work relationship. The record the student already has tells you whether to add an assignment or a work relationship.",
+    "Search the student in Our Workforce, then Employment Info, and look at the work relationships. Oracle uses worker type codes: E for employee, and N for nonworker. Note which relationships are active.",
+    "If the student has only an enrolled student, N, record, add the employment work relationship. The student has no employee relationship yet, so you create one. Oracle allows more than one work relationship with the same legal employer, for example a nonworker and an employee relationship.",
+    "If the student already has an employee, E, assignment, add an assignment. The employee work relationship already exists. Add Assignment creates another assignment, and leaves the work relationship, primary assignment, and other assignments unchanged. The new assignment is nonprimary by default. You end it later with End Assignment.",
+    "Never create a second person record. If Oracle finds an existing person while you add someone, continue with that person and add the work relationship.",
+    "Confirm the position for the new job is active. The added assignment must point to an active position. Do not reactivate an inactive position, or reuse one built for a different worker type.",
+    "Back on the student's record, the Employment Info record you opened in the first step, choose one of the student's active assignments to start from.",
+    "From that assignment's three-dot menu, select Add Assignment. Starting from Employment Info is the recommended path.",
+    "Select the sections to include. Include Payroll Details and Salary. Compensation is not needed. Include Direct Reports only if the person will have direct reports. Then Continue.",
+    "Enter the start date, which is the first day of the new job, and whether the assignment is temporary or permanent.",
+    "Select Add Assignment, then the action reason. Use the action reason guide to pick the reason. Don't pick one just because it's on the list.",
+    "Select the business unit and the active position. Fields such as job and department default from the position. Check the working hours for the new assignment.",
+    "Check the Position Override toggles, especially Manager Name. Position Override toggles decide where a field's value comes from. On, in blue, the assignment synchronizes with the position. Off, in gray, the assignment keeps the value it has now. This applies to fields such as Location, Working Hours, and Manager Name. The manager on the position may not be the employee's actual manager. Check who the employee really reports to, before you let the position's Manager Name replace the value on the assignment.",
+    "Enter the required assignment information. Fill in each required field for the new assignment. If you're not sure a field is required, ask H R I S.",
+    "Know what the primary flag means before you touch it. A person has one primary assignment: the one Oracle treats as their main job. A new assignment is not primary by default. Leave the existing job as primary, unless the new job is now the person's main job. Only one assignment can be primary.",
+    "Review the transaction and Submit. Then open Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
+    "After approval, return to Employment Info, open the new assignment, and confirm its details are right.",
+    "Add costing if this job shouldn't use the default. Each assignment has its own costing. Blank costing means the work unit default applies. If this job should charge a different account, add costing for it.",
+    "Three things to remember. Adding a work relationship when an E assignment exists creates a duplicate employment relationship that is hard to unwind. Don't use Add Assignment for staff, because staff can't hold more than one assignment. And don't let a position override replace the student's real manager. Check Manager Name before you leave its toggle on."
+  ],
+  "clips": [
+    [
+      0,
+      34.36
+    ],
+    [
+      34.36,
+      50.04
+    ],
+    [
+      50.04,
+      70.12
+    ],
+    [
+      70.12,
+      92.76
+    ],
+    [
+      92.88,
+      103.32
+    ],
+    [
+      103.32,
+      116.36
+    ],
+    [
+      116.36,
+      124.76
+    ],
+    [
+      124.76,
+      132.62
+    ],
+    [
+      132.62,
+      145.98
+    ],
+    [
+      145.98,
+      153.08
+    ],
+    [
+      153.08,
+      162.66
+    ],
+    [
+      162.66,
+      172.52
+    ],
+    [
+      172.6,
+      207.16
+    ],
+    [
+      207.2,
+      217.32
+    ],
+    [
+      217.4,
+      238.44
+    ],
+    [
+      238.48,
+      250.44
+    ],
+    [
+      250.44,
+      257.4
+    ],
+    [
+      257.44,
+      271.22
+    ],
+    [
+      271.22,
+      294.86
+    ]
+  ],
+  "locked": true
+}

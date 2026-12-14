@@ -1,0 +1,54 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Entering and managing FMLA/TMLA absences (continuous vs. intermittent). Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Entering F M L A and T M L A leave correctly in Oracle. F M L A gives eligible employees up to twelve workweeks of job-protected leave in a twelve-month period for qualifying reasons. T M L A, the Tennessee Maternity Leave Act, now the Tennessee Parental Leave Act, gives eligible employees up to four months for adoption, pregnancy, childbirth, and nursing an infant. How you enter the leave depends on whether it's continuous or intermittent, so get that right first.",
+    "First, read the approval letter, and confirm how the leave will be taken. Continuous means one block of time off. Intermittent means separate blocks of time for one qualifying reason. Reduced schedule means fewer hours per day or week.",
+    "Open Add Absence for the employee, and pick the absence type that matches the approval. After you pick the type, Oracle shows the person's balance for the plans in that type. Choose the F M L A or state leave type named in the approval, and the absence reason if the type asks for one.",
+    "For continuous leave, enter one absence with the approved start and end dates: the first day off, and the expected last day. If the dates change later, edit this absence, rather than adding a second overlapping one.",
+    "For intermittent or reduced schedule leave, enter each occurrence on its date, with the actual hours or days, as it happens. Under F M L A, only the time actually taken counts against the entitlement. Don't book the whole approval period as one block.",
+    "Some absence types require supporting documents. Attach what the type asks for before you submit.",
+    "Submit, and track the approval in Created by Me. An absence you submit starts in a Submitted or Awaiting approval status. Watch it until it's approved.",
+    "Store the approval letter where Vanderbilt keeps leave records. Leave and accommodation records are stored outside Oracle Document Records. Never upload medical or protected health information to Oracle.",
+    "Three things to remember. Intermittent leave entered as one long block overstates the time used. Enter only the time actually taken. And never upload medical or protected health information to Oracle."
+  ],
+  "clips": [
+    [
+      0,
+      33.68
+    ],
+    [
+      33.68,
+      50.34
+    ],
+    [
+      50.34,
+      68.58
+    ],
+    [
+      68.58,
+      83.06
+    ],
+    [
+      83.06,
+      100.48
+    ],
+    [
+      100.48,
+      107.14
+    ],
+    [
+      107.14,
+      117.64
+    ],
+    [
+      117.72,
+      131.2
+    ],
+    [
+      131.26,
+      146.62
+    ]
+  ],
+  "locked": true
+}

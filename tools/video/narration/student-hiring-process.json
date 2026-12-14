@@ -1,0 +1,49 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Student hiring process and requirements\". Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "The student hiring process. Students come to you in different setups: paid student workers, stipend recipients, and expense-only records. Each setup has its own record rule, hire reason, and compliance steps. Pick the setup first. Most student errors start with the wrong setup, and bad data in means bad data out for the assignment and pay.",
+    "First, decide the setup. A student who performs work for pay is a student worker. A student who receives a stipend and performs no services is a service free stipend. A student who only needs expense reimbursement is student expense only. Each one has its own course.",
+    "Check the person's existing record before you add anything. Go to Our Workforce, then Employment Info, and search the person. Oracle keeps one person record and adds work relationships to it, so you never create a second person. Note whether the student has only an enrolled student, N, record, or already has an employee, E, assignment.",
+    "Add a work relationship for an N only record. Add an assignment if an E assignment exists. This is the Vanderbilt rule for student workers. See the course Add Assignment, or add a work relationship, for the decision.",
+    "Complete the compliance step that matches the setup. Student workers need an I nine only, with no background check. Service free stipend and student expense only need no I nine and no background check, because these students don't perform services for pay. Federal rules require section two of Form I nine within three business days of the first day of work for pay.",
+    "Use the right hire reason and status when you convert or hire. Paid student workers use hire reason Hire employment, with assignment status Active payroll eligible. Service free appointment is only for students receiving a stipend. Paid people need a U S home address. If there is no S S N, get a placeholder number from the International Tax Office, at I T O at Vanderbilt dot E D U.",
+    "Track approval in Created by Me, and confirm the record before payroll cutoff. Created by Me, on the Oracle home screen, lists the transactions you submitted and shows where each one is in approval. After approval, open Employment Info and confirm the assignment, end date, and costing. Non-exempt students are paid from approved U K G time cards.",
+    "Three things to remember. Don't use a stipend or expense-only setup to pay a student for work. If the student performs services for pay, they are a student worker. And pick the setup first, because most student errors start with the wrong setup."
+  ],
+  "clips": [
+    [
+      0,
+      25.78
+    ],
+    [
+      25.78,
+      45.12
+    ],
+    [
+      45.12,
+      69.34
+    ],
+    [
+      69.34,
+      83.96
+    ],
+    [
+      84.0,
+      108.44
+    ],
+    [
+      108.44,
+      135.74
+    ],
+    [
+      135.74,
+      159.96
+    ],
+    [
+      159.96,
+      176.7
+    ]
+  ],
+  "locked": true
+}

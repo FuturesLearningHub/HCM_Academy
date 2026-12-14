@@ -1,0 +1,74 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Involuntary termination (misconduct). Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Processing an involuntary termination for misconduct in Oracle HCM. Use this for a termination for behavior or a policy violation.",
+    "Before you start, talk to your P C B consultant and department leadership. Misconduct terminations carry legal and security risk. Agree on two things before you open Oracle: when access is revoked, Immediately or After termination, and how the rehire field is marked.",
+    "Open Terminate Employment for the employee. On the Home page, open Our Workforce, then Show More, and select Terminate Employment. Search for the employee, and select their name. You can also search the employee's name on the Oracle Home page, and choose Terminate Employment.",
+    "Enter the notification date and the termination date. Misconduct terminations usually take effect the day they are communicated, so both are usually today. Use the dates your P C B consultant agreed.",
+    "Pick the action, Involuntary termination, then the reason, Misconduct. This keeps the termination correctly categorized for reporting and any later review.",
+    "Click Continue. This moves you to access, rehire, payroll, and last working day.",
+    "For Revoke User Access, choose Immediately or After termination, per your P C B consultant. Immediately removes system access right away. After termination waits until the termination date passes.",
+    "Set Recommended for Rehire to No or Not Specified, per your P C B consultant and leadership. This flags whether the person can be considered for rehire later.",
+    "For Last Working Day, enter today, or leave it blank. For same-day terminations, this usually matches the termination date. Leave payroll eligibility as defaulted.",
+    "Click Submit. Payroll is notified once it's processed.",
+    "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
+    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+    "Three things to remember. Don't start the transaction until access timing and the rehire field are settled. The rehire field is Recommended for Rehire, with the options Yes, No, and Not Specified. And Not Specified is the default."
+  ],
+  "clips": [
+    [
+      0,
+      10.12
+    ],
+    [
+      10.24,
+      30.28
+    ],
+    [
+      30.36,
+      49.08
+    ],
+    [
+      49.16,
+      62.76
+    ],
+    [
+      62.84,
+      74.34
+    ],
+    [
+      74.34,
+      81.54
+    ],
+    [
+      81.54,
+      96.56
+    ],
+    [
+      96.56,
+      108.48
+    ],
+    [
+      108.48,
+      120.04
+    ],
+    [
+      120.04,
+      124.5
+    ],
+    [
+      124.5,
+      134.1
+    ],
+    [
+      134.1,
+      142.8
+    ],
+    [
+      142.8,
+      160.46
+    ]
+  ],
+  "locked": true
+}

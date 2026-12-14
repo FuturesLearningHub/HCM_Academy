@@ -1,0 +1,69 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Reduction in force (RIF). Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Processing a reduction in force in Oracle HCM. Use this when a position is eliminated. A RIF never happens without central HR support, so engage your E C, your people advisor, before anything is planned. RIFs carry a sixty-day notification period, and the separation agreement decides how the last working day is entered.",
+    "Open Terminate Employment for the employee. On the Home page, open Our Workforce, then Show More, and select Terminate Employment. Then select the employee. A RIF uses the same page as any termination.",
+    "For the notification date, use the day they were notified: the date on the RIF notice. This starts the sixty-day notice clock.",
+    "The termination date is the end of the sixty-day notice. Count sixty days from the notification date. For example, notified October twentieth, last day December twentieth. Replace any date Oracle fills in. The employee stays on payroll through this date.",
+    "For the action, choose Involuntary termination, and for the reason, Reduction in force. The reason separates RIFs from other involuntary terminations in reporting.",
+    "Click Continue, then set Revoke User Access. It offers Immediately or After termination. Confirm the timing with your P C B consultant and department leadership. With non-working notice, access often ends when the employee returns equipment.",
+    "Leave payroll eligibility as defaulted. Payroll needs it to pay through the notice period and process final pay.",
+    "The last working day records when work actually stops, which can differ from the termination date. The separation agreement tells you which scenario applies. For non-working notice, paid, no work, and equipment returned now, the last working day is the notification date. For working notice, finishing projects, leave it blank, or enter the last day of the notice period.",
+    "Click Submit. Payroll is notified once it's processed. Separation pay set by the agreement is paid separately, with its own element: S V R in the award compensation guide.",
+    "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
+    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+    "Three things to remember. Engage your E C before anything is planned. The separation agreement sets which scenario applies, so confirm before entering. And most RIFs are non-working notice."
+  ],
+  "clips": [
+    [
+      0,
+      23.8
+    ],
+    [
+      23.88,
+      39.72
+    ],
+    [
+      39.76,
+      48.36
+    ],
+    [
+      48.36,
+      65.88
+    ],
+    [
+      65.88,
+      77.4
+    ],
+    [
+      77.4,
+      94.58
+    ],
+    [
+      94.58,
+      101.88
+    ],
+    [
+      101.88,
+      126.22
+    ],
+    [
+      126.22,
+      138.76
+    ],
+    [
+      138.76,
+      147.96
+    ],
+    [
+      147.96,
+      156.58
+    ],
+    [
+      156.58,
+      171.58
+    ]
+  ],
+  "locked": true
+}

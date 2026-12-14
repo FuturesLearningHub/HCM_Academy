@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Enter costing for a person explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the course "Enter costing for a person". There is
+     no recording of Costing for Persons: the pages follow Vanderbilt's Redwood search (Employment Info and Individual Compensation
+     in the HCM recordings, with the Effective As-of Date filter) and the standard Oracle Costing for a Person Overview and costing
+     form (Actions, Create, Create Costing; Edit with Update, Correct, End Date, Delete Record; History; Submit). Segment order
+     follows the Default Expense Account on Vanderbilt's Employment Info. Names, numbers, and dates are fictional. Every caption and
+     narration line comes from the course. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx.arrows .nd{ position:relative; }
+.chainx.arrows .nd + .nd::before{ content:'\2192'; position:absolute; left:-21px; top:50%; transform:translate(-50%,-50%); font:700 30px Inter; color:#7A5A1E; }
+/* Redwood floating-label field */
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; color:var(--o-ink); }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+/* Costing for Persons search, after Vanderbilt's Redwood search pages */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:214px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:22px; font-size:26px; font-weight:600; display:flex; gap:12px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:152px; width:640px; }
+.adv{ position:absolute; left:110px; top:200px; font-size:13.5px; color:#A9CBF2; text-decoration:underline; }
+.tfil{ position:absolute; left:110px; top:236px; display:flex; gap:10px; font-size:12.5px; color:#eee; }
+.tfil span{ border:1px solid #7a7a7a; border-radius:4px; padding:5px 10px; }
+.tfil span.on{ background:#fff; color:#312D2A; border-color:#fff; }
+.apop{ position:absolute; left:290px; top:274px; width:320px; background:#fff; border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.35); padding:14px; z-index:7; }
+.apop .ok{ margin-top:12px; text-align:right; }
+.tres{ position:absolute; left:110px; top:330px; width:1220px; }
+.nodr{ position:absolute; left:110px; top:340px; font-size:15px; color:var(--o-ink2); }
+/* Costing for a Person Overview */
+.btn.sec{ padding:0 18px; }
+.obtns{ position:absolute; right:150px; top:104px; display:flex; gap:10px; }
+.tree{ position:absolute; left:150px; top:240px; width:360px; height:560px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:14px 0; }
+.tree .tb{ padding:0 16px 12px; border-bottom:1px solid var(--o-line); }
+.tn{ display:flex; align-items:center; gap:8px; padding:11px 16px; font-size:14.5px; }
+.tn.l1{ padding-left:34px; } .tn.l2{ padding-left:58px; }
+.tn small{ color:var(--o-ink2); font-size:12.5px; display:block; }
+.tn.sel{ background:#F5F1E8; box-shadow:inset 4px 0 0 #946E24; font-weight:600; }
+.tn .gc{ width:18px; height:18px; color:#508223; stroke-width:2.4; }
+.tn .gx{ width:18px; height:18px; }
+.mnu{ position:absolute; background:#fff; border:1px solid var(--o-line); border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,.18); padding:4px 0; z-index:8; min-width:220px; font-size:14.5px; }
+.mnu div{ padding:9px 16px; display:flex; justify-content:space-between; gap:20px; }
+.mnu div.hov{ background:#F1EFED; }
+.mnu small{ display:block; color:var(--o-ink2); font-size:12px; margin-top:2px; }
+.cacc{ position:absolute; left:530px; top:240px; width:760px; height:560px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:18px 22px; }
+.cacc h4{ margin:0 0 4px; font-size:18px; font-weight:600; }
+.cacc .esd{ position:absolute; right:22px; top:20px; font-size:13.5px; color:var(--o-ink2); }
+.cacc .esd b{ color:var(--o-ink); }
+.cacc .hint{ margin-top:40px; font-size:15px; color:var(--o-ink2); }
+.nodata{ margin-top:30px; padding:40px 0; text-align:center; font-size:17px; color:var(--o-ink2); border:1px dashed #CFCAC4; border-radius:6px; }
+.dflt{ margin-top:18px; background:#F5F1E8; border-radius:6px; padding:14px 18px; font-size:14.5px; line-height:1.5; }
+.cl{ margin-top:18px; border-top:1px solid var(--o-line); padding-top:12px; }
+.clh{ display:flex; gap:12px; align-items:baseline; font-size:14px; color:var(--o-ink2); margin-bottom:34px; }
+.clh b{ font-size:20px; color:var(--o-ink); }
+.sgs{ display:flex; gap:5px; align-items:flex-end; }
+.sgs.poet{ margin-top:40px; }
+.sgg{ display:flex; gap:5px; }
+.sgb{ width:70px; height:40px; border:1px solid #CFCAC4; border-radius:5px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:14.5px; position:relative; }
+.sgb.w{ width:120px; }
+.sgb.bl{ background:#F6F4F1; color:#aaa; }
+.sgb small{ position:absolute; bottom:44px; left:0; right:0; text-align:center; font-size:10.5px; line-height:1.15; color:rgba(22,21,19,.62); }
+.ctot{ position:absolute; left:22px; bottom:18px; font-size:15px; }
+.ctot b{ font-size:17px; }
+.sgb.focus{ border:2px solid #1F5BA8; }
+.cform{ position:absolute; left:150px; top:240px; width:1000px; height:700px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:20px 26px; }
+.cform .ctot{ left:26px; bottom:22px; }
+.frow{ display:flex; gap:20px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.pf{ width:150px; height:48px; }
+.cform .clh{ align-items:center; margin-bottom:40px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd div{ padding:11px 16px; font-size:14.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.hist{ position:absolute; left:530px; top:240px; width:760px; height:560px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:18px 22px; z-index:6; }
+.hist h4{ margin:0 0 14px; font-size:18px; font-weight:600; }
+.pill2{ display:inline-block; background:#F1E6CC; color:#6E5318; border-radius:12px; padding:2px 10px; font-size:12px; margin-left:8px; }
+/* Departmental Playbook and report output */
+.pb{ position:absolute; left:150px; top:200px; width:1140px; }
+.pb h4{ margin:0 0 12px; font-size:16px; font-weight:600; }
+.rcards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.rc{ background:#fff; border:1px solid var(--o-line); border-radius:8px; padding:20px 22px; font-size:15px; }
+.rc svg{ width:26px; height:26px; color:#946E24; }
+.rc b{ display:block; font-size:16.5px; margin:10px 0 6px; }
+.rc small{ color:var(--o-ink2); font-size:13px; }
+.rprm{ position:absolute; left:150px; top:196px; display:flex; gap:12px; align-items:center; font-size:14px; }
+.flag{ color:#B3261E; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+VIDEO.set({ H:1700, steps:9 });
+var I = C.I, E = C.esc;
+var P = { ini:'RC', c:'#4E7A5C', name:'Riley Chen', sub:'Employee · Research Coordinator · Person Number 108421' };
+
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, arrows){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:200px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx' + (arrows ? ' arrows' : '') + '">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function fl(o){ return '<div class="fl" id="' + o.id + '" data-focus="' + o.bind + '"><div class="lb">' + E(o.label) + '</div><div class="v"><span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span></div>' + (o.icon ? I(o.icon) : '') + '</div>'; }
+
+/* costing string boxes, in the order of Vanderbilt's Default Expense Account */
+var SL = ['Entity', 'Net Asset Class', 'Financial Unit', 'Account', 'Program', 'Activity', 'InterEntity', 'VU_Function', 'Future 2'];
+var PL = ['Project Number', 'Organization', 'Expenditure Type', 'Task'];
+function box(v, l, id, w){ return '<div class="sgb' + (v === '' ? ' bl' : '') + (w ? ' w' : '') + '"' + (id ? ' id="' + id + '"' : '') + '><small>' + l + '</small>' + (v === '' ? '&nbsp;' : E(v)) + '</div>'; }
+function coa(v, pre){ var h = ''; for (var i = 0; i < 9; i++){ if (i === 4) h += '<div class="sgg" id="' + pre + '-pa">'; h += box(v[i], SL[i], i === 2 ? pre + '-fu' : null); if (i === 5) h += '</div>'; } return '<div class="sgs">' + h + '</div>'; }
+function poet(v){ return '<div class="sgs poet">' + v.map(function(x, i){ return box(x, PL[i], null, true); }).join('') + '</div>'; }
+function line(id, pct, kind, segs, p){ return '<div class="cl" id="' + id + '"><div class="clh"><b>' + pct + '</b><span>' + kind + '</span></div>' + coa(segs, id) + (p ? poet(p) : '') + '</div>'; }
+var CLR = ['380', '05', '38600', '5140', '000', '000', '000', 'VUI', '0'];
+
+/* screens */
+VIDEO.add(C.home({}));
+VIDEO.add(C.page('csearch', '<div class="tbar"><div class="tt">' + I('back') + 'Costing for Persons</div></div>' +
+  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name or person number</span></span></div></div>' +
+  '<div class="adv" id="b-adv" data-if="!adv">Advanced Search</div>' +
+  '<div class="tfil" data-if="adv"><span>Business Title</span><span>Assignment Status</span><span id="c-asof" data-cls="asofset:on">Effective As-of Date<b data-bind="asofv"></b></span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="apop" id="pop" data-if="pop">' + fl({ id:'f-asof', label:'Effective As-of Date', bind:'asof', icon:'cal' }) + '<p style="font-size:12.5px;color:rgba(22,21,19,.68);margin:10px 0 0">Pay Period Begin Date, from the payroll calendar</p><div class="ok"><span class="btn cta" id="b-ok">OK</span></div></div>' +
+  '<div class="tres" data-if="res">' + C.table({ cols:'1.3fr 1.6fr 1fr 1fr 1.3fr .9fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:[
+    { id:'r-p', cells:['<b id="n-p" style="color:#2a6bb1">Riley Chen</b>', 'Research Coordinator', '108421', 'E108421', 'Active - Payroll Eligible', 'Employee'] }] }) + '</div>'));
+
+var TREE = '<div class="tree" id="tree"><div class="tb"><span class="btn sec" id="b-act">Actions' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span></div>' +
+  '<div class="tn"><svg class="i gx"><use href="#i-person"/></svg><span>Payroll Relationship<small>Standard · Monthly</small></span></div>' +
+  '<div class="tn l1" id="t-a1" data-cls="selA:sel"><span data-if="done">' + I('checkc').replace('class="i"', 'class="i gc"') + '</span><svg class="i gx" data-if="!done"></svg><span>E108421<small>Research Coordinator</small></span></div></div>';
+var ACTM = '<div class="mnu" id="m-act" data-if="m-act" style="left:166px;top:296px"><div id="m-create" class="hov">Create<span>&rsaquo;</span></div></div>' +
+  '<div class="mnu" id="m-sub" data-if="m-act" style="left:390px;top:296px;min-width:260px"><div id="m-cc" data-cls="hcc:hov">Create Costing</div><div id="m-ce" data-cls="hce:hov">Create Costing of Element</div></div>';
+var EDITM = '<div class="mnu" id="m-edit" data-if="m-edit" style="right:236px;top:146px;width:360px">' +
+  [['m-upd', 'Update', 'Start a different costing as of a date.'], ['m-cor', 'Correct', 'Revise an existing costing for its entire date range.'], ['m-end', 'End Date', 'Stop costing as of a pay period end date.'], ['m-del', 'Delete Record', 'Remove a costing record completely.']].map(function(x){
+    return '<div id="' + x[0] + '" data-cls="h-' + x[0] + ':hov"><span>' + x[1] + '<small>' + x[2] + '</small></span></div>'; }).join('') + '</div>';
+VIDEO.add(C.page('cover', C.title('Costing for a Person Overview') +
+  '<div class="obtns"><span class="btn sec" id="b-hist">History</span><span class="btn sec" id="b-edit">Edit' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span><span class="btn cta" id="b-done">Done</span></div>' + EDITM +
+  C.pban(P) + TREE + ACTM +
+  '<div class="cacc" id="cacc"><h4>Cost Accounts</h4>' +
+  '<div data-if="!selA" class="hint">Select an assignment or element on the left to see its costing.</div>' +
+  '<div data-if="selA"><div class="nodata" id="nodata">No data to display</div></div></div>' +
+  '<div class="hist" id="hist" data-if="hist"><h4>History: E108421</h4>' + C.table({ cols:'1fr 1fr 2.2fr', head:['Effective Start Date', 'Effective End Date', 'Costing'], rows:[
+    { cells:['1/1/2026', '6/30/2026', '100% 450.05.46100 COA'] },
+    { id:'h-2', cells:['7/1/2026', '12/31/2026', '100% POET 4100104, ended'] }] }) +
+    '<p style="font-size:14px;color:rgba(22,21,19,.68);margin-top:16px">No current or future costing.</p></div>'));
+
+/* the costing form: one COA line, and a second line with the POET fields */
+function ebox(k, l, w){ return '<div class="sgb' + (w ? ' w' : '') + '" id="b-' + k + '" data-focus="' + k + '"><small>' + l + '</small><span data-bind="' + k + '"></span></div>'; }
+function eline(n){ var h = '<div class="cl" id="el' + n + '"><div class="clh"><div class="fl pf" id="f-p' + n + '" data-focus="p' + n + '"><div class="lb">Percentage</div><div class="v"><span data-bind="p' + n + '"></span><span class="caret" data-caret="p' + n + '"></span></div></div><span data-bind="k' + n + '"></span></div><div class="sgs">';
+  for (var i = 0; i < 9; i++) h += ebox('e' + n + '_' + i, SL[i]);
+  h += '</div>'; if (n === 2) h += '<div class="sgs poet" id="poet2">' + PL.concat(['Allocation Type']).map(function(l, i){ return ebox('q' + i, l, true); }).join('') + '</div>'; return h + '</div>'; }
+VIDEO.add(C.page('cform', '<div class="ptitle">' + I('back') + '<span data-bind="ftitle"></span></div>' +
+  '<div class="obtns"><span class="btn sec" id="b-cancel">Cancel</span><span class="btn cta" id="b-submit">Submit</span></div>' +
+  C.pban(P) +
+  '<div class="cform" id="cform"><div class="frow">' +
+    '<div style="width:260px" id="f-esd"><div class="fl ro"><div class="lb">Effective Start Date</div><div class="v">1/1/2027</div>' + I('cal') + '</div></div>' +
+    '<div style="width:360px;position:relative" data-if="elm">' + fl({ id:'f-el', label:'Element Name', bind:'el', icon:'search' }) +
+      '<div class="gdd" data-if="dd-el"><div id="o-bon" class="hov"><span>BON Earnings Results</span></div></div></div></div>' +
+    eline(1) + '<div data-if="!elm">' + eline(2) + '</div>' +
+    '<div class="ctot" id="tot" data-if="!elm">Total <b data-bind="tot"></b></div></div>' +
+  '<div class="scrim" data-if="warn"></div><div class="modal" id="warn" data-if="warn"><h3>Warning</h3><p style="font-size:15px;margin:0">The costing percentages total less than 100%.</p>' +
+    '<div style="margin-top:22px;text-align:right"><span class="btn sec" id="b-wc" style="margin-right:8px">Cancel</span><span class="btn cta">OK</span></div></div>'));
+
+VIDEO.add(C.page('rep', C.title('Cost Allocation Verification Report', { sub:'Departmental Playbook' }) +
+  '<div class="rprm"><span class="chip">Business Unit: Arts and Science</span><span class="chip">Pay Period: 1/1/2027</span><span class="btn cta">Apply</span></div>' +
+  '<div class="lp" style="top:250px">' + C.table({ cols:'1.1fr .9fr 2fr 1.6fr', head:['Person', 'Assignment', 'Costing String', 'Issue'], rows:[
+    { id:'rp1', cells:['<b>Jordan Lee</b>', 'E107210', '450.05.46100.000.<span class="flag">___</span>.000.000.VUI.0', '<span class="flag">Blank segment</span>'] },
+    { cells:['<b>Sam Ortiz</b>', 'E106884', 'POET 4100217, Expenditure Type blank', '<span class="flag">Missing POET value</span>'] },
+    { cells:['<b>Riley Chen</b>', 'E108421', '60% 450.05.46100, 40% POET 4100217', 'None'] }] }) +
+  '<p style="font-size:14px;color:rgba(22,21,19,.68);margin-top:14px">Uncorrected entries can affect the paycheck or go to a suspense account.</p></div>'));
+
+/* cards */
+VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Enter costing for a <em>person</em></h1>', 'In Costing for Persons. You need the HCM role. Get the COA or POET string from your FUM before you start.'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Costing applies to a full pay period. Oracle does not prorate.</li><li>Current and future changes: enter by the HCM Transaction Cutoff.</li><li>Prior periods: also send the Retro Costing Request Form (Salary).</li></ol><div class="meta" style="position:static;margin-top:40px">Get the string from your FUM</div>'));
+
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+var CLR = ['380', '05', '38600', '5140', '000', '000', '000', 'VUI', '0'];
+function segFill(n, vals){ vals.forEach(function(v, i){ var k = 'e' + n + '_' + i; move('#b-' + k, .2); fset(k); val(k, v); wait(.05); }); fset(null); }
+function clearForm(){ for (var n = 1; n <= 2; n++){ val('p' + n, ''); val('k' + n, ''); for (var i = 0; i < 9; i++) val('e' + n + '_' + i, ''); } for (var j = 0; j < 5; j++) val('q' + j, ''); val('tot', ''); val('el', ''); }
+function openCreate(which, title){ press('#b-act', function(){ flag('m-act'); }, .7); wait(.2); move('#m-create', .4); move(which, .5); flag(which === '#m-cc' ? 'hcc' : 'hce'); wait(.3);
+  click(function(){ flag('m-act', false); flag('hcc', false); flag('hce', false); clearForm(); val('ftitle', title); flag('elm', which === '#m-ce'); }); scene('cform'); wait(.4); }
+
+/* 0 intro */
+seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+/* 1 open */
+capS(1, 'Home page, Our Workforce, then Costing for Persons. A person search page opens.');
+card('intro', false); wait(.4); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+camTo('#qa-cost', 1.4, .8, 160, 0); wait(.3); hl('#qa-cost'); wait(.7); mark(1, '#qa-cost'); hold(-.3); hl(null);
+press('#qa-cost span', null, .6); camTo(null, 1, 0); scene('csearch'); wait(.4);
+/* 2 search with the date */
+capS(2, 'Advanced Search, Effective As-of Date: the Pay Period Begin Date the costing should start.');
+cam('#t-search', 1.35, 200, 80); fill('#t-search', 'ts', 'Riley Chen', .9);
+press('#b-adv', function(){ flag('adv'); }, .6); wait(.2); press('#c-asof', function(){ flag('pop'); }, .7);
+fill('#f-asof', 'asof', '1/1/27', .6); wait(.3); hl('#pop'); wait(.7); mark(2, '#pop'); hold(-.3); hl(null);
+press('#b-ok', function(){ flag('pop', false); val('asofv', ': 1/1/27'); flag('asofset'); flag('res'); }, .6); wait(.4);
+/* 3 history */
+capS(3, 'Select the assignment, then History to see every past, current, and future costing period.');
+camTo(null, 1, .6); wait(.2); press('#n-p', null, .7); scene('cover'); wait(.4);
+press('#t-a1', function(){ flag('selA'); }, .7); wait(.3); move('#b-hist', .8); click(function(){ flag('hist'); }); wait(.3);
+cam('#hist', 1.25, 0, -60); hl('#hist'); wait(1.0); mark(3, '#hist'); hold(-.3); hl(null);
+/* 4 cost the assignment */
+capS(4, 'Actions, Create, Create Costing. Check the Effective Start Date above the costing lines.');
+camTo(null, 1, .6); flag('hist', false); wait(.3); openCreate('#m-cc', 'Create Costing');
+cam('#f-esd', 1.4, 300, 120); hl('#f-esd'); wait(1.0); mark(4, '#f-esd'); hold(-.3); hl(null);
+press('#b-cancel', null, .8); camTo(null, 1, 0); scene('cover'); wait(.3);
+/* 5 cost an element */
+capS(5, 'Cost an element: Create Costing of Element. Pick the Element Name ending in Earnings Results.');
+openCreate('#m-ce', 'Create Costing of Element'); cam('#f-el', 1.3, -110, 130);
+move('#f-el', .7); click(function(){ fset('el'); }); type('el', 'BON', .4); flag('dd-el'); wait(.3);
+press('#o-bon', function(){ flag('dd-el', false); fset(null); val('el', 'BON Earnings Results'); }, .5);
+segFill(1, ['450', '05', '46200', '5120', '000', '000', '000', 'VUI', '0']); val('p1', '100%'); hl('#b-e1_3'); wait(.8); hl('#f-el'); wait(.6); mark(5, '#f-el'); hold(-.3); hl(null);
+camTo(null, 1, .5); press('#b-cancel', null, .8); scene('cover'); flag('elm', false); wait(.3);
+/* 6 edit actions */
+capS(6, 'Change existing costing with Edit: Update, Correct, End Date, or Delete Record.');
+press('#b-edit', function(){ flag('m-edit'); }, .8); cam('#m-edit', 1.4, -60, 80);
+['m-upd', 'm-cor', 'm-end', 'm-del'].forEach(function(id){ move('#' + id, .4); flag('h-' + id); wait(.5); flag('h-' + id, false); });
+hl('#m-edit'); wait(.6); mark(6, '#m-edit'); hold(-.3); hl(null); flag('m-edit', false);
+/* 7 lines */
+capS(7, 'Each line is one costing string and a percentage. Oracle does not validate the strings.');
+camTo(null, 1, .5); wait(.2); openCreate('#m-cc', 'Create Costing'); cam('#el1', 1.3, 40, 60);
+fill('#f-p1', 'p1', '60', .3); val('k1', 'COA string'); segFill(1, ['450', '05', '46100', '', '000', '000', '000', 'VUI', '0']); val('tot', '60%');
+cam('#el2', 1.3, 40, 40); fill('#f-p2', 'p2', '30', .3); val('k2', 'POET string'); segFill(2, CLR);
+['4100217', '46100', 'SalStaff', '1'].forEach(function(v, i){ move('#b-q' + i, .25); fset('q' + i); val('q' + i, v); wait(.05); }); fset(null); val('tot', '90%');
+hl('#b-q4'); wait(.6); hl('#el2'); wait(.6); mark(7, '#el2'); hold(-.3); hl(null);
+/* 8 submit */
+capS(8, 'Select Submit. A warning that percentages are under 100%? Select Cancel and fix them.');
+camTo(null, 1, .6); wait(.2); press('#b-submit', function(){ flag('warn'); }, .8); cam('#warn', 1.4, 0, 0); hl('#warn'); wait(.8); mark(8, '#warn'); hold(-.3); hl(null);
+press('#b-wc', function(){ flag('warn', false); }, .6); camTo(null, 1, .5); wait(.2);
+move('#f-p2', .6); click(function(){ fset('p2'); val('p2', ''); }); type('p2', '40', .3); fset(null); val('tot', '100%'); hl('#tot'); wait(.6); hl(null);
+press('#b-submit', null, .8); scene('home'); flag('tab-wf'); wait(.8);
+/* 9 verification report */
+capS(9, 'Run the Cost Allocation Verification report. Correct errors before the payroll deadline.');
+scene('rep'); wait(.5); cam('#rp1', 1.2, 0, 40); hl('#rp1'); wait(1.2); mark(9, '#rp1'); hold(-.3); hl(null);
+/* outro */
+seg(); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>

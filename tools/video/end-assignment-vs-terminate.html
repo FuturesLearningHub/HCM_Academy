@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>End an assignment or terminate employment explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Employment Info follows Vanderbilt's screens (search, filter chips, results table);
+     Terminate Employment follows voluntary-termination.html. The Change Assignment page and the Assignment option under "What are you terminating?"
+     are standard Oracle Redwood, not seen in Vanderbilt's recordings.
+     Names, numbers, and dates are fictional. Every caption and narration line comes from the course "End an assignment or terminate employment, including multiple assignments". -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+/* Terminate Employment search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood guided flow */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
+.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.side li.help{ color:#fff; border-bottom:0; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:140px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
+.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
+.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
+.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
+.gasg svg{ width:18px; height:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
+.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
+.gta.focus{ border:2px solid #1F5BA8; }
+.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
+.gatt svg{ width:20px; height:20px; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+</style>
+
+<style>
+.side ul{ top:470px; }
+.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; }
+.grad.off i{ border:2px solid #8F8A85; }
+.grad{ cursor:default; }
+.gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }
+/* Oracle Absence pages, Redwood look */
+.abs{ position:absolute; left:150px; top:236px; width:1140px; display:flex; gap:26px; align-items:flex-start; }
+.aform{ width:700px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:24px 28px 26px; }
+.aform .gatt{ padding:14px 18px; }
+.bal{ width:410px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:20px 24px; }
+.bal h4{ margin:0 0 10px; font-size:16px; font-weight:600; }
+.bal .br{ display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-top:1px solid #E6E2DD; font-size:14.5px; }
+.bal .br b{ font-size:18px; font-weight:600; }
+.bal small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:8px; }
+.alist{ position:absolute; left:150px; top:236px; width:1140px; }
+.arow{ position:relative; display:grid; grid-template-columns:1.3fr 1.5fr .8fr 1.5fr 36px; align-items:center; gap:14px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:15px 20px; margin-bottom:12px; font-size:15px; }
+.arow small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
+.arow b{ font-weight:600; }
+.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
+.st.ok{ background:#E3EFE0; color:#2F6127; } .st.wait{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
+.arow .omenu{ right:10px; top:54px; }
+.kv2{ display:grid; grid-template-columns:200px 1fr; row-gap:14px; font-size:15px; margin:0; }
+.kv2 dt{ color:var(--o-ink2); } .kv2 dd{ margin:0; font-weight:500; }
+.apanel{ position:absolute; left:150px; top:236px; width:760px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:22px 26px; }
+.apanel h4{ margin:0 0 14px; font-size:17px; font-weight:600; }
+.agrid{ position:absolute; left:150px; top:236px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:22px 26px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px 24px; }
+.agrid div small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-bottom:3px; } .agrid div{ font-size:15.5px; }
+.agrid h4{ grid-column:1 / -1; margin:0; font-size:17px; font-weight:600; }
+.mail .to{ font-size:15px; color:#777; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+var I = C.I, E = C.esc;
+/* a Redwood floating-label field: {id, label, bind, value, icon, ro, dd:[[id, text, small]], ddIf, up, head, wrap} */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
+    o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '>' +
+    '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
+}
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top, flagFor){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + (flagFor ? flagFor(i) : id + '-on') + '" data-d="' + (flagFor ? .1 : .2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outro(items){ return blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'); }
+function side(k, L){ return '<div class="side"><div class="ct">' + k + '<small> | ' + L.length + '</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
+function gflow(id, flow, P, L, k, body, btns){ return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">' + flow + '</div><div class="gh2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>' + L[k - 1] + '</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
+  '<div class="gbody">' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k, L) + '</div>'); }
+function search(id, title, rows, cols, head){ return C.page(id, '<div class="tbar"><div class="tt">' + I('back') + title + '</div></div>' +
+  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, work email, or person number</span></span></div></div>' +
+  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Termination Date</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="tres" data-if="res">' + C.table({ cols:cols || '1.3fr 1.6fr .9fr 1fr 1.3fr .8fr', head:head || ['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:rows }) + '</div>'); }
+function cbm(rows){ return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:rows }) + '</div>'); }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.35, .9, dx || 0, dy || 0); wait(.3); };
+var bcam = function(sel){ camTo(sel, 1.25, .7, -260, -280); wait(.3); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+function wfMore(id, dx){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+  camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+  camTo(id, 1.4, .9, dx || 0, -40); wait(.4); press(id + ' span', null, .8); camTo(null, 1, 0); }
+/* Terminate Employment: search, When and why, Work relationship termination info */
+var TL = ['When and why', 'Work relationship termination info', 'Seniority dates', 'Comments and attachments'];
+function termPages(P, o){
+  VIDEO.add(search('search', 'Terminate Employment', [{ id:'r-p', cells:['<b id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] }]));
+  VIDEO.add(gflow('p1', 'Terminate Employment', P, TL, 1,
+    '<div class="row2" id="dates">' + fl({ id:'f-nd', label:'Termination Notification Date', bind:'nd', icon:'cal' }) + fl({ id:'f-td', label:'Termination Date', bind:'td', icon:'cal' }) + '</div>' +
+    '<div id="what"><p class="gq">What are you terminating?</p><div class="grad" id="f-wr" data-cls="asg:off"><i></i>Work relationship</div>' + (o.asg ? '<div class="grad off" id="f-asg" data-cls="!asg:off"><i></i>Assignment</div>' : '') + '</div>' +
+    '<p class="gle">The Vanderbilt University</p><div class="gasg">' + I('back', 'transform:rotate(180deg)') + P.title + '</div>' +
+    '<div class="row2">' + fl({ id:'f-act', label:'Termination Action', bind:'act', icon:'down', ddIf:'dd-act', dd:o.acts }) + fl({ label:'Termination Type', bind:'typ', ro:true }) +
+    fl({ id:'f-rsn', label:'Termination Reason', bind:'rsn', icon:'down', ddIf:'dd-rsn', up:true, dd:o.rsns }) + '</div>',
+    '<span class="lk">Cancel</span><span class="sc" id="b-cont">Continue</span><span class="pr off">Submit</span>'));
+  VIDEO.add(gflow('p2', 'Terminate Employment', P, TL, 2,
+    '<div class="row2" id="g2">' + fl({ id:'f-rua', label:'Revoke User Access', bind:'rua', value:'After termination', icon:'down', ddIf:'dd-rua', dd:[['o-after', 'After termination'], ['o-imm', 'Immediately']] }) +
+    fl({ id:'f-rfr', label:'Recommended for Rehire', bind:'rfr', value:'Not Specified', icon:'down', ddIf:'dd-rfr', dd:[['o-no', 'No'], ['o-ns', 'Not Specified'], ['o-yes', 'Yes']] }) +
+    fl({ id:'f-rab', label:'Recommendation Authorized By', icon:'down' }) +
+    fl({ id:'f-aspt', label:'Assignment Status Post Termination', value:'End - Payroll Eligible', icon:'down' }) +
+    fl({ id:'f-lwd', label:'Last Working Day', bind:'lwd', icon:'cal' }) + '</div>' + (o.p2extra || ''),
+    '<span class="lk">Cancel</span><span class="lk">Skip</span><span class="sc" id="b-cont2">Continue</span><span class="pr" id="b-sub2">Submit</span>'));
+}
+function empPage(P, wr, asg){ return C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · ' + P.title + ' · Person Number ' + P.num }) +
+  '<div class="einfo" style="top:262px"><div class="ecard" id="wr"><h4>Work Relationship</h4><dl>' + wr.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>' +
+  '<div class="ecard"><h4>Assignment</h4><dl>' + asg.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div></div>'); }
+/* home page with a hit area over the header bell (svg has no offsetParent) */
+function homeB(o){ return C.home(o).replace(/<\/section>$/, '<div id="bellhit" style="position:absolute;left:1346px;top:25px;width:36px;height:36px;border-radius:4px"></div></section>'); }
+/* Show More with an Absences group (absence quick actions; their place on Vanderbilt's Show More is not confirmed) */
+function moreAbs(){ var it = function(t){ var sl = t.toLowerCase().replace(/ /g, '-'); return '<div class="mi" id="more-absences-' + sl + '">' + I('absence') + '<span>' + t + '</span></div>'; };
+  return C.more().replace('<h4 id="more-g-time"', '<h4 id="more-g-absences">Absences</h4><div class="mg" id="more-abs">' + ['Absence Balance', 'Add Absence', 'Existing Absences'].map(it).join('') + '</div><h4 id="more-g-time"'); }
+/* Oracle Absence pages */
+function absAdd(P, o){ return C.page('add', C.title('Add Absence') + '<div class="fbtns"><span class="btn sec">Cancel</span><span class="btn cta" id="b-asub">Submit</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="abs"><div class="aform" id="aform"><div class="row2" id="atop">' +
+  fl({ id:'f-type', label:'Absence Type', bind:'atype', icon:'down', ddIf:'dd-type', dd:o.types }) + fl({ id:'f-arsn', label:'Absence Reason', bind:'arsn', icon:'down' }) + '</div>' +
+  '<div class="row2" id="adates">' + fl({ id:'f-start', label:'Start Date', bind:'astart', icon:'cal' }) + fl({ id:'f-end', label:'End Date', bind:'aend', icon:'cal' }) +
+  fl({ id:'f-dur', label:'Duration', bind:'adur' }) + fl({ id:'f-acom', label:'Comments', bind:'acom' }) + '</div>' +
+  '<div id="aatt"><p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + 'Drag and drop files here or <u>add a file</u></div><div class="gfile" data-in="att1">' + I('clip') + 'Supporting document.pdf</div></div></div>' +
+  '<div class="bal" id="bal" data-if="bal"><h4>Balance</h4>' + o.bal.map(function(r){ return '<div class="br"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '<small>' + (o.balNote || 'For the plans in this absence type') + '</small></div></div>'); }
+function absRow(r){ return '<div class="arow" id="' + r.id + '"' + (r.if ? ' data-if="' + r.if + '"' : '') + '><span><b>' + r.type + '</b><small>' + (r.small || '') + '</small></span><span>' + r.dates + '</span><span>' + r.dur + '</span><span>' + r.st + '</span>' +
+  (r.kb ? '<span class="kebab" id="' + r.id + '-kb">' + I('kebab') + '</span><div class="omenu" data-if="' + r.id + '-m"><div id="' + r.id + '-edit">Edit</div><div id="' + r.id + '-wd" class="hov">Withdraw</div></div>' : '<span></span>') + '</div>'; }
+function absExist(P, rows){ return C.page('exist', C.title('Existing Absences') + '<div class="fbtns"><span class="btn sec">Add</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="alist" id="alist">' + rows.map(absRow).join('') + '</div>'); }
+function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.name, { sub:'Assigned to you · Absence approval' }) + '<div class="fbtns" id="appr-btns"><span class="btn sec" id="b-pb">Push Back</span><span class="btn sec">Reject</span><span class="btn cta" id="b-appr">Approve</span></div>' +
+  '<div class="apanel" id="apanel" style="top:200px"><h4>Absence details</h4><dl class="kv2">' + kv.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>'); }
+
+VIDEO.set({ H:1700, steps:11 });
+var P = { ini:'AS', c:'#8A5A3C', name:'Avery Stone', title:'Research Assistant', num:'105318' };
+var P2 = { ini:'AS', c:'#8A5A3C', name:'Avery Stone', title:'Library Assistant', num:'105318' };
+VIDEO.add(C.home({ toast:'You submitted the end of the Research Assistant assignment for approval.' }));
+VIDEO.add(search('ei', 'Employment Info', [
+  { id:'r-a1', cells:['<b>' + P.name + '</b>', 'Research Assistant', P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] },
+  { id:'r-a2', cells:['<b>' + P.name + '</b>', 'Library Assistant', P.num, 'E' + P.num + '-2', 'Active - Payroll Eligible', 'Employee'] }]));
+var dl = function(rows){ return '<dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>'; };
+VIDEO.add(C.page('asg', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · Person Number ' + P.num + ' · 2 assignments' }) +
+  '<div class="einfo" style="top:262px" id="asgs"><div class="ecard" id="a1"><h4>Research Assistant</h4>' + dl([['Assignment Number', 'E105318'], ['Business Unit', 'Arts and Science'], ['Manager', 'Kim Laird'],
+    ['Primary Assignment', '<span data-if="!prim">Yes</span><span data-if="prim">No</span>'], ['Assignment Status', '<span data-if="!done">Active - Payroll Eligible</span><span data-if="done">End - Payroll Eligible</span>']]) + '</div>' +
+  '<div class="ecard" id="a2"><h4>Library Assistant</h4>' + dl([['Assignment Number', 'E105318-2'], ['Business Unit', 'Library'], ['Manager', 'Lee Moreno'],
+    ['Primary Assignment', '<span data-if="!prim">No</span><span data-if="prim">Yes</span>'], ['Assignment Status', 'Active - Payroll Eligible']]) + '</div></div>'));
+var CAL = ['Info to include', 'When and why', 'Position override?', 'Assignment', 'Salary', 'Seniority dates'];
+VIDEO.add(gflow('ca', 'Change Assignment', P2, CAL, 4, '<div class="row2" id="g-ca">' + fl({ label:'Business Title', value:'Library Assistant', ro:true }) + fl({ label:'Business Unit', value:'Library', ro:true }) +
+  fl({ id:'f-prim', label:'Primary Assignment', bind:'primv', value:'No', icon:'down', ddIf:'dd-prim', dd:[['o-py', 'Yes'], [null, 'No']] }) + fl({ label:'Assignment Status', value:'Active - Payroll Eligible', ro:true }) + '</div>' +
+  '<div class="gnote" id="ca-note">Effective on or before the end date of the Research Assistant job: 1/15/2027.</div>',
+  '<span class="lk">Cancel</span><span class="sc">Continue</span><span class="pr" id="b-ca">Submit</span>'));
+termPages(P, { asg:true, acts:[['o-inv', 'Involuntary termination'], [null, 'Resignation']], rsns:[[null, 'Misconduct']] });
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>End one job, or end <em>employment</em></h1>', 'End Assignment stops one job. Terminate Employment ends the whole work relationship and every assignment in it.'));
+VIDEO.addCard(gold('rules', 'The rules', 'Which one ends the job?', [['Leaving everything', 'Terminate Employment', 'Ends the work relationship and all of its assignments.'],
+  ['Keeping a job', 'End Assignment', 'On the job that stops. The rest keeps going.'], ['Only assignment', 'You must terminate', 'Oracle does not let you end the only one.'],
+  ['Primary assignment', 'Make another primary', 'Then end the old one.']], null, 200, function(i){ return 'r' + (i + 2); }));
+VIDEO.addCard(gold('ask', 'Ask first', 'Leaving all jobs, or only yours?', [['Keeps a job', 'End Assignment', 'On yours only.'], ['Leaves all', 'Terminate Employment', 'It ends them all.']]));
+VIDEO.addCard('<div class="card gold" id="coord"><div class="in" style="top:250px;width:760px"><div class="e">Before you submit</div><h2>Talk to the other HCM.</h2>' +
+  '<p>Agree on the date, and on who submits a full termination, so both jobs end correctly.</p></div>' +
+  '<div class="mail" data-in="coord-on" data-d=".3"><div class="hd"><div class="av" style="background:#4F4F4F">JA</div><div><b>Jordan Avery</b><small>To: Robin Yates, HCM for the Library</small></div></div>' +
+  '<p>Avery Stone is ending the Research Assistant job and keeping the Library Assistant job.</p><div class="kv"><span>End date</span><span><b>1/15/2027</b></span><span>I will submit</span><span>End Assignment</span></div></div></div>');
+VIDEO.addCard(outro(['Terminating someone who keeps another job stops pay for that job too.', 'Move direct reports on the ending assignment to a new manager first.', 'Make the job they keep primary before you end the old one.']));
+
+seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+capS(1, "Count the person's assignments in Employment Info, and note which one is primary.");
+card('intro', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .9); camTo('#qa-ei', 1.3, .8, 120, 60); wait(.3); press('#qa-ei span', null, .8); camTo(null, 1, 0); scene('ei'); wait(.3);
+fill('#t-search', 'ts', P.name, .8); flag('res'); wait(.5); hl('.tres'); wait(.8); mark(1, '.tres'); hold(-.3); hl(null);
+capS(2, 'Leaving everything? Use Terminate Employment. It ends all of the assignments.');
+card('rules'); flag('r2'); wait(1.6); mark(2); hold(-.4);
+capS(3, 'Keeping at least one job? Use End Assignment on only the job that stops.');
+flag('r3'); wait(1.4); mark(3); hold(-.4);
+capS(4, 'Ending the only assignment? You must terminate the work relationship.');
+flag('r4'); wait(1.4); mark(4); hold(-.4);
+capS(5, 'Ending the primary assignment? Make another one primary first.');
+flag('r5'); wait(1.4); mark(5); hold(-.4);
+capS(6, 'List every active assignment: business unit, manager, and which is primary.');
+scene('asg'); card('rules', false); wait(.6); cam('#asgs', 1.2, 0, -80); hl('#a1'); wait(1); hl('#a2'); wait(1); hl(null); mark(6, '#asgs'); hold(-.3);
+capS(7, 'Ask: is the person leaving all jobs, or only yours?');
+card('ask'); flag('ask-on'); wait(1.8); mark(7); hold(-.4);
+capS(8, 'Coordinate with the HCM who owns the other assignment: the date and who submits.');
+card('coord'); flag('coord-on'); wait(.3); card('ask', false); wait(1.6); mark(8); hold(-.4);
+capS(9, 'Your job is primary and they keep another? Make the kept job primary first.');
+camTo(null, 1, 0); scene('home'); card('coord', false); wait(.5); camTo('#qa-ca', 1.3, .8, 120, 60); wait(.3); press('#qa-ca span', null, .8); camTo(null, 1, 0); scene('ca'); wait(.3);
+cam('#g-ca', 1.4, 120, 120); pickG('#f-prim', 'dd-prim', '#o-py', function(){ val('primv', 'Yes'); }); hl('#ca-note'); wait(.9); hl(null); mark(9, '#f-prim'); hold(-.3);
+bcam('#b-ca'); press('#b-ca', function(){ flag('prim'); }, .8); camTo(null, 1, 0); scene('p1'); wait(.3);
+capS(10, 'Submit End Assignment or Terminate Employment with the right dates.');
+cam('#what', 1.4, 120, 60); press('#f-asg', function(){ flag('asg'); }, .7); wait(.3);
+cam('#dates', 1.5, 120, 130); fill('#f-nd', 'nd', '1/2/2027', .6); val('td', '1/2/2027'); move('#f-td', .6); click(function(){ fset('td'); val('td', ''); }); type('td', '1/15/2027', .6); wait(.2); fset(null); wait(.3); mark(10, '#dates'); hold(1.5);
+bcam('#b-cont'); press('#b-cont', null, .8); camTo(null, 1, 0); scene('p2'); wait(.3); hl('#f-rua'); wait(.8); hl('#f-aspt'); wait(.8); hl(null);
+bcam('#b-sub2'); press('#b-sub2', null, .8); camTo(null, 1, 0); scene('home'); flag('toast'); wait(1); hold(-.3);
+capS(11, 'Confirm in Employment Info: the remaining job is primary and active payroll eligible.');
+scene('asg'); flag('toast', false); flag('done'); wait(.6); cam('#asgs', 1.2, 0, -80); hl('#a2'); wait(1.2); mark(11, '#asgs'); hold(-.3); hl(null);
+seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>

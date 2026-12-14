@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Reporting 301 explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the course "Reporting 301". There is no Vanderbilt
+     recording of OTBI: the pages are standard Oracle Reports and Analytics (Create, Analysis, a Real Time subject area, the Criteria,
+     Results, and Prompts tabs, Filters, Save to My Folders) inside the Vanderbilt header seen in the HCM recordings. Names, numbers,
+     and dates are fictional. Every caption and narration line comes from the course. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx.arrows .nd{ position:relative; }
+.chainx.arrows .nd + .nd::before{ content:'\2192'; position:absolute; left:-21px; top:50%; transform:translate(-50%,-50%); font:700 30px Inter; color:#7A5A1E; }
+/* Redwood floating-label field */
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; color:var(--o-ink); }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.btn.sec{ padding:0 18px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd div{ padding:11px 16px; font-size:14.5px; white-space:nowrap; }
+.gdd div.hov{ background:#EFEDEA; }
+.mnu{ position:absolute; background:#fff; border:1px solid var(--o-line); border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,.18); padding:4px 0; z-index:8; min-width:200px; font-size:14.5px; color:var(--o-ink); }
+.mnu div{ padding:9px 16px; display:flex; justify-content:space-between; gap:20px; }
+.mnu div.hov{ background:#F1EFED; }
+.mnu div.gh3{ font-size:12px; font-weight:600; color:var(--o-ink2); text-transform:uppercase; letter-spacing:.04em; padding-top:10px; }
+.mnu div.ind{ padding-left:30px; }
+/* Navigator drawer */
+.navd{ position:absolute; left:0; top:86px; width:340px; height:914px; background:#fff; color:var(--o-ink); box-shadow:8px 0 30px rgba(0,0,0,.35); z-index:20; padding:16px 0; }
+.navd h5{ margin:18px 24px 6px; font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--o-ink2); }
+.navd div{ padding:10px 24px 10px 40px; font-size:15px; }
+.navd div.hov{ background:#F1EFED; font-weight:600; }
+#navbtn{ position:absolute; left:8px; top:26px; width:34px; height:34px; z-index:21; }
+/* Reports and Analytics */
+.rat{ position:absolute; left:150px; top:156px; width:1140px; display:flex; gap:12px; align-items:center; }
+.rat .field{ width:420px; }
+.rat .sp{ flex:1; }
+.rbc{ position:absolute; left:150px; top:210px; font-size:14px; color:var(--o-ink2); }
+.rbc b{ color:#2a6bb1; font-weight:500; }
+.rleft{ position:absolute; left:150px; top:244px; width:300px; height:640px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 0; }
+.rleft h4{ margin:0 18px 8px; font-size:14px; font-weight:600; }
+.rleft .fo{ display:flex; gap:8px; align-items:center; padding:8px 18px; font-size:14.5px; }
+.rleft .fo.l1{ padding-left:42px; } .rleft .fo.l2{ padding-left:66px; }
+.rleft .fo svg{ width:18px; height:18px; color:#946E24; }
+.rleft .rec{ padding:7px 18px; font-size:13.5px; color:#2a6bb1; }
+.rmain{ position:absolute; left:470px; top:244px; width:820px; height:640px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:8px 0; }
+.ritem{ display:grid; grid-template-columns:44px 1fr 150px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--o-line); font-size:15px; }
+.ritem svg{ width:24px; height:24px; color:#946E24; }
+.ritem b{ font-weight:600; color:#2a6bb1; display:block; }
+.ritem small{ font-size:12.5px; color:var(--o-ink2); }
+.ritem .acts{ font-size:13.5px; color:#2a6bb1; text-align:right; }
+/* an analysis */
+.prm{ position:absolute; left:150px; top:186px; width:1140px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 20px; display:flex; gap:16px; align-items:flex-end; }
+.prm > div{ width:230px; position:relative; }
+.prm .btn{ margin-bottom:9px; }
+.fline{ position:absolute; left:150px; top:296px; font-size:14px; background:#F5F1E8; border-radius:6px; padding:10px 16px; }
+.fline b{ font-weight:600; } .fline i{ font-style:normal; color:#946E24; font-weight:700; padding:0 4px; }
+.res{ position:absolute; left:150px; top:350px; width:1140px; }
+.rmeta{ font-size:13.5px; color:var(--o-ink2); margin-top:12px; }
+.empty{ position:absolute; left:150px; top:360px; font-size:15px; color:var(--o-ink2); }
+.pb{ position:absolute; left:150px; top:200px; width:1140px; }
+.pb h4{ margin:0 0 12px; font-size:16px; font-weight:600; }
+.rcards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.rc{ background:#fff; border:1px solid var(--o-line); border-radius:8px; padding:20px 22px; font-size:15px; }
+.rc svg{ width:26px; height:26px; color:#946E24; }
+.rc b{ display:block; font-size:16.5px; margin:10px 0 6px; }
+.rc small{ color:var(--o-ink2); font-size:13px; }
+.obtns{ position:absolute; right:150px; top:104px; display:flex; gap:10px; }
+.svf{ border:1px solid var(--o-line); border-radius:6px; margin-bottom:16px; }
+.svf div{ display:flex; gap:8px; align-items:center; padding:10px 14px; font-size:14.5px; }
+.svf div.on{ background:#F5F1E8; font-weight:600; }
+.svf svg{ width:18px; height:18px; color:#946E24; }
+.agt{ position:absolute; left:150px; top:190px; width:1140px; display:flex; gap:30px; border-bottom:2px solid var(--o-line); font-size:15px; }
+.agt span{ padding:10px 0; }
+.agt span.on{ box-shadow:inset 0 -3px 0 #312D2A; font-weight:600; }
+.sap{ position:absolute; left:150px; top:262px; width:320px; height:620px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 0; }
+.sap h4{ margin:0 16px 10px; font-size:14px; font-weight:600; }
+.sap .sa{ margin:0 16px 10px; font-size:13.5px; font-weight:600; color:#946E24; }
+.sap .fo{ display:flex; gap:8px; align-items:center; padding:7px 16px; font-size:14px; }
+.sap .fo svg{ width:17px; height:17px; color:#946E24; }
+.sap .co{ padding:7px 16px 7px 44px; font-size:14px; }
+.box{ position:absolute; left:490px; width:800px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 20px; }
+.box h4{ margin:0 0 12px; font-size:15px; font-weight:600; }
+.chips2{ display:flex; gap:10px; flex-wrap:wrap; }
+.chips2 span{ border:1px solid #CFCAC4; background:#F7F5F2; border-radius:6px; padding:10px 14px; font-size:14px; }
+.fl2{ font-size:14.5px; padding:10px 0; border-top:1px solid var(--o-line); }
+.fl2 b{ font-weight:600; } .fl2 i{ font-style:normal; color:#946E24; font-weight:700; margin-right:6px; }
+.sam div.it{ padding:12px 14px; font-size:14.5px; border-bottom:1px solid var(--o-line); }
+.sam div.it.hov{ background:#F5F1E8; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+VIDEO.set({ H:1700, steps:6 });
+var I = C.I, E = C.esc;
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, arrows){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:200px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx' + (arrows ? ' arrows' : '') + '">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+/* Redwood floating-label field: {id, label, bind, value, icon, ro, dd:[[id, text]], ddIf} */
+function fl(o){ var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd" data-if="' + o.ddIf + '">' + o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '>' + E(x[1]) + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '><div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>'; }
+/* Navigator, from the menu icon in the Vanderbilt header */
+function navDrawer(){ return '<div class="navd" id="navd" data-if="nav"><h5>Me</h5><div>Personal Information</div><div>Pay</div><h5>My Client Groups</h5><div>Person Management</div><div>Workforce Structures</div>' +
+  '<h5>Tools</h5><div id="nav-ra" data-cls="hra:hov">Reports and Analytics</div><div>Scheduled Processes</div><div>Worklist</div></div><div id="navbtn"></div>'; }
+function openRA(){ press('#navbtn', function(){ flag('nav'); }, .8); wait(.3); move('#nav-ra', .7); flag('hra'); wait(.4); click(function(){ flag('nav', false); flag('hra', false); }); scene('ra'); wait(.4); }
+var FOLD = I('doc').replace('class="i"', 'class="i"');
+function raPage(rows, extra){ return C.page('ra', C.title('Reports and Analytics') +
+  '<div class="rat"><div class="field" id="ra-s" data-focus="rs">' + I('search') + '<span class="grow"><span data-bind="rs"></span><span class="caret" data-caret="rs"></span><span class="ph" data-ph="rs">Search</span></span></div><span class="btn sec" id="b-srch">Search</span><span class="sp"></span>' +
+  '<span class="btn sec">Browse Catalog</span><span class="btn cta" id="b-create">Create' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span></div>' +
+  '<div class="rbc">Shared Folders &rsaquo; <b>Custom</b> &rsaquo; <b>Human Capital Management</b></div>' +
+  '<div class="rleft" id="rleft"><h4>Folders</h4><div class="fo" id="f-shared">' + I('book') + 'Shared Folders</div><div class="fo l1" id="f-custom">' + I('book') + 'Custom</div><div class="fo l2">' + I('book') + 'Human Capital Management</div>' +
+  '<div class="fo" id="f-my">' + I('person') + 'My Folders</div>' +
+  '<h4 style="margin-top:26px">Recent Items</h4><div id="recent"><div class="rec">HCM Assignment Cost Allocation Plan</div><div class="rec">Active Workers by Business Unit</div></div></div>' +
+  '<div class="rmain" id="rmain">' + rows.map(function(r){ return '<div class="ritem" id="' + r[0] + '"' + (r[3] ? ' data-if="' + r[3] + '"' : '') + '>' + I('chart') + '<div><b id="n-' + r[0] + '">' + E(r[1]) + '</b><small>' + E(r[2]) + '</small></div><div class="acts">Open · Edit · <span id="more-' + r[0] + '">More &#9662;</span></div></div>'; }).join('') + '</div>' + (extra || '')); }
+var ROWS = [['ri1', 'HCM Assignment Cost Allocation Plan', 'Analysis · Shared Folders > Custom'], ['ri2', 'HCM Element Cost Allocation Plan', 'Analysis · Shared Folders > Custom'],
+  ['ri3', 'HCM Cost Allocation Verification Plan', 'Analysis · Shared Folders > Custom'], ['ri4', 'Active Workers by Business Unit', 'Analysis · My Folders', '!srch']];
+/* the Assignment Cost Allocation Plan, with its prompts */
+function anPage(title, extra){ return C.page('an', C.title(title, { sub:'Shared Folders > Custom' }) +
+  '<div class="obtns"><span class="btn sec">Refresh</span><span class="btn sec" id="b-exp">Export' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span><span class="btn sec" id="b-saveas">Save As</span></div>' +
+  '<div class="prm" id="prm"><div id="p-bu">' + fl({ id:'f-bu', label:'Business Unit', bind:'bu', icon:'down', ddIf:'dd-bu', dd:[['o-bu1', 'Arts and Science'], ['o-bu2', 'School of Engineering']] }) + '</div>' +
+  '<div>' + fl({ id:'f-dep', label:'Department', bind:'dep', icon:'down', ddIf:'dd-dep', dd:[['o-dep', 'History'], [null, 'Chemistry']] }) + '</div>' +
+  '<div>' + fl({ id:'f-per', label:'Person', bind:'per', icon:'search' }) + '</div>' +
+  '<div id="p-asof">' + fl({ id:'f-asof', label:'As-of Date', bind:'asof', icon:'cal' }) + '</div><span class="btn cta" id="b-apply">Apply</span><span class="btn sec">Reset</span></div>' +
+  '<div class="empty" data-if="!res !res2">Answer the prompts, then select Apply.</div>' +
+  '<div class="res" id="res" data-if="res">' + C.table({ id:'rtab', cols:'1.1fr .8fr .9fr 2.2fr .6fr', head:['Name', 'Person Number', 'Assignment', 'Costing String', 'Percent'], rows:[
+    { id:'rr1', cells:['<b>Riley Chen</b>', '108421', 'E108421', '450.05.46100.000.000.000.VUI.0', '60%'] },
+    { cells:['<b>Riley Chen</b>', '108421', 'E108421', 'POET 4100217, SalStaff, Task 1', '40%'] },
+    { cells:['<b>Casey Morgan</b>', '208714', 'E208714', '380.05.38100.300.000.000.VUI', '100%'] },
+    { cells:['<b>Jordan Lee</b>', '107210', 'E107210', '450.05.46100.000.000.000.VUI.0', '100%'] }] }) +
+    '<div class="rmeta" id="rmeta">Rows: 4 · Business Unit: Arts and Science · Department: History · As of 1/1/2027</div></div>' +
+  '<div class="res" id="res2" data-if="res2">' + C.table({ cols:'1.1fr .8fr .9fr 2.2fr .6fr', head:['Name', 'Person Number', 'Assignment', 'Costing String', 'Percent'], rows:[
+    { id:'rr2', cells:['<b>Sam Ortiz</b>', '106884', 'E106884', '510.05.51200.000.000.000.VUI.0', '100%'] },
+    { cells:['<b>Morgan Hale</b>', '109377', 'E109377', '510.05.51200.000.000.000.VUI.0', '100%'] }] }) +
+    '<div class="rmeta" id="rmeta2">Rows: 2 · Business Unit: School of Engineering · As of 1/1/2027</div></div>' + (extra || '')); }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+var GC = function(id){ card(id); flag(id + '-on'); };
+function pk(sel, dd, opt, bind, v){ pick(sel, dd, opt, bind, v); }
+
+VIDEO.add(C.home({}));
+VIDEO.add(raPage(ROWS, '<div class="mnu" id="m-cr" data-if="m-cr" style="right:150px;top:196px"><div id="m-an" data-cls="han:hov">Analysis</div><div>Report</div><div>Dashboard</div></div>' +
+  '<div class="scrim" data-if="sam"></div><div class="modal sam" id="sam" data-if="sam" style="width:640px"><h3>Select Subject Area</h3>' +
+  '<div class="it" id="sa-wa" data-cls="hsa:hov">Workforce Management - Worker Assignment Real Time</div><div class="it">Workforce Management - Person Real Time</div><div class="it">Absence Management - Absence Real Time</div></div>'));
+var COL = function(id, t){ return '<div class="co" id="' + id + '">' + E(t) + '</div>'; };
+var FO = function(t){ return '<div class="fo">' + I('book') + E(t) + '</div>'; };
+VIDEO.add(C.page('ed', '<div class="ptitle">' + I('back') + '<span data-bind="edtitle"></span></div>' +
+  '<div class="obtns"><span class="btn sec" id="b-save">Save</span></div>' +
+  '<div class="agt"><span id="et-c" data-cls="!edR !edP:on">Criteria</span><span id="et-r" data-cls="edR:on">Results</span><span id="et-p" data-cls="edP:on">Prompts</span><span>Advanced</span></div>' +
+  '<div class="sap" id="sap"><h4>Subject Areas</h4><div class="sa">Workforce Management - Worker Assignment Real Time</div>' +
+    FO('Worker') + COL('c-pn', 'Person Number') + COL('c-nm', 'Person Name') + FO('Assignment Details') + COL('c-as', 'Assignment Status') + COL('c-an', 'Assignment Number') +
+    FO('Business Unit') + COL('c-bu', 'Business Unit Name') + FO('Department') + COL('c-dep', 'Department Name') + '</div>' +
+  '<div data-if="!edR !edP"><div class="box" id="selc" style="top:262px;height:170px"><h4>Selected Columns</h4><div class="chips2">' +
+    '<span data-if="col1">Person Name</span><span data-if="col2">Person Number</span><span data-if="col3">Department Name</span><span data-if="col4">Assignment Status</span></div></div>' +
+  '<div class="box" id="filt" style="top:452px;height:220px"><h4>Filters <span class="btn sec" id="b-addf" style="height:30px;margin-left:12px">+ Add Filter</span></h4>' +
+    '<div class="fl2" id="fl-1" data-if="f1"><b>Assignment Status</b> is equal to Active</div><div class="fl2" id="fl-2" data-if="f2"><i id="f-and">AND</i><b>Business Unit Name</b> is equal to Arts and Science</div></div></div>' +
+  '<div data-if="edR" class="box" id="rbox" style="top:262px">' + C.table({ cols:'1.3fr 1fr 1.2fr 1.2fr', head:['Person Name', 'Person Number', 'Department Name', 'Assignment Status'], rows:[
+    { id:'rx1', cells:['<b>Riley Chen</b>', '108421', 'History', 'Active - Payroll Eligible'] }, { cells:['<b>Casey Morgan</b>', '208714', 'History', 'Active - Payroll Eligible'] },
+    { cells:['<b>Jordan Lee</b>', '107210', 'Chemistry', 'Active - Payroll Eligible'] }] }) + '<p style="font-size:13.5px;color:rgba(22,21,19,.68);margin:12px 0 0">Spot-check against Employment Info.</p></div>' +
+  '<div data-if="edP" class="box" id="pbox" style="top:262px;height:260px"><h4>Prompts <span class="btn sec" id="b-newp" style="height:30px;margin-left:12px">New' + I('down', 'width:14px;height:14px;margin-left:4px') + '</span></h4>' +
+    '<div class="fl2" data-if="p1" id="pr-1"><b>Department Name</b>, choice list</div><div class="fl2" data-if="p2" id="pr-2"><b>As-of Date</b>, date picker</div></div>' +
+  '<div class="scrim" data-if="dlg"></div><div class="modal" id="dlg" data-if="dlg"><h3>Save Analysis</h3><div class="svf"><div id="sv-my" data-cls="svmy:on">' + I('person') + 'My Folders</div><div>' + I('book') + 'Shared Folders &rsaquo; Custom</div></div>' +
+    fl({ id:'f-svn', label:'Name', bind:'svn' }) + '<div style="margin-top:20px;text-align:right"><span class="btn sec" style="margin-right:8px">Cancel</span><span class="btn cta" id="sv-ok">OK</span></div></div>'));
+VIDEO.add(navDrawer());
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Build your own <em>analysis</em></h1>', 'When no existing report answers your question, build an OTBI analysis from a subject area. Start small, and test it against records you know.'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Hiding a column is not security. Oracle roles decide what each viewer sees.</li><li>No Create &gt; Analysis? You may not have a BI author role.</li><li>Ask who can publish to Shared Folders &gt; Custom.</li></ol><div class="meta" style="position:static;margin-top:40px">Start with the fewest columns</div>'));
+
+function drag(src, f){ move(src, .6); click(); move('#selc', .7); click(function(){ flag(f); }); wait(.2); }
+
+/* 0 intro */
+seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+/* 1 create, subject area */
+capS(1, 'Create, then Analysis. Pick the subject area for your question; HCM ones end in Real Time.');
+card('intro', false); wait(.4); openRA(); press('#b-create', function(){ flag('m-cr'); }, .8); move('#m-an', .5); flag('han'); wait(.4);
+click(function(){ flag('m-cr', false); flag('han', false); flag('sam'); }); wait(.3); cam('#sam', 1.4, 0, 0); move('#sa-wa', .6); flag('hsa'); hl('#sa-wa'); wait(.8); mark(1, '#sa-wa'); hold(-.3); hl(null);
+click(function(){ flag('sam', false); flag('hsa', false); val('edtitle', 'Untitled Analysis'); }); camTo(null, 1, 0); scene('ed'); wait(.4);
+/* 2 columns */
+capS(2, 'On the Criteria tab, drag only the columns you need to Selected Columns.');
+cam('#sap', 1.15, 400, 0); drag('#c-nm', 'col1'); drag('#c-pn', 'col2'); drag('#c-dep', 'col3'); drag('#c-as', 'col4'); hl('#selc'); wait(.7); mark(2, '#selc'); hold(-.3); hl(null);
+/* 3 filters */
+capS(3, 'Add filters to limit rows, such as assignment status. Check whether they combine with AND or OR.');
+cam('#filt', 1.3, 0, 0); press('#b-addf', function(){ flag('f1'); }, .7); wait(.4); press('#b-addf', function(){ flag('f2'); }, .6); wait(.3); hl('#f-and'); wait(.9); mark(3, '#filt'); hold(-.3); hl(null);
+/* 4 prompts */
+capS(4, 'On the Prompts tab, add prompts so others pick a department or date at run time.');
+camTo(null, 1, .6); press('#et-p', function(){ flag('edP'); }, .7); cam('#pbox', 1.3, 0, 40); press('#b-newp', function(){ flag('p1'); }, .6); wait(.3); press('#b-newp', function(){ flag('p2'); }, .5); hl('#pbox'); wait(.7); mark(4, '#pbox'); hold(-.3); hl(null);
+/* 5 results */
+capS(5, 'Open the Results tab. Spot-check several people against Employment Info.');
+camTo(null, 1, .6); press('#et-r', function(){ flag('edP', false); flag('edR'); }, .7); cam('#rbox', 1.25, 0, 40); hl('#rx1'); wait(1.0); mark(5, '#rbox'); hold(-.3); hl(null);
+/* 6 save */
+capS(6, 'Save it in My Folders; only you can see it. Shared reports go in Shared Folders > Custom.');
+camTo(null, 1, .5); press('#b-save', function(){ flag('dlg'); }, .8); cam('#dlg', 1.4, 0, 0); press('#sv-my', function(){ flag('svmy'); }, .6);
+fill('#f-svn', 'svn', 'Active workers by department', 1.0); hl('#sv-my'); wait(.7); mark(6, '#dlg'); hold(-.3); hl(null);
+press('#sv-ok', function(){ flag('dlg', false); val('edtitle', 'Active workers by department'); }, .6); camTo(null, 1, .5); wait(.6);
+/* outro */
+seg(); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>

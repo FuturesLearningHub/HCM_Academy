@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Reporting 201 explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the course "Reporting 201". There is no Vanderbilt
+     recording of OTBI: the pages are standard Oracle Reports and Analytics (prompts and filters, Export Formatted or Data, Save As to My
+     Folders, More, Schedule, and the agent Schedule and Condition tabs) inside the Vanderbilt header seen in the HCM recordings. Names,
+     numbers, and dates are fictional. Every caption and narration line comes from the course. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx.arrows .nd{ position:relative; }
+.chainx.arrows .nd + .nd::before{ content:'\2192'; position:absolute; left:-21px; top:50%; transform:translate(-50%,-50%); font:700 30px Inter; color:#7A5A1E; }
+/* Redwood floating-label field */
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; color:var(--o-ink); }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.btn.sec{ padding:0 18px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd div{ padding:11px 16px; font-size:14.5px; white-space:nowrap; }
+.gdd div.hov{ background:#EFEDEA; }
+.mnu{ position:absolute; background:#fff; border:1px solid var(--o-line); border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,.18); padding:4px 0; z-index:8; min-width:200px; font-size:14.5px; color:var(--o-ink); }
+.mnu div{ padding:9px 16px; display:flex; justify-content:space-between; gap:20px; }
+.mnu div.hov{ background:#F1EFED; }
+.mnu div.gh3{ font-size:12px; font-weight:600; color:var(--o-ink2); text-transform:uppercase; letter-spacing:.04em; padding-top:10px; }
+.mnu div.ind{ padding-left:30px; }
+/* Navigator drawer */
+.navd{ position:absolute; left:0; top:86px; width:340px; height:914px; background:#fff; color:var(--o-ink); box-shadow:8px 0 30px rgba(0,0,0,.35); z-index:20; padding:16px 0; }
+.navd h5{ margin:18px 24px 6px; font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--o-ink2); }
+.navd div{ padding:10px 24px 10px 40px; font-size:15px; }
+.navd div.hov{ background:#F1EFED; font-weight:600; }
+#navbtn{ position:absolute; left:8px; top:26px; width:34px; height:34px; z-index:21; }
+/* Reports and Analytics */
+.rat{ position:absolute; left:150px; top:156px; width:1140px; display:flex; gap:12px; align-items:center; }
+.rat .field{ width:420px; }
+.rat .sp{ flex:1; }
+.rbc{ position:absolute; left:150px; top:210px; font-size:14px; color:var(--o-ink2); }
+.rbc b{ color:#2a6bb1; font-weight:500; }
+.rleft{ position:absolute; left:150px; top:244px; width:300px; height:640px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 0; }
+.rleft h4{ margin:0 18px 8px; font-size:14px; font-weight:600; }
+.rleft .fo{ display:flex; gap:8px; align-items:center; padding:8px 18px; font-size:14.5px; }
+.rleft .fo.l1{ padding-left:42px; } .rleft .fo.l2{ padding-left:66px; }
+.rleft .fo svg{ width:18px; height:18px; color:#946E24; }
+.rleft .rec{ padding:7px 18px; font-size:13.5px; color:#2a6bb1; }
+.rmain{ position:absolute; left:470px; top:244px; width:820px; height:640px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:8px 0; }
+.ritem{ display:grid; grid-template-columns:44px 1fr 150px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--o-line); font-size:15px; }
+.ritem svg{ width:24px; height:24px; color:#946E24; }
+.ritem b{ font-weight:600; color:#2a6bb1; display:block; }
+.ritem small{ font-size:12.5px; color:var(--o-ink2); }
+.ritem .acts{ font-size:13.5px; color:#2a6bb1; text-align:right; }
+/* an analysis */
+.prm{ position:absolute; left:150px; top:186px; width:1140px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 20px; display:flex; gap:16px; align-items:flex-end; }
+.prm > div{ width:230px; position:relative; }
+.prm .btn{ margin-bottom:9px; }
+.fline{ position:absolute; left:150px; top:296px; font-size:14px; background:#F5F1E8; border-radius:6px; padding:10px 16px; }
+.fline b{ font-weight:600; } .fline i{ font-style:normal; color:#946E24; font-weight:700; padding:0 4px; }
+.res{ position:absolute; left:150px; top:350px; width:1140px; }
+.rmeta{ font-size:13.5px; color:var(--o-ink2); margin-top:12px; }
+.empty{ position:absolute; left:150px; top:360px; font-size:15px; color:var(--o-ink2); }
+.pb{ position:absolute; left:150px; top:200px; width:1140px; }
+.pb h4{ margin:0 0 12px; font-size:16px; font-weight:600; }
+.rcards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.rc{ background:#fff; border:1px solid var(--o-line); border-radius:8px; padding:20px 22px; font-size:15px; }
+.rc svg{ width:26px; height:26px; color:#946E24; }
+.rc b{ display:block; font-size:16.5px; margin:10px 0 6px; }
+.rc small{ color:var(--o-ink2); font-size:13px; }
+.obtns{ position:absolute; right:150px; top:104px; display:flex; gap:10px; }
+.svf{ border:1px solid var(--o-line); border-radius:6px; margin-bottom:16px; }
+.svf div{ display:flex; gap:8px; align-items:center; padding:10px 14px; font-size:14.5px; }
+.svf div.on{ background:#F5F1E8; font-weight:600; }
+.svf svg{ width:18px; height:18px; color:#946E24; }
+.agt{ position:absolute; left:150px; top:190px; width:1140px; display:flex; gap:30px; border-bottom:2px solid var(--o-line); font-size:15px; }
+.agt span{ padding:10px 0; }
+.agt span.on{ box-shadow:inset 0 -3px 0 #312D2A; font-weight:600; }
+.agp{ position:absolute; left:150px; top:262px; width:1140px; height:420px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:26px 30px; }
+.agp .row{ display:grid; grid-template-columns:300px 300px 300px; gap:24px; }
+.rad{ display:flex; gap:12px; align-items:center; padding:14px 16px; font-size:15.5px; border-radius:6px; }
+.rad i{ width:20px; height:20px; border-radius:50%; border:2px solid #8F8A85; flex:none; }
+.rad.on i{ border:6px solid #312D2A; }
+.rad.on{ background:#F5F1E8; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+VIDEO.set({ H:1700, steps:6 });
+var I = C.I, E = C.esc;
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, arrows){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:200px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx' + (arrows ? ' arrows' : '') + '">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+/* Redwood floating-label field: {id, label, bind, value, icon, ro, dd:[[id, text]], ddIf} */
+function fl(o){ var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd" data-if="' + o.ddIf + '">' + o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '>' + E(x[1]) + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '><div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>'; }
+/* Navigator, from the menu icon in the Vanderbilt header */
+function navDrawer(){ return '<div class="navd" id="navd" data-if="nav"><h5>Me</h5><div>Personal Information</div><div>Pay</div><h5>My Client Groups</h5><div>Person Management</div><div>Workforce Structures</div>' +
+  '<h5>Tools</h5><div id="nav-ra" data-cls="hra:hov">Reports and Analytics</div><div>Scheduled Processes</div><div>Worklist</div></div><div id="navbtn"></div>'; }
+function openRA(){ press('#navbtn', function(){ flag('nav'); }, .8); wait(.3); move('#nav-ra', .7); flag('hra'); wait(.4); click(function(){ flag('nav', false); flag('hra', false); }); scene('ra'); wait(.4); }
+var FOLD = I('doc').replace('class="i"', 'class="i"');
+function raPage(rows, extra){ return C.page('ra', C.title('Reports and Analytics') +
+  '<div class="rat"><div class="field" id="ra-s" data-focus="rs">' + I('search') + '<span class="grow"><span data-bind="rs"></span><span class="caret" data-caret="rs"></span><span class="ph" data-ph="rs">Search</span></span></div><span class="btn sec" id="b-srch">Search</span><span class="sp"></span>' +
+  '<span class="btn sec">Browse Catalog</span><span class="btn cta" id="b-create">Create' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span></div>' +
+  '<div class="rbc">Shared Folders &rsaquo; <b>Custom</b> &rsaquo; <b>Human Capital Management</b></div>' +
+  '<div class="rleft" id="rleft"><h4>Folders</h4><div class="fo" id="f-shared">' + I('book') + 'Shared Folders</div><div class="fo l1" id="f-custom">' + I('book') + 'Custom</div><div class="fo l2">' + I('book') + 'Human Capital Management</div>' +
+  '<div class="fo" id="f-my">' + I('person') + 'My Folders</div>' +
+  '<h4 style="margin-top:26px">Recent Items</h4><div id="recent"><div class="rec">HCM Assignment Cost Allocation Plan</div><div class="rec">Active Workers by Business Unit</div></div></div>' +
+  '<div class="rmain" id="rmain">' + rows.map(function(r){ return '<div class="ritem" id="' + r[0] + '"' + (r[3] ? ' data-if="' + r[3] + '"' : '') + '>' + I('chart') + '<div><b id="n-' + r[0] + '">' + E(r[1]) + '</b><small>' + E(r[2]) + '</small></div><div class="acts">Open · Edit · <span id="more-' + r[0] + '">More &#9662;</span></div></div>'; }).join('') + '</div>' + (extra || '')); }
+var ROWS = [['ri1', 'HCM Assignment Cost Allocation Plan', 'Analysis · Shared Folders > Custom'], ['ri2', 'HCM Element Cost Allocation Plan', 'Analysis · Shared Folders > Custom'],
+  ['ri3', 'HCM Cost Allocation Verification Plan', 'Analysis · Shared Folders > Custom'], ['ri4', 'Active Workers by Business Unit', 'Analysis · My Folders', '!srch']];
+/* the Assignment Cost Allocation Plan, with its prompts */
+function anPage(title, extra){ return C.page('an', C.title(title, { sub:'Shared Folders > Custom' }) +
+  '<div class="obtns"><span class="btn sec">Refresh</span><span class="btn sec" id="b-exp">Export' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span><span class="btn sec" id="b-saveas">Save As</span></div>' +
+  '<div class="prm" id="prm"><div id="p-bu">' + fl({ id:'f-bu', label:'Business Unit', bind:'bu', icon:'down', ddIf:'dd-bu', dd:[['o-bu1', 'Arts and Science'], ['o-bu2', 'School of Engineering']] }) + '</div>' +
+  '<div>' + fl({ id:'f-dep', label:'Department', bind:'dep', icon:'down', ddIf:'dd-dep', dd:[['o-dep', 'History'], [null, 'Chemistry']] }) + '</div>' +
+  '<div>' + fl({ id:'f-per', label:'Person', bind:'per', icon:'search' }) + '</div>' +
+  '<div id="p-asof">' + fl({ id:'f-asof', label:'As-of Date', bind:'asof', icon:'cal' }) + '</div><span class="btn cta" id="b-apply">Apply</span><span class="btn sec">Reset</span></div>' +
+  '<div class="empty" data-if="!res !res2">Answer the prompts, then select Apply.</div>' +
+  '<div class="res" id="res" data-if="res">' + C.table({ id:'rtab', cols:'1.1fr .8fr .9fr 2.2fr .6fr', head:['Name', 'Person Number', 'Assignment', 'Costing String', 'Percent'], rows:[
+    { id:'rr1', cells:['<b>Riley Chen</b>', '108421', 'E108421', '450.05.46100.000.000.000.VUI.0', '60%'] },
+    { cells:['<b>Riley Chen</b>', '108421', 'E108421', 'POET 4100217, SalStaff, Task 1', '40%'] },
+    { cells:['<b>Casey Morgan</b>', '208714', 'E208714', '380.05.38100.300.000.000.VUI', '100%'] },
+    { cells:['<b>Jordan Lee</b>', '107210', 'E107210', '450.05.46100.000.000.000.VUI.0', '100%'] }] }) +
+    '<div class="rmeta" id="rmeta">Rows: 4 · Business Unit: Arts and Science · Department: History · As of 1/1/2027</div></div>' +
+  '<div class="res" id="res2" data-if="res2">' + C.table({ cols:'1.1fr .8fr .9fr 2.2fr .6fr', head:['Name', 'Person Number', 'Assignment', 'Costing String', 'Percent'], rows:[
+    { id:'rr2', cells:['<b>Sam Ortiz</b>', '106884', 'E106884', '510.05.51200.000.000.000.VUI.0', '100%'] },
+    { cells:['<b>Morgan Hale</b>', '109377', 'E109377', '510.05.51200.000.000.000.VUI.0', '100%'] }] }) +
+    '<div class="rmeta" id="rmeta2">Rows: 2 · Business Unit: School of Engineering · As of 1/1/2027</div></div>' + (extra || '')); }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+var GC = function(id){ card(id); flag(id + '-on'); };
+function pk(sel, dd, opt, bind, v){ pick(sel, dd, opt, bind, v); }
+
+var EXPM = '<div class="mnu" id="m-exp" data-if="m-exp" style="right:236px;top:146px;width:240px"><div class="gh3">Formatted</div><div class="ind" id="x-fx" data-cls="hfx:hov">Excel</div><div class="ind">PDF</div>' +
+  '<div class="gh3">Data</div><div class="ind" id="x-csv" data-cls="hcsv:hov">CSV</div><div class="ind">Excel</div></div>';
+var FLT = '<div class="fline" id="fline" data-if="filt">Filters: <b>Assignment Status</b> is equal to Active <i id="f-and">AND</i> <b>Business Unit</b> is equal to Arts and Science</div>';
+var SAVE = '<div class="scrim" data-if="dlg"></div><div class="modal" id="dlg" data-if="dlg"><h3>Save As</h3><div class="svf"><div id="sv-my" data-cls="svmy:on">' + I('person') + 'My Folders</div><div>' + I('book') + 'Shared Folders</div></div>' +
+  fl({ id:'f-svn', label:'Name', bind:'svn' }) + '<div style="margin-top:20px;text-align:right"><span class="btn sec" style="margin-right:8px">Cancel</span><span class="btn cta" id="sv-ok">OK</span></div></div>';
+VIDEO.add(C.home({}));
+VIDEO.add(anPage('HCM Assignment Cost Allocation Plan', EXPM + FLT + SAVE));
+VIDEO.add(raPage(ROWS, '<div class="mnu" id="m-more" data-if="m-more" style="right:160px;top:300px"><div>Open</div><div>Edit</div><div id="m-sch" data-cls="hsch:hov">Schedule</div><div>Copy</div></div>'));
+VIDEO.add(C.page('ag', C.title('New Agent', { sub:'Runs HCM Assignment Cost Allocation Plan' }) + '<div class="obtns"><span class="btn sec">Cancel</span><span class="btn cta">Save</span></div>' +
+  '<div class="agt"><span>General</span><span id="tab-sch" data-cls="agS:on">Schedule</span><span id="tab-cond" data-cls="agC:on">Condition</span><span>Delivery Content</span><span>Recipients</span><span>Destinations</span></div>' +
+  '<div class="agp" id="agsch" data-if="agS"><div class="row">' + fl({ id:'f-freq', label:'Frequency', bind:'freq', icon:'down', ddIf:'dd-freq', dd:[[null, 'Once'], [null, 'Daily'], ['o-wk', 'Weekly'], [null, 'Monthly']] }) +
+    fl({ id:'f-st', label:'Start', bind:'st', icon:'cal' }) + fl({ id:'f-end', label:'End', bind:'end', icon:'cal' }) + '</div>' +
+    '<p style="font-size:14px;color:rgba(22,21,19,.68);margin-top:22px">The agent runs the analysis on this schedule and delivers it to you.</p></div>' +
+  '<div class="agp" id="agcond" data-if="agC"><div class="rad" id="c-alw" data-cls="!ccond:on"><i></i>Always deliver content</div><div class="rad" id="c-cond" data-cls="ccond:on"><i></i>Deliver content only if the condition is met</div></div>'));
+VIDEO.add(navDrawer());
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Filter, schedule, and export your <em>reports</em></h1>', 'Narrow reports to your area, export them, and have them delivered on a schedule. Save changes as your own copy.'));
+VIDEO.addCard(gold('safe', 'Exported data', 'Handle it securely.', [['Exports', 'Contain personal data', 'Every file you export.'], ['Store', 'Only as policy allows', 'Vanderbilt policy.'], ['Share', 'Only as policy allows', 'Vanderbilt policy.']]));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Agent delivery in Excel or CSV is limited to 25,000 rows.</li><li>A copy in My Folders does not get updates to the shared original.</li><li>Confirm Vanderbilt rules for storing and emailing exported data.</li></ol><div class="meta" style="position:static;margin-top:40px">Save As, never over the original</div>'));
+
+/* 0 intro */
+seg(); card('intro'); scene('an'); val('bu', 'Arts and Science'); val('dep', 'History'); val('asof', '1/1/2027'); flag('res'); wait(3.5); hold(-.5);
+/* 1 prompts and filters */
+capS(1, 'Prompts ask for values at run time. Filters are saved conditions, combined with AND or OR.');
+card('intro', false); wait(.4); cam('#prm', 1.15, 0, 120); hl('#prm'); wait(1.0); hl(null); flag('filt'); wait(.3); cam('#fline', 1.3, 220, 20); hl('#f-and'); wait(1.0); mark(1, '#fline'); hold(-.3); hl(null);
+/* 2 export */
+capS(2, 'Export: Formatted keeps layout (Excel, PDF). Data gives raw rows (CSV or Excel).');
+camTo(null, 1, .6); wait(.2); press('#b-exp', function(){ flag('m-exp'); }, .8); cam('#m-exp', 1.5, -60, 60);
+move('#x-fx', .5); flag('hfx'); wait(.7); flag('hfx', false); move('#x-csv', .5); flag('hcsv'); wait(.7); hl('#m-exp'); wait(.5); mark(2, '#m-exp'); hold(-.3); hl(null);
+click(function(){ flag('m-exp', false); flag('hcsv', false); }); camTo(null, 1, .5); wait(.3);
+/* 3 save as */
+capS(3, 'Changed a shared report? Save As puts your copy in My Folders. Don\'t overwrite the original.');
+press('#b-saveas', function(){ flag('dlg'); }, .8); cam('#dlg', 1.4, 0, 0); press('#sv-my', function(){ flag('svmy'); }, .6);
+fill('#f-svn', 'svn', 'My Cost Allocation Plan', .9); hl('#dlg'); wait(.7); mark(3, '#dlg'); hold(-.3); hl(null);
+press('#sv-ok', function(){ flag('dlg', false); }, .6); camTo(null, 1, .5); wait(.3);
+/* 4 schedule */
+capS(4, 'From the catalog, click More on the analysis and choose Schedule. OTBI creates an agent.');
+openRA(); cam('#ri1', 1.3, 260, 60); press('#more-ri1', function(){ flag('m-more'); }, .8); move('#m-sch', .5); flag('hsch'); hl('#m-sch'); wait(.8); mark(4, '#m-sch'); hold(-.3); hl(null);
+click(function(){ flag('m-more', false); flag('hsch', false); }); camTo(null, 1, 0); scene('ag'); wait(.4);
+/* 5 schedule and condition */
+capS(5, 'Set how often it runs, when it starts and ends. On Condition, always deliver or only if met.');
+press('#tab-sch', function(){ flag('agS'); }, .7); cam('#agsch', 1.3, -60, 40);
+pick('#f-freq', 'dd-freq', '#o-wk', 'freq', 'Weekly'); fill('#f-st', 'st', '1/4/2027', .6); fill('#f-end', 'end', '6/28/2027', .6);
+camTo(null, 1, .5); press('#tab-cond', function(){ flag('agS', false); flag('agC'); }, .7); cam('#agcond', 1.1, 0, -40);
+hl('#c-alw'); wait(.7); press('#c-cond', function(){ flag('ccond'); }, .6); hl('#c-cond'); wait(.7); mark(5, '#agcond'); hold(-.3); hl(null);
+/* 6 secure */
+capS(6, 'Exports contain personal data. Store and share them only as Vanderbilt policy allows.');
+GC('safe'); wait(2.6); mark(6); hold(-.4);
+/* outro */
+seg(); card('out'); wait(.6); card('safe', false); wait(1.6); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Promote. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Promoting an employee in Oracle HCM. A promotion moves an employee to a higher job and usually changes pay. Promote updates the assignment, salary, and payroll details. Promote and Change Position also changes the position in the same transaction.",
+    "First, check who processes it. If the promotion came from an Oracle Recruiting requisition, P C B Internal Talent Acquisition processes it, and you do not submit it. If there is no requisition, you, the H C M in the current business unit, submit it.",
+    "Confirm the target position exists with the correct six-digit job code. The new job must be on an active position with the right job code and worker type. Do not reactivate or repurpose a position. Get it set up first if it is missing.",
+    "Pick the action. Use Promote when the position itself stays as is. Use Promote and Change Position when the position configuration must change too. If you change a position that has more than one incumbent, make sure the change should apply to all of them.",
+    "Go to Our Workforce, Quick Actions, and click Show More. Choose the action, and search the person. On Info to include, turn on the optional steps you need, such as Salary and Managers.",
+    "Enter When and why: the effective date and the promotion reason. Use the date the new job starts. When and why and Assignment are required steps.",
+    "Update the assignment and the salary. Select the new position. Synchronized fields come from the position and are read only. Then enter the new salary on the Salary step, and check the change amount.",
+    "Review the transaction and Submit. Then open Created by Me on the Oracle home screen to see where it is in approval. After approval, check the assignment and salary in Employment Info on the effective date.",
+    "Three things to remember. After a position change, person type, location, working hours, and hourly salary do not flow from the position, so check them on the assignment. Moving someone to a different position in your business unit at the same level is a transfer, not a promotion. And Vanderbilt's promotion action reasons, and any Compensation approval for the new salary, are still being confirmed."
+  ],
+  "clips": [
+    [
+      0,
+      18.18
+    ],
+    [
+      18.18,
+      35.78
+    ],
+    [
+      35.78,
+      51.72
+    ],
+    [
+      51.8,
+      68.84
+    ],
+    [
+      68.92,
+      83.0
+    ],
+    [
+      83.04,
+      94.34
+    ],
+    [
+      94.34,
+      108.12
+    ],
+    [
+      108.12,
+      122.12
+    ],
+    [
+      122.24,
+      149.74
+    ]
+  ],
+  "locked": true
+}

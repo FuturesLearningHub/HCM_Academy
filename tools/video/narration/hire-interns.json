@@ -1,0 +1,49 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Interns (Paid and Unpaid)\". Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Paid and unpaid interns. A paid intern is an employee. They are hired, paid, and set up like any other worker of their type. An unpaid internship is allowed under federal wage law only when the intern, not the employer, is the primary beneficiary of the arrangement. The Department of Labor's Fact Sheet number seventy one explains the test courts use. Consult your engagement consultant, your E C, about every intern, so the person is classified correctly. This matters most when you plan to set the internship up as unpaid.",
+    "Start with one question: will the intern be paid? If yes, the intern is an employee. Hire them through the process for their worker type, for example student worker or staff, with a position, pay, and onboarding.",
+    "For an unpaid internship, apply the primary beneficiary test. D O L Fact Sheet number seventy one lists seven factors courts weigh to decide who benefits most. No single factor decides it. They include a clear understanding that there is no pay, training similar to an educational setting, and a tie to coursework or academic credit, and to the academic calendar.",
+    "Check that the intern does not displace paid work. Another factor is whether the intern's work complements, rather than replaces, the work of paid employees, while still giving significant educational benefit. If the intern is doing a job you would otherwise pay someone to do, treat it as paid.",
+    "Limit the internship to its learning period. Fact Sheet number seventy one also looks at whether the internship lasts only as long as it provides beneficial learning, and whether there is no promise of a paid job at the end.",
+    "If the test is unclear, treat it as paid and ask. Talk with your engagement consultant before anyone starts. If the person turns out to be an employee, they are owed at least minimum wage and any overtime for the time worked.",
+    "Set up the person with the right worker type and checks. I nine and background check depend on the worker type. Student workers need an I nine only. Staff need an I nine and a background check. Campus affiliates need a background check only.",
+    "Three things to remember. An unpaid intern who does regular work for the department may legally be an employee. Decide before the start date, not after. And if the test is unclear, treat it as paid, and talk with your engagement consultant."
+  ],
+  "clips": [
+    [
+      0,
+      37.36
+    ],
+    [
+      37.36,
+      52.56
+    ],
+    [
+      52.56,
+      78.92
+    ],
+    [
+      79.0,
+      98.48
+    ],
+    [
+      98.48,
+      112.36
+    ],
+    [
+      112.36,
+      127.72
+    ],
+    [
+      127.84,
+      144.94
+    ],
+    [
+      144.94,
+      162.7
+    ]
+  ],
+  "locked": true
+}

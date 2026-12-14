@@ -1,0 +1,49 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Student and faculty assignment changes\". Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Changing student and faculty assignments. Students and faculty often change between terms: new hours, a new manager, a new end date, or an assignment that ends. Use the narrowest action that fits, and end assignments on time so people are not paid after their work stops.",
+    "Start at Our Workforce, then Employment Info, and search the person. If the person has more than one assignment, pick the one you are changing.",
+    "Use a direct action for a single change. Change Location, Change Manager, Change Working Hours, and Direct Reports are direct actions. Use Change Assignment for broader changes. One field, a direct action. Several fields, Change Assignment.",
+    "To end an assignment at term end, use End Assignment in Change Assignment. In the Redwood Change Assignment process, End Assignment appears in the When and why step, and Oracle shows Assignment Status for that action. Enter the last day of the term as the date. End Assignment is for when one or more assignments end, and the person keeps working on another. Termination is for when all assignments end, and the person no longer works for Vanderbilt.",
+    "Use a transfer, not Change Assignment, to move someone to another position in the business unit. Without a requisition, the H C M in the current business unit submits transfers, including transfer to faculty status.",
+    "Review costing, and the fields that do not flow from the position. After a position reclassification, person type, location, working hours, and hourly salary do not flow from the position. Costing follows an employee who transfers business units, so review it.",
+    "Submit before payroll cutoff, and track approval in Created by Me. Created by Me, on the Oracle home screen, lists the transactions you submitted and shows where each one is in approval. Check the H R and Payroll Calendar for the cutoff. Then return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+    "Three things to remember. An assignment left open past term end keeps a student or faculty member active and payable. Moving a person to another position in the business unit is a transfer, so don't use Change Assignment for it. And a staff transfer from a requisition is processed by Internal Talent Acquisition, not you."
+  ],
+  "clips": [
+    [
+      0,
+      19.98
+    ],
+    [
+      19.98,
+      29.98
+    ],
+    [
+      29.98,
+      48.52
+    ],
+    [
+      48.68,
+      77.96
+    ],
+    [
+      78.2,
+      93.04
+    ],
+    [
+      93.06,
+      111.16
+    ],
+    [
+      111.4,
+      135.72
+    ],
+    [
+      136.0,
+      159.02
+    ]
+  ],
+  "locked": true
+}
