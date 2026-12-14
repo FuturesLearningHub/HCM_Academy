@@ -240,6 +240,16 @@ p.tbc b{ font-family:var(--cond); letter-spacing:.05em; text-transform:uppercase
 .recl dd{ overflow-wrap:anywhere; }
 .recl dd span{ display:block; color:var(--muted); font-size:.9rem; }
 .rech{ font-family:var(--cond); font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:.85rem; margin-top:22px; }
+details.chgx{ margin-top:22px; border:1px solid var(--gray); border-radius:6px; padding:0 14px; }
+details.chgx > summary{ list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; padding:12px 26px 12px 0; position:relative; }
+details.chgx > summary::-webkit-details-marker{ display:none; }
+details.chgx > summary::after{ content:'+'; position:absolute; right:0; top:8px; font-size:1.3rem; color:var(--oak); }
+details.chgx[open] > summary::after{ content:'\2212'; }
+details.chgx > summary:focus-visible{ outline:2px solid var(--oak); outline-offset:2px; }
+details.chgx > summary .rech{ margin-top:0; }
+details.chgx .chgs{ color:var(--muted); font-size:.92rem; }
+details.chgx[open]{ padding-bottom:12px; }
+details.chgx.rel > summary .chgs{ color:var(--oak); font-weight:600; }
 ul.chg{ list-style:none; margin-top:6px; }
 ul.chg li{ display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px; padding:9px 0; border-top:1px solid var(--gray); font-size:.95rem; }
 ul.chg li:first-child{ border-top:0; }

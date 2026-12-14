@@ -1,78 +1,79 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Faculty early retirement (FERDC), published from the HCM process document (Dec 11, 2026).",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Faculty early retirement (FERDC), published from the HCM process document (Dec 11, 2026). FERDC is spelled \"Fer-dick\" in the script so the narrator says it the way Vanderbilt does. The cut after the approval paragraph was set by hand from the pauses.",
   "script": [
-    "Setting up FERDC in Oracle HCM. FERDC, Faculty Early Retirement, is the status for a faculty member who fully retires and keeps health insurance for a set period. You set it up in four parts: the position, payroll, costing, and the retirement incentive.",
-    "First, confirm it's a FERDC. The faculty member is fully retiring and keeping health insurance for a set period after their retirement date. That includes faculty who get the Early Retirement Incentive, a lump payout, and those fully retiring with benefit continuation.",
+    "Setting up Fer-dick in Oracle HCM. Fer-dick, Faculty Early Retirement, is the status for a faculty member who fully retires and keeps health insurance for a set period. You set it up in four parts: the position, payroll, costing, and the retirement incentive.",
+    "First, confirm it's a Fer-dick. The faculty member is fully retiring and keeping health insurance for a set period after their retirement date. That includes faculty who get the Early Retirement Incentive, a lump payout, and those fully retiring with benefit continuation.",
     "On the Home page, open Our Workforce, and select Show More. Under Workforce Structures, select Positions. Search for the faculty member's position, and open it.",
-    "Select Edit, then Update. The effective date is August sixteenth for the standard cycle, or January first for an off-cycle FERDC. The action reason is Assignment Category.",
-    "Update the position. The job is ninety-nine sixty, Faculty Early Retirement Participant. Enter the FERDC position name, set the assignment category to Faculty FERDC Program, and keep it full-time. Add a comment, and Submit.",
+    "Select Edit, then Update. The effective date is August sixteenth for the standard cycle, or January first for an off-cycle Fer-dick. The action reason is Assignment Category.",
+    "Update the position. The job is ninety-nine sixty, Faculty Early Retirement Participant. Enter the Fer-dick position name, set the assignment category to Faculty Fer-dick Program, and keep it full-time. Add a comment, and Submit.",
     "Next, payroll. Open the faculty member's payroll relationship, and make sure the payroll is Regular Monthly.",
-    "Then costing. Cost one hundred percent at the assignment level, to the FERDC costing string. Leave the Account segment blank.",
+    "Then costing. Cost one hundred percent at the assignment level, to the Fer-dick costing string. Leave the Account segment blank.",
     "For a faculty member who retires on December thirty-first, add element level costing too: the element FAR Earnings Results, with account fifty-one ten.",
     "Before you add the award, wait. The position update has to be approved and sync to the assignment first.",
-    "Then open Individual Compensation. Add Faculty Retirement, then Faculty Assisted Retirement, and date it September first, so it pays on September thirtieth. There's no award for an off-cycle FERDC.",
+    "Then open Individual Compensation. Add Faculty Retirement, then Faculty Assisted Retirement, and date it September first, so it pays on September thirtieth. There's no award for an off-cycle Fer-dick.",
     "Each change goes to your business unit approver, then to HRIS.",
     "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
-    "After approval, open Employment Info, and confirm the FERDC position, job ninety-nine sixty, and the Faculty FERDC Program category.",
-    "Three things to remember. Leave the Account segment blank in the assignment costing. Wait for the position to sync before the award. And there's no award for an off-cycle FERDC."
+    "After approval, open Employment Info, and confirm the Fer-dick position, job ninety-nine sixty, and the Faculty Fer-dick Program category.",
+    "Three things to remember. Leave the Account segment blank in the assignment costing. Wait for the position to sync before the award. And there's no award for an off-cycle Fer-dick."
   ],
   "clips": [
     [
       0.0,
-      17.74
+      17.05
     ],
     [
-      18.1,
-      39.24
+      17.29,
+      37.11
     ],
     [
-      39.84,
-      50.87
+      37.8,
+      49.23
     ],
     [
-      51.29,
-      64.28
+      49.66,
+      62.03
     ],
     [
-      64.79,
-      81.11
+      62.68,
+      78.22
     ],
     [
-      81.35,
-      89.68
+      78.92,
+      85.78
     ],
     [
-      90.3,
-      99.22
+      86.4,
+      94.66
     ],
     [
-      99.69,
-      110.38
+      95.08,
+      105.78
     ],
     [
-      110.91,
-      117.32
+      106.29,
+      112.72
     ],
     [
-      117.72,
-      132.79
+      113.2,
+      127.45
     ],
     [
-      133.45,
-      137.91
+      128.07,
+      132.6
     ],
     [
-      138.24,
-      146.19
+      132.85,
+      139.53
     ],
     [
-      146.46,
-      156.19
+      139.97,
+      149.26
     ],
     [
-      156.79,
-      168.91
+      149.95,
+      161.69
     ]
-  ]
+  ],
+  "locked": true
 }

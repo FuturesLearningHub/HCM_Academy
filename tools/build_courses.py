@@ -79,10 +79,19 @@ def review_status(c):
     if not p: return "Built from SME sessions and Vanderbilt guides. Validation by the HCM group is pending."
     return p
 
+def collapse_releases(doc):
+    """On the What changed page, each dated release shows its date, version, and heading; the changes fold under it."""
+    import re
+    def fold(m):
+        head, body = m.group(1), m.group(2)
+        return head + '\n      <details class="chgx rel"><summary><span class="chgs">Show what changed</span></summary>' + body + '      </details>\n    </section>'
+    return re.sub(r'(<section class="part" aria-labelledby="c[34567]">\s*<p class="mono num">[^<]*&middot;[^<]*</p>\s*<h2[^>]*>.*?</h2>)(.*?)    </section>', fold, doc, flags=re.S)
+
 def record_html(c):
     """Course record: owner, version, review status, and what changed."""
     own = G.owner(c)
-    items = "".join(f"<li><b>{E(d)}</b>{E(x)}</li>" for d, x in G.changes(c))
+    ch = G.changes(c); n = len(ch)
+    items = "".join(f"<li><b>{E(d)}</b>{E(x)}</li>" for d, x in ch)
     scope = G.OWNER_SCOPE[own]
     return f'''<section class="part record" id="record" aria-labelledby="h5">
       <p class="mono num">Course record</p>
@@ -92,8 +101,10 @@ def record_html(c):
         <div><dt>Version</dt><dd>{E(G.EDITION)}<span>Updated {E(G.updated(c))}</span></dd></div>
         <div><dt>Review</dt><dd>{E(review_status(c))}</dd></div>
       </dl>
-      <h3 class="rech">What changed</h3>
-      <ul class="chg">{items}</ul>
+      <details class="chgx">
+        <summary><span class="rech">What changed</span><span class="chgs">{E(G.EDITION)} &middot; updated {E(G.updated(c))} &middot; {n} {"change" if n == 1 else "changes"}</span></summary>
+        <ul class="chg">{items}</ul>
+      </details>
       <p class="recf"><a href="../../changes/">See changes across all courses</a>. Something out of date? Email <a href="mailto:pcb@vanderbilt.edu">pcb@vanderbilt.edu</a>.</p>
     </section>'''
 
@@ -521,7 +532,7 @@ def build_changes():
 </html>
 '''
     d = os.path.join(ROOT, "changes"); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(doc)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(collapse_releases(doc))
     print(f"built changes page: {len(new)} new courses, {len(bef)} with Before you submit, owners {dict(counts)}")
 
 def main():

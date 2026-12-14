@@ -401,8 +401,9 @@ def changes(c):
     """What changed on a course, newest first: (date, text)."""
     import reviews
     s = c["slug"]
-    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11
-    return ([(ferdc_dec11.CHANGED_ON, ferdc_dec11.NOTES[s])] if s in ferdc_dec11.NOTES else []) + \
+    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11, jobaid_images_dec14
+    return ([(jobaid_images_dec14.CHANGED_ON, jobaid_images_dec14.NOTES[s])] if s in jobaid_images_dec14.NOTES else []) + \
+        ([(ferdc_dec11.CHANGED_ON, ferdc_dec11.NOTES[s])] if s in ferdc_dec11.NOTES else []) + \
         ([(document_record_dec11.CHANGED_ON, document_record_dec11.NOTES[s])] if s in document_record_dec11.NOTES else []) + \
         ([(direct_reports_dec11.CHANGED_ON, direct_reports_dec11.NOTES[s])] if s in direct_reports_dec11.NOTES else []) + \
         ([(resignation_dec11.CHANGED_ON, resignation_dec11.NOTES[s])] if s in resignation_dec11.NOTES else []) + \
