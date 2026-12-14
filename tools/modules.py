@@ -60,7 +60,7 @@ SECTIONS = [
                   covers=["Faculty hiring process", "Faculty transactions", "Emeritus appointments", "FERDC appointments",
                           "Faculty assignment changes"],
                   lessons=[SOON("Faculty hiring process and requirements", "The full faculty hiring process and what each step requires."),
-                           SOON("Faculty", "Hiring faculty and the steps that differ from staff hires."),
+                           "early-faculty-hire",
                            SOON("Oracle transactions and approvals for faculty", "The Oracle transactions and approval paths for faculty."),
                            "ferdc", "emeritus",
                            "student-faculty-changes"]),

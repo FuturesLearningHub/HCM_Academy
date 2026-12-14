@@ -1,0 +1,94 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Early faculty hire, published from the Early Faculty Hire & Pre-Employment Payments reference guide (Dec 14, 2026). Cuts set by hand from the ElevenLabs word timings.",
+  "script": [
+    "Early faculty hire in Oracle HCM. Sometimes you pay a new hire before their official start date, such as a relocation amount or a signing bonus that's reported on a W-2.",
+    "First, pick the route. Should the person be benefits eligible before they start? If not, you hire them into an affiliate position. If so, and that's most new faculty, you hire them early, with no salary until the academic year. Summer eligibility is a third case.",
+    "Not eligible? Create a position for your department with job code nine nine zero three two, Compensated, Pre-Employee.",
+    "Then open Our Workforce, select Show More, and under New Person, select Hire an Employee. Enter the hire date.",
+    "Enter the person's Social Security number, date of birth, and home address. Oracle needs them, even though the affiliate position needs no I-9.",
+    "In employment details, select the nine nine zero three two position. Standard hours zero, F T E zero, Temporary, and Part Time. The assignment category is Affiliated Individual with no employment relationship.",
+    "Set the payroll to Regular Monthly, and leave the salary blank.",
+    "Then add the payment in Compensation. The choices are Lump Sum Payment, Sign on Bonus, and Relocation. Enter the amount, and Submit.",
+    "A background check is needed only if the person needs access to people, buildings, or systems for more than five days. Otherwise, the affiliate position needs no background check, and no I-9.",
+    "After the hire is fully approved, set up costing for the payment. If the person can't get into Oracle for direct deposit, send a form to Payroll. And when employment begins, terminate the affiliate record, and rehire them into their actual position.",
+    "Now the second route. If the faculty member should be benefits eligible, hire them on the first period they get paid. Use the payroll for the academic year, such as Academic Monthly.",
+    "Leave the salary off the hire. Instead, add Individual Compensation with the right plan and option, such as Lump Sum Payment.",
+    "Select the correct Faculty Appointment Type. If the faculty member should be fully benefits eligible but works less than point seven five F T E, enter them as full-time, enter the real F T E, and select Faculty-Full Status Partial Load.",
+    "Then submit a separate salary change, effective the first pay period of the academic year.",
+    "If the faculty member becomes benefits eligible in the summer before the contract starts, the hire date is when eligibility begins. Add the Annual Base Benefit Rate plan, A B B R, with their salary amount.",
+    "Track each transaction in Created by Me. Questions go to Employee Records.",
+    "Three things to remember. Pick the route by benefits eligibility before the start date. Never put a salary on an early hire. And for an affiliate, terminate and rehire when they start."
+  ],
+  "clips": [
+    [
+      0,
+      12.52
+    ],
+    [
+      12.6,
+      31.38
+    ],
+    [
+      31.38,
+      39.72
+    ],
+    [
+      39.72,
+      48.94
+    ],
+    [
+      48.94,
+      58.1
+    ],
+    [
+      58.1,
+      74.04
+    ],
+    [
+      74.04,
+      78.14
+    ],
+    [
+      78.14,
+      87.8
+    ],
+    [
+      87.84,
+      100.34
+    ],
+    [
+      100.34,
+      115.8
+    ],
+    [
+      115.92,
+      127.74
+    ],
+    [
+      127.74,
+      136.68
+    ],
+    [
+      136.68,
+      153.26
+    ],
+    [
+      153.26,
+      159.38
+    ],
+    [
+      159.38,
+      173.16
+    ],
+    [
+      173.16,
+      179.14
+    ],
+    [
+      179.14,
+      192.47
+    ]
+  ],
+  "locked": true
+}
