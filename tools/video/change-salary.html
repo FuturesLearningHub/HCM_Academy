@@ -288,7 +288,7 @@ VIDEO.add(eiDetail('det2', P, ROWS, SAL('det2')));
 VIDEO.addCard(blk('intro', 'HCM Academy · Employee Changes', '<h1>Change <em>salary</em></h1>', 'Salary changes outside the annual increase event: retention, reclass, market, counteroffer, equity, or an FTE change.'));
 VIDEO.addCard(outCard(['Annual increase and union reasons are only for the annual increase event.', 'Direct-hire reasons appear in the list. Ignore them here.', 'The HR/Payroll Calendar is the source of truth for every cutoff.']));
 
-seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 capS(1, 'Employment Info: search, review, pick the right assignment, then Change Salary.');
 card('intro', false); wait(.4); openEI('Morgan Ashby', '#r-p'); hl(null); press('#r-p-n', null, .7); scene('det'); wait(.6);
 action('det', 'Change Salary'); mark(1, '#det-m-change-salary'); hold(-.3);

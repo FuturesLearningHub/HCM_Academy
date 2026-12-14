@@ -4,7 +4,7 @@
   "script": [
     "Hiring student workers. Student workers are students paid for work they perform. They need an I nine but no background check. Under federal wage law, most students working for a college are non-exempt and covered by minimum wage and overtime rules, so their pay runs from approved U K G time cards. Student workers are never full time. Graduate student workers can work up to twenty nine and a half hours a week, and undergraduate student workers up to nineteen.",
     "Search the student in Our Workforce, then Employment Info, and look at the work relationships listed. Oracle reuses the existing person record. You add to it, rather than creating a new person.",
-    "Add the employment work relationship or an assignment. From Our Workforce, Quick Actions, click Show More, and choose the matching action. If the student has only an enrolled student, N, record, add the employment work relationship. If they already have an employee, E, assignment, use Add Assignment. Pick the legal employer, worker type Employee, and the start date.",
+    "Add the employment work relationship or an assignment. From Our Workforce, Quick Actions, choose the matching action. If the student has only an enrolled student, N, record, add the employment work relationship. If they already have an employee, E, assignment, use Add Assignment. Pick the legal employer, worker type Employee, and the start date.",
     "Enter the position and assignment details, including the end date. Pick the student position. Student jobs aren't in the job architecture and don't need a six-digit job code. Never reactivate an inactive position, or repurpose a position. Enter the projected or actual end date that matches the student's work period.",
     "Set hire reason Hire employment, and status Active payroll eligible. Paid students also need a U S home address. If the student has no S S N, request a placeholder number from the International Tax Office, at I T O at Vanderbilt dot E D U.",
     "Complete the I nine within three business days of the first paid day. There's no background check. The employer must physically examine original documents from the Form I nine lists. International students on F one or M one visas follow the same three-day window. Check the M two seven four for their documents.",
@@ -14,35 +14,35 @@
   "clips": [
     [
       0,
-      31.6
+      31.58
     ],
     [
-      31.6,
-      45.08
+      31.58,
+      45.16
     ],
     [
-      45.12,
-      72.68
+      45.24,
+      71.0
     ],
     [
-      72.72,
-      94.26
+      71.04,
+      92.26
     ],
     [
-      94.26,
-      113.16
+      92.26,
+      111.48
     ],
     [
-      113.2,
-      134.44
+      111.48,
+      132.44
     ],
     [
-      134.52,
-      159.32
+      132.44,
+      157.44
     ],
     [
-      159.44,
-      181.74
+      157.44,
+      179.42
     ]
   ],
   "locked": true

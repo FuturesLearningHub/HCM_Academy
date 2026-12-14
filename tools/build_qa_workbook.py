@@ -133,7 +133,7 @@ for i, (k, v) in enumerate(info, 4):
 areas = [("Landing page", "Is it clear what the Academy is and where to start?"), ("Topic tabs and order", "Are the eight topics the right ones, in the right order?"),
          ("Search", "Does search find what you'd look for?"), ("Pre-assessment", "Right questions? Do results point to the right topics?"),
          ("Lock until pre-assessment", "Is locking every course until the pre-assessment the right experience?"), ("Progress and completion", "Do checks and counts behave as expected?"),
-         ("Final assessment", "Right coverage and difficulty? Is 90% the right pass mark?"), ("Course format", "Intro, steps, 3-question check, job aid: right length and depth?"),
+         ("Final assessment", "Right coverage and difficulty? Is 80% the right pass mark?"), ("Course format", "Intro, steps, 3-question check, job aid: right length and depth?"),
          ("Job aids", "Would you print and use them? Anything missing?"), ("HCM Playbook", "Cover, contents, dividers, guides: useful and on brand?"),
          ("Videos", "Is the Guidde video placement right? Which courses need videos next?"), ("Branding and design", "Does it look and read like Vanderbilt?"),
          ("Accessibility and mobile", "Usable with keyboard, screen reader, and on a phone?"), ("Terminology", "Do names match what HCMs say and see in Oracle and UKG?"),

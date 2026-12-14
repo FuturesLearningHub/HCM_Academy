@@ -34,7 +34,7 @@ def table(tb):
     if not tb: return ""
     head = "".join(f'<th scope="col">{E(h)}</th>' for h in tb["head"])
     rows = "".join("<tr>" + "".join(f'<td data-th="{E(h)}">{confirm(c)}</td>' for h, c in zip(tb["head"], r)) + "</tr>" for r in tb["rows"])
-    cls = "ref wide" if len(tb["head"]) >= 4 else "ref tl" if tb.get("tight_last") else "ref"
+    cls = "ref wide" if len(tb["head"]) >= 4 or tb.get("stack") else "ref tl" if tb.get("tight_last") else "ref"
     return f'<table class="{cls}"><caption>{E(tb["title"])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
 CHECKED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>'
@@ -279,13 +279,13 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
 
 ASSESS = {
     "pre": dict(name="Pre-assessment", crumb="Before you begin", h1='Find your <em>starting</em> point.', time="About 5 min",
-                desc="Two questions on each topic show what you already know, so you can start where it helps most.",
-                meta=["Not graded", "Results point you to topics"],
-                lede="Answer every question, then submit. It is not graded. Your results show the questions you missed, with the right answers, and the topics to start with."),
+                desc="Three questions on each section show what you already know, so you can start where it helps most.",
+                meta=["Not graded", "Scored by section against 80%"],
+                lede="Answer every question, then submit. It is not graded. Your results show your score, each section where you scored below 80% (the final assessment's pass mark), and the questions you missed with the right answers."),
     "final": dict(name="Final assessment", crumb="Finish HCM Academy", h1='Show what you <em>know</em>.', time="About 15 min",
-                  desc="Questions across every topic. Score 90% or higher to complete HCM Academy.",
-                  meta=["90% to pass", "Retake if you need to"],
-                  lede="Answer every question, then submit. You need 90% or higher to complete HCM Academy. If you miss it, your results show the questions you missed and the topics to review before you retake it."),
+                  desc="Five questions on each section, mostly workplace scenarios. Score 80% or higher to complete HCM Academy.",
+                  meta=["80% to pass", "Retake if you need to"],
+                  lede="Answer every question, then submit. You need 80% or higher to complete HCM Academy. If you miss it, your results show the sections below 80% and the questions you missed, so you can review before you retake it."),
 }
 
 def ver(rel):
@@ -355,6 +355,7 @@ def assessment_page(kind, count):
       <h2 id="hr">Your <em>results</em>.</h2>
       <p class="score" id="ascore"></p>
       <ul class="topics" id="atopics"></ul>
+      <div class="growth" id="agrowth" hidden></div>
       <div class="missed" id="amissed" hidden></div>
       <div class="acts" id="aacts"></div>
     </section>
@@ -378,6 +379,8 @@ def assessment_page(kind, count):
 '''
 
 def build_assessments():
+    import validate_assessments
+    validate_assessments.write_js()   # assets/assessments.js from tools/assessment_bank.json
     counts = assessment_counts()
     for kind in ASSESS:
         d = os.path.join(ROOT, "assessment", kind); os.makedirs(d, exist_ok=True)

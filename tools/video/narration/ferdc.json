@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Faculty early retirement (FERDC), published from the HCM process document (Dec 11, 2026). FERDC is spelled \"Fer-dick\" in the script so the narrator says it the way Vanderbilt does. The cut after the approval paragraph was set by hand from the pauses.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Faculty early retirement (FERDC), published from the HCM process document (Dec 11, 2026). FERDC is spelled \"Fer-dick\" in the script so the narrator says it the way Vanderbilt does. Cuts set from the ElevenLabs word timings. Re-read Dec 14, 2026 with the real Individual Compensation plan and path.",
   "script": [
     "Setting up Fer-dick in Oracle HCM. Fer-dick, Faculty Early Retirement, is the status for a faculty member who fully retires and keeps health insurance for a set period. You set it up in four parts: the position, payroll, costing, and the retirement incentive.",
     "First, confirm it's a Fer-dick. The faculty member is fully retiring and keeping health insurance for a set period after their retirement date. That includes faculty who get the Early Retirement Incentive, a lump payout, and those fully retiring with benefit continuation.",
@@ -11,7 +11,7 @@
     "Then costing. Cost one hundred percent at the assignment level, to the Fer-dick costing string. Leave the Account segment blank.",
     "For a faculty member who retires on December thirty-first, add element level costing too: the element FAR Earnings Results, with account fifty-one ten.",
     "Before you add the award, wait. The position update has to be approved and sync to the assignment first.",
-    "Then open Individual Compensation. Add Faculty Retirement, then Faculty Assisted Retirement, and date it September first, so it pays on September thirtieth. There's no award for an off-cycle Fer-dick.",
+    "Then open Individual Compensation from Quick Actions, and click Add. For the plan, choose Add One-Time or Recurring Payment. For the option, choose Faculty Assisted Retirement. Date it September first, so it pays on September thirtieth. There's no award for an off-cycle Fer-dick.",
     "Each change goes to your business unit approver, then to HRIS.",
     "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
     "After approval, open Employment Info, and confirm the Fer-dick position, job ninety-nine sixty, and the Faculty Fer-dick Program category.",
@@ -19,60 +19,60 @@
   ],
   "clips": [
     [
-      0.0,
-      17.05
+      0,
+      19.8
     ],
     [
-      17.29,
-      37.11
+      19.8,
+      37.52
     ],
     [
-      37.8,
-      49.23
+      37.52,
+      49.32
     ],
     [
-      49.66,
-      62.03
+      49.32,
+      62.12
     ],
     [
-      62.68,
-      78.22
+      62.2,
+      78.44
     ],
     [
-      78.92,
-      85.78
+      78.56,
+      86.16
     ],
     [
-      86.4,
-      94.66
+      86.16,
+      94.68
     ],
     [
-      95.08,
-      105.78
+      94.72,
+      105.24
     ],
     [
-      106.29,
-      112.72
+      105.32,
+      112.2
     ],
     [
-      113.2,
-      127.45
+      112.24,
+      132.92
     ],
     [
-      128.07,
-      132.6
+      133.0,
+      137.98
     ],
     [
-      132.85,
-      139.53
+      137.98,
+      145.0
     ],
     [
-      139.97,
-      149.26
+      145.0,
+      154.68
     ],
     [
-      149.95,
-      161.69
+      154.8,
+      167.18
     ]
   ],
   "locked": true

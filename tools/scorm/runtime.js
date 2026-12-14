@@ -9,11 +9,14 @@
      is passed. The final unlocks only when every course is complete.
    With no LMS, progress is kept in this browser and a notice says so.
    Section packages (CFG.mode 'section', one per section): no pre-assessment lock, and the package is completed when
-   every course in the section is complete. */
+   every course in the section is complete.
+   Assessment packages (CFG.mode 'assessment', CFG.kind 'pre' or 'final', one file each): the assessment alone, open at once.
+   Pre: completed with the score once submitted (not graded). Final: completed, with passed or failed against the pass mark
+   and the score; a retake can move failed to passed, never the other way. */
 (function(){
   'use strict';
   var CFG = window.HCM_SCORM_CONFIG || { version: '1.2', slugs: [], title: 'HCM Academy' };
-  var SECTION = CFG.mode === 'section';
+  var SECTION = CFG.mode === 'section', ASSESS = CFG.mode === 'assessment';
   function sectionDone(){ return CFG.slugs.length > 0 && CFG.slugs.every(function(s){ return S.d.indexOf(s) > -1; }); }
   var frame = document.getElementById('content'), note = document.getElementById('note');
   var started = Date.now(), lms = null, ended = false, LOCAL = 'hcm-scorm-state';
@@ -65,20 +68,20 @@
 
   /* ---------- progress ---------- */
   var S = blank();
-  function blank(){ return { p: 0, f: 0, d: [], t: 0, b: null, o: {} }; }
+  function blank(){ return { p: 0, f: 0, d: [], t: 0, b: null, a: null, o: {} }; }
   function total(){ return S.t || CFG.slugs.length; }
   function load(text){
     var s = blank();
     try {
       var j = JSON.parse(text || '{}');
-      s.p = j.p ? 1 : 0; s.f = j.f ? 1 : 0; s.t = +j.t || 0; s.b = typeof j.b === 'number' ? j.b : null;
+      s.p = j.p ? 1 : 0; s.f = j.f ? 1 : 0; s.t = +j.t || 0; s.b = typeof j.b === 'number' ? j.b : null; s.a = typeof j.a === 'number' ? j.a : null;
       s.d = Array.isArray(j.d) ? j.d.filter(function(x){ return typeof x === 'string'; }) : [];
       s.o = j.o && typeof j.o === 'object' ? j.o : {};
     } catch(e){}
     return s;
   }
   function pack(){
-    var out = { p: S.p, f: S.f, d: S.d, t: S.t, b: S.b };
+    var out = { p: S.p, f: S.f, d: S.d, t: S.t, b: S.b, a: S.a };
     var withO = JSON.stringify(Object.keys(S.o).length ? Object.assign({ o: S.o }, out) : out);
     return lms && lms.v === '1.2' && withO.length > 4096 ? JSON.stringify(out) : withO;
   }
@@ -123,6 +126,20 @@
       lms.set(f.raw, S.b); lms.set(f.min, 0); lms.set(f.max, 100);
       if (f.scaled) lms.set(f.scaled, (S.b / 100).toFixed(2));
     }
+    if (ASSESS){
+      /* the score: the best passing score once passed, otherwise the latest attempt */
+      var sc = S.f && S.b !== null ? S.b : S.a, tried = S.a !== null, pre = CFG.kind === 'pre';
+      if (sc !== null){ lms.set(f.raw, sc); lms.set(f.min, 0); lms.set(f.max, 100); if (f.scaled) lms.set(f.scaled, (sc / 100).toFixed(2)); }
+      if (lms.v === '1.2'){
+        var s1 = !tried ? 'incomplete' : pre ? 'completed' : S.f ? 'passed' : 'failed';
+        if (s1 !== lastStatus && lastStatus !== 'passed' && !(pre && lastStatus === 'completed') && lms.set(f.status, s1)) lastStatus = s1;
+      } else {
+        lms.set(f.completion, tried ? 'completed' : 'incomplete');
+        lms.set(f.success, pre || !tried ? 'unknown' : S.f ? 'passed' : 'failed');
+        lms.set(f.progress, tried ? '1.00' : '0.00');
+      }
+      return;
+    }
     if (SECTION){
       var ok = sectionDone(), n = CFG.slugs.filter(function(s){ return S.d.indexOf(s) > -1; }).length;
       if (lms.v === '1.2'){ var s12 = ok ? 'completed' : 'incomplete'; if (s12 !== lastStatus && lastStatus !== 'completed' && lms.set(f.status, s12)) lastStatus = s12; }
@@ -149,7 +166,8 @@
   function slugOf(id){ return typeof id === 'string' && id.indexOf('c-') === 0 ? id.slice(2) : null; }
   window.HCM_SCORM = {
     get: function(k){
-      if (k === 'hcm-pre') return S.p || SECTION ? 'true' : null;   /* a section file has no pre-assessment, so its courses are open */
+      if (k === 'hcm-pre') return S.p || SECTION || ASSESS ? 'true' : null;   /* a section or assessment file has no pre-assessment lock */
+      if (k === 'hcm-standalone') return ASSESS ? 'true' : null;   /* an assessment file opens the final without the course lock */
       if (k === 'hcm-final') return S.f ? 'true' : null;
       if (k === 'hcm-done') return JSON.stringify(S.d.map(function(s){ return 'c-' + s; }));
       if (k === 'hcm-total') return String(total());
@@ -174,7 +192,8 @@
       var r; try { r = JSON.parse(json); } catch(e){ return; }
       if (r.kind !== 'pre' && r.kind !== 'final') return;
       if (r.kind === 'final' && r.passed){ S.f = 1; S.b = S.b === null ? r.pct : Math.max(S.b, r.pct); }
-      if (lms){ assessment(r.kind, r.pct, !!r.passed); interactions(r); }
+      if (ASSESS && r.kind === CFG.kind){ S.a = r.pct; if (r.kind === 'pre') S.p = 1; }
+      if (lms){ assessment(r.kind, r.pct, !!r.passed); if (r.kind === 'final' && typeof r.pre === 'number') assessment('pre', r.pre, false); interactions(r); }   /* the pre score rides along so the LMS can compare them */
       save();
     },
     page: function(href){

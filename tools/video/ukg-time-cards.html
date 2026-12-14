@@ -9,6 +9,32 @@
      Every caption and narration line comes from the course "UKG time cards: the weekly check, edits, and time off". -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* gold cards */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h2{ font:800 84px/1.02 Inter; letter-spacing:-1.8px; color:#141414; margin:28px 0 30px; }
+.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
 @font-face{font-family:'DM Sans';font-weight:400;src:url(../../assets/fonts/dm-sans-latin-400-normal.woff2) format('woff2');}
 @font-face{font-family:'DM Sans';font-weight:500;src:url(../../assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2');}
 @font-face{font-family:'DM Sans';font-weight:600;src:url(../../assets/fonts/dm-sans-latin-600-normal.woff2) format('woff2');}
@@ -122,17 +148,16 @@
 <script>
 VIDEO.set({ H:1200, steps:10 });
 var I = C.I;
-/* Oracle home, Me tab, as on the recording */
-var qa = [['doc', 'My Payslips'], ['cal', 'Add Absence'], ['calc', 'Absence Balance'], ['calclock', 'Existing Absences'], ['bank', 'Payroll Payment Methods'], ['walk', 'Grow'], ['skill', 'Skills and Qualifications'], ['book', 'Current Learning'], ['search', 'Search Jobs'], ['person', 'Personal Details']];
-var apps = [['clock', 'UKG (Kronos)<br>Timesheets', 'u-app'], ['act', 'My Activity Center'], ['person', 'Personal<br>Information'], ['bank', 'Pay'], ['absence', 'Absences'],
-  ['plane', 'Concur Travel'], ['play', 'Learning Hub'], ['gift', 'Benefits'], ['jobs', 'Internal Jobs'], ['id', 'Roles and<br>Delegations'],
-  ['wallet', 'Expenses'], ['help', 'My Help'], ['help', 'VUIT Help Request'], ['badge', 'Kudos (Staff)'], ['review', 'Performance<br>Management'],
-  ['doc', 'ADP W-2s (2022 -<br>Current)'], ['gift', 'Commodore<br>Employee Perks']];
-VIDEO.add(C.page('home', '<h1 class="greet">Good morning, Jordan Avery</h1>' +
-  '<nav class="tabs" style="gap:30px;font-size:15px;white-space:nowrap;width:900px"><span class="on">Me</span><span>Our Workforce</span><span>ERP Agents</span><span>Projects</span><span>Grants Management</span><span>Intercompany Accounting</span><span>General Accounting</span><span>&rsaquo;</span></nav>' +
-  '<div class="lbl" style="left:284px">Quick Actions</div><div class="lbl" style="left:537px">Apps</div>' +
-  '<ul class="qa">' + qa.map(function(x){ return '<li>' + I(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul>' +
-  '<div class="apps five" style="left:537px">' + apps.map(function(x){ return '<div class="tile"' + (x[2] ? ' id="' + x[2] + '"' : '') + '>' + I(x[0]) + x[1] + '</div>'; }).join('') + '<div class="tile plus">' + I('plus') + '</div></div>', true));
+/* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outCard(h, items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>' + h + '</h2><ol>' +
+  items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+/* Oracle home, Me tab: the engine home (UKG (Kronos) Timesheets is the first app), with an id on the UKG tile */
+VIDEO.add(C.home().replace('<div class="tile"><svg class="i"><use href="#i-clock"/>', '<div class="tile" id="u-app"><svg class="i"><use href="#i-clock"/>'));
 
 /* the UKG header */
 var UH = '<div class="uh"><span class="hb"></span><img src="../../assets/img/vu-lockup-white.png" alt="" /><span class="tm">09:07 AM (CDT)</span>' +
@@ -230,11 +255,9 @@ VIDEO.add(U('edit', '<span class="bc" style="top:64px">Time</span><div class="tt
   grid + bsm));
 VIDEO.add('<style>#u-blist.sc{ transform:translateY(-87px); }</style>');
 
-VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Payroll & Timecards', pre:'Check, fix, and add time off on UKG ', em:'time cards', post:'.', rule:true,
-  p:"Your part as the HCM is to check, follow up, and step in when an employee can't enter their own time. Entering time is the employee's job. Approving is the line manager's.", meta:'UKG (Kronos) · Timesheets' }));
-VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Two things to ', em:'remember', post:'.', items:[
-  "In an open pay period, Save. Don't Submit. Submitting means you must edit, update, and resubmit later.",
-  'One person does not both submit and approve the same time card. If you submit for an employee, the line manager approves it.'], meta:'Questions: pcb@vanderbilt.edu' }));
+VIDEO.addCard(blk('intro', 'HCM Academy · Payroll &amp; Timecards', '<h1>Check, fix, and add time off on UKG <em>time cards</em></h1>', "Your part as the HCM is to check, follow up, and step in when an employee can't enter their own time. Entering time is the employee's job. Approving is the line manager's."));
+VIDEO.addCard(outCard('Two things to remember.', ["In an open pay period, Save. Don't Submit. Submitting means you must edit, update, and resubmit later.",
+  'One person does not both submit and approve the same time card. If you submit for an employee, the line manager approves it.'], 'Questions: pcb@vanderbilt.edu'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 card('intro', false);

@@ -4,6 +4,7 @@
   python3 tools/build_courses.py      # first, so the pages are current
   python3 tools/build_scorm.py        # writes dist/HCM_Academy_SCORM_1.2.zip and dist/HCM_Academy_SCORM_2004.zip,
                                       # plus one file per section: dist/sections/HCM_Academy_0N_<Section>_SCORM_<version>.zip
+                                      # and one per assessment: dist/assessments/HCM_Academy_00_Pre-Assessment_SCORM_<version>.zip, ..._08_Post-Assessment_...
 
 The full package: one SCO holds the whole academy: landing page, courses, pre-assessment, final assessment, Playbook and
 What changed. A section package (tools/modules.py) holds one section: its section page, its module pages, and their
@@ -140,7 +141,13 @@ def manifest_12(files, minutes, ident=IDENT, title=None, mastery=True):
 '''
 
 
-def manifest_2004(files, minutes, ident=IDENT, title=None, mastery=True):
+def manifest_2004(files, minutes, ident=IDENT, title=None, mastery=True, measure=False):
+    obj = (f'''          <imsss:objectives>
+            <imsss:primaryObjective objectiveID="pass" satisfiedByMeasure="true">
+              <imsss:minNormalizedMeasure>{PASS}</imsss:minNormalizedMeasure>
+            </imsss:primaryObjective>
+          </imsss:objectives>
+''' if measure else "")
     fl = "\n".join(f'      <file href="{html.escape(f)}"/>' for f in files)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <manifest identifier="{ident}" version="1.0"
@@ -161,7 +168,7 @@ def manifest_2004(files, minutes, ident=IDENT, title=None, mastery=True):
       <item identifier="item-hcm-academy" identifierref="res-hcm-academy" isvisible="true">
         <title>{title or f"{TITLE}: {len(SLUGS)} courses, about {round(minutes / 60, 1)} hours"}</title>
         <imsss:sequencing>
-          <imsss:deliveryControls tracked="true" completionSetByContent="true" objectiveSetByContent="true"/>
+{obj}          <imsss:deliveryControls tracked="true" completionSetByContent="true" objectiveSetByContent="true"/>
         </imsss:sequencing>
         <adlnav:presentation>
           <adlnav:navigationInterface>
@@ -302,6 +309,57 @@ def build_section(version, s):
     return out
 
 
+ASSESS_FILES = {"pre": ("00", "Pre-Assessment", "Pre-assessment"), "final": ("08", "Post-Assessment", "Post-assessment (final)")}
+
+
+def build_assessment(version, kind):
+    """One assessment on its own: opens straight to the questions, no course lock. Pre: completed with its score.
+    Final: passed or failed against the pass mark (the manifest carries the mastery score), with the score; it also reports
+    the learner's pre-assessment score when this browser has it, so the LMS can show growth."""
+    tag = "1.2" if version == "1.2" else "2004"
+    no, fname, label = ASSESS_FILES[kind]
+    stage = os.path.join(DIST, "assessments", f"stage-{kind}-{tag}")
+    if os.path.isdir(stage): shutil.rmtree(stage)
+    os.makedirs(stage)
+    stage_files(stage, ["assets", "courses/course.css", f"assessment/{kind}"])
+    start = f"assessment/{kind}/index.html"
+    pages = rewrite(stage)
+    outside(stage, start)
+    sp = os.path.join(stage, start); s_ = open(sp, encoding="utf-8").read()   # the assessment is the whole package: no "All courses" link
+    s_ = re.sub(r'\s*<a class="back" href="[^"]*">&larr; All courses</a>', "", s_)
+    open(sp, "w", encoding="utf-8").write(s_)
+    os.makedirs(os.path.join(stage, "scorm"))
+    for f in ("runtime.js", "bridge.js"): shutil.copy2(os.path.join(SRC, f), os.path.join(stage, "scorm", f))
+    title = f"{TITLE} {label}"
+    cfg = dict(version=tag, mode="assessment", kind=kind, slugs=[], start=start, pass_mark=PASS, title=title, edition=G.EDITION)
+    shell = open(os.path.join(SRC, "scorm.html"), encoding="utf-8").read()
+    shell = shell.replace("<title>HCM Academy</title>", f"<title>{html.escape(title)}</title>").replace('title="HCM Academy"', f'title="{html.escape(title)}"')
+    open(os.path.join(stage, "scorm.html"), "w", encoding="utf-8").write(shell.replace("/*CONFIG*/{}", json.dumps(cfg)))
+    missing = check_links(stage)
+    if missing:
+        print("\n".join(missing[:40])); sys.exit(f"SCORM {tag} {kind} assessment: {len(missing)} links point outside the package")
+    files = []
+    for dp, _, fn in os.walk(stage):
+        for f in fn: files.append(os.path.relpath(os.path.join(dp, f), stage).replace(os.sep, "/"))
+    files.sort(key=lambda f: (f != "scorm.html", f))
+    xsd_dir = os.path.join(SRC, "xsd", "12" if tag == "1.2" else "2004")
+    for f in sorted(os.listdir(xsd_dir)): shutil.copy2(os.path.join(xsd_dir, f), os.path.join(stage, f))
+    bank = open(os.path.join(ROOT, "assets", "assessments.js"), encoding="utf-8").read()
+    n = bank.split("\n  final:", 1)[0 if kind == "pre" else 1].count('"topic"')
+    minutes = 5 if kind == "pre" else 15
+    desc = (f"{title}: {n} questions, not graded" if kind == "pre" else f"{title}: {n} questions, {MASTERY}% to pass")
+    man = (manifest_12(files, minutes, ident=f"{IDENT}-{kind}-assessment", title=html.escape(desc), mastery=(kind == "final")) if tag == "1.2" else
+           manifest_2004(files, minutes, ident=f"{IDENT}-{kind}-assessment", title=html.escape(desc), mastery=(kind == "final"), measure=(kind == "final")))
+    man = man.replace("<title>HCM Academy (", f"<title>{html.escape(title)} (", 1)
+    open(os.path.join(stage, "imsmanifest.xml"), "w", encoding="utf-8").write(man)
+    subprocess.run(["xmllint", "--noout", os.path.join(stage, "imsmanifest.xml")], check=True)
+    out = os.path.join(DIST, "assessments", f"HCM_Academy_{no}_{fname}_SCORM_{tag}.zip")
+    zip_stage(stage, files, out)
+    shutil.rmtree(stage)
+    print(f"  {os.path.basename(out)} ({os.path.getsize(out) / 1e6:.1f} MB, {n} questions)")
+    return out
+
+
 if __name__ == "__main__":
     # the longest progress record must fit SCORM 1.2's 4,096-character suspend_data
     worst = len(json.dumps({"p": 1, "f": 1, "d": SLUGS, "t": len(SLUGS), "b": 100}))
@@ -315,3 +373,7 @@ if __name__ == "__main__":
     print(f"section files ({len(SECTIONS)} sections):")
     for v in ("1.2", "2004"):
         for s in SECTIONS: build_section(v, s)
+    os.makedirs(os.path.join(DIST, "assessments"), exist_ok=True)
+    print("assessment files (one each, standalone):")
+    for v in ("1.2", "2004"):
+        for k in ("pre", "final"): build_assessment(v, k)

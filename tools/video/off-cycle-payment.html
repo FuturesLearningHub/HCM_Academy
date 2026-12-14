@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Off-cycle payment explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). The header and notifications follow Vanderbilt's screens; the notifications page and approval history follow standard Oracle and the course text. The off-cycle request form is drawn from the course text only (its real field labels are not in the references). Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Request an off-cycle payment". -->
+<title>Off-cycle payment and watch list explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Rebuilt from the HCM guide and screen recording "Submitting Off Cycle And Watch List Payroll Requests" (Dec 2026): the Payroll Information page, the Off Cycle Payroll & Watchlist Request Form with its questions, policy, and dropdown values, and Person Management: Search in Oracle, drawn in the production look (black Vanderbilt header, not the test environment). Lists show part of each dropdown. Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Request an off-cycle payment or a watch list item". -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* black title and closing cards, with the Vanderbilt logo */
@@ -105,25 +105,85 @@
 .tgl .cb svg{ width:14px; height:14px; display:none; } .tgl.on .cb{ background:#312D2A; border-color:#312D2A; color:#fff; } .tgl.on .cb svg{ display:block; }
 .mute{ visibility:hidden; }
 
-.brow{ position:absolute; left:0; top:0; width:1440px; height:52px; background:#E7E4E0; display:flex; align-items:center; padding:0 20px; gap:14px; }
+.brow{ position:absolute; left:0; top:0; width:1440px; height:52px; background:#E7E4E0; display:flex; align-items:center; padding:0 20px; gap:14px; z-index:3; }
 .brow i{ width:12px; height:12px; border-radius:50%; background:#C9C4BE; }
-.url{ margin-left:20px; flex:1; max-width:700px; height:32px; border-radius:16px; background:#fff; display:flex; align-items:center; padding:0 16px; font-size:15px; color:#444; }
-.fhead{ position:absolute; left:0; top:52px; width:1440px; height:84px; background:#000; }
-.fhead img{ position:absolute; left:150px; top:20px; height:44px; }
-.fcard{ position:absolute; left:300px; top:170px; width:840px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:30px 40px 36px; }
-.fcard h3{ margin:0 0 6px; font:400 34px 'Libre Caslon Text'; }
-.fcard .sub{ font-size:14px; color:var(--o-ink2); margin-bottom:22px; }
-.fgrid{ display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; margin-bottom:20px; }
-.crit{ border:1px solid #E5D7B5; background:#FBF6EA; border-radius:8px; padding:16px 20px; font-size:15px; margin-bottom:16px; }
-.crit b{ display:block; margin-bottom:8px; } .crit li{ margin:4px 0; }
-.crit ul{ margin:0; padding-left:20px; }
-.fchk{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
-.fchk .cb{ width:20px; height:20px; border:2px solid #8F8A85; border-radius:3px; display:flex; align-items:center; justify-content:center; }
-.fchk .cb svg{ width:14px; height:14px; display:none; } .fchk.on .cb{ background:#312D2A; border-color:#312D2A; color:#fff; } .fchk.on .cb svg{ display:block; }
-.fsub{ display:inline-block; padding:10px 26px; border-radius:6px; background:#000; color:#fff; font-weight:600; font-size:15px; }
-.mailc{ position:absolute; left:300px; top:200px; width:840px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:28px 34px; font-size:16px; z-index:4; }
+.url{ margin-left:20px; flex:1; max-width:760px; height:32px; border-radius:16px; background:#fff; display:flex; align-items:center; padding:0 16px; font-size:15px; color:#444; }
+/* People Experience site */
+.wh{ position:absolute; left:0; top:52px; width:1440px; height:92px; background:#000; color:#fff; }
+.wh img{ position:absolute; left:60px; top:22px; height:46px; }
+.wh .px{ position:absolute; left:250px; top:30px; font:600 21px Inter; color:#CFAE70; }
+.wh nav{ position:absolute; left:470px; top:36px; display:flex; gap:22px; font-size:14px; color:#eee; }
+.wh.wt{ background:#fff; color:#111; border-bottom:1px solid #e2ded8; } .wh.wt nav{ color:#333; }
+.wsrch{ position:absolute; right:40px; top:26px; width:230px; height:40px; border:2px solid #CFAE70; border-radius:4px; background:#111; display:flex; align-items:center; gap:8px; padding:0 10px; font-size:16px; color:#fff; }
+.wsrch svg{ width:18px; height:18px; color:#CFAE70; }
+.sugg{ position:absolute; right:40px; top:120px; width:230px; background:#fff; border-radius:4px; box-shadow:0 8px 24px rgba(0,0,0,.35); padding:6px 0; z-index:4; font-size:15px; color:#222; }
+.sugg div{ padding:9px 14px; } .sugg div.hov{ background:#F1ECE2; }
+.hero{ position:absolute; left:0; top:144px; width:1440px; height:856px; background:radial-gradient(ellipse at 60% 20%, #5b4a33 0%, #2a2219 45%, #0d0b09 100%); }
+.hero h2{ position:absolute; left:0; right:0; top:330px; text-align:center; margin:0; font:400 54px 'Libre Caslon Display'; color:#fff; }
+.srp{ position:absolute; left:0; top:144px; width:1440px; height:856px; background:#fff; }
+.srp h2{ text-align:center; margin:40px 0 40px; font:400 56px 'Libre Caslon Display'; color:#222; }
+.sbox{ margin:0 auto; width:620px; height:52px; border:1px solid #cfcac4; border-radius:6px; display:flex; align-items:center; gap:12px; padding:0 16px; font-size:17px; }
+.sbox svg{ width:20px; height:20px; color:#666; }
+.sres{ margin:34px auto 0; width:620px; }
+.sres .r{ padding:16px 0; border-top:1px solid #eee; }
+.sres .r b{ display:inline-block; font-weight:500; font-size:19px; color:#8a5a12; text-decoration:underline; }
+.sres .r small{ display:block; font-size:13px; color:#555; margin-top:4px; } .sres .r p{ margin:6px 0 0; font-size:14px; color:#666; }
+.pip{ position:absolute; left:0; top:144px; width:1440px; height:856px; background:#fff; }
+.pip h2{ position:absolute; left:250px; top:34px; margin:0; font:400 40px 'Libre Caslon Display'; color:#111; }
+.pgrid{ position:absolute; left:250px; top:120px; width:940px; background:#F5F1EA; display:grid; grid-template-columns:repeat(3,1fr); gap:30px 26px; padding:34px 34px 40px; }
+.pgrid h4{ margin:0 0 14px; font:italic 400 24px 'Libre Caslon Text'; color:#5b4a33; border-bottom:1px solid #e0d6c4; padding-bottom:10px; }
+.pgrid a{ display:block; font-size:15px; color:#8a6420; margin:9px 0; padding-left:14px; position:relative; }
+.pgrid a::before{ content:''; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:50%; background:#CFAE70; }
+.pgrid a.dk{ color:#222; font-weight:600; }
+/* the Off Cycle Payroll & Watchlist Request Form */
+.mfbg{ position:absolute; left:0; top:52px; width:1440px; bottom:0; background:#000; }
+.mf{ position:absolute; left:340px; top:90px; width:760px; background:#fff; border-radius:14px; padding:34px 48px 30px; color:#323338; }
+.mf .who{ position:absolute; right:30px; top:22px; font-size:14px; color:#555; display:flex; gap:10px; align-items:center; }
+.mf .who span{ border:1px solid #d0d4e4; border-radius:6px; padding:3px 9px; }
+.mf img{ height:40px; margin-top:20px; }
+.mf h3{ margin:18px 0 14px; font:500 33px/1.2 Inter; color:#111; }
+.mf .ds p{ margin:0 0 12px; font-size:14.5px; line-height:1.5; color:#676879; } .mf .ds b{ color:#323338; }
+.mq{ position:relative; margin-top:26px; }
+.ml{ font-size:19px; font-weight:500; color:#222; } .ml i{ color:#e2445c; font-style:normal; }
+.mh{ font-size:13.5px; font-style:italic; color:#676879; margin-top:3px; }
+.mfi{ position:relative; margin-top:9px; min-height:46px; border:1px solid #c3c6d4; border-radius:5px; padding:11px 44px 0 14px; font-size:16px; color:#323338; background:#fff; }
+.mfi.mta{ min-height:92px; padding-top:12px; line-height:1.5; padding-right:14px; }
+.mfi.focus{ border:2px solid #1f76c2; padding:10px 43px 0 13px; } .mfi.mta.focus{ padding:11px 13px 0 13px; }
+.mfi > svg{ position:absolute; right:14px; top:12px; width:20px; height:20px; color:#676879; }
+.mfi .ph{ color:#9699a6; }
+.cnt{ text-align:right; font-size:12.5px; color:#676879; margin-top:4px; }
+.mdd{ position:absolute; left:0; right:0; margin-top:4px; background:#fff; border-radius:6px; box-shadow:0 8px 28px rgba(0,0,0,.22); border:1px solid #e1e3ec; z-index:6; padding:6px 0; }
+.mdd div{ padding:10px 16px; font-size:15.5px; color:#323338; white-space:nowrap; } .mdd div.hov{ background:#E6E9EF; }
+.tip{ position:absolute; left:700px; top:-6px; width:290px; background:#FBF6EA; border:2px solid #CFAE70; border-radius:10px; padding:16px 18px; font-size:16px; line-height:1.45; color:#222; z-index:7; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+.tip b{ display:block; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#946E24; margin-bottom:6px; }
+.pol{ margin-top:24px; border-top:1px solid #e6e9ef; padding-top:20px; font-size:14px; line-height:1.5; color:#5b5d6b; }
+.pol h5{ margin:0 0 10px; font:500 21px Inter; color:#222; } .pol p{ margin:0 0 10px; } .pol ul{ margin:0 0 12px; padding-left:22px; } .pol li{ margin:3px 0; }
+.pol .bh{ font-weight:600; color:#323338; }
+.mck{ margin-top:10px; width:22px; height:22px; border:2px solid #9699a6; border-radius:4px; display:flex; align-items:center; justify-content:center; }
+.mck svg{ width:15px; height:15px; display:none; } .mck.on{ background:#0073ea; border-color:#0073ea; color:#fff; } .mck.on svg{ display:block; }
+.chipv{ display:inline-block; background:#E6E9EF; border-radius:12px; padding:1px 10px; font-size:14.5px; }
+.mbtn{ display:flex; justify-content:flex-end; gap:10px; margin-top:34px; border-top:1px solid #e6e9ef; padding-top:18px; }
+.mbtn span{ padding:9px 18px; border-radius:5px; font-size:15px; border:1px solid #c3c6d4; }
+.mbtn .go{ background:#0073ea; border-color:#0073ea; color:#fff; font-weight:500; }
+/* Oracle Person Management: Search, in the production look */
+.pmtab{ position:absolute; left:40px; top:98px; font-size:14px; color:#1f5ba8; border-bottom:3px solid #1f5ba8; padding-bottom:6px; font-weight:600; }
+.pmbar{ position:absolute; left:40px; top:136px; width:1360px; height:72px; background:#474747; color:#fff; font:300 31px Inter; padding:18px 26px; }
+.pmsr{ position:absolute; left:40px; top:226px; width:1360px; font-size:14px; color:#333; }
+.pmg{ display:grid; grid-template-columns:150px 260px 150px 260px; gap:12px 14px; align-items:center; margin-top:18px; }
+.pmg label{ text-align:right; color:#333; font-size:13.5px; } .pmg label i{ color:#555; font-style:normal; margin-right:4px; }
+.pmi{ height:32px; border:1px solid #9a9a9a; background:#fff; padding:6px 8px; font-size:14px; border-radius:2px; }
+.pmi.focus{ border:2px solid #1f5ba8; padding:5px 7px; }
+.pmb{ position:absolute; left:900px; top:100px; display:flex; gap:8px; } .pmb span{ border:1px solid #9a9a9a; border-radius:3px; padding:6px 14px; background:#f4f4f4; font-size:14px; }
+.pmres{ position:absolute; left:40px; top:450px; width:1360px; }
+.pmres h5{ margin:0 0 12px; font-size:17px; font-weight:400; color:#333; }
+.pmt{ display:grid; grid-template-columns:70px 180px 130px 150px 190px 190px 250px 1fr; border-top:1px solid #ccc; font-size:14px; }
+.pmt span{ padding:10px 10px; border-bottom:1px solid #ddd; } .pmt .hd{ font-weight:600; color:#333; background:#f7f7f7; font-size:13px; }
+.pmt a{ color:#1f5ba8; }
+.act{ display:inline-block; width:26px; height:16px; background:#E5A23B; border-radius:3px; }
+/* email copy */
+.mailc{ position:absolute; left:300px; top:170px; width:840px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:28px 34px; font-size:16px; }
 .mailc .hd{ padding-bottom:14px; border-bottom:1px solid #e5e0d8; } .mailc .hd small{ display:block; color:#777; font-size:14px; margin-top:4px; }
-.mailc .kv{ display:grid; grid-template-columns:180px 1fr; gap:8px 12px; margin-top:16px; } .mailc .kv span:nth-child(odd){ color:#777; }
+.mailc .kv{ display:grid; grid-template-columns:220px 1fr; gap:8px 12px; margin-top:16px; } .mailc .kv span:nth-child(odd){ color:#777; }
 </style>
 </head>
 <body>
@@ -194,54 +254,155 @@ function submitFlow(com, after){ camTo(null, 1, .6); press('#b-cont', function()
   fill('#f-com', 'com', com, 1.2); press('#f-att', function(){ flag('att1'); }, .7); wait(.4); if (after) after(); }
 
 
-VIDEO.set({ H:1700, steps:7 });
-var P = { ini:'RG', name:'Riley Grant', num:'316058' };
-VIDEO.add(C.home({ notif:'Individual Compensation: Riley Grant' }).replace('<span>Show All</span>', '<span id="seemore">See more</span>').replace(/<\/section>$/, '<div id="bellhit" style="position:absolute;left:1346px;top:25px;width:36px;height:36px"></div></section>'));
+VIDEO.set({ H:3400, steps:15 });
+var EMP = 'Morgan Hale', PN = '3104417', ASG = 'E3104417';
+var ISS = 'Morgan is a biweekly employee with an involuntary termination on 12/4. They need to be paid their working hours for the pay period of 11/22 to 12/5. They are due 38.5 hours.';
+/* Oracle home: bell overlay and Person Management tile id */
+var home = C.home({ notif:'Termination: Morgan Hale' }).replace('<span>Show All</span>', '<span id="seemore">See more</span>')
+  .replace(/<\/section>$/, '<div id="bellhit" style="position:absolute;left:1346px;top:25px;width:36px;height:36px"></div></section>')
+  .replace(/<div class="tile">(<svg class="i"><use href="#i-skill"\/><\/svg>Person<br>Management)/, '<div class="tile" id="app-pm">$1');
+VIDEO.add(home);
 VIDEO.add(C.page('nlist', C.title('Notifications') + '<div class="lp" style="top:160px"><div class="bar"><span class="chip" data-cls="!cbmt:on">Assigned to Me</span><span class="chip" id="tab-cbm" data-cls="cbmt:on">Created by me</span></div>' +
   '<div data-if="!cbmt">' + C.table({ cols:'2.2fr 1.2fr 1fr 1fr', head:['Title', 'From', 'Status', 'Received'], rows:[
     { cells:['Approval required: Change Salary for Sam Patel', 'Drew Kim', 'Assigned to you', 'Today'] }, { cells:['Absence request: Lee Robinson', 'Lee Robinson', 'Approved', 'Yesterday'] }] }) + '</div>' +
   '<div data-if="cbmt">' + C.table({ cols:'2.2fr 1.2fr 1fr 1fr', head:['Title', 'Submitted', 'Status', 'Updated'], rows:[
-    { id:'n-tx', cells:['<b style="color:#2a6bb1" id="n-txn">Individual Compensation: Riley Grant</b>', '10/2/2026', 'Approved', 'Today'] },
-    { cells:['Change Working Hours: Sam Patel', '9/28/2026', 'Approved', '9/30/2026'] }] }) + '</div></div>'));
+    { cells:['<b style="color:#2a6bb1" id="n-txn">Termination: Morgan Hale</b>', '12/1/2026', 'Approved', 'Today'] },
+    { cells:['Change Working Hours: Sam Patel', '11/24/2026', 'Approved', '11/26/2026'] }] }) + '</div></div>'));
 var ok = I('checkc');
-VIDEO.add(C.page('txd', C.title('Individual Compensation: Riley Grant') + '<div class="lp" style="top:160px;width:760px"><div class="ecard" style="width:100%"><h4>Details</h4><dl><dt>Plan</dt><dd>Lump Sum Payment</dd><dt>Start Date</dt><dd>10/1/2026</dd><dt>Submitted by</dt><dd>Jordan Avery (you)</dd></dl></div>' +
+VIDEO.add(C.page('txd', C.title('Termination: Morgan Hale') + '<div class="lp" style="top:160px;width:760px"><div class="ecard" style="width:100%"><h4>Details</h4><dl><dt>Action</dt><dd>Termination</dd><dt>Termination Date</dt><dd>12/4/2026</dd><dt>Submitted by</dt><dd>Jordan Avery (you)</dd></dl></div>' +
   '<div class="ecard" id="hist" style="width:100%;margin-top:18px"><h4>Approval History</h4><div class="hist">' +
-  '<div class="hr"><span class="ok">' + ok + '</span><div>Jordan Avery (you)<small>Submitted · 10/2/2026</small></div><span class="st ok">Submitted</span></div>' +
-  '<div class="hr"><span class="ok">' + ok + '</span><div>Morgan Ellis<small>Business unit approver</small></div><span class="st ok">Approved</span></div>' +
+  '<div class="hr"><span class="ok">' + ok + '</span><div>Jordan Avery (you)<small>Submitted · 12/1/2026</small></div><span class="st ok">Submitted</span></div>' +
+  '<div class="hr"><span class="ok">' + ok + '</span><div>Riley Grant<small>Business unit approver</small></div><span class="st ok">Approved</span></div>' +
   '<div class="hr"><span class="ok">' + ok + '</span><div>HRIS<small>Final approval</small></div><span class="st ok">Approved</span></div></div></div></div>'));
-VIDEO.add('<section class="scr light" data-screen="form"><div class="brow"><i></i><i></i><i></i><div class="url" id="url">forms.vanderbilt.edu</div></div><div class="fhead"><img src="../../assets/img/vu-lockup-white.png" alt="" /></div>' +
-  '<div class="fcard" id="fc"><h3>Off-Cycle Paycheck Request</h3><div class="sub">Payroll uses this request to decide on a QuickPay run.</div>' +
-  '<div class="fgrid" id="who">' + fl({ id:'f-nm', label:'Employee name', bind:'nm' }) + fl({ id:'f-pn', label:'Person number', bind:'pn' }) + '</div>' +
-  '<div class="fgrid" style="grid-template-columns:1fr">' + fl({ id:'f-why', label:'Reason', bind:'why', icon:'down', ddIf:'dd-why', dd:[['o-sys', 'System failure'], ['', 'Time card issue']] }) + '</div>' +
-  '<div class="crit" id="crit"><b>Criteria</b><ul><li>More than 25% of salary missing</li><li>A time card issue</li><li>The $200 gross threshold</li></ul></div>' +
-  '<div class="fchk" id="k-crit" data-cls="crit:on"><span class="cb">' + I('check') + '</span>The request meets the criteria above.</div>' +
-  '<span class="fsub" id="b-fsub">Submit</span></div>' +
-  '<div class="scrim" data-if="sent"></div><div class="mailc" id="mailc" data-if="sent"><div class="hd"><b>Your off-cycle paycheck request</b><small>To: you · Copy of the request</small></div>' +
-  '<div class="kv"><span>Employee</span><span>Riley Grant</span><span>Person number</span><span>316058</span><span>Reason</span><span>System failure</span></div>' +
+/* People Experience home, search results, Payroll Information */
+var brow = function(u){ return '<div class="brow"><i></i><i></i><i></i><div class="url">' + u + '</div></div>'; };
+var nav = '<nav><span>Jobs &amp; Careers</span><span>Workplace Essentials</span><span>Benefits &amp; Perks</span><span>Insurance &amp; Enrollment</span><span>Learn &amp; Grow</span><span>Health &amp; Wellness</span><span>Policies</span></nav>';
+VIDEO.add('<section class="scr light" data-screen="hr">' + brow('hr.vanderbilt.edu') + '<div class="wh"><img src="../../assets/img/vu-lockup-white.png" alt="" /><span class="px">People Experience</span>' + nav +
+  '<div class="wsrch" id="w-search">' + I('search') + '<span data-bind="ws"></span><span class="caret" data-caret="ws"></span></div></div>' +
+  '<div class="sugg" data-if="sugg"><div>holidays</div><div id="sg-pay" class="hov">payroll</div><div>parking</div></div>' +
+  '<div class="hero"><h2>People, Culture and Belonging</h2></div></section>');
+VIDEO.add('<section class="scr light" data-screen="sr">' + brow('vanderbilt.edu/search/?q=payroll') + '<div class="wh wt"><img src="../../assets/img/vu-lockup-black.png" alt="" /><nav style="left:900px"><span>About</span><span>Academics</span><span>Admissions</span><span>Athletics</span><span>Research</span></nav></div>' +
+  '<div class="srp"><h2>Search</h2><div class="sbox">' + I('search') + 'payroll</div><div class="sres">' +
+  '<div class="r" id="r-pi"><b>Payroll Information | People Experience - Vanderbilt University</b><small>Vanderbilt University › payroll-information</small><p>Pay calendars, payment methods, tax and forms, and timesheets.</p></div>' +
+  '<div class="r"><b>Payroll | People Experience - Vanderbilt University</b><small>Vanderbilt University › payroll</small></div>' +
+  '<div class="r"><b>HR/Payroll Calendar</b><small>Vanderbilt University › payroll-calendar</small></div></div></div></section>');
+var grp = function(id, h, ls){ return '<div id="' + id + '"><h4>' + h + '</h4>' + ls.map(function(x){ return '<a' + (x[1] ? ' id="' + x[1] + '" class="dk"' : '') + '>' + x[0] + '</a>'; }).join('') + '</div>'; };
+VIDEO.add('<section class="scr light" data-screen="pi">' + brow('hr.vanderbilt.edu/payroll-information/') + '<div class="wh wt"><img src="../../assets/img/vu-lockup-black.png" alt="" /><span class="px" style="color:#111">People Experience</span>' + nav + '</div>' +
+  '<div class="pip"><h2>Payroll Information</h2><div class="pgrid">' +
+  grp('g-gen', 'General Information', [['Contract Pay for Faculty'], ['HR Systems Links'], ['Internal Transfers'], ['Personal Information Changes'], ['Understanding Your Payslip']]) +
+  grp('g-cal', 'Calendars', [['Holiday Calendar'], ['Payroll Calendar']]) +
+  grp('g-pay', 'Payment Methods', [['Direct Deposit Set Up'], ['Lost or Stale Dated Check Procedures'], ['Payroll Check Distribution']]) +
+  grp('g-tax', 'Tax and Forms', [['Check Replacement Form'], ['Off Cycle Check Request/Watchlist Item Form', 'l-oc'], ['Reporting of Taxable Gifts'], ['Tax Resources'], ['Working Outside of TN Notification Form']]) +
+  grp('g-time', 'Timesheets', [['Meal Breaks'], ['Overview'], ['UKG (Kronos) Info']]) +
+  grp('g-help', 'Helpful Links', [['IRS W4 Calculator'], ['Take Home Pay Hourly Calculator'], ['Take Home Pay Salary Calculator'], ['Wage Garnishments via MyADP.com']]) +
+  '</div></div></section>');
+/* the form */
+function mq(o){
+  var dd = o.dd ? '<div class="mdd" data-if="dd-' + o.id + '">' + o.dd.map(function(x, k){ return '<div id="o-' + o.id + '-' + k + '"' + (x === o.pick ? ' class="hov"' : '') + '>' + E(x) + '</div>'; }).join('') + '</div>' : '';
+  var val = o.chip ? '<span class="chipv" data-if="v-' + o.id + '"><span data-bind="' + o.id + '"></span></span>' : '<span data-bind="' + o.id + '"></span>';
+  return '<div class="mq" id="q-' + o.id + '"' + (o.if ? ' data-if="' + o.if + '"' : '') + '><div class="ml">' + E(o.label) + (o.opt ? '' : ' <i>*</i>') + '</div>' +
+    (o.hint ? '<div class="mh">' + o.hint + '</div>' : '') +
+    '<div class="mfi' + (o.ta ? ' mta' : '') + '" id="f-' + o.id + '" data-focus="' + o.id + '">' + val + '<span class="caret" data-caret="' + o.id + '"></span>' +
+    (o.ph ? '<span class="ph" data-ph="' + o.id + '">' + o.ph + '</span>' : '') + (o.dd ? I('down') : o.cal ? I('cal') : '') + '</div>' +
+    (o.cnt ? '<div class="cnt">' + o.cnt + '</div>' : '') + dd + (o.tip || '') + '</div>'; }
+var ACT = ['Hire action not through workflow by the deadline', 'Hire date after payroll deadline', 'Salary, Stipend, Bonus, Relo not entered by payroll deadline', 'System technical issue- other (must explain in comments)',
+  'Time Card - employee entered Incorrect Time or Assignment #', 'Time Card not submitted by Employee before the deadline', 'Time Card submitted by employee but not approved by manager', 'Other'];
+var CAT = ['Faculty', 'Graduate Student Assistant', 'Professional (Exempt)', 'Professional (Salaried, Non-Exempt)', 'Staff (Non-Exempt)', 'Student Worker'];
+var ENT = ['Career Advancement and Engagement', 'Child and Family Centers', 'College of Arts and Science Dean', 'Communications', 'Development and Alumni Relations', 'Divinity School'];
+VIDEO.add('<section class="scr light" data-screen="form">' + brow('forms.monday.com') + '<div class="mfbg"></div><div class="mf" id="mf">' +
+  '<div class="who"><span>?</span></div><img src="../../assets/img/vu-lockup-black.png" alt="" /><h3>Off Cycle Payroll &amp; Watchlist Request Form</h3>' +
+  '<div class="ds" id="fds"><p>HCM Specialists may use this form to request a payment to an employee or student worker outside of the person\'s regular pay cycle, or to add them to a watchlist.</p>' +
+  '<p>These are requests and do not guarantee off-cycle payment.</p>' +
+  '<p>In addition to this form, all necessary payment information (Time Card, Salary Change, etc.) must be entered and approved through all workflow steps, with the appropriate effective dates, before the published off-cycle deadline.</p>' +
+  '<p><b>NOTE: During holiday weeks, off-cycle processing is subject to change.</b></p></div>' +
+  mq({ id:'req', label:'Is this a new request, or an edit to a previous request?', dd:['New request', 'Edit to a previous request'], pick:'New request' }) +
+  mq({ id:'for', label:'What is this request for?', dd:['Watchlist', 'Off Cycle Pay'], pick:'Off Cycle Pay',
+    tip:'<div class="tip" data-if="tipwl"><b>Watchlist</b>You did something in the system and Payroll needs to know, to prevent issues with processing payroll.</div>' }) +
+  '<div class="pol" id="pol" data-if="ocp"><h5>Off Cycle Policy</h5><p>If employees or student workers receive no pay or only partial pay because they failed to enter time on their time card, the employee enters the time and submits the time card, the line manager approves it, and the work unit HCM specialist notifies Payroll on this form by the published deadline.</p>' +
+  '<p class="bh">Items typically approved:</p><ul><li>Time cards submitted by the employee but not approved by the line manager, and gross pay exceeds $200.00</li><li>More than 25% of salary missing (not a recurring issue), not due to an employee submitting a time card late</li><li>Late new hires; returned from unpaid leave</li></ul>' +
+  '<p class="bh">Items typically processed on the next regularly scheduled payroll:</p><ul><li>Time cards not submitted timely by the employee</li><li>Less than 25% of gross pay missing</li><li>Award Compensation payments, Differentials, Supplements, Additional pays</li></ul></div>' +
+  '<div class="mq" id="q-ack" data-if="ocp"><div class="ml">Policy Acknowledgement <i>*</i></div><div class="mck" id="ck-ack" data-cls="ack:on">' + I('check') + '</div></div>' +
+  mq({ id:'nm', label:'Employee Name' }) +
+  mq({ id:'inv', label:'Is this related to an involuntary termination?', dd:['Yes', 'No'], pick:'Yes' }) +
+  mq({ id:'st', label:'Which state does the employee reside in?', if:'inv' }) +
+  mq({ id:'pn', label:'Person Number', hint:'Must be <b>7</b> characters' }) +
+  mq({ id:'iss', label:'Issue/Action Details', ta:true, cnt:'<span data-if="!issd">0/2000</span><span data-if="issd">172/2000</span>' }) +
+  mq({ id:'act', label:'Action Requested', dd:ACT, pick:ACT[6] }) +
+  mq({ id:'asg', label:'Assignment Number' }) +
+  '<div id="w-prcat">' + mq({ id:'pr', label:'Payroll Relationship', dd:['Biweekly', 'Weekly', 'Regular Monthly', 'Academic Monthly', 'IC20 Monthly'], pick:'Biweekly' }) +
+  mq({ id:'cat', label:'Assignment Category', dd:CAT, pick:'Staff (Non-Exempt)' }) + '</div>' +
+  '<div id="w-dates">' + mq({ id:'ped', label:'Pay Period End Date Impacted', cal:true, ph:'mm/dd/yyyy' }) +
+  mq({ id:'amt', label:'Expected Off Cycle Gross Pay Amount', ta:true, hint:'If multiple pay is expected, list all instances<br><b>If unknown, please enter N/A</b>' }) + '</div>' +
+  '<div id="w-ent">' + mq({ id:'ent', label:'Entity', dd:ENT, pick:'College of Arts and Science Dean', chip:true }) +
+  mq({ id:'hn', label:'HCM Specialist Name' }) + mq({ id:'he', label:'HCM Specialist Email Address' }) +
+  mq({ id:'ps', label:'Person Submitting Request', opt:true, hint:'If different from the HCM Specialist above' }) + '</div>' +
+  mq({ id:'oe', label:'Optional Other Email Address', opt:true, hint:'If an additional person is to be notified, please complete' }) +
+  '<div class="mbtn" id="mbtn"><span>Save as draft</span><span class="go" id="b-submit">Submit</span></div></div></section>');
+/* Oracle Person Management: Search (production header) */
+VIDEO.add(C.page('pm', '<div class="pmtab">Search Person</div><div class="pmbar">Person Management: Search</div>' +
+  '<div class="pmsr"><div>&#9698; Search</div><div class="pmg">' +
+  '<label><i>**</i>Name</label><div class="pmi" id="f-pmn" data-focus="pmn"><span data-bind="pmn"></span><span class="caret" data-caret="pmn"></span></div><label><i>**</i>Keywords</label><div class="pmi"></div>' +
+  '<label><i>**</i>Person Number</label><div class="pmi"></div><label></label><div style="font-size:13.5px">&#9744; Include terminated work relationships</div>' +
+  '<label><i>**</i>National ID</label><div class="pmi"></div><label><i>*</i>Effective As-of Date</label><div class="pmi">12/7/26</div></div>' +
+  '<div class="pmb"><span id="b-pms">Search</span><span>Reset</span><span>Save...</span></div></div>' +
+  '<div class="pmres"><h5>&#9698; Search Results</h5><div class="pmt">' +
+  '<span class="hd">Actions</span><span class="hd">Name</span><span class="hd">Person Number</span><span class="hd">Assignment Number</span><span class="hd">Assignment Name</span><span class="hd">Assignment Status</span><span class="hd">Work Unit</span><span class="hd">Business Unit</span>' +
+  '<span data-if="res"><i class="act"></i></span><span data-if="res"><a>Hale, Morgan</a></span><span data-if="res" id="c-pn">' + PN + '</span><span data-if="res" id="c-asg">' + ASG + '</span><span data-if="res">Program Coordinator</span><span data-if="res">Active - Payroll Eligible</span><span data-if="res">College of Arts and Science</span><span data-if="res">Vanderbilt University</span>' +
+  '</div></div>'));
+VIDEO.add('<section class="scr light" data-screen="mail" style="background:#F3F1EE">' + brow('Outlook') + '<div class="mailc" id="mailc"><div class="hd"><b>Off Cycle Payroll &amp; Watchlist Request Form: your submission</b><small>To: you · Copy of the request sent to the Payroll team</small></div>' +
+  '<div class="kv"><span>Request</span><span>New request</span><span>Request for</span><span>Off Cycle Pay</span><span>Employee Name</span><span>Morgan Hale</span><span>Involuntary termination</span><span>Yes, TN</span><span>Person Number</span><span>3104417</span><span>Action Requested</span><span>Time Card submitted by employee but not approved by manager</span><span>Assignment Number</span><span>E3104417</span><span>Pay Period End Date</span><span>12/05/2026</span></div>' +
   '<p style="margin:18px 0 0">Keep this email so you can follow up.</p></div></section>');
-VIDEO.addCard(blk('intro', 'HCM Academy · Individual Compensation', '<h1>Request an off-cycle <em>payment</em></h1>', 'When a transaction fails to pay through no fault of the employee, an off-cycle payment gets them paid before the next regular payroll.'));
-VIDEO.addCard(gold('rev', 'After you submit', 'Let payroll review it.', [['You', 'Submit the form', 'You receive an email copy of the request.'], ['Payroll', 'Reviews it', 'Approves it, or tells you by email when it will be paid.'], ['Deadline close?', 'Watch list', 'Email payroll and ask them to put the payment on their watch list.']]));
-VIDEO.addCard(gold('paid', 'After approval', 'Confirm the payment.', [['1', 'Off-cycle run', 'Payroll pays it in the next off-cycle run.'], ['2', 'Direct deposit', 'Tell the employee when to expect it.'], ['3', 'Payslip', 'Check it to confirm the payment came through.']]));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>The form and the Oracle transaction go together. One without the other won\'t pay.</li><li>Off-cycle is how any employee, exempt or non-exempt, is paid outside their regular payroll.</li><li>The HR/Payroll Calendar lists the off-cycle paycheck dates and cutoffs.</li></ol>'));
+VIDEO.addCard(blk('intro', 'HCM Academy · Individual Compensation', '<h1>Request an off-cycle payment or a <em>watch list item</em></h1>', 'One form for both: an off-cycle payment when a transaction failed to pay, or a watch list item so Payroll knows what you did in the system.'));
+VIDEO.addCard(gold('st', 'Involuntary termination', 'Final pay deadlines differ by state.', [['California', 'Immediately', 'If terminated by the employer.'], ['Texas', 'Within 6 calendar days', 'If terminated by the employer.'], ['Tennessee', '21 days or the next payday', 'Whichever is later.']], 'From the term laws by state table in this course.'));
+VIDEO.addCard(gold('rev', 'After you submit', 'Let Payroll review it.', [['Payroll', 'Reviews it', 'Approves it, or tells you by email when it will be paid.'], ['Off-cycle run', 'Direct deposit', 'Tell the employee when to expect it.'], ['You', 'Payslip', 'Check it to confirm the payment came through.']]));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>The form and the Oracle transaction go together. One without the other won\'t pay.</li><li>These are requests, not guarantees. Late time cards and less than 25% missing usually wait for the next payroll.</li><li>Involuntary termination: final pay timing depends on the employee\'s state. Check the table.</li></ol>'));
+var pick1 = function(id, k, v, after){ var sel = '#f-' + id; move(sel, .8); click(function(){ fset(null); flag('dd-' + id); }); wait(.4); move('#o-' + id + '-' + k, .6); click(function(){ flag('dd-' + id, false); val(id, v); if (after) after(); }); wait(.3); };
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-capS(1, 'Submit or resubmit the Oracle transaction, and wait for full approval.');
+capS(1, 'Enter and approve the Oracle transaction first. Check its status in Created by me.');
 card('intro', false); wait(.4); cam('#bellhit', 1.4, -160, 120); press('#bellhit', function(){ flag('notif'); }, .9); wait(.4); press('#seemore', function(){ flag('notif', false); }, .6);
 camTo(null, 1, 0); scene('nlist'); wait(.4); press('#tab-cbm', function(){ flag('cbmt'); }, .7); wait(.3); press('#n-txn', null, .7); scene('txd'); wait(.4);
 cam('#hist', 1.15, 120, -90); hl('#hist'); wait(1.0); mark(1, '#hist'); hold(-.3); hl(null);
-capS(2, 'Open the off-cycle paycheck request form at forms.vanderbilt.edu. Bookmark it.');
-camTo(null, 1, 0); scene('form'); wait(.4); hl('#url'); wait(.8); hl(null); cam('#who', 1.1, 0, 150); fill('#f-nm', 'nm', 'Riley Grant', .7); fill('#f-pn', 'pn', '316058', .5); wait(.3); mark(2, '#fc'); hold(-.3);
-capS(3, 'Select the reason that matches what went wrong, such as a system failure.');
-cam('#f-why', 1.35, 0, 60); pickG('#f-why', 'dd-why', '#o-sys', function(){ val('why', 'System failure'); }); wait(.4); mark(3, '#f-why'); hold(-.3);
-capS(4, 'Confirm it meets the criteria shown on the form.');
-cam('#crit', 1.35, 0, 40); hl('#crit'); wait(.9); hl(null); press('#k-crit', function(){ flag('crit'); }, .6); wait(.4); mark(4, '#crit'); hold(-.3);
-capS(5, 'Submit the form. You receive an email copy of the request. Keep it to follow up.');
-press('#b-fsub', function(){ flag('sent'); }, .7); camTo(null, 1, .6); wait(.6); cam('#mailc', 1.2, 0, 0); wait(.4); mark(5, '#mailc'); hold(-.3);
-capS(6, 'Payroll reviews it and approves it, or tells you by email when it will be paid.');
-card('rev'); flag('rev-on'); wait(1.8); mark(6); hold(-.4);
-capS(7, 'Payroll pays it in the next off-cycle run, to direct deposit. Then check the payslip.');
-card('paid'); flag('paid-on'); wait(.2); card('rev', false); wait(1.8); mark(7); hold(-.4);
-seg(); card('out'); wait(.6); card('paid', false); wait(2); hold(-2.2);
+capS(2, 'On vanderbilt.edu, search payroll. Payroll Information, then Tax and Forms, then the form.');
+camTo(null, 1, 0); scene('hr'); wait(.4); cam('#w-search', 1.4, -260, 120); fill('#w-search', 'ws', 'payroll', .6); flag('sugg'); wait(.3); press('#sg-pay', function(){ flag('sugg', false); }, .6);
+camTo(null, 1, 0); scene('sr'); wait(.4); cam('#r-pi', 1.3, 0, 60); hl('#r-pi'); wait(.6); press('#r-pi b', function(){ hl(null); }, .6);
+camTo(null, 1, 0); scene('pi'); wait(.4); cam('#g-tax', 1.25, 220, -60); hl('#l-oc'); wait(.8); mark(2, '#l-oc'); hold(-.6); press('#l-oc', function(){ hl(null); }, .5);
+capS(3, 'These are requests, not guarantees. First: a new request, or an edit to a previous one?');
+camTo(null, 1, 0); scene('form'); wait(.4); cam('#fds', 1.25, 0, 60); hl('#fds'); wait(1.4); hl(null); cam('#q-req', 1.35, 0, 40);
+pick1('req', 0, 'New request'); wait(.3); mark(3, '#q-req'); hold(-.3);
+capS(4, 'Watchlist tells Payroll about something you did in the system. Off Cycle Pay requests a payment.');
+cam('#q-for', 1.15, 150, 70); move('#f-for', .8); click(function(){ fset(null); flag('dd-for'); }); wait(.4); move('#o-for-0', .6); flag('tipwl'); wait(1.2); mark(4, '#q-for'); hold(-.9);
+move('#o-for-1', .6); click(function(){ flag('dd-for', false); flag('tipwl', false); val('for', 'Off Cycle Pay'); flag('ocp'); }); wait(.4);
+capS(5, 'Off Cycle Pay shows the Off Cycle Policy. Make sure it fits, then check Policy Acknowledgement.');
+cam('#pol', 1.2, 0, 40); hl('#pol'); wait(1.6); hl(null); cam('#q-ack', 1.35, 0, -60); press('#ck-ack', function(){ flag('ack'); }, .6); wait(.3); mark(5, '#pol'); hold(-.3);
+capS(6, 'Employee name. Involuntary termination? If Yes, enter the state the employee resides in.');
+cam('#q-nm', 1.35, 0, 110); fill('#f-nm', 'nm', 'Morgan Hale', .6); pick1('inv', 0, 'Yes', function(){ flag('inv'); }); wait(.2); fill('#f-st', 'st', 'TN', .4); wait(.3); mark(6, '#q-st'); hold(-2.6);
+card('st'); flag('st-on'); wait(2.2); hold(-.3);
+capS(7, 'In Oracle, Our Workforce, then Person Management. Search the name, copy the Person Number.');
+camTo(null, 1, 0); scene('home'); card('st', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .8); cam('#app-pm', 1.3, -80, 80); press('#app-pm', null, .7);
+camTo(null, 1, 0); scene('pm'); wait(.4); cam('#f-pmn', 1.35, 260, 80); fill('#f-pmn', 'pmn', 'Morgan Hale', .6); press('#b-pms', function(){ flag('res'); }, .6); wait(.2);
+cam('#c-pn', 1.2, 200, -80); hl('#c-pn'); wait(.6); mark(7, '#c-pn'); hold(-1.6); press('#c-pn', null, .4); hl(null);
+camTo(null, 1, 0); scene('form'); wait(.3); cam('#q-pn', 1.35, 0, 40); fill('#f-pn', 'pn', PN, .5); wait(.2);
+capS(8, 'Issue/Action Details: give Payroll the hours owed and the payroll dates involved.');
+cam('#q-iss', 1.35, 0, 40); fill('#f-iss', 'iss', ISS, 3.0); flag('issd'); wait(.3); mark(8, '#q-iss'); hold(-.3);
+capS(9, 'Action Requested: pick the reason that matches what happened.');
+cam('#q-act', 1.15, 0, 170); move('#f-act', .8); click(function(){ fset(null); flag('dd-act'); }); wait(.4); move('#o-act-6', .7); wait(.6); mark(9, '#q-act'); hold(-.6);
+click(function(){ flag('dd-act', false); val('act', ACT[6]); }); wait(.3);
+capS(10, 'Assignment Number: from the same search, copy the assignment this issue relates to.');
+camTo(null, 1, 0); scene('pm'); wait(.4); cam('#c-asg', 1.2, 140, -80); hl('#c-asg'); wait(.6); mark(10, '#c-asg'); hold(-1.6); press('#c-asg', null, .4); hl(null);
+camTo(null, 1, 0); scene('form'); wait(.3); cam('#q-asg', 1.35, 0, 40); fill('#f-asg', 'asg', ASG, .5); wait(.2);
+capS(11, 'Payroll Relationship is the pay cadence. Assignment Category is how they are set up.');
+cam('#w-prcat', 1.2, 0, 60); pick1('pr', 0, 'Biweekly'); wait(.2); pick1('cat', 4, 'Staff (Non-Exempt)'); wait(.3); mark(11, '#w-prcat'); hold(-.3);
+capS(12, "Pay Period End Date Impacted. Expected gross amount, or N/A if you don't know it.");
+cam('#w-dates', 1.2, 0, 20); fill('#f-ped', 'ped', '12/05/2026', .6); fill('#f-amt', 'amt', 'N/A', .4); wait(.3); mark(12, '#w-dates'); hold(-.3);
+capS(13, 'Entity is the work unit. Then the HCM Specialist name and email, and who is submitting.');
+cam('#q-ent', 1.25, 0, 150); pick1('ent', 2, 'College of Arts and Science Dean', function(){ flag('v-ent'); }); wait(.2);
+cam('#w-ent', 1.1, 0, 80); fill('#f-hn', 'hn', 'Jordan Avery', .5); fill('#f-he', 'he', 'jordan.avery@vanderbilt.edu', .8); wait(.3); mark(13, '#w-ent'); hold(-.3);
+capS(14, 'Select Submit to send the request to the Payroll team. Keep your email copy.');
+cam('#mbtn', 1.3, -100, -60); press('#b-submit', null, .7); wait(.4); camTo(null, 1, 0); scene('mail'); wait(.5); cam('#mailc', 1.3, 0, 0); mark(14, '#mailc'); hold(-.3);
+capS(15, 'Payroll reviews it. Tell the employee when to expect it, then check the payslip.');
+card('rev'); flag('rev-on'); wait(1.8); mark(15); hold(-.4);
+seg(); card('out'); wait(.6); card('rev', false); wait(2); hold(-2.2);
 
 VIDEO.run();
 </script>

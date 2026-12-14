@@ -401,8 +401,13 @@ def changes(c):
     """What changed on a course, newest first: (date, text)."""
     import reviews
     s = c["slug"]
-    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11, jobaid_images_dec14, early_faculty_hire_dec14, videos_dec14
-    return ([(videos_dec14.CHANGED_ON, videos_dec14.NOTES[s])] if s in videos_dec14.NOTES else []) + \
+    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11, jobaid_images_dec14, early_faculty_hire_dec14, videos_dec14, term_laws_dec14, staff_supplement_dec14, off_cycle_dec14, ui_nav_dec14, ui_comp_dec14
+    return ([(ui_comp_dec14.CHANGED_ON, ui_comp_dec14.NOTES[s])] if s in ui_comp_dec14.NOTES else []) + \
+        ([(ui_nav_dec14.CHANGED_ON, ui_nav_dec14.NOTES[s])] if s in ui_nav_dec14.NOTES else []) + \
+        ([(off_cycle_dec14.CHANGED_ON, off_cycle_dec14.NOTES[s])] if s in off_cycle_dec14.NOTES else []) + \
+        ([(staff_supplement_dec14.CHANGED_ON, staff_supplement_dec14.NOTES[s])] if s in staff_supplement_dec14.NOTES else []) + \
+        ([(term_laws_dec14.CHANGED_ON, term_laws_dec14.NOTES[s])] if s in term_laws_dec14.NOTES else []) + \
+        ([(videos_dec14.CHANGED_ON, videos_dec14.NOTES[s])] if s in videos_dec14.NOTES else []) + \
         ([(early_faculty_hire_dec14.CHANGED_ON, early_faculty_hire_dec14.NOTES[s])] if s in early_faculty_hire_dec14.NOTES else []) + \
         ([(jobaid_images_dec14.CHANGED_ON, jobaid_images_dec14.NOTES[s])] if s in jobaid_images_dec14.NOTES else []) + \
         ([(ferdc_dec11.CHANGED_ON, ferdc_dec11.NOTES[s])] if s in ferdc_dec11.NOTES else []) + \

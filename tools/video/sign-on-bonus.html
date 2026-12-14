@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <title>One-time payment explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). The Individual Compensation search, the Additional Compensation flow, and the Additional compensation drawer follow Vanderbilt's screens; the Add menu labels and the end date option follow the course text. Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Add a one-time payment (such as a sign-on bonus)". -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). The Individual Compensation search, the Additional Compensation flow, and the Additional compensation drawer follow Vanderbilt's screens; Our Workforce > Quick Actions > Individual Compensation, Add opening the panel directly, and the Plan list follow the recording "Adding Staff Supplements in Oracle" (Dec 14, 2026 fix); Sign on Bonus is an Option under Add One-Time or Recurring Payment (label to confirm); the end date option follows the course text. Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Add a one-time payment (such as a sign-on bonus)". -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* black title and closing cards, with the Vanderbilt logo */
@@ -104,6 +104,15 @@
 .tgl .cb{ width:20px; height:20px; border:2px solid #8F8A85; border-radius:3px; display:flex; align-items:center; justify-content:center; }
 .tgl .cb svg{ width:14px; height:14px; display:none; } .tgl.on .cb{ background:#312D2A; border-color:#312D2A; color:#fff; } .tgl.on .cb svg{ display:block; }
 .mute{ visibility:hidden; }
+.pitem{ margin-top:30px; border-bottom:1px solid #DCD8D3; padding-bottom:22px; width:880px; position:relative; }
+.pitem .pt{ font-size:15px; font-weight:700; }
+.pitem .po{ font-size:13.5px; margin-top:6px; display:flex; gap:8px; align-items:center; }
+.pitem .po i{ width:7px; height:7px; border-radius:50%; background:#2a6bb1; }
+.pitem .pdt{ font-size:13.5px; color:var(--o-ink2); margin-top:4px; }
+.pitem .pg{ display:grid; grid-template-columns:330px 330px; gap:16px; margin-top:16px; font-size:15.5px; }
+.pitem .pg small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-bottom:3px; }
+.pitem .more{ position:absolute; right:10px; top:30px; font-size:20px; letter-spacing:2px; color:#312D2A; }
+.icb .prior{ margin-top:40px; }
 </style>
 </head>
 <body>
@@ -123,9 +132,6 @@ function fl(o){
   var v = o.v !== undefined ? E(o.v) : '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>';
   return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '><div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
 }
-function openMore(id){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
-  camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-  camTo(id, 1.3, 1.0, 120, -40); wait(.6); press(id + ' span', null, .8); camTo(null, 1, 0); }
 /* Individual Compensation search (Vanderbilt screen s2-5530) */
 function icSearch(P){ return C.page('ics', '<div class="ich">' + I('back') + 'Individual Compensation</div>' +
   '<div class="icsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
@@ -134,14 +140,14 @@ function icSearch(P){ return C.page('ics', '<div class="ich">' + I('back') + 'In
     { id:'r-asg', cells:['<b style="color:#2a6bb1" id="n-asg">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] },
     { cells:['<span style="color:#2a6bb1">' + P.name + '</span>', P.old, P.num, 'E' + P.num + '-2', 'End - Payroll Eligible', 'Employee'] }] }) + '</div></div>' +
   '<div class="asofp" data-if="asof">' + fl({ id:'f-asof', label:'Effective As-of Date', bind:'asof', icon:'cal' }) + '</div>', true); }
-/* the employee's Additional Compensation flow (s2-5930) with the drawer (s2-5730). o: {plans, addItems, endCtl:'show'|'ongoing', proc} */
+/* the employee's Additional Compensation flow (s2-5930) with the drawer (s2-5730). o: {plans, opts, endCtl:'show'|'ongoing', proc} */
 function icFlow(P, o){
   var row3 = function(a, b, c){ return a + b + c; };
   var endCtl = o.endCtl === 'ongoing' ? '<div class="tgl on" id="k-ong" data-cls="ongoing:on"><span class="sw"></span>Ongoing</div>'
     : '<div class="tgl" id="k-end" data-cls="showend:on"><span class="cb">' + I('check') + '</span>Show end date</div>';
   var endF = fl({ id:'f-end', label:'End Date', bind:'end', icon:'cal', wrap:o.endCtl === 'ongoing' ? '!ongoing' : 'showend' });
   var drawer = '<div class="dscrim" data-if="drw"></div><div class="drw" data-if="drw"><div class="dh">Additional compensation</div><div class="dg" id="dg">' +
-    fl({ id:'f-plan', label:'Plan', bind:'plan', icon:'down', ddIf:'dd-plan', dd:o.plans }) + fl({ id:'f-opt', label:'Option', bind:'opt', icon:'down' }) + '<div></div>' +
+    fl({ id:'f-plan', label:'Plan', bind:'plan', icon:'down', ddIf:'dd-plan', dd:o.plans }) + fl({ id:'f-opt', label:'Option', bind:'opt', icon:'down', ddIf:'dd-opt', dd:o.opts }) + '<div></div>' +
     fl({ id:'f-start', label:'Start Date', bind:'start', icon:'cal' }) + endCtl + '<div>' + endF + '</div>' +
     fl({ label:'State', bind:'x1', icon:'down' }) + fl({ label:'County', bind:'x2', icon:'down' }) + fl({ label:'City', bind:'x3', icon:'down' }) +
     fl({ label:'Pay Value', bind:'x4' }) + fl({ id:'f-amt', label:'Amount', bind:'amt' }) + fl({ label:'Periodicity', v:'Periodically', icon:'down' }) +
@@ -151,8 +157,7 @@ function icFlow(P, o){
     '</div><div class="plink">Show plan info</div><div class="dbtn"><span class="sc">Cancel</span><span class="pr" id="b-save">Save</span></div></div>';
   return C.page('flow', '<div class="icl"><div class="ick">Individual Compensation</div><div class="ich2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>Additional Compensation</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
     '<div class="icb" data-if="!p2"><span class="addb" id="b-add">' + I('plus') + 'Add</span>' +
-    '<div class="omenu" style="left:0;top:52px;min-width:300px" data-if="m-add">' + o.addItems.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '>' + E(x[1]) + '</div>'; }).join('') + '</div>' +
-    '<div class="plist" id="plist" data-if="saved"><div class="pd"><i></i><span data-bind="ldates"></span></div><div class="pg"><span><small>Plan</small><b data-bind="lplan"></b></span><span><small>Value</small><b data-bind="lval"></b></span><span><small>Process Separately</small><b>Yes</b></span><span><small>Processing</small><b>' + o.proc + '</b></span></div></div>' +
+    '<div class="pitem" id="plist" data-if="saved"><div class="pt" data-bind="lplan"></div><div class="po"><i></i><span data-bind="lopt"></span></div><div class="pdt" data-bind="ldates"></div><div class="pg"><span><small>Value</small><span data-bind="lval"></span></span><span><small>Processing Type</small>' + o.proc + '</span></div><span class="more">&middot;&middot;&middot;</span></div>' +
     '<div class="prior">Show prior compensation</div></div>' +
     '<div class="icb" id="sec2" data-if="p2" style="width:700px"><p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
     '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att1">' + I('doc') + E(o.file) + '</div></div>' +
@@ -165,11 +170,9 @@ function cbm(tx, other, d){ return C.page('cbm', C.title('Created by Me', { sub:
 function empInfo(P, rows){ return C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · ' + P.title + ' · Person Number ' + P.num }, { style:'top:150px' }) +
   '<div class="einfo" style="top:262px"><div class="ecard" id="ec" style="width:600px"><h4>Individual Compensation</h4><dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div></div>'); }
 /* timeline pieces */
-function toSearch(P, asof){ scene('home'); wait(.4); openMore('#more-compensation-individual-compensation'); scene('ics'); wait(.4);
+function toSearch(P, asof){ scene('home'); wait(.4); press('#tab-wf', function(){ flag('tab-wf'); }, .9); cam('#qa-wf li:nth-child(4)', 1.4, 160, 60); hl('#qa-wf li:nth-child(4)'); wait(.5); hl(null); press('#qa-wf li:nth-child(4)', null, .7); camTo(null, 1, 0); scene('ics'); wait(.4);
   if (asof){ cam('#chip-asof', 1.35, 160, 60); press('#chip-asof', function(){ flag('asof'); }, .7); wait(.2); fill('#f-asof', 'asof', asof, .7); wait(.3); press('#chip-asof', function(){ flag('asof', false); }, .5); }
   cam('#t-search', 1.3, 200, 80); fill('#t-search', 'ts', P.name, .8); flag('res'); wait(.4); camTo('#r-asg', 1.1, .7, 0, 60); wait(.4); hl('#r-asg'); wait(.6); }
-function addMenu(item){ press('#b-add', function(){ flag('m-add'); }, .8); wait(.5); hl(item); wait(.6); }
-function openDrawer(item){ hl(null); press(item, function(){ flag('m-add', false); flag('drw'); }, .6); camTo(null, 1, 0); wait(.4); }
 function submitFlow(com, after){ camTo(null, 1, .6); press('#b-cont', function(){ flag('p2'); }, .7); wait(.3); cam('#sec2', 1.3, 60, 40);
   fill('#f-com', 'com', com, 1.2); press('#f-att', function(){ flag('att1'); }, .7); wait(.4); if (after) after(); }
 
@@ -177,11 +180,10 @@ function submitFlow(com, after){ camTo(null, 1, .6); press('#b-cont', function()
 VIDEO.set({ H:1700, steps:9 });
 var P = { ini:'JL', c:'#5A6E8A', name:'Jamie Lin', title:'Research Analyst', old:'Research Assistant', num:'315264' };
 VIDEO.add(C.home({ toast:'You submitted the individual compensation for approval.' }));
-VIDEO.add(C.more());
 VIDEO.add(icSearch(P));
-VIDEO.add(icFlow(P, { plans:[['', 'Bonus'], ['o-plan', 'Sign on Bonus'], ['', 'Lump Sum Payment'], ['', 'Relocation']], addItems:[['m-one', 'One-time or recurring payment'], ['', 'Add staff supplement']], endCtl:'show', proc:'Once', file:'Bonus approval - Jamie Lin.pdf' }));
+VIDEO.add(icFlow(P, { plans:[['o-plan', 'Add One-Time or Recurring Payment'], ['', 'Add Staff Supplement'], ['', 'Annual Base Benefit Rate'], ['', 'Record Taxable Item']], opts:[['', 'Bonus'], ['', 'Lump Sum Payment'], ['o-opt', 'Sign on Bonus']], endCtl:'show', proc:'Once', file:'Bonus approval - Jamie Lin.pdf' }));
 VIDEO.add(cbm('Individual Compensation: Jamie Lin', 'Change Salary: Sam Patel', '10/20/2026'));
-VIDEO.add(empInfo(P, [['Plan', 'Sign on Bonus'], ['Amount', '2,500.00 USD'], ['Start Date', '11/1/2026'], ['End Date', '11/30/2026'], ['Process Separately', 'Yes']]));
+VIDEO.add(empInfo(P, [['Plan', 'Add One-Time or Recurring Payment'], ['Option', 'Sign on Bonus'], ['Amount', '2,500.00 USD'], ['Start Date', '11/1/2026'], ['End Date', '11/30/2026'], ['Process Separately', 'Yes']]));
 VIDEO.addCard(blk('intro', 'HCM Academy · Individual Compensation', '<h1>Add a one-time <em>payment</em></h1>', 'For taxable one-time individual compensation entered at its gross amount, such as a retention bonus.'));
 VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Set the effective as-of date before you search for the employee.</li><li>Adding the bonus to the offer is the preferred path.</li><li>Amount is gross. Net is take-home. Never enter both.</li></ol>'));
 
@@ -189,17 +191,17 @@ seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 capS(1, 'Individual Compensation: set the as-of date, search the employee, pick the assignment.');
 card('intro', false); toSearch(P, '11/1/2026'); mark(1, '#r-asg'); hold(-.3); hl(null);
 press('#n-asg', null, .7); camTo(null, 1, 0); scene('flow'); wait(.4);
-capS(2, 'Click Add, then choose One-time or recurring payment.');
-cam('#b-add', 1.4, 200, 80); addMenu('#m-one'); mark(2, '#m-one'); hold(-.3); openDrawer('#m-one');
-capS(3, 'Plan: pick the plan that matches the payment. Not sure which plan? Ask your FUM.');
-cam('#f-plan', 1.35, 260, 120); pickG('#f-plan', 'dd-plan', '#o-plan', function(){ val('plan', 'Sign on Bonus'); val('opt', 'Sign on Bonus'); }); wait(.4); mark(3, '#f-plan'); hold(-.3);
+capS(2, 'Click Add. Under Plan, select Add One-Time or Recurring Payment.');
+cam('#b-add', 1.4, 200, 80); press('#b-add', function(){ flag('drw'); }, .7); camTo(null, 1, .5); wait(.3); cam('#f-plan', 1.35, 260, 120); pickG('#f-plan', 'dd-plan', '#o-plan', function(){ val('plan', 'Add One-Time or Recurring Payment'); }); wait(.3); mark(2, '#f-plan'); hold(-.3);
+capS(3, 'Option: pick the payment type, such as Sign on Bonus. Not sure which? Ask your FUM.');
+move('#f-opt', .8); click(function(){ flag('dd-opt'); }); wait(.5); mark(3, '#f-opt'); wait(.8); move('#o-opt', .6); click(function(){ flag('dd-opt', false); val('opt', 'Sign on Bonus'); }); wait(.4); hold(-.3);
 capS(4, 'Start and end dates: the target payroll month. Show the end date field, then enter it.');
 cam('#f-start', 1.35, 240, 60); fill('#f-start', 'start', '11/1/2026', .7); press('#k-end', function(){ flag('showend'); }, .6); fill('#f-end', 'end', '11/30/2026', .7); wait(.3); mark(4, '#f-end'); hold(-.3);
 capS(5, 'Enter the amount in the Amount field, not Net. Amount is gross. Leave Net empty.');
 cam('#f-amt', 1.35, 0, 60); fill('#f-amt', 'amt', '2,500.00', .7); hl('#f-net'); wait(.9); hl(null); mark(5, '#f-amt'); hold(-.3);
 capS(6, 'Leave Process separately set to Yes, then Save. Check the plan, date, and amount.');
 hl('#f-ps'); wait(.9); hl(null); camTo(null, 1, .6); wait(.2);
-press('#b-save', function(){ flag('drw', false); flag('saved'); val('ldates', '11/1/2026 - 11/30/2026'); val('lplan', 'Sign on Bonus'); val('lval', '2,500.00 USD'); }, .8); wait(.3);
+press('#b-save', function(){ flag('drw', false); flag('saved'); val('ldates', '11/1/26-11/30/26'); val('lplan', 'Add One-Time or Recurring Payment'); val('lopt', 'Sign on Bonus'); val('lval', 'USD 2,500.00'); }, .8); wait(.3);
 cam('#plist', 1.3, 0, 40); hl('#plist'); wait(.8); mark(6, '#plist'); hold(-.3); hl(null);
 capS(7, 'Click Continue, add comments, and attach supporting documentation. Then Submit.');
 submitFlow('Bonus left off the offer. Approval attached.'); mark(7, '#sec2'); hold(-.3);

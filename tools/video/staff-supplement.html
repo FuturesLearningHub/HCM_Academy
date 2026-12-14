@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <title>Staff supplement explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). The Individual Compensation search, the Additional Compensation flow, and the Additional compensation drawer follow Vanderbilt's screens; the Add menu labels, plan names, and the Ongoing switch follow the course text. Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Add a staff supplement". -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Rebuilt Dec 14, 2026 from the HCM step guide and recording "Adding Staff Supplements in Oracle": the Our Workforce quick action, the Individual Compensation search, the Additional Compensation page with Show prior compensation, and the Additional compensation panel (Plan list, Option list, Start Date, Ongoing, State, County, City, Pay Value, Amount, Periodicity list, Process Separately, Reporting Unit, Periodicity Conversion Rule, Full-Time Equivalent) follow the recording, in the production look. The comments and attachments section and Created by Me follow the course. Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Add a staff supplement". -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* black title and closing cards, with the Vanderbilt logo */
@@ -104,6 +104,32 @@
 .tgl .cb{ width:20px; height:20px; border:2px solid #8F8A85; border-radius:3px; display:flex; align-items:center; justify-content:center; }
 .tgl .cb svg{ width:14px; height:14px; display:none; } .tgl.on .cb{ background:#312D2A; border-color:#312D2A; color:#fff; } .tgl.on .cb svg{ display:block; }
 .mute{ visibility:hidden; }
+
+.icb2{ position:absolute; left:46px; top:200px; width:900px; }
+.empty{ margin-top:34px; font-size:15px; font-weight:700; }
+.plink2{ display:inline-block; margin-top:30px; color:#2a6bb1; font-size:15px; }
+.pitem{ margin-top:30px; border-bottom:1px solid #DCD8D3; padding-bottom:22px; width:880px; position:relative; }
+.pitem .pt{ font-size:15px; font-weight:700; }
+.pitem .po{ font-size:13.5px; margin-top:6px; display:flex; gap:8px; align-items:center; }
+.pitem .po i{ width:7px; height:7px; border-radius:50%; background:#2a6bb1; }
+.pitem .pdt{ font-size:13.5px; color:var(--o-ink2); margin-top:4px; }
+.pitem .pg{ display:grid; grid-template-columns:330px 330px; gap:16px; margin-top:16px; font-size:15.5px; }
+.pitem .pg small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-bottom:3px; }
+.pitem .more{ position:absolute; right:10px; top:30px; font-size:20px; letter-spacing:2px; color:#312D2A; }
+.dg2{ position:absolute; left:36px; top:180px; width:838px; display:grid; grid-template-columns:repeat(3, 266px); gap:16px 20px; }
+.tgl2{ height:54px; }
+.tgl2 .lb{ font-size:11.5px; color:var(--o-ink2); margin:2px 0 8px; }
+.tgl2 .sw{ display:block; width:30px; height:18px; border-radius:5px; border:2px solid #8F8A85; background:#fff; position:relative; }
+.tgl2 .sw::after{ content:''; position:absolute; left:2px; top:2px; width:10px; height:10px; border-radius:3px; background:#8F8A85; }
+.tgl2.on .sw{ background:#227E8C; border-color:#227E8C; } .tgl2.on .sw::after{ left:14px; background:#fff; }
+.apch{ position:absolute; left:110px; top:430px; width:1220px; display:flex; gap:26px; align-items:stretch; }
+.apch .an{ flex:1; background:#fff; border:1px solid var(--o-line); border-radius:10px; padding:24px 26px; }
+.apch .an .k{ font:700 15px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.apch .an b{ display:block; font-size:24px; margin:8px 0 6px; }
+.apch .an p{ margin:0; font-size:15px; color:var(--o-ink2); line-height:1.35; }
+.apch .an.cur{ border:2px solid #946E24; }
+.apch .ar{ align-self:center; font-size:30px; color:#946E24; }
+.aph{ position:absolute; left:110px; top:388px; font-size:17px; font-weight:600; }
 </style>
 </head>
 <body>
@@ -174,45 +200,87 @@ function submitFlow(com, after){ camTo(null, 1, .6); press('#b-cont', function()
   fill('#f-com', 'com', com, 1.2); press('#f-att', function(){ flag('att1'); }, .7); wait(.4); if (after) after(); }
 
 
-VIDEO.set({ H:1700, steps:11 });
-var P = { ini:'MH', c:'#4E7A5C', name:'Morgan Hale', title:'Program Manager', old:'Program Coordinator', num:'318402' };
+VIDEO.set({ H:1700, steps:14 });
+var P = { ini:'MH', c:'#4E7A5C', name:'Morgan Hale', title:'Program Manager', old:'Program Coordinator', num:'3104417' };
+var QA = '#qa-wf li:nth-child(4)';
+function ssFlow(P){
+  var drawer = '<div class="dscrim" data-if="drw"></div><div class="drw" data-if="drw"><div class="dh">Additional compensation</div><div class="dg">' +
+    fl({ id:'f-plan', label:'Plan', bind:'plan', icon:'down', ddIf:'dd-plan', dd:[['', 'Add One-Time or Recurring Payment'], ['o-plan', 'Add Staff Supplement'], ['', 'Annual Base Benefit Rate'], ['', 'Record Taxable Item']] }) +
+    fl({ id:'f-opt', label:'Option', bind:'opt', icon:'down', ddIf:'dd-opt', dd:[['o-opt', 'Administrative Supplement'], ['', 'Interim Appointment Supplement'], ['', 'Temporary Supplement']] }) + '<div></div></div>' +
+    '<div class="dg2" data-if="optd">' +
+    fl({ id:'f-start', label:'Start Date', bind:'start', icon:'cal' }) +
+    '<div class="tgl2 on" id="k-ong" data-if="ongoing"><div class="lb">Ongoing</div><span class="sw"></span></div>' +
+    fl({ id:'f-end', label:'End Date', bind:'end', icon:'cal', wrap:'!ongoing' }) +
+    '<div data-if="ongoing"></div><div class="tgl2" id="k-off" data-if="!ongoing"><div class="lb">Ongoing</div><span class="sw"></span></div>' +
+    fl({ label:'State', bind:'x1', icon:'down' }) + fl({ label:'County', bind:'x2', icon:'down' }) + fl({ label:'City', bind:'x3', icon:'down' }) +
+    fl({ label:'Pay Value', bind:'x4' }) + fl({ id:'f-amt', label:'Amount', bind:'amt' }) +
+    fl({ id:'f-per', label:'Periodicity', v:'Periodically', icon:'down', ddIf:'dd-per', dd:[['', 'Annually'], ['', 'Bimonthly'], ['', 'Biweekly'], ['', 'Calendar Month'], ['', 'Daily'], ['', 'Hourly'], ['', 'Lunar Month'], ['o-per', 'Periodically']] }) +
+    fl({ id:'f-ps', label:'Process Separately', v:'Yes', icon:'down', ddIf:'dd-ps', dd:[['', 'No'], ['o-ps', 'Yes']] }) +
+    fl({ label:'Reporting Unit', v:'None', ro:true }) + fl({ label:'Periodicity Conversion Rule', v:'Standard Working Hours Rate Annualized', ro:true }) +
+    fl({ label:'Full-Time Equivalent', v:'No', icon:'down' }) +
+    '</div><div class="dbtn"><span class="sc">Cancel</span><span class="pr" id="b-save">Save</span></div></div>';
+  return C.page('flow', '<div class="icl"><div class="ick">Individual Compensation</div><div class="ich2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>Additional Compensation</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
+    '<div class="icb2" data-if="!p2"><span class="addb" id="b-add">' + I('plus') + 'Add</span>' +
+    '<div class="empty" data-if="!saved !prior">After individual compensations are added, you can see them here.</div>' +
+    '<div class="pitem" id="plist" data-if="saved"><div class="pt">Add Staff Supplement</div><div class="po"><i></i>Administrative Supplement</div><div class="pdt">12/14/26-6/30/27</div>' +
+    '<div class="pg"><span><small>Amount</small>USD 2,000.00</span><span><small>Processing Type</small>Recurring</span></div><span class="more">&middot;&middot;&middot;</span></div>' +
+    '<div class="pitem" id="prior" data-if="prior"><div class="pdt" style="color:#161513;font-weight:600">&bull; 9/15/26-</div>' +
+    '<div class="pg"><span><small>Value</small>USD 300.00</span><span><small>Processing Type</small>Once</span></div></div>' +
+    '<div><span class="plink2" id="l-prior">Show prior compensation</span></div></div>' +
+    '<div class="icb" id="sec2" data-if="p2" style="width:700px"><p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
+    '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att1">' + I('doc') + 'Interim pay letter - Morgan Hale.pdf</div></div>' +
+    '<div class="icbtn"><span class="lk">Cancel</span><span class="sc" id="b-cont" data-if="!p2">Continue</span><span class="pr" id="b-sub">Submit</span></div></div>' +
+    '<div class="icside"><div class="ct"><span data-if="!p2">1</span><span data-if="p2">2</span><small> | 2</small></div><ul><li data-cls="!p2:on">Additional Compensation</li><li data-cls="p2:on">Comments and Attachments</li></ul></div>' + drawer); }
+function cbm2(){ return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>Individual Compensation: Morgan Hale</b>', '12/14/2026', 'Pending approval', 'Business Officer'] },
+    { cells:['Change Salary: Sam Patel', '12/2/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>' +
+  '<div class="aph" data-if="apch">Approval route</div><div class="apch" id="apch" data-if="apch">' +
+  '<div class="an cur" id="ap1" data-in="apch" data-d=".1"><div class="k">1 · Now</div><b>Business Officer</b><p>Approves the staff supplement first.</p></div><span class="ar" data-in="apch" data-d=".3">&rarr;</span>' +
+  '<div class="an" data-in="apch" data-d=".5"><div class="k">2 · Next</div><b>HRIS</b><p>Approves it once the Business Officer has.</p></div><span class="ar" data-in="apch" data-d=".7">&rarr;</span>' +
+  '<div class="an" data-in="apch" data-d=".9"><div class="k">3 · Then</div><b>Payroll</b><p>The approved supplement is fed into payroll.</p></div></div>'); }
 VIDEO.add(C.home({ toast:'You submitted the staff supplement for approval.' }));
-VIDEO.add(C.more());
 VIDEO.add(icSearch(P));
-VIDEO.add(icFlow(P, { plans:[['o-plan', 'Administrative Supplement', 'ADS'], ['', 'Interim Appointment Supplement', 'INTERIM'], ['', 'Temporary Supplement', 'TEMPSUP']], addItems:[['', 'One-time or recurring payment'], ['m-sup', 'Add staff supplement']], endCtl:'ongoing', proc:'Recurring', file:'Interim pay letter - Morgan Hale.pdf' }));
-VIDEO.add(cbm('Individual Compensation: Morgan Hale', 'Change Salary: Sam Patel', '10/20/2026'));
-VIDEO.add(empInfo(P, [['Plan', 'Administrative Supplement'], ['Amount', '2,000.00 USD'], ['Start Date', '11/1/2026'], ['End Date', '12/31/2026'], ['Process Separately', 'Yes']]));
+VIDEO.add(ssFlow(P));
+VIDEO.add(cbm2());
+VIDEO.add(empInfo(P, [['Plan', 'Add Staff Supplement'], ['Option', 'Administrative Supplement'], ['Amount', 'USD 2,000.00'], ['Start Date', '12/14/2026'], ['End Date', '6/30/2027'], ['Periodicity', 'Periodically'], ['Process Separately', 'Yes']]));
 VIDEO.addCard(blk('intro', 'HCM Academy · Individual Compensation', '<h1>Add a staff <em>supplement</em></h1>', 'Extra pay for extra duties over a period. It keeps paying each payroll until its end date.'));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Ongoing supplements keep paying until someone ends them. Set a reminder.</li><li>Not for faculty, post-docs, students, or temps.</li><li>Guide dated 01/17/2023. Confirm current plan names with finance.</li></ol>'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Process Separately is Yes. Only a non-discretionary bonus is processed together.</li><li>Ongoing supplements keep paying until someone ends them. Set a reminder.</li><li>Attach supporting documents. Approval: Business Officer, then HRIS, then payroll.</li></ol>'));
 
 seg(); card('intro'); scene('home'); flag('ongoing'); wait(3.5); hold(-.5);
-capS(1, 'Our Workforce, Show More, Compensation, Individual Compensation. Search the employee.');
-card('intro', false); toSearch(P, null); mark(1, '#r-asg'); hold(-.3); hl(null);
+capS(1, 'Our Workforce, then Quick Actions, then Individual Compensation.');
+card('intro', false); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); cam(QA, 1.4, 160, 60); hl(QA); wait(.8); mark(1, QA); hold(-.3); hl(null);
+press(QA, null, .7); camTo(null, 1, 0); scene('ics'); wait(.4);
+capS(2, 'Search the employee and select them.');
+cam('#t-search', 1.3, 200, 80); fill('#t-search', 'ts', P.name, .8); flag('res'); wait(.4); camTo('#r-asg', 1.1, .7, 0, 60); wait(.4); hl('#r-asg'); wait(.6); mark(2, '#r-asg'); hold(-.3); hl(null);
 press('#n-asg', null, .7); camTo(null, 1, 0); scene('flow'); wait(.4);
-capS(2, 'Click Add, then choose Add staff supplement.');
-cam('#b-add', 1.4, 200, 80); addMenu('#m-sup'); mark(2, '#m-sup'); hold(-.3); openDrawer('#m-sup');
-capS(3, 'Plan: choose the supplement type your FUM asked for.');
-cam('#f-plan', 1.35, 260, 120); move('#f-plan', .8); click(function(){ flag('dd-plan'); }); wait(.6); mark(3, '#f-plan'); wait(.8);
-move('#o-plan', .6); click(function(){ flag('dd-plan', false); val('plan', 'Administrative Supplement'); val('opt', 'Administrative Supplement'); }); wait(.4); hold(-.3);
-capS(4, 'Enter the amount per payroll, for example, $2,000 a month. Check it before you save.');
-cam('#f-amt', 1.35, 0, 60); fill('#f-amt', 'amt', '2,000.00', .7); wait(.4); mark(4, '#f-amt'); hold(-.3);
-capS(5, 'Leave Process separately set to Yes.');
-cam('#f-ps', 1.35, -60, 0); hl('#f-ps'); wait(1.0); mark(5, '#f-ps'); hold(-.3); hl(null);
-capS(6, 'Start date: the first day of the target payroll month, for example, Nov 1.');
-cam('#f-start', 1.35, 240, 60); fill('#f-start', 'start', '11/1/2026', .7); wait(.4); mark(6, '#f-start'); hold(-.3);
-capS(7, 'End date: unknown, leave Ongoing on. Known, turn Ongoing off and enter it, such as Dec 31.');
-hl('#k-ong'); wait(.8); hl(null); press('#k-ong', function(){ flag('ongoing', false); }, .6); fill('#f-end', 'end', '12/31/2026', .7); wait(.3); mark(7, '#f-end'); hold(-.3);
-capS(8, 'Click Save and confirm every field: plan, amount, start date, and end date.');
-camTo(null, 1, .6); wait(.2);
-press('#b-save', function(){ flag('drw', false); flag('saved'); val('ldates', '11/1/2026 - 12/31/2026'); val('lplan', 'Administrative Supplement'); val('lval', '2,000.00 USD'); }, .8); wait(.3);
-cam('#plist', 1.3, 0, 40); hl('#plist'); wait(.8); mark(8, '#plist'); hold(-.3); hl(null);
-capS(9, 'Click Continue, attach the interim pay letter (HRIS requires it), then Submit.');
-submitFlow('Acting director duties until the backfill. Interim pay letter attached.'); mark(9, '#sec2'); hold(-.3);
-camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
-capS(10, 'Track the approval in Created by Me.');
-scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(10, '#r-tx'); hold(-.3); hl(null);
-capS(11, 'After approval, check the record in Employment Info.');
-scene('emp'); wait(.6); hl('#ec'); wait(1.0); mark(11, '#ec'); hold(-.3); hl(null);
+capS(3, 'Check for previous compensation: select Show prior compensation.');
+cam('#l-prior', 1.35, 200, 40); hl('#l-prior'); wait(.6); hl(null); press('#l-prior', function(){ flag('prior'); }, .7); wait(.4); hl('#prior'); wait(.8); mark(3, '#prior'); hold(-.3); hl(null);
+capS(4, 'Click Add. Under Plan, select Add Staff Supplement.');
+cam('#b-add', 1.4, 200, 80); press('#b-add', function(){ flag('drw'); }, .7); camTo(null, 1, .5); wait(.3); cam('#f-plan', 1.35, 260, 120);
+pickG('#f-plan', 'dd-plan', '#o-plan', function(){ val('plan', 'Add Staff Supplement'); }); wait(.3); mark(4, '#f-plan'); hold(-.3);
+capS(5, 'Option: the reason for the supplement, such as Administrative Supplement.');
+move('#f-opt', .8); click(function(){ flag('dd-opt'); }); wait(.5); mark(5, '#f-opt'); wait(.8); move('#o-opt', .6); click(function(){ flag('dd-opt', false); val('opt', 'Administrative Supplement'); flag('optd'); }); wait(.4); hold(-.3);
+capS(6, 'Start date: the date you enter it.');
+cam('#f-start', 1.35, 240, 60); fill('#f-start', 'start', '12/14/26', .7); wait(.3); mark(6, '#f-start'); hold(-.3);
+capS(7, 'Ongoing? Leave it on. Known end? Turn Ongoing off and enter the end date.');
+hl('#k-ong'); wait(1.0); hl(null); press('#k-ong', function(){ flag('ongoing', false); }, .6); fill('#f-end', 'end', '6/30/27', .7); wait(.3); mark(7, '#f-end'); hold(-.3);
+capS(8, 'Periodicity: Periodically.');
+cam('#f-per', 1.3, -120, 90); move('#f-per', .8); click(function(){ flag('dd-per'); }); wait(.5); mark(8, '#f-per'); wait(.8); move('#o-per', .6); click(function(){ flag('dd-per', false); }); wait(.3); hold(-.3);
+capS(9, 'Process Separately: Yes. Only a non-discretionary bonus is processed together.');
+cam('#f-ps', 1.35, 200, 40); move('#f-ps', .8); click(function(){ flag('dd-ps'); }); wait(.5); mark(9, '#f-ps'); wait(.8); move('#o-ps', .6); click(function(){ flag('dd-ps', false); }); wait(.3); hold(-.3);
+capS(10, 'Enter the amount. Check it before you save.');
+cam('#f-amt', 1.35, 0, 60); fill('#f-amt', 'amt', '2,000.00', .7); val('amt', 'USD 2,000.00'); wait(.4); mark(10, '#f-amt'); hold(-.3);
+capS(11, 'Click Save. The supplement shows in the list: option, dates, amount, Recurring.');
+camTo(null, 1, .6); wait(.2); press('#b-save', function(){ flag('drw', false); flag('saved'); }, .8); wait(.3);
+cam('#plist', 1.3, 0, 40); hl('#plist'); wait(.8); mark(11, '#plist'); hold(-.3); hl(null);
+capS(12, 'Add the supporting documents in comments and attachments, then Submit.');
+submitFlow('Acting director duties until the backfill. Interim pay letter attached.'); mark(12, '#sec2'); hold(-.3);
+camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(1.0); flag('toast', false);
+capS(13, 'Approval: Business Officer, then HRIS, then payroll. Track it in Created by Me.');
+scene('cbm'); wait(.6); hl('#r-tx'); wait(.9); hl(null); flag('apch'); wait(1.4); hl('#ap1'); wait(.8); mark(13, '#apch'); hold(-.3); hl(null);
+capS(14, 'After approval, check the record in Employment Info.');
+scene('emp'); wait(.6); hl('#ec'); wait(1.0); mark(14, '#ec'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
 
 VIDEO.run();

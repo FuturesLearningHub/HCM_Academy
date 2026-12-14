@@ -1,53 +1,93 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Request an off-cycle payment. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Request an off-cycle payment or a watch list item. Cuts set from the ElevenLabs word timings.",
   "script": [
-    "Request an off-cycle payment. When a transaction fails to pay through no fault of the employee, such as an Oracle glitch or a missed handoff, an off-cycle payment gets the employee paid before the next regular payroll. Payroll pays these with Oracle's QuickPay process. Your part is the transaction and the request. This is the only way exempt staff get paid outside the monthly payroll.",
-    "First, submit, or resubmit, the Oracle transaction, and wait for full approval. Payroll can only pay what is on the record. Before you submit or resubmit, check that the transaction isn't already showing for the employee. To check its status, select the bell, then See more. On the notifications page, the Created by me tab shows what you submitted. Open it; the bottom of the window shows where it is in approval. You can't request an off-cycle payment until the transaction is fully approved.",
-    "Open the off-cycle paycheck request form at forms dot vanderbilt dot e d u, and bookmark it. It is how payroll knows a person needs a QuickPay run.",
-    "Select the reason. Choose the reason that matches what went wrong, such as a system failure or a time card issue. Payroll uses it to decide if the request qualifies.",
-    "Confirm it meets the criteria shown on the form. Off-cycle runs are for real hardship cases, so the form lists criteria. Examples: more than twenty-five percent of salary missing, a time card issue, or the two hundred dollar gross threshold. If it doesn't meet them, the amount will pay in the next regular payroll.",
-    "Submit the form. You receive an email copy of the request. Keep it so you can follow up.",
-    "Let payroll review it. Payroll reviews the request and approves it, or tells you by email when it will be paid. Contact payroll only if you haven't heard back in a while or the deadline is close. Close to the payroll deadline, you can email payroll and ask them to put the payment on their watch list.",
-    "Confirm the payment. Payroll pays it in the next off-cycle run, to direct deposit. Tell the employee when to expect it, then check their payslip to confirm the payment came through.",
-    "Three things to remember. The form and the Oracle transaction go together. One without the other won't pay. Off-cycle is how any employee, exempt or non-exempt, is paid outside their regular payroll. And the H R and Payroll Calendar lists the off-cycle paycheck dates and the cutoff for each one."
+    "Request an off-cycle payment or a watch list item. When a transaction fails to pay through no fault of the employee, such as an Oracle glitch or a missed handoff, an off-cycle payment gets the employee paid before the next regular payroll. Payroll pays these with Oracle's QuickPay process. Your part is the transaction and the request. The same form adds a watch list item, when you have done something in the system and Payroll needs to know.",
+    "First, enter and approve the Oracle transaction. Payroll can only pay what is on the record. The time card, a salary change, or whatever the payment needs must be entered and approved through every workflow step, before the published off-cycle deadline. To check its status, select the bell, then See more, and open the Created by me tab.",
+    "Next, open the form. On vanderbilt dot e d u, search for payroll, and select Payroll Information. Scroll down to Tax and Forms, and select Off Cycle Check Request, Watchlist Item Form.",
+    "The top of the form explains that these are requests, and they do not guarantee an off-cycle payment. During holiday weeks, off-cycle processing is subject to change. The first question asks if this is a new request, or an edit to a previous one.",
+    "Then, what is this request for? Choose Watchlist when you have done something in the system and Payroll needs to know it happened, to prevent issues with processing payroll. Choose Off Cycle Pay to request a payment outside the regular pay cycle.",
+    "When you choose Off Cycle Pay, the form shows the Off Cycle Policy. Make sure the request meets it. For example, a time card the employee submitted but the manager did not approve, with gross pay over two hundred dollars, or more than twenty-five percent of salary missing. Then check Policy Acknowledgement.",
+    "Enter the employee's name, and answer whether this is related to an involuntary termination. If yes, the form asks which state the employee resides in, because final pay timing depends on the state. For example, California is immediately, Texas is within six calendar days, and Tennessee is twenty-one days or the next payday, whichever is later.",
+    "For the person number, go to Oracle. Under Our Workforce, open Person Management, search the employee's name, and copy the Person Number. Go back to the form and enter it. It must be seven characters.",
+    "In Issue and Action Details, describe the issue and the action needed. Give the Payroll team as much as you can, such as the hours owed and the specific payroll dates.",
+    "For Action Requested, pick the reason that matches what happened, such as a time card the employee submitted that the manager did not approve.",
+    "Find the Assignment Number in the same Person Management search. If the employee has more than one assignment, copy the one this issue relates to.",
+    "Payroll Relationship is the type of pay the employee gets, so pick their pay cadence, such as biweekly. Assignment Category is how the employee is set up in the system, such as Staff, non-exempt.",
+    "Enter the pay period end date that's impacted. If you know the expected off-cycle gross pay amount, enter it, and if more than one payment is expected, list them all. If you don't know, enter N A.",
+    "For Entity, select the work unit the employee is associated with. Then enter the name and email of the employee's assigned H C M Specialist. If that isn't you, enter your name as the person submitting the request.",
+    "Select Submit to send the request to the Payroll team. You receive an email copy of the request. Keep it so you can follow up.",
+    "Payroll reviews the request and approves it, or tells you by email when it will be paid. An approved payment goes to direct deposit in the next off-cycle run. Tell the employee when to expect it, then check their payslip to confirm the payment came through.",
+    "Three things to remember. The form and the Oracle transaction go together. One without the other won't pay. These are requests, not guarantees: late time cards, and less than twenty-five percent of gross pay missing, usually go on the next regular payroll. And for an involuntary termination, final pay timing depends on the employee's state, so check the state table."
   ],
   "clips": [
     [
       0,
-      26.46
+      29.56
     ],
     [
-      26.46,
-      61.24
+      29.56,
+      53.88
     ],
     [
-      61.24,
-      71.9
+      53.88,
+      68.28
     ],
     [
-      71.9,
-      83.4
+      68.4,
+      85.04
     ],
     [
-      83.48,
-      105.26
+      85.04,
+      101.08
     ],
     [
-      105.26,
-      111.56
+      101.08,
+      121.48
     ],
     [
-      111.64,
-      130.44
+      121.6,
+      145.68
     ],
     [
-      130.52,
-      142.62
+      145.68,
+      160.22
     ],
     [
-      142.62,
-      164.78
+      160.22,
+      170.92
+    ],
+    [
+      170.92,
+      179.88
+    ],
+    [
+      179.88,
+      188.62
+    ],
+    [
+      188.62,
+      202.48
+    ],
+    [
+      202.48,
+      215.58
+    ],
+    [
+      215.58,
+      229.5
+    ],
+    [
+      229.5,
+      237.42
+    ],
+    [
+      237.42,
+      252.94
+    ],
+    [
+      252.94,
+      278.06
     ]
   ],
   "locked": true

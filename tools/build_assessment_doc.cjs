@@ -4,8 +4,8 @@ const {CheckBox,Table,TableRow,TableCell,WidthType,ShadingType,VerticalAlign,Doc
 const path=require('path'), vm=require('vm'), root=path.join(__dirname,'..');
 const ctx={window:{}}; vm.runInNewContext(fs.readFileSync(path.join(root,'assets/assessments.js'),'utf8'),ctx);
 const A=ctx.window.HCM_ASSESS;
-const TOPICS=[['start','00 Start Here'],['recruiting','01 Positions, Recruitment & Hiring'],['payroll','02 Payroll & Timecards'],['positions','03 Assignments'],['leave','04 Leave'],['costing','05 Costing'],['students','06 Student & Faculty'],['records','07 Document Records & Reporting']];
-const group=list=>TOPICS.map(([id,name])=>[name,list.filter(x=>x.topic===id).map(x=>[x.draft?1:0,x.q,x.o,x.a,x.why])]).filter(g=>g[1].length);
+const TOPICS=Object.entries(A.topics).map(([id,name],k)=>[id,(k+1)+' '+name]);   // the seven sections, in landing-page order
+const group=list=>TOPICS.map(([id,name])=>[name,list.filter(x=>x.topic===id).map(x=>[x.draft?1:0,x.q,x.o,x.a,x.why,x.course,x.src])]).filter(g=>g[1].length);
 const PRE=group(A.pre), FIN=group(A.final);
 const NPASS=Math.ceil(A.final.length*A.pass);
 const F='Calibri', GOLD='946E24', GREEN='2E7D32';
@@ -17,7 +17,7 @@ function section(title,sub,data){
   let n=0;
   for(const [topic,qs] of data){
     out.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun({text:topic})]}));
-    for(const [draft,q,opts,a,why] of qs){
+    for(const [draft,q,opts,a,why,course,src] of qs){
       n++;
       const kids=[new TextRun({text:`${n}. `,bold:true,font:F}),new TextRun({text:q,bold:true,font:F})];
       if(draft) kids.push(new TextRun({text:'  DRAFT: confirm with SME',bold:true,color:'B26A00',size:18,font:F}));
@@ -25,11 +25,12 @@ function section(title,sub,data){
       opts.forEach((o,i)=>{
         const ok=i===a;
         out.push(new Paragraph({keepNext:true,indent:{left:360},spacing:{after:40},children:[
-          new TextRun({text:`${'ABC'[i]})  `,font:F,bold:ok}),
+          new TextRun({text:`${'ABCD'[i]})  `,font:F,bold:ok}),
           new TextRun({text:o,font:F,bold:ok,color:ok?GREEN:undefined}),
           ...(ok?[new TextRun({text:'   ✓ Correct',font:F,bold:true,color:GREEN,size:18})]:[])]}));
       });
       if(why) out.push(new Paragraph({indent:{left:360},spacing:{after:60},children:[new TextRun({text:'Feedback: ',italics:true,bold:true,font:F,color:'555555'}),new TextRun({text:why,italics:true,font:F,color:'555555'})]}));
+      if(src) out.push(new Paragraph({indent:{left:360},spacing:{after:60},children:[new TextRun({text:'Source: ',bold:true,font:F,size:18,color:'555555'}),new TextRun({text:`${course}: "${src}"`,font:F,size:18,color:'555555'})]}));
       const cb=(l)=>[new CheckBox({checked:false,checkedState:{value:'2612',font:'Segoe UI Symbol'},uncheckedState:{value:'2610',font:'Segoe UI Symbol'}}),new TextRun({text:' '+l+'   ',font:F,size:20})];
       const bd={style:BorderStyle.SINGLE,size:4,color:'BBBBBB'};
       const borders={top:bd,bottom:bd,left:bd,right:bd};
@@ -45,17 +46,17 @@ function section(title,sub,data){
   }
 }
 out.push(new Paragraph({heading:HeadingLevel.TITLE,children:[new TextRun({text:'HCM Academy Assessments'})]}));
-out.push(P('Pre-assessment and final assessment questions. Draft for review, October 2026.',{run:{color:'555555'}}));
+out.push(P('Pre-assessment and final (post) assessment questions. For review, December 2026.',{run:{color:'555555'}}));
 out.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun({text:'How to review'})]}));
-['Each question shows the correct answer in green with a check mark.',
- 'Questions marked DRAFT cover topics whose courses are not built yet. The subject matter expert (SME) should confirm them before they are used.',
- 'The other questions come from the 17 finished courses. None repeat a course knowledge check word for word.',
+['Each question shows the correct answer in green with a check mark, and the course text it comes from.',
+ 'Every question was checked by tools/validate_assessments.py: its source quote is in the course, its section matches, and the two forms do not share a question. The full check is in docs/Assessment_Validation.md.',
+ 'The pre-assessment and final are parallel forms: the same objectives in each section, with different questions.',
  'Under each question, click a box to mark Approve, Edit, or Remove, and click in the Notes box to type. Return the file to pcb@vanderbilt.edu.'].forEach(t=>out.push(new Paragraph({numbering:{reference:'b',level:0},children:[new TextRun({text:t,font:F})]})));
 out.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun({text:'Decisions needed'})]}));
-['Draft questions (Leave, Student & Faculty, and the non-worker question): keep as placeholders, or have the SMEs write them once those courses are built?',
- `Final length: ${A.final.length} questions means ${A.final.length-NPASS} miss${A.final.length-NPASS===1?'':'es'} still pass${A.final.length-NPASS===1?'es':''}. Increase the bank to allow more?`,
- 'Retakes: show the same questions, or draw from a larger pool so retakes can\'t be memorized?'].forEach(t=>out.push(new Paragraph({numbering:{reference:'n',level:0},children:[new TextRun({text:t,font:F})]})));
-section('Pre-assessment',`${A.pre.length} questions, not graded.`+' Two per topic. Missing either question in a topic recommends that topic to the learner.',PRE);
+[`Final length: ${A.final.length} questions means ${A.final.length-NPASS} misses still pass at ${Math.round(A.pass*100)}%. Is that the right bar?`,
+ 'Retakes: show the same questions, or draw from a larger pool so retakes can\'t be memorized?',
+ 'Any question whose rule your area handles differently: mark Edit and note the rule.'].forEach(t=>out.push(new Paragraph({numbering:{reference:'n',level:0},children:[new TextRun({text:t,font:F})]})));
+section('Pre-assessment',`${A.pre.length} questions, not graded.`+' Three per section. A section below '+Math.round(A.pass*100)+'% is recommended as a place to start.',PRE);
 section('Final assessment',`${A.final.length} questions. ${NPASS} correct (${Math.round(A.pass*100)}%) is required to pass.`,FIN);
 const doc=new Document({
   styles:{default:{document:{run:{font:F,size:22}}},

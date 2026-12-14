@@ -129,9 +129,6 @@ function fl(o){
   var v = o.v !== undefined ? E(o.v) : '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>';
   return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '><div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
 }
-function openMore(id){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
-  camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-  camTo(id, 1.3, 1.0, 120, -40); wait(.6); press(id + ' span', null, .8); camTo(null, 1, 0); }
 /* Individual Compensation search (Vanderbilt screen s2-5530) */
 function icSearch(P){ return C.page('ics', '<div class="ich">' + I('back') + 'Individual Compensation</div>' +
   '<div class="icsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
@@ -140,7 +137,7 @@ function icSearch(P){ return C.page('ics', '<div class="ich">' + I('back') + 'In
     { id:'r-asg', cells:['<b style="color:#2a6bb1" id="n-asg">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] },
     { cells:['<span style="color:#2a6bb1">' + P.name + '</span>', P.old, P.num, 'E' + P.num + '-2', 'End - Payroll Eligible', 'Employee'] }] }) + '</div></div>' +
   '<div class="asofp" data-if="asof">' + fl({ id:'f-asof', label:'Effective As-of Date', bind:'asof', icon:'cal' }) + '</div>', true); }
-/* the employee's Additional Compensation flow (s2-5930) with the drawer (s2-5730). o: {plans, addItems, endCtl:'show'|'ongoing', proc} */
+/* the employee's Additional Compensation flow (s2-5930) with the drawer (s2-5730). o: {plans, endCtl:'show'|'ongoing', proc} */
 function icFlow(P, o){
   var row3 = function(a, b, c){ return a + b + c; };
   var endCtl = o.endCtl === 'ongoing' ? '<div class="tgl on" id="k-ong" data-cls="ongoing:on"><span class="sw"></span>Ongoing</div>'
@@ -157,7 +154,6 @@ function icFlow(P, o){
     '</div><div class="plink">Show plan info</div><div class="dbtn"><span class="sc">Cancel</span><span class="pr" id="b-save">Save</span></div></div>';
   return C.page('flow', '<div class="icl"><div class="ick">Individual Compensation</div><div class="ich2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>Additional Compensation</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
     '<div class="icb" data-if="!p2"><span class="addb" id="b-add">' + I('plus') + 'Add</span>' +
-    '<div class="omenu" style="left:0;top:52px;min-width:300px" data-if="m-add">' + o.addItems.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '>' + E(x[1]) + '</div>'; }).join('') + '</div>' +
     '<div class="plist" id="plist" data-if="saved"><div class="pd"><i></i><span data-bind="ldates"></span></div><div class="pg"><span><small>Plan</small><b data-bind="lplan"></b></span><span><small>Value</small><b data-bind="lval"></b></span><span><small>Process Separately</small><b>Yes</b></span><span><small>Processing</small><b>' + o.proc + '</b></span></div></div>' +
     '<div class="prior">Show prior compensation</div></div>' +
     '<div class="icb" id="sec2" data-if="p2" style="width:700px"><p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
@@ -171,11 +167,9 @@ function cbm(tx, other, d){ return C.page('cbm', C.title('Created by Me', { sub:
 function empInfo(P, rows){ return C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · ' + P.title + ' · Person Number ' + P.num }, { style:'top:150px' }) +
   '<div class="einfo" style="top:262px"><div class="ecard" id="ec" style="width:600px"><h4>Individual Compensation</h4><dl>' + rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div></div>'); }
 /* timeline pieces */
-function toSearch(P, asof){ scene('home'); wait(.4); openMore('#more-compensation-individual-compensation'); scene('ics'); wait(.4);
+function toSearch(P, asof){ scene('home'); wait(.4); press('#tab-wf', function(){ flag('tab-wf'); }, .9); cam('#qa-wf li:nth-child(4)', 1.4, 160, 60); press('#qa-wf li:nth-child(4)', null, .7); camTo(null, 1, 0); scene('ics'); wait(.4);
   if (asof){ cam('#chip-asof', 1.35, 160, 60); press('#chip-asof', function(){ flag('asof'); }, .7); wait(.2); fill('#f-asof', 'asof', asof, .7); wait(.3); press('#chip-asof', function(){ flag('asof', false); }, .5); }
   cam('#t-search', 1.3, 200, 80); fill('#t-search', 'ts', P.name, .8); flag('res'); wait(.4); camTo('#r-asg', 1.1, .7, 0, 60); wait(.4); hl('#r-asg'); wait(.6); }
-function addMenu(item){ press('#b-add', function(){ flag('m-add'); }, .8); wait(.5); hl(item); wait(.6); }
-function openDrawer(item){ hl(null); press(item, function(){ flag('m-add', false); flag('drw'); }, .6); camTo(null, 1, 0); wait(.4); }
 function submitFlow(com, after){ camTo(null, 1, .6); press('#b-cont', function(){ flag('p2'); }, .7); wait(.3); cam('#sec2', 1.3, 60, 40);
   fill('#f-com', 'com', com, 1.2); press('#f-att', function(){ flag('att1'); }, .7); wait(.4); if (after) after(); }
 
@@ -197,7 +191,7 @@ SECS.forEach(function(s){
   VIDEO.addCard('<div class="card pc board pb" id="b' + s[0] + '"><div class="sect">' + E(s[1]) + '</div>' + rail + pages + '</div>');
 });
 VIDEO.add(C.home({}));
-VIDEO.add(icFlow(P, { plans:[['', 'Bonus'], ['', 'Lump Sum Payment']], addItems:[['', 'One-time or recurring payment']], endCtl:'show', proc:'Once', file:'' }));
+VIDEO.add(icFlow(P, { plans:[['', 'Add One-Time or Recurring Payment'], ['', 'Add Staff Supplement'], ['', 'Annual Base Benefit Rate'], ['', 'Record Taxable Item']], endCtl:'show', proc:'Once', file:'' }));
 VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
   C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
     { id:'r-tx', cells:['<b>Change Salary: Sam Patel</b>', '11/9/2026', 'Pending approval', 'Business unit approver'] },
@@ -218,7 +212,7 @@ DATA.forEach(function(d){
   stepTo(k, 30); hideB();
   if (k === 15){ scene('cbm'); wait(.6); hl('#r-tx'); wait(.6); flag('ee-on'); wait(.8); cam('#r-tx', 1.2, 200, 80); mark(15, '#r-tx'); wait(.6); hl(null); }
   if (k === 19){ scene('emp'); camTo(null, 1, 0); wait(.6); cam('#ec', 1.3, 200, 60); hl('#ec'); wait(1.0); mark(19, '#ec'); hl(null); }
-  if (k === 24){ scene('flow'); camTo(null, 1, 0); flag('drw'); val('plan', 'Bonus'); val('opt', 'Bonus'); val('start', '11/1/2026'); wait(.4); cam('#f-amt', 1.35, 0, 30);
+  if (k === 24){ scene('flow'); camTo(null, 1, 0); flag('drw'); val('plan', 'Add One-Time or Recurring Payment'); val('opt', 'Bonus'); val('start', '11/1/2026'); wait(.4); cam('#f-amt', 1.35, 0, 30);
     fill('#f-amt', 'amt', '1,000.00', .6); hl('#f-net'); wait(1.0); mark(24, '#f-amt'); hl(null); }
   hold(-.5);
 });
