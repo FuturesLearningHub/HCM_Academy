@@ -1,0 +1,74 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a staff supplement. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Add a staff supplement in Oracle HCM. A staff supplement pays someone extra for extra duties over a period, such as acting in a vacant leadership role at two thousand dollars a month until the backfill. It is recurring, so it keeps paying each payroll until its end date.",
+    "Go to Our Workforce, then Show More, then Compensation, then Individual Compensation, and search the employee. Supplements are recurring payments in addition to their base salary.",
+    "Click Add, at the top of the payments list, then choose Add staff supplement. This opens a recurring payment entry with start and end dates.",
+    "Open the plan list and pick the supplement your F U M, your financial unit manager, asked for. Each plan maps to a different pay element with its own rules. Administrative Supplement is for acting or interim in an administrative vacancy while a search runs, expected less than a year. Interim Appointment Supplement is the same situation, expected twelve months or more. Temporary Supplement is for short-term additional responsibilities.",
+    "Enter the amount. This is the amount per payroll, for example, two thousand dollars a month. It's an easy field to skip, so check it before you save.",
+    "Leave Process separately set to Yes. The supplement is calculated on its own and paid with the regular paycheck.",
+    "The start date is the first day of the target payroll month, for example, November first. Payments begin in the payroll covering this date.",
+    "Set the end date. A recurring payment pays every payroll until it ends, and the Ongoing switch controls this. If the end is unknown, leave Ongoing on. If the end is known, turn Ongoing off and enter the end date, for example, December thirty-first.",
+    "Click Save, and confirm every field. In the payments list, check the plan, amount, start date, and end date, or Ongoing.",
+    "Click Continue for comments or attachments, then Submit. Attach supporting documentation, such as the interim pay letter: H R I S requires it. You can also file it as a Compensation Letters document record. If it's Ongoing, put a reminder on your calendar to end it.",
+    "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
+    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+    "Three things to remember. Ongoing supplements keep paying until someone ends them, so set a reminder. Staff supplements are not for faculty, post-docs, students, or temps. Faculty have their own supplements. And the guide is dated January seventeenth, twenty twenty-three, so confirm current plan names with finance."
+  ],
+  "clips": [
+    [
+      0,
+      18.94
+    ],
+    [
+      18.94,
+      32.42
+    ],
+    [
+      32.42,
+      42.12
+    ],
+    [
+      42.12,
+      70.98
+    ],
+    [
+      70.98,
+      81.24
+    ],
+    [
+      81.24,
+      89.08
+    ],
+    [
+      89.08,
+      98.12
+    ],
+    [
+      98.12,
+      116.44
+    ],
+    [
+      116.44,
+      126.12
+    ],
+    [
+      126.12,
+      144.94
+    ],
+    [
+      144.94,
+      154.62
+    ],
+    [
+      154.62,
+      163.48
+    ],
+    [
+      163.48,
+      186.22
+    ]
+  ],
+  "locked": true
+}

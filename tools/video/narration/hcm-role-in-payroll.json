@@ -1,0 +1,169 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Payroll essentials: your role, pay rules, and common errors. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Get pay right: your role, the rules, and the common errors. H C Ms don't run payroll. Payroll runs payroll. Your job is getting records and time cards right so payroll can run cleanly. This course covers what you own and what payroll owns, the pay rules that change non-exempt pay, which paycheck a change will hit, and the errors that most often cause a late or wrong paycheck.",
+    "All new hires: you own the hire. Pay starts with the hire record. If an element is missing or the hire is converted incorrectly, the first paycheck is wrong, and payroll can only pay what the record says. Process the hire correctly. Confirm every payroll element is on the record.",
+    "Exempt staff: you act only when something extra is paid or something goes wrong. Exempt staff are paid a salary on the monthly or semi-monthly payroll, from the salary on the record. Add individual compensation when needed, such as a lump sum. Individual compensation is Oracle's term for pay in addition to salary or an hourly rate. Work an issue with payroll when one comes up.",
+    "Weekly and biweekly employees: check time cards every week. Hourly pay depends on submitted, approved time cards. A missing time card means a missing or short paycheck, so this is the one recurring payroll task that is yours. Confirm every time card is submitted. Follow up with line managers on missing or late time cards. Payroll usually notifies the line manager when a time card isn't approved. Escalate errors you can't resolve to payroll.",
+    "Errors: you fix them, and work with payroll when you need more information. Fixing an error means correcting the record so retro processing can run. It doesn't mean calculating a correction and adding it as a lump sum. Work with payroll when you need information only payroll has, such as an overpayment amount. When a correction needs an off-cycle payment, you submit the off-cycle request, and payroll approves or denies it.",
+    "Pay rules: start with who they apply to. Weekly and biweekly, non-exempt, employees are paid from approved time cards, so these rules apply to them. Monthly, exempt, employees are paid a salary. Do not decide exempt or non-exempt status yourself; Compensation does.",
+    "Overtime: more than forty hours worked in a workweek. Federal law requires at least one and one-half times the regular rate for hours worked over forty in a workweek. It does not require overtime only because the work fell on a weekend, a holiday, or a day off. Over forty hours worked in the workweek: overtime. Weekend or holiday work by itself: not overtime under federal law.",
+    "Count each workweek on its own. A workweek is a fixed, repeating period of seven days. Hours are not averaged across two weeks, even for an employee paid biweekly: thirty hours one week and fifty the next is ten overtime hours.",
+    "Count hours worked, not hours paid. Under federal law, paid time that was not worked, such as P T O, a holiday, or sick time, does not count toward the forty hours. An employer's own policy can be more generous.",
+    "Holidays: paid by policy, not by federal law. Federal law does not require pay for a holiday that is not worked, or extra pay for working one. Both come from the employer's policy, so the pay code on the time card matters.",
+    "Shift differentials: paid by policy, and they raise the overtime rate. Federal law does not require a shift differential. When one is paid, it is part of the regular rate, so overtime is figured on pay that includes it.",
+    "On-call time: it depends on how free the employee is. Tighter limits on what the employee can do while on call can make the time count as hours worked. Required to stay at the work site: hours worked. At home and free to use the time: generally not hours worked. Called in to work: the time spent working counts.",
+    "Unapproved overtime still gets paid. Work an employee was allowed to do counts as hours worked, even if no one asked for it. A manager handles unapproved overtime through scheduling and coaching, never by leaving the hours off the time card.",
+    "Check the time card, then ask payroll. In your weekly review, look at totals over forty, holiday weeks, and unusual pay codes. To ask how a rule applies at Vanderbilt, send payroll the employee's name, person number and assignment number, the pay period, what the time card shows, and which rule you're asking about.",
+    "The salary basis decides how pay is stored. Each salary basis points to a base pay element. Annual or monthly salaries are stored as an amount and converted to the period amount; hourly pay is stored as a rate that payroll multiplies by approved hours, for non-exempt staff, from U K G.",
+    "Saving a salary change writes the person's element entry. When the change is approved, Oracle updates the base pay element entry. Payroll uses the entry that is active in the payroll period it is calculating. Track the approval in Created by Me.",
+    "The effective date says when the pay is earned; the cutoff says when it is paid. Each payroll has its own H C M Transaction Cutoff on the H R and Payroll Calendar. A change approved before the cutoff can pay in that period; after it, the change waits for the next run. Check the payroll calendar, not memory.",
+    "Backdated changes pay through retroactive processing. If the effective date falls in a period already paid, payroll runs Recalculate Payroll for Retroactive Changes. It recalculates past periods for retro-enabled elements and pays the difference in a later run as retro element entries.",
+    "Some earnings are set to Process separately. In Oracle U S payroll, an earnings element can be set to Process separately, calculated in its own payroll action, often for tax treatment, or to pay separately. Payroll owns these settings; you only need to know a one-time payment may show as its own line or payment.",
+    "Confirm the result before payday. Review the employee's salary and the effective date in Employment Info. If timing matters, for example, a promotion the employee expects this month, confirm with payroll before cutoff.",
+    "Check costing with every pay change. Costing decides where the pay is charged. Review it whenever pay changes, see Costing Management.",
+    "A paid person set to Active no payroll. Active no payroll means no pay at all. Use it only for unpaid affiliates. See the course Convert a pending worker.",
+    "A change still pending at the cutoff. Pending approvals do not pay. Submit early and track the transaction in Created by Me. See the course The Shared Administrative Calendar.",
+    "The wrong effective date. A wrong date pays someone too early or too late, or creates retro pay. Check dates as carefully as amounts. See the course Oracle H C M structure and data integrity.",
+    "Amount and Net mixed up on a one-time payment. Amount is gross. Net is take-home. Using the wrong field changes what the employee receives. See the courses Add a one-time payment, such as a sign-on bonus, and Process grossed-up individual compensation.",
+    "A supplement that never ends. An ongoing supplement keeps paying until someone ends it. Set an end date, or set a reminder. See the course Add a staff supplement.",
+    "Hours changed without the salary, or the salary without the hours. Use Change Assignment with Salary selected, so both change in one transaction. See the course Change Working Hours.",
+    "A missing or unapproved time card. A time card that isn't approved won't pay correctly. Review time cards weekly and contact the manager before the deadline. See the course U K G time cards.",
+    "Terminate Employment used when the person keeps another job. Ending the whole work relationship stops pay for every job. The termination action lets you select only the assignment that is ending. See the course End an assignment or terminate employment, including multiple assignments.",
+    "Costing left as it was after a move. Costing follows the employee and does not reset. Review it after a transfer, a team change, or a funding change. See the course Costing essentials.",
+    "A wrong value on a position. Position values flow to every person in the position. Fix the position before the requisition, and don't reactivate or repurpose an old one. See the course Create a position.",
+    "Three things to remember. H C Ms can't run or rerun payroll. That is payroll's job. Pending approvals do not pay. A change still waiting in approvals at cutoff misses that payroll. And if you find one of these errors after payroll has run, bring payroll the facts. Do not try to correct the pay yourself."
+  ],
+  "clips": [
+    [
+      0,
+      28.44
+    ],
+    [
+      28.68,
+      49.88
+    ],
+    [
+      49.92,
+      76.52
+    ],
+    [
+      76.56,
+      108.8
+    ],
+    [
+      108.8,
+      137.18
+    ],
+    [
+      137.18,
+      158.28
+    ],
+    [
+      158.32,
+      185.96
+    ],
+    [
+      185.96,
+      203.16
+    ],
+    [
+      203.16,
+      219.2
+    ],
+    [
+      219.2,
+      235.16
+    ],
+    [
+      235.28,
+      250.72
+    ],
+    [
+      250.72,
+      273.66
+    ],
+    [
+      273.66,
+      289.86
+    ],
+    [
+      289.86,
+      311.88
+    ],
+    [
+      311.9,
+      332.48
+    ],
+    [
+      332.6,
+      348.72
+    ],
+    [
+      348.76,
+      369.84
+    ],
+    [
+      369.84,
+      389.48
+    ],
+    [
+      389.48,
+      410.46
+    ],
+    [
+      410.46,
+      424.86
+    ],
+    [
+      424.86,
+      434.56
+    ],
+    [
+      434.6,
+      446.96
+    ],
+    [
+      447.0,
+      459.42
+    ],
+    [
+      459.42,
+      473.52
+    ],
+    [
+      473.56,
+      493.12
+    ],
+    [
+      493.16,
+      505.52
+    ],
+    [
+      505.56,
+      518.96
+    ],
+    [
+      518.96,
+      533.12
+    ],
+    [
+      533.12,
+      551.76
+    ],
+    [
+      551.76,
+      565.68
+    ],
+    [
+      565.68,
+      580.08
+    ],
+    [
+      580.12,
+      603.14
+    ]
+  ],
+  "locked": true
+}

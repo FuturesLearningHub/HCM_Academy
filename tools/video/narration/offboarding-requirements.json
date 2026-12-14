@@ -1,0 +1,64 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Offboarding process requirements. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Closing out every exit. When someone leaves, the termination in Oracle drives what happens next: it stops pay, notifies payroll, and ends access. Everything around it still needs you. Use this checklist so nothing is left open after the last day.",
+    "First, confirm the type of exit, and get advice when needed. For misconduct, talk to your P C B consultant and leadership before you act. A reduction in force needs sixty days' notice.",
+    "Check for other assignments. In Employment Info, check whether the person has other assignments. If they keep one, end only yours.",
+    "Move any direct reports to a new manager before the termination date.",
+    "Submit Terminate Employment with the right dates. Enter the notification date and the termination date. Revoke access After termination, which is standard. Use Immediately only when needed. Leave payroll eligibility as defaulted. And set eligible for rehire. For misconduct, that's No or Not specified, per your P C B consultant.",
+    "Let payroll handle final pay once the termination is in. The termination stops pay, and Oracle notifies payroll.",
+    "For non-exempt employees, get the final U K G time card approved. Final weekly or biweekly pay depends on the approved time card. Follow up with the manager until it shows Approved.",
+    "Know that costing ends with the assignment. Costing set up on the assignment ends with it, because those pay elements won't run anymore.",
+    "File records in Document Records. Add any final documents, for example Performance and Discipline, to the person's Document Records.",
+    "Close out the rest. Collect equipment, and follow up on any exit survey.",
+    "Three things to remember. Don't terminate someone who keeps another job. End only your assignment. Move direct reports before the termination date. And if a termination must be undone, Oracle can reverse it and re-enable access, but fix it fast so pay is not affected."
+  ],
+  "clips": [
+    [
+      0,
+      19.28
+    ],
+    [
+      19.38,
+      32.66
+    ],
+    [
+      32.66,
+      41.68
+    ],
+    [
+      41.68,
+      46.6
+    ],
+    [
+      46.6,
+      71.3
+    ],
+    [
+      71.3,
+      79.36
+    ],
+    [
+      79.36,
+      92.28
+    ],
+    [
+      92.28,
+      100.76
+    ],
+    [
+      100.76,
+      109.68
+    ],
+    [
+      109.68,
+      115.28
+    ],
+    [
+      115.28,
+      135.58
+    ]
+  ],
+  "locked": true
+}

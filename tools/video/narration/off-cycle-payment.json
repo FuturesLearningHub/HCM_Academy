@@ -1,0 +1,54 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Request an off-cycle payment. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Request an off-cycle payment. When a transaction fails to pay through no fault of the employee, such as an Oracle glitch or a missed handoff, an off-cycle payment gets the employee paid before the next regular payroll. Payroll pays these with Oracle's QuickPay process. Your part is the transaction and the request. This is the only way exempt staff get paid outside the monthly payroll.",
+    "First, submit, or resubmit, the Oracle transaction, and wait for full approval. Payroll can only pay what is on the record. Before you submit or resubmit, check that the transaction isn't already showing for the employee. To check its status, select the bell, then See more. On the notifications page, the Created by me tab shows what you submitted. Open it; the bottom of the window shows where it is in approval. You can't request an off-cycle payment until the transaction is fully approved.",
+    "Open the off-cycle paycheck request form at forms dot vanderbilt dot e d u, and bookmark it. It is how payroll knows a person needs a QuickPay run.",
+    "Select the reason. Choose the reason that matches what went wrong, such as a system failure or a time card issue. Payroll uses it to decide if the request qualifies.",
+    "Confirm it meets the criteria shown on the form. Off-cycle runs are for real hardship cases, so the form lists criteria. Examples: more than twenty-five percent of salary missing, a time card issue, or the two hundred dollar gross threshold. If it doesn't meet them, the amount will pay in the next regular payroll.",
+    "Submit the form. You receive an email copy of the request. Keep it so you can follow up.",
+    "Let payroll review it. Payroll reviews the request and approves it, or tells you by email when it will be paid. Contact payroll only if you haven't heard back in a while or the deadline is close. Close to the payroll deadline, you can email payroll and ask them to put the payment on their watch list.",
+    "Confirm the payment. Payroll pays it in the next off-cycle run, to direct deposit. Tell the employee when to expect it, then check their payslip to confirm the payment came through.",
+    "Three things to remember. The form and the Oracle transaction go together. One without the other won't pay. Off-cycle is how any employee, exempt or non-exempt, is paid outside their regular payroll. And the H R and Payroll Calendar lists the off-cycle paycheck dates and the cutoff for each one."
+  ],
+  "clips": [
+    [
+      0,
+      26.46
+    ],
+    [
+      26.46,
+      61.24
+    ],
+    [
+      61.24,
+      71.9
+    ],
+    [
+      71.9,
+      83.4
+    ],
+    [
+      83.48,
+      105.26
+    ],
+    [
+      105.26,
+      111.56
+    ],
+    [
+      111.64,
+      130.44
+    ],
+    [
+      130.52,
+      142.62
+    ],
+    [
+      142.62,
+      164.78
+    ]
+  ],
+  "locked": true
+}

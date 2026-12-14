@@ -1,0 +1,64 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a one-time payment (such as a sign-on bonus). Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Add a one-time payment in Oracle HCM. Use this for any taxable one-time individual compensation entered at its gross amount, such as a retention bonus. A sign-on bonus usually goes on the offer and the pending worker transaction, not here. For a payment that repeats each payroll, use Add a staff supplement. For an exact take-home amount, use Process grossed-up individual compensation.",
+    "Go to Our Workforce, then Show More, then Compensation, then Individual Compensation. Set the effective as-of date, search the employee, and pick their assignment. The payment needs an open assignment. Compensation that is not a salary or hourly rate is entered here, because it is not part of the base pay on the assignment.",
+    "Click Add, at the top of the payments list, then choose One-time or recurring payment. A sign-on bonus is a one-time payment.",
+    "Open the plan list and pick the plan that matches the payment, such as Bonus. The plan ties the payment to its pay element. In the award compensation guide, the sign-on bonus element is S G N, and a general bonus is B O N. Not sure which plan? Ask your F U M, your financial unit manager.",
+    "For the start date, enter the first day of the month you're paying in, for example, November first. A one-time payment also needs an end date: select the option to show the end date field, then enter it. The bonus pays in the payroll covering these dates, if it is entered before the cutoff.",
+    "Enter the amount in the Amount field, not Net. Amount is gross: the employee pays the taxes. Leave Net empty. Entering a value in both Net and Amount causes an error during payroll processing.",
+    "Leave Process separately set to Yes, then click Save. The bonus is calculated on its own for tax purposes and paid with the regular paycheck. After Save, check the plan, date, and amount in the list.",
+    "Click Continue, add comments and attachments, then Submit. Attach supporting documentation; it is required. An offer letter isn't required. You can file a signed letter as a Compensation Letters document record.",
+    "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
+    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+    "Three things to remember. Set the effective as-of date in Individual Compensation before you search for the employee. Otherwise you can't pick an earlier start date. Adding the bonus to the offer is the preferred path. It processes in one transaction and reduces Oracle failures. And Amount is gross, Net is take-home. Entering a value in both Net and Amount causes an error during payroll processing."
+  ],
+  "clips": [
+    [
+      0,
+      28.28
+    ],
+    [
+      28.36,
+      51.32
+    ],
+    [
+      51.36,
+      60.28
+    ],
+    [
+      60.32,
+      81.16
+    ],
+    [
+      81.16,
+      99.48
+    ],
+    [
+      99.48,
+      114.42
+    ],
+    [
+      114.42,
+      129.18
+    ],
+    [
+      129.18,
+      143.96
+    ],
+    [
+      143.96,
+      153.32
+    ],
+    [
+      153.32,
+      162.04
+    ],
+    [
+      162.08,
+      190.46
+    ]
+  ],
+  "locked": true
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>What to attach explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A branded process board, not Oracle steps. Every caption and
+     narration line comes from the course "What to attach: documents by transaction". -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+VIDEO.set({ steps:6 });
+var I = C.I, E = C.esc;
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+var pages = [];
+pages.push({ pre:'Find your ', em:'transaction', post:'.', lines:['The table lists each pay-impacting transaction, the document its course names, and its status today.'],
+  art:C.doc({ kicker:'Step 1', title:'What to attach (draft)', rows:[['Change salary', 'Supporting documentation · Required', 'st-1', .6], ['Voluntary termination', 'Resignation letter or email · Attach', 'st-1', .9], ['Add an assignment', 'None named yet · To confirm', 'st-1', 1.2]] }) });
+pages.push({ pre:'Read the ', em:'status', post:'.', lines:['The status is what the course says now.', 'It is not yet one confirmed standard for every area.'],
+  art:C.doc({ kicker:'Step 2', title:'Status today', rows:[['Required', 'The course says you need it', 'st-2', .6], ['Attach', 'Attach or file it', 'st-2', .9], ['If finance asks', 'Your finance approver decides', 'st-2', 1.2], ['To confirm', 'No document is named yet', 'st-2', 1.5]] }) });
+pages.push({ pre:'Get the final, signed ', em:'copy', post:'.', lines:['Document records hold final, signed copies only.', 'A draft or an unsigned letter is not the record.'],
+  art:C.doc({ kicker:'Step 3', title:'Before you start', rows:[['Final', 'Yes', 'st-3', .6], ['Signed', 'Yes', 'st-3', .9], ['Draft or unsigned', 'Not the record', 'st-3', 1.2]] }) });
+pages.push({ pre:'Attach it, and ', em:'file it', post:'.', lines:['Letters about pay go on the employee\'s file as a Compensation Letters document record.', 'Leave and accommodation records are stored outside Oracle Document Records.'],
+  art:C.doc({ kicker:'Step 4', title:'Where it goes', rows:[['Letters about pay', 'Compensation Letters document record', 'st-4', .6], ['Leave and accommodation', 'Outside Oracle Document Records', 'st-4', .9]], foot:C.I('book', 'width:22px;height:22px;vertical-align:-4px;margin-right:8px;color:#946E24') + 'See: Add a document record' }) });
+pages.push({ pre:'Say what it is ', em:'for', post:'.', lines:['A short note on what is changing and why saves a send-back.', 'Oracle needs little in comments, but many departmental finance approvers want more.'],
+  art:C.doc({ kicker:'Step 5', title:'Comments', rows:[['What is changing', 'In a short note', 'st-5', .6], ['Why', 'In the same note', 'st-5', .9]] }) });
+pages.push({ pre:'To confirm? ', em:'Ask first', post:'.', lines:['Ask your FUM (financial unit manager) or your PCB consultant what they expect.', 'Tell the course owner what you learn, so the table can be completed.'],
+  art:C.doc({ kicker:'Step 6', title:'Before you submit', rows:[['Ask', 'Your FUM or PCB consultant', 'st-6', .6], ['Then tell', 'The course owner', 'st-6', .9]] }) });
+VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Know what to <em>attach</em></h1>', 'Approvers send transactions back when the supporting document is missing. One table of what every course says about documents. A draft.'));
+VIDEO.addCard(C.board({ id:'board', steps:['Find it', 'Status', 'Signed copy', 'Attach and file', 'Comments', 'Ask first'], pages:pages }));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Required means the course says so. Owners have not confirmed one standard.</li><li>File final, signed copies only.</li><li>Owners will confirm which documents are required and which are optional.</li></ol><div class="meta" style="position:static;margin-top:40px">Not sure? Ask your FUM or PCB consultant</div>'));
+var CAPS = ['Find your transaction in the table: the document its course names, and its status today.',
+  'Read the status: Required, Attach, If finance asks, or To confirm.',
+  'Get the final, signed copy before you start. A draft is not the record.',
+  'Attach it to the transaction, and file it when the course says so.',
+  'Say what the change is for in the comments. It saves a send-back.',
+  'When the table says To confirm, ask your FUM or PCB consultant before you submit.'];
+seg(); card('intro'); wait(3.5); hold(-.5);
+for (var k = 1; k <= 6; k++){
+  capS(k, CAPS[k - 1]); if (k === 1){ card('board'); wait(.6); card('intro', false); }
+  stepTo(k, 6); wait(3.2); mark(k); hold(-.7);
+}
+seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>

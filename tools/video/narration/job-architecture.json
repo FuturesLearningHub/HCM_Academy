@@ -1,0 +1,49 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Job Architecture overview, Part 1: How talent is organized and how it impacts recruiting decisions\". Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Job architecture, part one. Job architecture is a basic H R framework. It groups an organization's jobs by the kind of work and the level of the work, so similar jobs are titled, leveled, and paid consistently. Learn the terms first. Part two shows how Vanderbilt's job architecture is set up in Oracle.",
+    "Job architecture is the framework that organizes every job by the kind of work and the level of the work. Vanderbilt's job architecture covers staff jobs, including temporary, V T S, roles as Compensation moves them in. Faculty, union, and student roles are outside it.",
+    "A job family groups jobs that do a similar kind of work. A sub-family is a narrower group inside a family.",
+    "A growth stream is the career track a job sits in. Jobs in the same growth stream grow in scope as their level goes up.",
+    "A job level is the job's level within its growth stream, set by the scope of its duties. The job name ends with it, such as Accountant Support S S two.",
+    "Compensation matches the role to a job. Compensation compares the role's duties to the job architecture, and gives you the job on the pre-search memo.",
+    "Review the positions in your assigned area, and how they fit in the job architecture. An employee roster report or a workforce position report shows each person's job code, job name, and position name.",
+    "Three things to remember. Review the positions in your assigned area before you build or post anything. Ask Compensation or your engagement consultant for the materials that show Vanderbilt's families, growth streams, and levels. And faculty, union, and student roles are outside the job architecture."
+  ],
+  "clips": [
+    [
+      0,
+      23.24
+    ],
+    [
+      23.24,
+      42.6
+    ],
+    [
+      42.6,
+      50.3
+    ],
+    [
+      50.3,
+      58.38
+    ],
+    [
+      58.38,
+      69.4
+    ],
+    [
+      69.4,
+      79.14
+    ],
+    [
+      79.14,
+      93.24
+    ],
+    [
+      93.24,
+      113.98
+    ]
+  ],
+  "locked": true
+}
