@@ -258,7 +258,7 @@ VIDEO.addCard(blk('intro', 'HCM Academy · Faculty &amp; Academic Appointments',
 VIDEO.addCard(outCard(['An assignment left open past term end keeps the person active and payable.', 'Moving someone to another position in the BU is a transfer, not Change Assignment.', 'A staff transfer from a requisition is processed by Internal Talent Acquisition.']));
 
 var gcam = function(sel, dx, dy){ camTo(sel, 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
-seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 capS(1, 'Start at Our Workforce, Employment Info. Search the person and pick the assignment.');
 card('intro', false); wait(.4); toEI(P.name); hl('#r-a2'); wait(1.0); mark(1, '#r-a2'); hold(-.3); hl(null);
 press('#n-a2', null, .7); scene('rec'); wait(.4);

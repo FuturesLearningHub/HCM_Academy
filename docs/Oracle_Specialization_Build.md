@@ -7,11 +7,13 @@ Deliver the 37 Oracle courses from HCM Academy as one Specialization in Oracle L
 ### How it fits together
 ```
 Specialization: Oracle HCM Specialization
+  Section 0: Pre-Assessment (one course: the pre-assessment SCORM file; not graded)
   Section 1 to 7 (same names as the HCM Academy sections; completion rule: complete all)
     Course (one per HCM Academy course, 37 in all)
       Offering (self-paced, always open)
         Activity 1: the explainer video (uploaded to Oracle, tracked)
         Activity 2: the HCM Academy course page (web link: steps, job aid, quiz)
+  Section 8: Post-Assessment (one course: the post-assessment SCORM file; 80% to pass)
 ```
 The course pages stay on the HCM Academy site. Oracle holds the shell, the enrollment, and the completion record. When a process document changes, the course page is updated on the site and the link in Oracle never changes.
 
@@ -85,8 +87,18 @@ For each course:
 3. **Sections:**
    1. Add seven sections with the names below. Use the description shown under each section heading.
    2. Set each section's rule to Complete all.
-   3. Leave section order open (learners may go in any order).
+   3. Add Section 0, Pre-Assessment, first and Section 8, Post-Assessment, last (see "The two assessments" below).
+   4. Leave the order of Sections 1 to 7 open (learners may go in any order). If Oracle allows it, make Section 8 available only after Sections 1 to 7 are complete; if not, the post-assessment still works on its own.
 4. Add the courses to each section in the order in the tables.
+
+**The two assessments** (one SCORM file each, built by `python3 tools/build_scorm.py` into `dist/assessments/`; use the SCORM 2004 files unless HRIS says Oracle needs 1.2):
+
+| Section | Course title | Code | File | Completion |
+|---|---|---|---|---|
+| 0 Pre-Assessment | HCM Academy Pre-Assessment | HCMA-ORA-PRE | HCM_Academy_00_Pre-Assessment_SCORM_2004.zip | Completed when submitted. 21 questions, 3 per section. Not graded: results show the sections below 80%. |
+| 8 Post-Assessment | HCM Academy Post-Assessment | HCMA-ORA-POST | HCM_Academy_08_Post-Assessment_SCORM_2004.zip | Passed at 80% (28 of 35). 35 questions, 5 per section. Retakes allowed: a failed attempt can be retaken until passed. |
+
+For each: Learning Content > Create > SCORM, upload the zip, then a course with one self-paced offering whose only activity is that content. The post-assessment's file carries the 80% mastery score, so Oracle records passed or failed. It also reports the learner's pre-assessment score, and shows the learner their growth from pre to post, overall and by section. Every answer is recorded as an interaction for item analysis.
 5. Completion rule for the Specialization: Complete all sections.
 6. Save. Keep it unpublished (hidden from the catalog) until Step 6 is done.
 
@@ -123,7 +135,8 @@ For each course:
 ### Step 8: Reporting
 - OTBI subject area **Learning - Learning Enrollment and Completion Real Time**: filter on Learning Item Title = Oracle HCM Specialization for overall status.
 - Filter on Keywords containing "HCMA-ORA" for course-level status.
-- The quizzes on the course pages are practice checks. Oracle does not see those scores until the courses are delivered as SCORM. If scored proof is needed sooner, add one Oracle Assessment per section, built from the course quizzes (about 135 questions across the 37 courses).
+- The pre-assessment and post-assessment are the scored proof: filter on HCMA-ORA-PRE and HCMA-ORA-POST for each learner's score, and compare them for growth. The post-assessment's record also carries the pre score.
+- The quizzes on the course pages are practice checks; Oracle does not see those scores.
 
 ---
 
@@ -217,5 +230,7 @@ Sections and their descriptions for Step 4:
 | The rule that defines the HCM audience | HRIS / Employee Records |
 | Whether HCM Data Loader can bulk load the 37 courses | HRIS |
 | How adding a course to a live section affects learners in progress | Test in the test environment |
+| SCORM 1.2 or 2004 for the two assessment files, and whether a failed post-assessment attempt can be retaken in the same enrollment | HRIS (test both files in the test environment) |
+| Whether Section 8 can be locked until Sections 1 to 7 are complete | HRIS |
 
 The workbook docs/Oracle_Specialization_Build.xlsx has every value in this guide, with links, ready for entry or a bulk load.

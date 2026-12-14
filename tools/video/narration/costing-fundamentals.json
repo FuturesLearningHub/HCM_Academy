@@ -4,7 +4,7 @@
   "script": [
     "Costing essentials in Oracle H C M. Payroll costing decides which costing string, C O A or POET, pays for a person's compensation, and for which periods. Each payroll run turns pay into costing results that move to the General Ledger, so wrong costing means wrong department, grant, and project financials. An assignment with no costing is not an error: the work unit default applies.",
     "First, know the three levels Vanderbilt uses. Oracle uses the most specific costing it finds: the element, then the assignment, then the work unit default. An element is a type of pay, such as a lump sum. If the assignment is costed, all pay on the job follows it. With no specific costing, pay goes to the work unit's entity and financial unit, general unrestricted funds, zero five, and program and activity zero zero zero.",
-    "To open Costing for Persons, go to Our Workforce on the Home page, then Quick Actions. Click Show More. Costing for Persons is listed under Payroll. A person search page opens.",
+    "To open Costing for Persons, go to Our Workforce on the Home page, then Quick Actions, and select Costing for Persons. A person search page opens.",
     "Costing is date-effective, so the date you search on is the date your entry applies to. Type the person's name, then click Advanced Search. Open Effective As-of Date, enter the date, click OK, and run the search. Use today's date, or the first day of the current pay period, to see what applies now.",
     "Select the person, then select an element or an assignment on the left. A green check means it has costing for the date you searched. The right side, Cost Accounts, shows the costing lines.",
     "No data to display means no specific costing: salary charges to the work unit's default C O A, for example work unit four six one hundred, program zero zero zero. That is not an error. Lines on the right show the accounts and percentages currently charged.",
@@ -31,103 +31,103 @@
   "clips": [
     [
       0,
-      30.36
+      29.16
     ],
     [
-      30.4,
-      61.48
+      29.32,
+      61.4
     ],
     [
-      61.76,
-      76.44
+      61.4,
+      72.74
     ],
     [
-      76.48,
-      98.08
+      72.74,
+      93.96
     ],
     [
-      98.08,
-      110.76
+      94.08,
+      106.82
     ],
     [
-      110.76,
-      129.66
+      106.82,
+      125.54
     ],
     [
-      129.66,
-      142.04
+      125.54,
+      137.96
     ],
     [
-      142.04,
-      156.46
+      137.96,
+      152.54
     ],
     [
-      156.46,
-      164.38
+      152.54,
+      160.36
     ],
     [
-      164.38,
-      179.72
+      160.36,
+      176.12
     ],
     [
-      179.72,
-      193.08
+      176.12,
+      189.86
     ],
     [
-      193.12,
-      205.72
+      189.86,
+      202.44
     ],
     [
-      205.74,
-      221.84
+      202.46,
+      218.56
     ],
     [
-      221.84,
-      236.14
+      218.56,
+      232.86
     ],
     [
-      236.14,
-      248.72
+      232.86,
+      245.44
     ],
     [
-      248.72,
-      261.76
+      245.44,
+      258.48
     ],
     [
-      261.76,
-      277.54
+      258.48,
+      274.26
     ],
     [
-      277.54,
-      290.5
+      274.26,
+      287.22
     ],
     [
-      290.5,
-      302.02
+      287.22,
+      298.74
     ],
     [
-      302.02,
-      317.12
+      298.74,
+      313.84
     ],
     [
-      317.12,
-      330.2
+      313.84,
+      326.92
     ],
     [
-      330.2,
-      344.08
+      326.92,
+      340.8
     ],
     [
-      344.08,
-      351.86
+      340.8,
+      348.58
     ],
     [
-      351.86,
-      367.36
+      348.58,
+      364.08
     ],
     [
-      367.36,
-      390.98
+      364.08,
+      387.7
     ]
   ],
   "locked": true

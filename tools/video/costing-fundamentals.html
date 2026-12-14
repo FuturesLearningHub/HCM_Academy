@@ -136,9 +136,6 @@ var CLR = ['380', '05', '38600', '5140', '000', '000', '000', 'VUI', '0'];
 
 /* screens */
 VIDEO.add(C.home({}));
-var PAY = '<h4 id="more-g-payroll">Payroll</h4><div class="mg">' + ['Calculate Payroll', 'Costing for Persons', 'Element Entries', 'Payroll Relationships', 'Person Process Results'].map(function(t){
-  return '<div class="mi" id="more-payroll-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + I('calc') + '<span>' + t + '</span></div>'; }).join('') + '</div>';
-VIDEO.add(C.more().replace('<h4 id="more-g-employment"', PAY + '<h4 id="more-g-employment"'));
 VIDEO.add(C.page('csearch', '<div class="tbar"><div class="tt">' + I('back') + 'Costing for Persons</div></div>' +
   '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name or person number</span></span></div></div>' +
   '<div class="adv" id="b-adv" data-if="!adv">Advanced Search</div>' +
@@ -202,16 +199,15 @@ var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); 
 var GC = function(id){ card(id); flag(id + '-on'); };
 
 /* 0 intro */
-seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 /* 1 three levels */
 capS(1, 'Oracle uses the most specific costing: element, then assignment, then the work unit default.');
 GC('lv'); card('intro', false); wait(2.4); mark(1); hold(-.4);
 /* 2 open Costing for Persons */
-capS(2, 'Our Workforce, Quick Actions, Show More, Costing for Persons. It is listed under Payroll.');
+capS(2, 'Our Workforce, Quick Actions, Costing for Persons. A person search page opens.');
 card('lv', false); wait(.4); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
-camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-camTo('#more-payroll-costing-for-persons', 1.35, 1.0, 120, 40); wait(.4); hl('#more-payroll-costing-for-persons'); wait(.6); mark(2, '#more-payroll-costing-for-persons'); hold(-.3); hl(null);
-press('#more-payroll-costing-for-persons span', null, .7); camTo(null, 1, 0); scene('csearch'); wait(.4);
+camTo('#qa-cost', 1.4, .8, 160, 0); wait(.3); hl('#qa-cost'); wait(.7); mark(2, '#qa-cost'); hold(-.3); hl(null);
+press('#qa-cost span', null, .6); camTo(null, 1, 0); scene('csearch'); wait(.4);
 /* 3 advanced search and date */
 capS(3, 'Type the name, select Advanced Search, set the Effective As-of Date, then search.');
 cam('#t-search', 1.35, 200, 80); fill('#t-search', 'ts', 'Riley Chen', .9);

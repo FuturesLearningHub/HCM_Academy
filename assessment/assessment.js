@@ -4,7 +4,7 @@
    hcm-total (number of courses) so the final can tell when every course is complete. */
 (function(){
   'use strict';
-  var BANK = window.HCM_ASSESS || { pass:0.9, pre:[], final:[] }, main = document.querySelector('main'), kind = main.dataset.kind;
+  var BANK = window.HCM_ASSESS || { pass:0.8, pre:[], final:[] }, main = document.querySelector('main'), kind = main.dataset.kind;
   BANK.topics = BANK.topics || {};
   var list = kind === 'pre' ? BANK.pre : BANK.final, PASS = BANK.pass, home = '../../index.html';
   /* in the SCORM package, scorm/bridge.js supplies HCM_STORE (results saved in the LMS) and HCM_REPORT */
@@ -37,6 +37,35 @@
     qsec.hidden = false; res.hidden = true;
   }
 
+  /* growth from the pre-assessment to the final: the LMS record first, then this browser (separate SCORM files do not share a record) */
+  function preResult(){
+    var r = store.get('hcm-pre-result', null);
+    if (!r){ try { r = JSON.parse(localStorage.getItem('hcm-pre-result') || 'null'); } catch(e){ r = null; } }
+    return r && typeof r.pct === 'number' ? r : null;
+  }
+  function growth(pre, pct, secPct){
+    var g = document.getElementById('agrowth'); if (!g) return;
+    g.innerHTML = ''; g.hidden = !pre; if (!pre) return;
+    var d = pct - pre.pct, sign = function(n){ return (n > 0 ? '+' : '') + n; };
+    var h = document.createElement('h3'); h.textContent = 'Your growth'; g.appendChild(h);
+    var p = document.createElement('p'); p.className = 'score' + (d > 0 ? ' pass' : '');
+    var when = ''; try { when = pre.at ? ' (' + new Date(pre.at + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ')' : ''; } catch(e){}
+    p.textContent = 'Pre-assessment ' + pre.pct + '%' + when + ', final ' + pct + '%: ' + sign(d) + ' points.';
+    g.appendChild(p);
+    var tb = document.createElement('table'); tb.className = 'ref wide';
+    tb.innerHTML = '<caption>By section</caption><thead><tr><th scope="col">Section</th><th scope="col">Pre</th><th scope="col">Final</th><th scope="col">Change</th></tr></thead>';
+    var body = document.createElement('tbody');
+    Object.keys(BANK.topics).forEach(function(k){
+      if (!(k in secPct)) return;
+      var a = pre.by && k in pre.by ? pre.by[k] : null, tr = document.createElement('tr');
+      [['Section', BANK.topics[k]], ['Pre', a === null ? 'not taken' : a + '%'], ['Final', secPct[k] + '%'], ['Change', a === null ? '' : sign(secPct[k] - a) + ' points']].forEach(function(c){
+        var td = document.createElement('td'); td.setAttribute('data-th', c[0]); td.textContent = c[1]; tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); g.appendChild(tb);
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var sets = qs.querySelectorAll('fieldset'), right = 0, missed = [], left = 0;
@@ -50,22 +79,33 @@
       return;
     }
     var pct = Math.round(right / sets.length * 100), ok = right / sets.length >= PASS, msg;
-    if (window.HCM_REPORT) window.HCM_REPORT({ kind: kind, right: right, total: sets.length, pct: pct, passed: ok, pass: PASS,
+    var pr = kind === 'final' ? preResult() : null;
+    if (window.HCM_REPORT) window.HCM_REPORT({ kind: kind, right: right, total: sets.length, pct: pct, passed: ok, pass: PASS, pre: pr ? pr.pct : null,
       items: Array.prototype.map.call(sets, function(fs, i){ var c = fs.querySelector('input:checked'); return { n: i + 1, topic: fs.dataset.topic, q: list[i].q, chose: +c.dataset.j, answer: list[i].a, options: list[i].o.length, correct: c.value === '1' }; }) });
+    /* each section is scored against the same pass mark; sections below it are the ones to study */
+    var by = {};
+    sets.forEach(function(fs){ var k = fs.dataset.topic, c = fs.querySelector('input:checked'); by[k] = by[k] || { r: 0, n: 0 }; by[k].n++; if (c.value === '1') by[k].r++; });
+    var weak = Object.keys(by).filter(function(k){ return by[k].r / by[k].n < PASS; }), bar = Math.round(PASS * 100) + '%';
+    var secPct = {}; Object.keys(by).forEach(function(k){ secPct[k] = Math.round(by[k].r / by[k].n * 100); });
     if (kind === 'pre'){
-      store.set('hcm-pre', true);
-      msg = right + ' of ' + sets.length + ' correct. ' + (missed.length ? 'These topics are a good place to start:' : 'You know the basics across every topic. Take the courses in any order.');
+      /* kept for the final's growth report: in the LMS record and, because each SCORM file keeps its own record, in this browser too */
+      var result = { pct: pct, by: secPct, at: new Date().toISOString().slice(0, 10) };
+      store.set('hcm-pre', true); store.set('hcm-pre-result', result);
+      try { localStorage.setItem('hcm-pre-result', JSON.stringify(result)); } catch(e){}
+      msg = pct + '%. ' + right + ' of ' + sets.length + ' correct. ' + (weak.length ? 'The final assessment needs ' + bar + '. Start with the sections where you scored below ' + bar + ':' : 'You scored ' + bar + ' or higher in every section. Take the courses in any order.');
     } else {
       if (ok) store.set('hcm-final', true);
-      msg = pct + '%. ' + right + ' of ' + sets.length + ' correct. ' + (ok ? 'You passed. HCM Academy is complete.' : 'You need ' + Math.round(PASS * 100) + '% to complete HCM Academy. Review these topics, then retake it:');
+      msg = pct + '%. ' + right + ' of ' + sets.length + ' correct. ' + (ok ? 'You passed. HCM Academy is complete.' : 'You need ' + bar + ' to complete HCM Academy. Review the sections below ' + bar + ', then retake it:');
     }
+    growth(kind === 'final' ? preResult() : null, pct, secPct);
     var score = document.getElementById('ascore'), tl = document.getElementById('atopics'), acts = document.getElementById('aacts');
     score.textContent = msg;
-    score.className = 'score' + ((kind === 'pre' ? !missed.length : ok) ? ' pass' : '');
+    score.className = 'score' + ((kind === 'pre' ? !weak.length : ok) ? ' pass' : '');
     tl.innerHTML = ''; acts.innerHTML = '';
-    if (!(kind === 'final' && ok)) missed.forEach(function(m){
+    if (!(kind === 'final' && ok)) weak.forEach(function(m){
       var li = document.createElement('li'), a = document.createElement('a');
-      a.href = home + '#' + m; a.textContent = BANK.topics[m] || m; li.appendChild(a); tl.appendChild(li);
+      a.href = home + '#' + m; a.textContent = BANK.topics[m] || m; li.appendChild(a);
+      li.appendChild(document.createTextNode(' ' + by[m].r + ' of ' + by[m].n + ' correct')); tl.appendChild(li);
     });
     tl.hidden = !tl.children.length;
     /* the questions missed, with the answer given; the pre-assessment also shows the right answer (the final does not, so a retake still tests) */
@@ -103,7 +143,7 @@
   /* the final unlocks when every course is complete */
   if (kind === 'final'){
     var total = store.get('hcm-total', 0), done = store.get('hcm-done', []);
-    if (!total || done.length < total){ qsec.hidden = true; document.getElementById('locked').hidden = false; return; }
+    if (!store.get('hcm-standalone', false) && (!total || done.length < total)){ qsec.hidden = true; document.getElementById('locked').hidden = false; return; }
   }
   build();
 })();

@@ -3,7 +3,7 @@
   "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Exempt Time Off in Oracle. Cuts set from the ElevenLabs word timings.",
   "script": [
     "Managing exempt time off in Oracle. Exempt, monthly, employees' time off is managed in Oracle, not U K G. You review it, approve it or follow up on its approval, and enter it on someone's behalf when needed. Oracle gives you three quick actions for this: Add Absence, Existing Absences, and Absence Balance.",
-    "Go to Our Workforce, Quick Actions, and select Show More. Find the absence quick actions: Add Absence, Existing Absences, and Absence Balance. Search for the employee when prompted.",
+    "Go to Our Workforce, and under Apps, select Absences. Find the absence actions: Add Absence, Existing Absences, and Absence Balance. Search for the employee when prompted.",
     "Check the balance with Absence Balance before you approve or enter time. It shows what the person has available in each plan. Add Absence also shows the balance once you pick an absence type.",
     "Review what's already recorded in Existing Absences. It lists the person's absences with their status, so you can spot duplicates, overlaps, or requests still awaiting approval.",
     "Approve requests from the notifications bell. Open the bell at the top of Oracle, open the absence request, and check the type, dates, and hours. Then approve, reject, or push it back with a comment.",
@@ -15,39 +15,39 @@
   "clips": [
     [
       0,
-      24.2
+      23.88
     ],
     [
-      24.28,
-      39.24
+      23.96,
+      38.18
     ],
     [
-      39.32,
-      51.8
+      38.18,
+      50.74
     ],
     [
-      51.88,
-      63.8
+      50.74,
+      62.52
     ],
     [
-      63.88,
-      78.5
+      62.52,
+      76.52
     ],
     [
-      78.5,
-      92.52
+      76.52,
+      90.34
     ],
     [
-      92.6,
-      107.56
+      90.34,
+      105.32
     ],
     [
-      107.64,
-      116.08
+      105.32,
+      113.2
     ],
     [
-      116.08,
-      129.26
+      113.2,
+      126.22
     ]
   ],
   "locked": true

@@ -918,6 +918,10 @@ import staff_supplement_dec14
 staff_supplement_dec14.apply(COURSES, VERIFY)   # staff supplement from the HCM guide and recording (Dec 14, 2026)
 import term_laws_dec14
 term_laws_dec14.apply(COURSES)   # final pay and vacation payout by state on the termination courses (Dec 14, 2026)
+import ui_comp_dec14
+ui_comp_dec14.apply(COURSES, VERIFY)   # Individual Compensation Plan and Option matched to the real Oracle screens (Dec 14, 2026)
+import ui_nav_dec14
+ui_nav_dec14.apply(COURSES, VERIFY)   # navigation matched to the real Oracle screens (Dec 14, 2026)
 import videos_dec14
 videos_dec14.apply(COURSES)   # narrated explainers for every remaining course (Dec 14, 2026)
 import jobaid_images_dec14

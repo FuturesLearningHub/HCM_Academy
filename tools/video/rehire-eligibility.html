@@ -3,18 +3,105 @@
 <head>
 <meta charset="UTF-8" />
 <title>Rehires explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). Our Workforce follows Vanderbilt's screens. Terminate Employment,
-     the person search, the possible-match check, Convert, and Costing for Persons follow standard Oracle documentation and the course
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Our Workforce and Employment Info (dark-band search with chips and
+     results, then the assignment grid, as in change-assignment.html; rebuilt Dec 14, 2026) follow Vanderbilt's screens. Terminate Employment, the possible-match check, Convert, and Costing for Persons follow standard Oracle documentation and the course
      text (see the course's Screen check). Names and numbers are fictional. Where recruiters see the recommendation is an open item,
      so that step is a card. Every caption and narration line comes from the course "Rehires and eligibility for rehire". -->
 <link rel="stylesheet" href="engine/engine.css" />
-<style>.mrd{ display:inline-block; width:18px; height:18px; border-radius:50%; border:1.5px solid #8F8A85; box-sizing:border-box; vertical-align:middle; } .mrd.on{ border:6px solid var(--o-cta); }</style>
+<style>
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* gold cards */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h2{ font:800 84px/1.02 Inter; letter-spacing:-1.8px; color:#141414; margin:28px 0 30px; }
+.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+/* Employment Info search, after Vanderbilt's screen */
+.eband{ position:absolute; left:0; top:86px; width:1440px; height:240px; background:#3A3836; }
+.etitle{ position:absolute; left:110px; top:112px; display:flex; gap:16px; align-items:center; color:#fff; font-size:28px; font-weight:600; }
+.etitle svg{ width:22px; height:22px; color:#fff; }
+.esearch{ position:absolute; left:110px; top:168px; width:700px; }
+.esearch .field{ height:44px; }
+.efil{ position:absolute; left:104px; top:226px; display:flex; gap:6px; }
+.efil span{ color:#fff; font-size:12.5px; padding:6px 8px; border-radius:4px; background:rgba(255,255,255,.07); }
+.ewrap{ position:absolute; left:60px; top:282px; width:1320px; min-height:640px; background:#fff; border-radius:6px; padding:26px 40px; }
+.sortby{ display:flex; justify-content:flex-end; margin-bottom:16px; }
+.sortby span{ display:inline-flex; gap:10px; align-items:center; border:1px solid #C9C4BE; border-radius:4px; padding:7px 12px; font-size:13.5px; }
+.sortby svg{ width:16px; height:16px; }
+.etab .r{ display:grid; grid-template-columns:1.25fr 2.2fr .9fr 1.1fr 1.4fr .9fr; gap:14px; align-items:center; min-height:46px; font-size:14px; padding:0 8px; }
+.etab .r.h{ font-weight:600; font-size:14px; min-height:52px; }
+.etab .r b{ color:#1F6AA8; font-weight:600; }
+/* Employment Info detail */
+.eband2{ position:absolute; left:0; top:86px; width:1440px; height:250px; background:#3A3836; }
+.eper{ position:absolute; left:110px; top:160px; display:flex; gap:14px; align-items:center; color:#fff; }
+.eper .bx{ width:52px; height:52px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:19px; }
+.eper b{ display:block; font-size:20px; font-weight:600; } .eper small{ font-size:14px; color:rgba(255,255,255,.75); }
+.ekb{ position:absolute; right:110px; top:166px; width:44px; height:40px; border:1px solid rgba(255,255,255,.6); border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; }
+.ekb svg{ width:22px; height:22px; }
+.ecw{ position:absolute; left:60px; top:262px; width:1320px; background:#fff; border-radius:6px; padding:26px 46px 30px; }
+.ecw h4{ margin:0 0 18px; font-size:19px; font-weight:600; }
+.egrid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px 40px; }
+.egrid > div{ min-height:42px; }
+.egrid small{ display:block; font-size:12px; color:var(--o-ink2); }
+.egrid span{ font-size:15.5px; }
+.egrid a{ color:#1F6AA8; font-size:15.5px; text-decoration:none; }
+.egrid .new{ background:#FBF0D6; border-radius:3px; padding:0 4px; margin-left:-4px; }
+.efil span.on{ background:#fff; color:#312D2A; }
+.ecw2{ position:absolute; left:60px; width:1320px; background:#fff; border-radius:6px; padding:22px 46px 26px; border-top:1px solid #E6E2DD; }
+.ecw2 h4{ margin:0 0 14px; font-size:19px; font-weight:600; }
+.mrd{ display:inline-block; width:18px; height:18px; border-radius:50%; border:1.5px solid #8F8A85; box-sizing:border-box; vertical-align:middle; } .mrd.on{ border:6px solid var(--o-cta); }</style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script src="convert-pages.js"></script>
 <script>
+/* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outCard(h, items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>' + h + '</h2><ol>' +
+  items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+/* Employment Info, as in change-assignment.html: dark-band search with chips and a results table, then the assignment grid */
+var eslug = function(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+/* rows: [id, name, business title, person number, assignment number, status, worker type]; termChip: a flag that turns the terminated chip on */
+function eiSearch(rows, termChip){
+  return C.page('eis', '<div class="eband"></div><div class="etitle">' + C.I('back') + 'Employment Info</div>' +
+    '<div class="esearch"><div class="field" id="ei-q" data-focus="eiq">' + C.I('search') + '<span class="grow"><span data-bind="eiq"></span><span class="caret" data-caret="eiq"></span><span class="ph" data-ph="eiq">Search by name, business title, work email, or person number</span></span></div></div>' +
+    '<div class="efil">' + ['Business Title', 'Assignment Status', 'Effective As-of Date', 'Include Terminated Work Relationships', 'Termination Date', 'Worker Type', 'Filters'].map(function(x){
+      return '<span' + (termChip && x.indexOf('Terminated') >= 0 ? ' id="ei-term" data-cls="' + termChip + ':on"' : '') + '>' + x + '</span>'; }).join('') + '</div>' +
+    '<div class="ewrap"><div class="sortby"><span>Sort By Relevance' + C.I('down') + '</span></div><div class="etab" data-if="eires"><div class="r h"><span>Name</span><span>Business Title</span><span>Person Number</span><span>Assignment Number</span><span>Assignment Status</span><span>Worker Type</span></div>' +
+    rows.map(function(r){ return '<div class="r"' + (r[0] ? ' id="' + r[0] + '"' : '') + '><span><b' + (r[0] ? ' id="' + r[0] + '-n"' : '') + '>' + C.esc(r[1]) + '</b></span><span>' + C.esc(r[2]) + '</span><span>' + r[3] + '</span><span>' + r[4] + '</span><span>' + r[5] + '</span><span>' + r[6] + '</span></div>'; }).join('') + '</div></div>');
+}
+/* P {ini, c, name, title, num}; rows [label, value]; extra: more HTML on the page */
+function eiDetail(id, P, rows, extra, title){
+  return C.page(id, '<div class="eband2"></div><div class="etitle">' + C.I('back') + 'Employment Info</div>' +
+    '<div class="eper"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><b>' + C.esc(P.name) + '</b><small>' + C.esc(P.title) + ' · Person Number ' + P.num + '</small></div></div>' +
+    '<span class="ekb">' + C.I('kebab') + '</span>' +
+    '<div class="ecw" id="' + id + '-card"><h4>' + (title || 'Assignment') + '</h4><div class="egrid">' + rows.map(function(r){
+      return '<div id="' + id + '-' + eslug(r[0]) + '"><small>' + C.esc(r[0]) + '</small><span>' + C.esc(r[1]) + '</span></div>'; }).join('') + '</div></div>' + (extra || ''));
+}
 VIDEO.set({ H:2000, steps:6 });
 var F = C.field;
 var ex = { ini:'JO', c:'#2F7D7A', name:'Jamie Ortiz', sub:'Ex-employee · Program Coordinator · Biological Sciences · Person Number 103915' };
@@ -34,18 +121,13 @@ VIDEO.add(C.page('term', C.title('Terminate Employment', { sub:'Example: when Ja
     '</div>' + C.cont('c-t2') }) + '</div>'));
 
 /* 2. Employment Info: search with terminated work relationships, then the terminated work relationship */
-VIDEO.add(C.page('select', C.title('Employment Info', { sub:'Select a person' }) +
-  '<div class="ssearch"><div class="field" id="sel-search" data-focus="search">' + C.I('search') + '<span class="grow"><span data-bind="search"></span><span class="caret" data-caret="search"></span><span class="ph" data-ph="search">Search by name or person number</span></span></div>' +
-  '<div class="chk" id="k-term" data-cls="k-term:on" style="margin-top:14px"><span class="cb">' + C.I('check') + '</span>Include terminated work relationships</div></div>' +
-  '<div class="slist" style="top:330px"><h3 data-if="!res">Recent (2)</h3><h3 data-if="res">Results (1)</h3>' +
-  '<div class="prow" data-if="!res"><div class="av" style="background:#7A5C2E">ME</div><div><b>Morgan Ellis</b><small>Director · Biological Sciences · Person Number 104402</small></div></div>' +
-  '<div class="prow" data-if="!res"><div class="av" style="background:#9C5B3B">SP</div><div><b>Sam Patel</b><small>Research Analyst · Biological Sciences · Person Number 104531</small></div></div>' +
-  '<div class="prow" id="row-jo" data-if="res"><div class="av" style="background:#2F7D7A">JO</div><div><b>Jamie Ortiz</b><small>Ex-employee · Program Coordinator · Biological Sciences · Person Number 103915</small></div></div></div>'));
-VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban(ex) +
-  '<div style="position:absolute;left:150px;top:262px;width:520px">' + F({ id:'f-bt', label:'Business Title', value:'Program Coordinator (Inactive)', icon:'down' }) + '</div>' +
-  '<div class="einfo" style="top:370px"><div class="ecard"><h4>Work Relationship</h4><dl><dt>Status</dt><dd>Inactive</dd><dt>Termination Date</dt><dd>6/30/2025</dd><dt>Action</dt><dd>Termination · Resignation</dd>' +
-  '<dt>Recommended for Rehire</dt><dd id="v-rr"><b>Yes</b></dd></dl></div>' +
-  '<div class="ecard"><h4>Assignment</h4><dl><dt>Job</dt><dd>Program Coordinator</dd><dt>Department</dt><dd>Biological Sciences</dd><dt>Assignment Status</dt><dd>Inactive - Payroll Eligible</dd><dt>Location</dt><dd>Nashville Main Campus</dd></dl></div></div>'));
+var PX = { ini:'JO', c:'#2F7D7A', name:'Jamie Ortiz', title:'Ex-employee · Program Coordinator', num:'103915' };
+VIDEO.add(eiSearch([['r-jo', 'Jamie Ortiz', 'Program Coordinator', '103915', 'E103915', 'Inactive - Payroll Eligible', 'Employee']], 'k-term'));
+VIDEO.add(eiDetail('emp', PX, [['Business Title', 'Program Coordinator'], ['Department', 'Biological Sciences'], ['Assignment Number', 'E103915'],
+  ['Assignment Status', 'Inactive - Payroll Eligible'], ['Location', 'Nashville Main Campus'], ['Job', 'Program Coordinator']],
+  '<div class="ecw2" id="wrc" style="top:475px"><h4>Work Relationship</h4><div class="egrid">' +
+  '<div><small>Status</small><span>Inactive</span></div><div><small>Termination Date</small><span>6/30/2025</span></div><div><small>Action</small><span>Termination · Resignation</span></div>' +
+  '<div id="v-rr"><small>Recommended for Rehire</small><span><b>Yes</b></span></div></div></div>'));
 
 /* 4. Possible matching person during the hire */
 VIDEO.add(C.page('match', C.title('Hire an Employee', { sub:'Jamie Ortiz · Research Analyst' }) +
@@ -61,13 +143,11 @@ VIDEO.add(C.page('cost', C.title('Costing for Persons') + C.pban({ ini:'JO', c:'
   C.table({ id:'ctab', cols:'1.4fr 1fr 2fr .8fr', head:['Assignment', 'Effective Start', 'Costing', 'Percentage'], rows:[
     { id:'r-c', cells:['Research Analyst', '1/11/2027', '<span style="color:rgba(22,21,19,.55)">No costing entered. The work unit default is used.</span>', ''] } ] }) + '</div>'));
 
-VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Rehires and eligibility for ', em:'rehire', post:'.', rule:true,
-  p:'A rehire worked here before and is coming back. Oracle already has their person record, so the hire adds a new work relationship to it. Whether they can come back depends on the rehire recommendation recorded when they were terminated.', meta:'Oracle HCM · Oracle Recruiting' }));
-VIDEO.addCard(C.card({ id:'rec', theme:'cream', eyebrow:'Step 3 of 6 · Hires through a requisition', pre:'Let the recruiter ', em:'review', post:'.', top:220,
-  items:['Recruiters review eligible for rehire during the candidate review.', 'If the record says No, stop. Talk with the recruiter and your PCB consultant before anyone makes an offer.'], meta:'Oracle Recruiting · Candidate review' }));
-VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Two things to ', em:'remember', post:'.', items:[
-  'The rehire field is only as good as the termination entry. Set it carefully when you terminate someone; recruiters rely on it later.',
-  'Search inactive records before hiring a familiar name. A duplicate person record is hard to undo.'], meta:'Questions: pcb@vanderbilt.edu' }));
+VIDEO.addCard(blk('intro', 'HCM Academy · Hiring', '<h1>Rehires and eligibility for <em>rehire</em></h1>', 'A rehire worked here before and is coming back. Oracle already has their person record, so the hire adds a new work relationship to it.'));
+VIDEO.addCard(gold('rec', 'Hires through a requisition', 'Let the recruiter review.', [['Recruiter', 'Reviews eligible for rehire', 'During the candidate review.'],
+  ['If it says No', 'Stop', 'Talk with the recruiter and your PCB consultant before anyone makes an offer.']]));
+VIDEO.addCard(outCard('Two things to remember.', ['The rehire field is only as good as the termination entry. Set it carefully when you terminate someone; recruiters rely on it later.',
+  'Search inactive records before hiring a familiar name. A duplicate person record is hard to undo.'], 'Questions: pcb@vanderbilt.edu'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 card('intro', false);
@@ -76,11 +156,11 @@ scene('term'); flag('t-on'); wait(.4); camTo('#t2', 1.15, .9, 55, 100); wait(.4)
 move('#f-rr', .8); click(function(){ flag('dd-rr'); }); wait(.4); hl('#o-ry'); wait(1.0); hl('#o-rn'); wait(1.0); hl('#o-rs'); wait(1.0); hl(null);
 move('#o-ry', .5); click(function(){ flag('dd-rr', false); val('rr', 'Yes'); }); wait(.3); mark(1, '#f-rr'); hold(-.3);
 capS(2, 'Our Workforce, Employment Info. Search with terminated work relationships included, then review the rehire recommendation.');
-camTo(null, 1, 0); scene('home'); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#qa-ei span', null, .9); scene('select'); wait(.3);
-press('#k-term', function(){ flag('k-term'); }, .7); fill('#sel-search', 'search', 'Jamie Ortiz', .8); flag('res'); wait(.5);
-press('#row-jo', null, .7); scene('emp'); wait(.4); hl('#f-bt'); wait(1.0); hl('#v-rr'); wait(1.2); mark(2, '#v-rr'); hold(-.3); hl(null);
+camTo(null, 1, 0); scene('home'); flag('tab-wf'); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#qa-ei span', null, .9); scene('eis'); wait(.3);
+camTo('#ei-q', 1.3, .8, 260, 60); wait(.3); press('#ei-term', function(){ flag('k-term'); }, .7); fill('#ei-q', 'eiq', 'Jamie Ortiz', .8); flag('eires'); wait(.3); camTo(null, 1, .6); wait(.3);
+hl('#r-jo'); wait(.6); hl(null); press('#r-jo-n', null, .7); scene('emp'); wait(.4); hl('#emp-assignment-status'); wait(1.0); hl('#v-rr'); wait(1.2); mark(2, '#v-rr'); hold(-.3); hl(null);
 capS(3, 'For hires through a requisition, the recruiter reviews eligible for rehire. If it says No, stop before any offer.');
-card('rec'); wait(2.8); mark(3); hold(-.6);
+card('rec'); flag('rec-on'); wait(2.8); mark(3); hold(-.6);
 capS(4, 'Oracle checks for an existing person by name and national identifier. Pick the existing record. Never create a second one.');
 card('rec', false); scene('match'); wait(.3); flag('mm'); wait(.8); hl('#r-m'); wait(.8); press('#r-m .mrd', function(){ flag('m-sel'); }, .7); hl(null);
 move('#b-use', .7); hl('#b-use'); wait(.5); mark(4, '#mm'); hold(-.4); hl(null); click(function(){ flag('mm', false); });

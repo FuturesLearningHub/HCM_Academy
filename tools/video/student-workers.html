@@ -251,12 +251,13 @@ VIDEO.addCard(blk('intro', 'HCM Academy · Student Employment', '<h1>Hire studen
 VIDEO.addCard(gold('i9', 'No background check', 'The I-9, within three business days.', [['Deadline', 'Three business days', 'Of the first paid day.'], ['In person', 'Original documents', 'From the Form I-9 lists, physically examined.'], ['F-1 or M-1', 'Same window', 'Check M-274 for their documents.']]));
 VIDEO.addCard(outCard(['An end date that does not match the work period keeps a student active and payable.', 'Review end dates at every term change.', 'Graduate teaching and research assistants: ask Compensation about FLSA exemption.']));
 
+var CWR = '#qa-wf li:nth-child(9)';   /* Create Work Relationship, a direct Our Workforce quick action */
 var gcam = function(sel, dx, dy){ camTo(sel, 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
-seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 capS(1, 'Search the student in Our Workforce, Employment Info. Look at the work relationships.');
 card('intro', false); wait(.4); toEI(P.name); hl('#r-n'); wait(1.0); mark(1, '#r-n'); hold(-.3); hl(null);
-capS(2, 'Student (N) record only: Show More, Create Work Relationship. Legal employer, Employee, start date.');
-scene('home'); wait(.3); more('#more-employment-create-work-relationship'); scene('w1'); wait(.3);
+capS(2, 'N record only: Create Work Relationship quick action. Legal employer, Employee, start date.');
+scene('home'); wait(.3); toWF(); camTo(CWR, 1.3, .8, 120, -60); wait(.3); hl(CWR); wait(.6); hl(null); press(CWR + ' span', null, .7); camTo(null, 1, 0); scene('w1'); wait(.3);
 gcam('#g-when'); fill('#g-date', 'gdate', '1/11/2027', .7);
 pickG('#g-le', 'dd-le', '#o-le', function(){ val('gle', 'The Vanderbilt University'); });
 pickG('#g-wt', 'dd-wt', '#o-emp', function(){ val('gwt', 'Employee'); }); wait(.3); mark(2, '#g-when'); hold(-.3);

@@ -7,11 +7,47 @@
      the Positions pages follow standard Oracle and the course text (see the course's Screen check). Names and codes are fictional.
      Every caption and narration line comes from the course "Create a position". -->
 <link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* gold cards */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h2{ font:800 84px/1.02 Inter; letter-spacing:-1.8px; color:#141414; margin:28px 0 30px; }
+.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+</style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script>
+/* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outCard(h, items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>' + h + '</h2><ol>' +
+  items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 VIDEO.set({ H:2000, steps:11 });
 var F = C.field;
 VIDEO.add(C.home());
@@ -53,19 +89,16 @@ VIDEO.add(C.page('form', C.title('Create Position', { id:'form-top' }) + C.btns(
   '</div>'));
 VIDEO.add(C.home({ toast:'You submitted the position Program Coordinator for approval.' }).replace('data-screen="home"', 'data-screen="done"'));
 
-VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Create a ', em:'position', post:'.', rule:true,
-  p:"Every hire starts with a position. The requisition is built from it, and the new hire's assignment inherits from it. Have the position description and, for a staff position, the pre-search memo ready.", meta:'Oracle HCM · Workforce Structures' }));
-VIDEO.addCard(C.card({ id:'decide', theme:'cream', eyebrow:'Step 1 of 11 · Decide first', pre:'A new position, or an ', em:'update', post:'?', top:150,
-  inner:'<div class="two" style="margin-top:6px"><div class="box"><div class="k">Create a new position</div><b>A new seat</b><p>A new role. A seat in a different location. A new business unit: positions can\'t move between business units.</p></div>' +
-        '<div class="box"><div class="k">Update the position</div><b>The same role changes</b><p>Its name, its job code (a reclassification), its category, its work unit, or its location. See Update a position.</p></div></div>', meta:'Decide first' }));
-VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Three things to ', em:'remember', post:'.', items:[
-  "An inactive position that no longer meets current guidelines, such as one with an old job code, can block updates and approval. Bring it up to date or create a new one.",
+VIDEO.addCard(blk('intro', 'HCM Academy · Hiring', '<h1>Create a <em>position</em></h1>', "Every hire starts with a position. The requisition is built from it, and the new hire's assignment inherits from it. Have the position description and, for a staff position, the pre-search memo ready."));
+VIDEO.addCard(gold('decide', 'Decide first', 'A new position, or an update?', [['Create a new position', 'A new seat', "A new role. A seat in a different location. A new business unit: positions can't move between business units."],
+  ['Update the position', 'The same role changes', 'Its name, its job code (a reclassification), its category, its work unit, or its location. See Update a position.']]));
+VIDEO.addCard(outCard('Three things to remember.', ["An inactive position that no longer meets current guidelines, such as one with an old job code, can block updates and approval. Bring it up to date or create a new one.",
   "Don't repurpose an unused position built for a different worker type. Create a new one.",
-  'The requisition copies the position when it is submitted. Fix the position before you create the requisition.'], meta:'Questions: pcb@vanderbilt.edu' }));
+  'The requisition copies the position when it is submitted. Fix the position before you create the requisition.'], 'Questions: pcb@vanderbilt.edu'));
 
 /* ---------- timeline: one segment per narration paragraph ---------- */
-seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-seg(); card('decide'); wait(.6); card('intro', false); wait(4); mark(1); hold(-.6); card('decide', false); wait(.6);
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
+seg(); card('decide'); flag('decide-on'); wait(.6); card('intro', false); wait(4); mark(1); hold(-.6); card('decide', false); wait(.6);
 capS(2, 'Open Positions: Our Workforce, Show More, then Positions under Workforce Structures.');
 wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, 1.0); wait(.5);
 camTo('#qa-more', 1.3, .8, 120, -120); wait(.4); press('#qa-more span', null, .9); camTo(null, 1, 0); scene('more'); wait(.3);

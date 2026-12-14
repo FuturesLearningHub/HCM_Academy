@@ -5,7 +5,9 @@
 <title>FERDC explainer</title>
 <!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the HCM process document "HCM Processing: Faculty Early
      Retirement (FERDC)". There is no recording for this process: the Oracle pages are rebuilt from Vanderbilt's screens seen in other
-     HCM recordings and from standard Oracle pages, with the values from the process document. Names, numbers, and dates are fictional.
+     HCM recordings and from standard Oracle pages, with the values from the process document. Dec 14, 2026 fix: the award uses the real
+     Individual Compensation path, Additional Compensation page, and Additional compensation panel (Plan Add One-Time or Recurring Payment,
+     Option Faculty Assisted Retirement; the option label is to be confirmed). Names, numbers, and dates are fictional.
      Every caption and narration line comes from the course "Faculty early retirement (FERDC)". -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
@@ -112,6 +114,77 @@
 .chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
 .chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
 .chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+/* Individual Compensation (Dec 14, 2026 fix, from staff-supplement.html) */
+/* Individual Compensation search, as on Vanderbilt's screen */
+.ich{ position:absolute; left:110px; top:120px; display:flex; gap:14px; align-items:center; font-size:27px; font-weight:600; color:#fff; }
+.ich svg{ width:22px; height:22px; }
+.icsearch{ position:absolute; left:110px; top:182px; width:820px; }
+.icsearch .field{ background:#3F3D3B; border-color:#6E6A66; color:#fff; } .icsearch .field .ph{ color:#BDB8B2; } .icsearch .field svg{ color:#ddd; }
+.icchips{ position:absolute; left:110px; top:246px; display:flex; gap:8px; font-size:13px; color:#E9E6E2; }
+.icchips span{ padding:6px 10px; border-radius:4px; } .icchips span.on{ background:#5C5956; }
+.icres{ position:absolute; left:62px; top:300px; width:1316px; height:700px; background:#F1EFED; border-radius:8px 8px 0 0; padding:70px 44px 0; color:var(--o-ink); }
+.icres .sort{ position:absolute; right:84px; top:20px; border:1px solid #CFCAC4; border-radius:6px; padding:8px 14px; font-size:14px; background:#fff; }
+.asofp{ position:absolute; left:350px; top:286px; width:360px; background:#fff; border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.4); padding:12px; z-index:5; }
+/* the employee's Individual Compensation flow */
+.icl{ position:absolute; left:0; top:86px; width:1020px; height:914px; background:#FBFAF9; }
+.ick{ position:absolute; left:46px; top:46px; font-size:15px; font-weight:600; }
+.ich2{ position:absolute; left:46px; top:80px; display:flex; gap:16px; align-items:center; }
+.ich2 .bx{ width:68px; height:68px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; }
+.ich2 h3{ margin:0; font:400 32px 'Libre Caslon Text'; }
+.ich2 small{ display:block; font-size:15px; font-weight:600; margin-top:4px; }
+.icb{ position:absolute; left:46px; top:200px; width:900px; }
+.addb{ display:inline-flex; gap:8px; align-items:center; border:1px solid #8F8A85; border-radius:6px; padding:10px 16px; font-size:15px; font-weight:600; background:#fff; }
+.addb svg{ width:18px; height:18px; }
+.prior{ margin-top:120px; color:#2a6bb1; font-size:15px; }
+.plist{ margin-top:30px; border-top:1px solid #DCD8D3; padding-top:18px; width:860px; }
+.plist .pd{ font-size:14px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.plist .pd i{ width:8px; height:8px; border-radius:50%; background:#2E7D4F; }
+.plist .pg{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:16px; margin-top:14px; font-size:15px; }
+.plist .pg small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-bottom:4px; }
+.plist .pg b{ font-weight:600; }
+.icbtn{ position:absolute; right:48px; bottom:60px; display:flex; gap:10px; }
+.icbtn span, .dbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.icbtn .lk{ color:#312D2A; } .icbtn .sc, .dbtn .sc{ border:1px solid #8F8A85; background:#fff; } .icbtn .pr, .dbtn .pr{ background:#312D2A; color:#fff; }
+.icside{ position:absolute; left:1020px; top:86px; width:420px; height:914px; background:#5F5D5B; color:#fff; }
+.icside .ct{ position:absolute; left:46px; top:56px; font:400 30px 'Libre Caslon Text'; }
+.icside .ct small{ font-size:20px; color:#d6d6d6; }
+.icside ul{ position:absolute; left:46px; right:30px; bottom:60px; margin:0; padding:0; list-style:none; }
+.icside li{ padding:16px 0; font-size:16px; color:rgba(255,255,255,.62); position:relative; }
+.icside li.on{ color:#fff; font-weight:600; }
+.icside li.on::before{ content:''; position:absolute; left:-46px; top:18px; border:10px solid transparent; border-left-color:#fff; }
+/* Additional compensation drawer */
+.dscrim{ position:absolute; inset:0; background:rgba(22,21,19,.45); z-index:7; }
+.drw{ position:absolute; left:530px; top:0; width:910px; height:1000px; background:#fff; z-index:8; box-shadow:-10px 0 30px rgba(0,0,0,.25); }
+.drw .dh{ position:absolute; left:36px; top:34px; font-size:21px; font-weight:600; }
+.drw .dg{ position:absolute; left:36px; top:110px; width:838px; display:grid; grid-template-columns:repeat(3, 266px); gap:16px 20px; }
+.drw .plink{ position:absolute; left:36px; top:640px; color:#2a6bb1; font-size:15px; }
+.dbtn{ position:absolute; right:40px; bottom:60px; display:flex; gap:10px; }
+.tgl{ display:flex; gap:10px; align-items:center; height:54px; font-size:15px; }
+.tgl .sw{ width:44px; height:24px; border-radius:12px; background:#B9B4AE; position:relative; }
+.tgl .sw::after{ content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; }
+.tgl.on .sw{ background:#312D2A; } .tgl.on .sw::after{ left:23px; }
+.tgl .cb{ width:20px; height:20px; border:2px solid #8F8A85; border-radius:3px; display:flex; align-items:center; justify-content:center; }
+.tgl .cb svg{ width:14px; height:14px; display:none; } .tgl.on .cb{ background:#312D2A; border-color:#312D2A; color:#fff; } .tgl.on .cb svg{ display:block; }
+.mute{ visibility:hidden; }
+
+.icb2{ position:absolute; left:46px; top:200px; width:900px; }
+.empty{ margin-top:34px; font-size:15px; font-weight:700; }
+.plink2{ display:inline-block; margin-top:30px; color:#2a6bb1; font-size:15px; }
+.pitem{ margin-top:30px; border-bottom:1px solid #DCD8D3; padding-bottom:22px; width:880px; position:relative; }
+.pitem .pt{ font-size:15px; font-weight:700; }
+.pitem .po{ font-size:13.5px; margin-top:6px; display:flex; gap:8px; align-items:center; }
+.pitem .po i{ width:7px; height:7px; border-radius:50%; background:#2a6bb1; }
+.pitem .pdt{ font-size:13.5px; color:var(--o-ink2); margin-top:4px; }
+.pitem .pg{ display:grid; grid-template-columns:330px 330px; gap:16px; margin-top:16px; font-size:15.5px; }
+.pitem .pg small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-bottom:3px; }
+.pitem .more{ position:absolute; right:10px; top:30px; font-size:20px; letter-spacing:2px; color:#312D2A; }
+.dg2{ position:absolute; left:36px; top:180px; width:838px; display:grid; grid-template-columns:repeat(3, 266px); gap:16px 20px; }
+.tgl2{ height:54px; }
+.tgl2 .lb{ font-size:11.5px; color:var(--o-ink2); margin:2px 0 8px; }
+.tgl2 .sw{ display:block; width:30px; height:18px; border-radius:5px; border:2px solid #8F8A85; background:#fff; position:relative; }
+.tgl2 .sw::after{ content:''; position:absolute; left:2px; top:2px; width:10px; height:10px; border-radius:3px; background:#8F8A85; }
+.tgl2.on .sw{ background:#227E8C; border-color:#227E8C; } .tgl2.on .sw::after{ left:14px; background:#fff; }
+.drw .fl .v{ overflow:hidden; text-overflow:ellipsis; }
 </style>
 <style>
 .segs{ display:flex; gap:6px; align-items:flex-end; margin-top:6px; }
@@ -163,6 +236,11 @@ function cbm(tx, other, d){ d = d || '7/20/2027'; return C.page('cbm', C.title('
   C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
     { id:'r-tx', cells:['<b>' + tx + '</b>', d, 'Pending approval', 'Business unit approver'] },
     { cells:[other, d, 'Pending approval', 'Business unit approver'] }] }) + '</div>'); }
+function fl(o){
+  var dd = o.dd ? '<div class="gdd" data-if="' + o.ddIf + '">' + o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  var v = o.v !== undefined ? E(o.v) : '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>';
+  return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '><div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
+}
 var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
 function openPositions(q){
   press('#tab-wf', function(){ flag('tab-wf'); }, .9);
@@ -194,12 +272,25 @@ VIDEO.add(C.page('cost', C.title('Costing for Persons') + C.pban(P, { style:'top
   ['380', '05', '38100', null, '300', '000', '000', 'VUI'].map(function(v){ return v === null ? '<div class="seg blank" id="sg-acct"><small>Account</small>leave blank</div>' : '<div class="seg">' + v + '</div>'; }).join('') + '</div></div></div>' +
   '<div class="cpanel" style="top:520px" id="ecost" data-in="ecost-on"><h4>Element Costing<span class="tag">12/31 retirees only</span></h4>' +
   '<div class="kv"><dt>Element</dt><dd>FAR Earnings Results</dd><dt>Account</dt><dd>5110</dd><dt>Percentage</dt><dd>100%</dd></dl></div></div>'));
-VIDEO.add(C.page('icomp', C.title('Individual Compensation') + C.pban(P, { style:'top:150px' }) +
-  '<div class="cpanel" style="top:250px;width:760px" id="award"><h4>Add Compensation</h4><div class="fld2" style="grid-template-columns:330px 330px;row-gap:20px">' +
-  F({ id:'f-plan', label:'Plan', bind:'plan', icon:'down', ddIf:'dd-plan', dd:[{ id:'o-plan', t:'Faculty Retirement' }, { t:'One-Time Payments' }] }) +
-  F({ id:'f-opt', label:'Option', bind:'opt', icon:'down', ddIf:'dd-opt', dd:[{ id:'o-opt', t:'Faculty Assisted Retirement' }] }) +
-  F({ id:'f-adate', label:'Date', bind:'adate', ph:'m/d/yyyy', icon:'cal' }) + F({ label:'Element', ro:'FAR Earnings Results' }) + '</div>' +
-  '<p style="font-size:14px;margin-top:18px" data-in="paid">Pays on <b>9/30/2027</b>. No award for an off-cycle (01/01) FERDC.</p></div>'));
+var PQ = { ini:'CM', c:'#5A6E8A', name:'Casey Morgan', title:'Professor, History', num:'208714' };
+VIDEO.add(C.page('ics', '<div class="ich">' + I('back') + 'Individual Compensation</div>' +
+  '<div class="icsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
+  '<div class="icchips"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Termination Date</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="icres"><span class="sort">Sort By Relevance</span><div data-if="res">' + C.table({ cols:'1.2fr 1.9fr .9fr 1fr 1.3fr .8fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:[
+    { id:'r-asg', cells:['<b style="color:#2a6bb1" id="n-asg">' + PQ.name + '</b>', PQ.title, PQ.num, 'E' + PQ.num, 'Active - Payroll Eligible', 'Employee'] }] }) + '</div></div>', true));
+VIDEO.add(C.page('icflow', '<div class="icl"><div class="ick">Individual Compensation</div><div class="ich2"><div class="bx" style="background:' + PQ.c + '">' + PQ.ini + '</div><div><h3>Additional Compensation</h3><small>' + PQ.name + ', ' + PQ.title + '</small></div></div>' +
+    '<div class="icb2"><span class="addb" id="b-add">' + I('plus') + 'Add</span><div class="empty">After individual compensations are added, you can see them here.</div><div><span class="plink2">Show prior compensation</span></div></div>' +
+    '<div class="icbtn"><span class="lk">Cancel</span><span class="sc">Continue</span><span class="pr">Submit</span></div></div>' +
+    '<div class="icside"><div class="ct">1<small> | 2</small></div><ul><li class="on">Additional Compensation</li><li>Comments and Attachments</li></ul></div>' +
+    '<div class="dscrim" data-if="drw"></div><div class="drw" data-if="drw"><div class="dh">Additional compensation</div><div class="dg" id="dg">' +
+    fl({ id:'f-plan', label:'Plan', bind:'plan', icon:'down', ddIf:'dd-plan', dd:[['o-plan', 'Add One-Time or Recurring Payment'], ['', 'Add Staff Supplement'], ['', 'Annual Base Benefit Rate'], ['', 'Record Taxable Item']] }) +
+    fl({ id:'f-opt', label:'Option', bind:'opt', icon:'down', ddIf:'dd-opt', dd:[['', 'Bonus'], ['o-opt', 'Faculty Assisted Retirement'], ['', 'Lump Sum Payment'], ['', 'Sign on Bonus']] }) + '<div></div>' +
+    fl({ id:'f-start', label:'Start Date', bind:'start', icon:'cal' }) + '<div class="tgl2" id="k-off"><div class="lb">Ongoing</div><span class="sw"></span></div>' + fl({ label:'End Date', bind:'end', icon:'cal' }) +
+    fl({ label:'State', bind:'x1', icon:'down' }) + fl({ label:'County', bind:'x2', icon:'down' }) + fl({ label:'City', bind:'x3', icon:'down' }) +
+    fl({ label:'Pay Value', bind:'x4' }) + fl({ id:'f-amt', label:'Amount', bind:'amt' }) + fl({ label:'Periodicity', v:'Periodically', icon:'down' }) +
+    fl({ label:'Process Separately', v:'Yes', icon:'down' }) + fl({ label:'Reporting Unit', v:'None', ro:true }) + fl({ label:'Periodicity Conversion Rule', v:'Standard Working Hours Rate Annualized', ro:true }) +
+    fl({ label:'Full-Time Equivalent', v:'No', icon:'down' }) +
+    '</div><div class="dbtn"><span class="sc">Cancel</span><span class="pr" id="b-save">Save</span></div></div>'));
 VIDEO.add(cbm('Update Position: Professor, History', 'Individual Compensation: Casey Morgan'));
 VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban(P, { style:'top:150px' }) +
   '<div class="einfo" style="top:262px"><div class="ecard" id="mg" style="width:560px"><h4>Assignment</h4><dl><dt>Position</dt><dd>Fclty Early Rtment Defrd, Univ</dd><dt>Job</dt><dd>9960 Faculty Early Retirement Participant</dd><dt>Assignment Category</dt><dd>Faculty FERDC Program</dd><dt>Full Time or Part Time</dt><dd>Full-Time</dd><dt>Effective</dt><dd>8/16/2027</dd></dl></div></div>'));
@@ -235,10 +326,13 @@ capS(7, '12/31 retirees: element costing too. FAR Earnings Results, account 5110
 flag('ecost-on'); cam('#ecost', 1.1, 0, 60); wait(1.0); mark(7, '#ecost'); hold(-.3);
 capS(8, 'Wait for the position update to sync before the award.');
 card('sync'); flag('sync-on'); wait(1.6); mark(8); hold(-.4);
-capS(9, 'Individual Compensation: Faculty Retirement, Faculty Assisted Retirement, dated September 1.');
-camTo(null, 1, 0); scene('icomp'); card('sync', false); wait(.4); cam('#award', 1.3, 140, 60);
-pick('#f-plan', 'dd-plan', '#o-plan', 'plan', 'Faculty Retirement'); pick('#f-opt', 'dd-opt', '#o-opt', 'opt', 'Faculty Assisted Retirement');
-fill('#f-adate', 'adate', '9/1/2027', .7); flag('paid'); wait(.6); mark(9, '#award'); hold(-.3);
+capS(9, 'Add One-Time or Recurring Payment, option Faculty Assisted Retirement, dated September 1.');
+camTo(null, 1, 0); scene('home'); flag('tab-wf'); card('sync', false); wait(.4); cam('#qa-wf li:nth-child(4)', 1.4, 160, 60); press('#qa-wf li:nth-child(4)', null, .7); camTo(null, 1, 0); scene('ics'); wait(.3);
+cam('#t-search', 1.3, 200, 80); fill('#t-search', 'ts', PQ.name, .7); flag('res'); wait(.3); press('#n-asg', null, .6); camTo(null, 1, 0); scene('icflow'); wait(.3);
+cam('#b-add', 1.4, 200, 80); press('#b-add', function(){ flag('drw'); }, .6); camTo(null, 1, .5); wait(.3); cam('#f-plan', 1.35, 260, 120);
+pickG('#f-plan', 'dd-plan', '#o-plan', function(){ val('plan', 'Add One-Time or Recurring Payment'); });
+pickG('#f-opt', 'dd-opt', '#o-opt', function(){ val('opt', 'Faculty Assisted Retirement'); });
+fill('#f-start', 'start', '9/1/2027', .7); wait(.5); mark(9, '#dg'); hold(-.3); camTo(null, 1, .5); press('#b-save', function(){ flag('drw', false); }, .6);
 capS(10, 'Approval goes to your BU-E approver, then HRIS.');
 card('appr'); flag('appr-on'); wait(1.8); mark(10); hold(-.4);
 capS(11, 'Track the approval in Created by Me.');

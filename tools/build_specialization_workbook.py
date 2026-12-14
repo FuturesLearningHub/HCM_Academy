@@ -22,7 +22,7 @@ SEC = {1: "Finding people and reading the record in Oracle.", 2: "Positions, req
        7: "Costing, document records, and Oracle BI reports."}
 
 def clean(s):
-    return re.sub(r"\s*[–—]\s*", ", ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
+    return re.sub(r"\s*[\u2013\u2014]\s*", ", ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
 
 def first_sentence(c):
     t = clean(c.get("use_when") or (c.get("intro") or [""])[0])
@@ -76,6 +76,8 @@ for si, s in enumerate(M.SECTIONS, 1):
                 oracle.append(row)
             everything.append(row)
 
+import json
+BANK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assessment_bank.json'), encoding='utf-8'))
 wb = Workbook()
 
 # 1. Read me
@@ -86,7 +88,8 @@ ws = sheet(wb, "Read me", ["Item", "Value"], [
     ["HCM Academy site", SITE + "/"],
     ["Specialization", f"Oracle HCM Specialization: 7 sections, {len(oracle)} courses, about {sum(r['mins'] for r in oracle)} minutes"],
     ["Structure", "Specialization > Section (complete all) > Course > Self-paced offering > Activity 1 video (tracked), Activity 2 course page web link"],
-    ["Sheets", "Read me | Settings | Build checklist | one tab per section (1 to 7), each with its modules and every topic"],
+    ["Sheets", "Read me | Settings | Build checklist | Assessments (Section 0 pre and Section 8 post, SCORM) | one tab per section (1 to 7), each with its modules and every topic"],
+    ["Assessments", f"Pre-assessment first (not graded) and post-assessment last ({int(BANK['pass'] * 100)}% to pass), one SCORM file each; the post shows growth from pre to post"],
     ["Video links", "A course with no video link yet has its video in production; the column fills in when the workbook is rebuilt."],
     ["Labels", "Menu names follow standard Oracle Learning (Redwood). Confirm against Vanderbilt's Oracle in the test environment first."],
 ], [22, 110], links=(2,), first=True)
@@ -115,7 +118,7 @@ steps = [
     (1, "Decide the settings", "Settings sheet", "Once"),
     (2, "Load the content: one video and one web link per course", "My Client Groups > Learning > Learning Content > Create", "37 times, or a bulk load"),
     (3, "Create the courses, each with a self-paced offering and two activities", "My Client Groups > Learning > Courses > Create", "37 times"),
-    (4, "Create the Specialization, its 7 sections, and add the courses in order", "My Client Groups > Learning > Specializations > Create", "Once"),
+    (4, "Create the Specialization, its 7 sections plus Section 0 Pre-Assessment and Section 8 Post-Assessment, and add the courses in order", "My Client Groups > Learning > Specializations > Create", "Once"),
     (5, "Set access (self-enroll) and the required assignment for new HCMs", "Specialization > Access; Learning Assignments > Create > Required", "Once"),
     (6, "Test with a test learner, then publish; repeat in production", "Test environment, then production", "Once"),
     (7, "Keep it current as process documents change", "Re-upload a video version only if the video changed", "As needed"),
@@ -125,6 +128,19 @@ ws = sheet(wb, "Build checklist", ["Step", "What", "Where in Oracle", "How often
            [[*s, "", "", ""] for s in steps], [7, 60, 60, 22, 18, 14, 12])
 dv = DataValidation(type="list", formula1='"Not started,In progress,Done,Blocked"', allow_blank=True)
 ws.add_data_validation(dv); dv.add("F2:F9")
+
+# 3b. The two assessments, each its own SCORM file (tools/build_scorm.py writes them to dist/assessments/)
+ws = sheet(wb, "Assessments", ["Section", "Course title", "Code", "SCORM file (2004; 1.2 also built)", "Questions", "Completion", "What the LMS gets", "Content loaded", "Course created", "In Specialization", "Tested", "Notes"], [
+    ["0 Pre-Assessment", "HCM Academy Pre-Assessment", "HCMA-ORA-PRE", "HCM_Academy_00_Pre-Assessment_SCORM_2004.zip",
+     f"{len(BANK['pre'])}: {len(BANK['pre']) // 7} per section", "Completed when submitted; not graded",
+     "Score; each answer as an interaction", "", "", "", "", ""],
+    ["8 Post-Assessment", "HCM Academy Post-Assessment", "HCMA-ORA-POST", "HCM_Academy_08_Post-Assessment_SCORM_2004.zip",
+     f"{len(BANK['final'])}: {len(BANK['final']) // 7} per section", f"Passed at {int(BANK['pass'] * 100)}% ({-(-len(BANK['final']) * int(BANK['pass'] * 100) // 100)} of {len(BANK['final'])}); retake until passed",
+     "Score, passed or failed, the pre-assessment score, each answer as an interaction; the learner sees growth by section", "", "", "", "", ""],
+], [18, 30, 16, 46, 18, 34, 50, 14, 14, 16, 12, 30])
+for col in "HIJK":
+    dv = DataValidation(type="list", formula1='"Not started,In progress,Done,Blocked"', allow_blank=True)
+    ws.add_data_validation(dv); dv.add(f"{col}2:{col}3")
 
 # 4. One tab per section: every module, then every topic in it (live courses and coming-soon lessons).
 HDR = ["Module", "Topic", "Status", "In Oracle Specialization", "Code", "Effort (min)", "Steps", "Quiz questions", "What it covers",

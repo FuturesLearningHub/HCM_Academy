@@ -8,6 +8,34 @@
      Names are fictional. Formstack is outside Oracle, so that step is a card. Every caption and narration line comes
      from the course "Background checks". -->
 <link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* gold cards */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h2{ font:800 84px/1.02 Inter; letter-spacing:-1.8px; color:#141414; margin:28px 0 30px; }
+.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+</style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
@@ -15,6 +43,14 @@
 <script src="req-pages.js"></script>
 <script src="convert-pages.js"></script>
 <script>
+/* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outCard(h, items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>' + h + '</h2><ol>' +
+  items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 VIDEO.set({ H:2000, steps:6 });
 var person = { name:'Casey Rivera', wtype:'Employee', start:'12/7/2026', pos:'BIO-PC-01 Program Coordinator',
   ban:{ ini:'CR', c:'#4A6FA5', name:'Casey Rivera', sub:'Pending worker · Program Coordinator · Proposed start 12/7/2026' } };
@@ -26,14 +62,11 @@ reqCommon();
 reqPage({ id:'a', title:'Program Coordinator', loc:'Nashville', sum3:'Standard · Vanderbilt · Nashville', csp:'Standard', acct:'VAN000' });
 reqPage({ id:'n', title:'Research Coordinator (New York)', loc:'New York', sum3:'Standard · Vanderbilt · New York', csp:'New York', acct:'VAN09' });
 
-VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Clear the background ', em:'check', post:' first.', rule:true,
-  p:'Most hires need a background check before they can start. For staff on a requisition, it runs through recruiting automatically. Your part: set it up right, and wait for clearance before you convert.', meta:'Oracle Recruiting · Background checks' }));
-VIDEO.addCard(C.card({ id:'form', theme:'cream', eyebrow:'Step 6 of 6 · Outside Oracle', pre:'No requisition? Request it ', em:'manually', post:'.', top:220,
-  p:'For populations hired without a requisition, there is no requisition to carry the check. Request the background check through Formstack.', meta:'Formstack · Manual background check request' }));
-VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Two things to ', em:'remember', post:'.',
-  items:['Work with minors set to Yes adds a protection of minors check.', 'Not sure where a candidate stands? Ask central recruiting before you create a direct hire.'], meta:'Questions: pcb@vanderbilt.edu' }));
+VIDEO.addCard(blk('intro', 'HCM Academy · Hiring', '<h1>Clear the background <em>check</em> first</h1>', 'Most hires need a background check before they can start. For staff on a requisition, it runs through recruiting automatically. Your part: set it up right, and wait for clearance before you convert.'));
+VIDEO.addCard(gold('form', 'Outside Oracle', 'No requisition? Request it manually.', [['No requisition', 'Nothing carries the check', 'For populations hired without a requisition.'], ['Formstack', 'Manual request', 'Request the background check through Formstack.']]));
+VIDEO.addCard(outCard('Two things to remember.', ['Work with minors set to Yes adds a protection of minors check.', 'Not sure where a candidate stands? Ask central recruiting before you create a direct hire.'], 'Questions: pcb@vanderbilt.edu'));
 
-seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 card('intro', false);
 capS(1, 'On the requisition: mark Work with minors, Fingerprinting, or MVR if the role needs them. Configuration: HireRight and account VAN000.');
 wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#app-hiring', null, .9); scene('hiring'); wait(.3);
@@ -60,7 +93,7 @@ press('#kb', function(){ flag('m-kb'); }); wait(.3); press('#m-conv', function()
 press('#b-pick', function(){ flag('conv'); flag('xwhy-done'); }); scene('conv'); wait(.3); camTo('#xbio', 1.15, .9, 55, 120); wait(.4);
 press('#f-cit', function(){ flag('dd-cit'); }); press('#o-yes', function(){ flag('dd-cit', false); val('cit', 'Yes'); }, .5); mark(5, '#f-cit'); hold(-.3);
 capS(6, 'Not on a requisition? Request the background check manually through Formstack.');
-card('form'); wait(2.8); mark(6); hold(-.6);
+card('form'); flag('form-on'); wait(2.8); mark(6); hold(-.6);
 seg(); card('out'); wait(.6); card('form', false); camTo(null, 1, 0); wait(1.4); hold(-2.2);
 VIDEO.run();
 </script>
