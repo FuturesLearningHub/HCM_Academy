@@ -34,7 +34,7 @@ def table(tb):
     if not tb: return ""
     head = "".join(f'<th scope="col">{E(h)}</th>' for h in tb["head"])
     rows = "".join("<tr>" + "".join(f'<td data-th="{E(h)}">{confirm(c)}</td>' for h, c in zip(tb["head"], r)) + "</tr>" for r in tb["rows"])
-    cls = "ref wide" if len(tb["head"]) >= 4 else "ref tl" if tb.get("tight_last") else "ref"
+    cls = "ref wide" if len(tb["head"]) >= 4 or tb.get("stack") else "ref tl" if tb.get("tight_last") else "ref"
     return f'<table class="{cls}"><caption>{E(tb["title"])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
 CHECKED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>'

@@ -912,6 +912,12 @@ import ferdc_dec11
 ferdc_dec11.apply(COURSES, VERIFY)   # FERDC and Emeritus published from the HCM process document (Dec 11, 2026)
 import early_faculty_hire_dec14
 early_faculty_hire_dec14.apply(COURSES, VERIFY)   # Early faculty hire from the reference guide (Dec 14, 2026)
+import off_cycle_dec14
+off_cycle_dec14.apply(COURSES, VERIFY)   # off-cycle and watch list requests from the HCM guide and recording (Dec 14, 2026)
+import staff_supplement_dec14
+staff_supplement_dec14.apply(COURSES, VERIFY)   # staff supplement from the HCM guide and recording (Dec 14, 2026)
+import term_laws_dec14
+term_laws_dec14.apply(COURSES)   # final pay and vacation payout by state on the termination courses (Dec 14, 2026)
 import videos_dec14
 videos_dec14.apply(COURSES)   # narrated explainers for every remaining course (Dec 14, 2026)
 import jobaid_images_dec14
