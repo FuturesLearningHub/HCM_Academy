@@ -910,5 +910,7 @@ import document_record_dec11
 document_record_dec11.apply(COURSES, VERIFY)   # Add a document record rebuilt from the HCM recording (Dec 11, 2026)
 import ferdc_dec11
 ferdc_dec11.apply(COURSES, VERIFY)   # FERDC and Emeritus published from the HCM process document (Dec 11, 2026)
+import jobaid_images_dec14
+jobaid_images_dec14.apply(COURSES)   # every job aid step for a video course gets a still from the video (Dec 14, 2026)
 import modules
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)
