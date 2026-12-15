@@ -203,7 +203,7 @@ capS(6, 'Leave Process separately set to Yes, then Save. Check the plan, date, a
 hl('#f-ps'); wait(.9); hl(null); camTo(null, 1, .6); wait(.2);
 press('#b-save', function(){ flag('drw', false); flag('saved'); val('ldates', '11/1/26-11/30/26'); val('lplan', 'Add One-Time or Recurring Payment'); val('lopt', 'Sign on Bonus'); val('lval', 'USD 2,500.00'); }, .8); wait(.3);
 cam('#plist', 1.3, 0, 40); hl('#plist'); wait(.8); mark(6, '#plist'); hold(-.3); hl(null);
-capS(7, 'Click Continue, add comments, and attach supporting documentation. Then Submit.');
+capS(7, 'Attach supporting documentation and Submit. Then load it to Document Records too.');
 submitFlow('Bonus left off the offer. Approval attached.'); mark(7, '#sec2'); hold(-.3);
 camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
 capS(8, 'Track the approval in Created by Me.');

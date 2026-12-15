@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change salary. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change salary. Cuts set from the ElevenLabs word timings. Paragraph 7 re-voiced Dec 15, 2026 for the payroll documentation rule, in change-salary-pd.mp3 (same voice and model; whole file is the paragraph, cut from its word timings).",
   "script": [
     "Changing a salary in Oracle HCM. Use Change Salary for salary changes outside the annual increase event: retention, reclass, market, counteroffer, equity, or an F T E change.",
     "Go to Our Workforce, Employment Info, and search for the employee. Review the assignment information and select the right assignment. If there's more than one, check the job title and work unit. Then choose Change Salary. You can also start from Quick Actions, Change Salary.",
@@ -9,7 +9,7 @@
     "Click Continue. That moves you to the salary section, which shows the employee's current salary and salary basis.",
     "Enter the new salary: either a new amount or a percentage, not both. Oracle calculates the other value and shows the change from the current salary.",
     "Review the new amount, the percentage change, and the effective date. To change anything, edit it now, then click Continue.",
-    "File the supporting document on the personnel record. Add the signed letter, for example a retention letter, in the Document Records section of this transaction. It uploads to the employee's document records once the transaction is approved, so you don't need a second transaction.",
+    "File the approved document in two places. First, in this transaction's Document Records section, select Add. Choose the document type, for example Salary Increase, attach the approved document, and enter a name and the issued on date. That files it on the employee's Document Records. Then, in Comments and Attachments, attach the same document. Both are required: one doesn't replace the other.",
     "Write a short explanation of why the change is happening, as if the approver has no backstory, so they don't have to come back with questions. Then attach the documents and select Submit.",
     "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
     "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
@@ -45,8 +45,9 @@
       88.24
     ],
     [
-      88.24,
-      104.6
+      0,
+      27.79,
+      "change-salary-pd.mp3"
     ],
     [
       104.6,

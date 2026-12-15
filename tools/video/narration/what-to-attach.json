@@ -1,12 +1,12 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course What to attach: documents by transaction. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course What to attach: documents by transaction. Cuts set from the ElevenLabs word timings. Paragraph 4 re-voiced Dec 15, 2026 for the payroll documentation rule, in what-to-attach-pd.mp3 (same voice and model; whole file is the paragraph, cut from its word timings).",
   "script": [
     "Know what to attach. Approvers send transactions back when the supporting document is missing, and payroll can only trust a change it can trace to a signed source. This course puts what every course says about documents into one table. It is a draft. Where a course does not name a document yet, the table says so.",
     "Find your transaction in the table. It lists each pay-impacting transaction, the document its course names, and the status of that document today.",
     "Read the status. It is what the course says now, not yet one confirmed standard for every area. Required means the course says you need it. Attach means the course tells you to attach or file it. If finance asks means your finance approver decides. And To confirm means no document is named yet.",
     "Get the final, signed copy before you start. Document records hold final, signed copies only. A draft or an unsigned letter is not the record.",
-    "Attach it to the transaction, and file it when the course says so. Letters about pay go on the employee's file as a Compensation Letters document record. Leave and accommodation records are stored outside Oracle Document Records.",
+    "Attach it to the transaction. And when the change affects pay or the payroll schedule, load the same approved document to the employee's Document Records too. Both places are required: attaching it to the transaction doesn't replace Document Records. Letters about pay are filed as Compensation Letters. Leave and accommodation records are stored outside Oracle Document Records.",
     "Say what the change is for in the comments. A short note on what is changing and why saves a send-back. Oracle needs little in comments and attachments, but many departmental finance approvers want more.",
     "When the table says To confirm, ask before you submit. Ask your F U M, your financial unit manager, or your P C B consultant what they expect. Tell the course owner what you learn, so the table can be completed.",
     "Three things to remember. Required means the course says so; the owners have not yet confirmed one standard for every area. File final, signed copies only. And for each transaction, the owners will confirm which documents are required and which are optional."
@@ -29,8 +29,9 @@
       63.84
     ],
     [
-      63.84,
-      78.42
+      0,
+      25.39,
+      "what-to-attach-pd.mp3"
     ],
     [
       78.42,

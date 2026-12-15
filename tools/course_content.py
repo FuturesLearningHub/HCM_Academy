@@ -940,6 +940,8 @@ import videos_dec14
 videos_dec14.apply(COURSES)   # narrated explainers for every remaining course (Dec 14, 2026)
 import audit_dec15_g2
 audit_dec15_g2.apply(COURSES, VERIFY)   # course, job aid and video audit fixes, group 2 (Dec 15, 2026); after ui_nav and videos_dec14, because it edits the matched navigation text and rebuilds job aids
+import payroll_docs_dec15
+payroll_docs_dec15.apply(COURSES, VERIFY)   # payroll-impacting changes: one document, attached and in Document Records (Dec 15, 2026); after audit_dec15_g2 because it edits the final step text
 import jobaid_images_dec14
 jobaid_images_dec14.apply(COURSES)   # every job aid step for a video course gets a still from the video (Dec 14, 2026)
 import modules
