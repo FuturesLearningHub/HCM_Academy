@@ -561,15 +561,15 @@
   {
    "topic": "changes",
    "course": "involuntary-termination",
-   "src": "Don't start the transaction until access timing and the rehire field are settled.",
-   "q": "A manager tells you an employee is being let go today for a policy violation and asks you to enter the termination now. What do you do first?",
+   "src": "Termination Action populates as Resignation. Change it to Involuntary Termination: Termination is still considered voluntary.",
+   "q": "You open Terminate Employment for an employee being let go for performance. Termination Action shows Resignation. What do you select?",
    "o": [
-    "Enter it now with access revoked Immediately",
-    "Agree on access and rehire with PCB and leadership",
-    "Enter it as a resignation so it processes faster"
+    "Leave Resignation, since the reason sets the type",
+    "Termination",
+    "Involuntary Termination"
    ],
-   "a": 1,
-   "why": "Misconduct terminations carry legal and security risk. Agree on access timing and the rehire field with your PCB consultant and leadership before you open Oracle."
+   "a": 2,
+   "why": "Termination Action defaults to Resignation, and Termination still counts as voluntary. Select Involuntary Termination."
   },
   {
    "topic": "changes",

@@ -916,6 +916,14 @@ import off_cycle_dec14
 off_cycle_dec14.apply(COURSES, VERIFY)   # off-cycle and watch list requests from the HCM guide and recording (Dec 14, 2026)
 import staff_supplement_dec14
 staff_supplement_dec14.apply(COURSES, VERIFY)   # staff supplement from the HCM guide and recording (Dec 14, 2026)
+import involuntary_termination_dec15
+involuntary_termination_dec15.apply(COURSES, VERIFY)   # involuntary termination from the HCM guide and recording (Dec 15, 2026)
+import non_worker_dec15
+non_worker_dec15.apply(COURSES, VERIFY)   # non-workers from the HCM guide and recording (Dec 15, 2026)
+import student_expense_only_dec15
+student_expense_only_dec15.apply(COURSES, VERIFY)   # Student Expense Only from the HCM guide and recording (Dec 15, 2026)
+import executive_search_dec15
+executive_search_dec15.apply(COURSES, VERIFY)   # Executive and external search, a new Hiring module, from the program update (Dec 15, 2026)
 import term_laws_dec14
 term_laws_dec14.apply(COURSES)   # final pay and vacation payout by state on the termination courses (Dec 14, 2026)
 import ui_comp_dec14

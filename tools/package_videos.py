@@ -16,16 +16,22 @@ for si, s in enumerate(M.SECTIONS, 1):
             if not isinstance(l, str):
                 continue
             c = B[l]
-            mp4 = os.path.join("..", "courses", l, "video", f"{l}.mp4")
-            if not os.path.exists(mp4):
+            vids = c.get("videos") or ([c["video"]] if c.get("video") else [])   # a course can have a part 1 and a part 2
+            if not vids:
                 missing.append(l)
                 continue
-            title = f"{c['title_pre']} {c['title_em']}".strip()
-            desc = (c.get("use_when") or "").strip()
-            rows.append(dict(file=f"{si}-{s['id']}/{l}.mp4", title=f"HCM Academy: {title}", course=title,
-                             description=f"{desc} Course, job aid, and check: {SITE}/courses/{l}/".strip(),
-                             section=f"{si}. {s['title']}", module=m["title"], system=c.get("system", ""),
-                             course_url=f"{SITE}/courses/{l}/", src=mp4, poster=mp4[:-4] + ".jpg"))
+            for v in vids:
+                name = os.path.basename(v["src"])[:-4]
+                mp4 = os.path.join("..", "courses", l, "video", f"{name}.mp4")
+                if not os.path.exists(mp4):
+                    missing.append(name)
+                    continue
+                title = f"{c['title_pre']} {c['title_em']}".strip() + (f" (part {v['part']}: {v['title']})" if c.get("videos") else "")
+                desc = (c.get("use_when") or "").strip()
+                rows.append(dict(file=f"{si}-{s['id']}/{name}.mp4", title=f"HCM Academy: {title}", course=title,
+                                 description=f"{desc} Course, job aid, and check: {SITE}/courses/{l}/".strip(),
+                                 section=f"{si}. {s['title']}", module=m["title"], system=c.get("system", ""),
+                                 course_url=f"{SITE}/courses/{l}/", src=mp4, poster=mp4[:-4] + ".jpg"))
 if missing:
     print("missing videos (not packaged):", ", ".join(missing))
 buf = io.StringIO()

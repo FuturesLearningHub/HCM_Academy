@@ -120,12 +120,22 @@ def page(c, n, total):
         video += part + one_video(v)
     return page_rest(c, n, total, title_html, src, pending, intro, video)
 
+import vimeo
+VIMEO = vimeo.links()
+
 def one_video(v):
     video = ""
     if True:
-        if v["src"].endswith(".mp4"):   # explainer video kept with the course (no sound; the captions are on screen)
-            video = (f'<figure class="video"><div class="frame"><video controls playsinline preload="metadata" poster="{E(v["poster"])}" '
-                     f'aria-label="Video: {E(v["title"])}"><source src="{E(v["src"])}" type="video/mp4" /></video></div>'
+        slug = os.path.basename(v["src"])[:-4] if v["src"].endswith(".mp4") else None
+        if slug in VIMEO:   # hosted on Vimeo (tools/vimeo_links.csv)
+            frame = (f'<iframe src="{E(vimeo.player(VIMEO[slug]))}" title="Video: {E(v["title"])}" '
+                     'allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen '
+                     'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
+        else:               # explainer video kept with the course
+            frame = (f'<video controls playsinline preload="metadata" poster="{E(v["poster"])}" '
+                     f'aria-label="Video: {E(v["title"])}"><source src="{E(v["src"])}" type="video/mp4" /></video>')
+        if slug:
+            video = (f'<figure class="video"><div class="frame">{frame}</div>'
                      '<figcaption>Watch first, then read the details below. '
                      + ('Narrated, with the steps on screen.</figcaption></figure>' if v.get("kind") == "board" else
                         ('Narrated, with the steps captioned on screen. ' if v.get("narrated") else 'No sound: the steps are captioned on screen. ') +
