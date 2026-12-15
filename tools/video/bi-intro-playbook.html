@@ -183,13 +183,13 @@ capS(3, 'Type part of the name and click Search, or browse. Recent Items gets yo
 camTo(null, 1, .6); wait(.2); fill('#ra-s', 'rs', 'Cost Allocation', .8); press('#b-srch', function(){ flag('srch'); }, .6); wait(.3);
 cam('#rmain', 1.15, -60, -60); hl('#rmain'); wait(.6); hl('#recent'); wait(.7); mark(3, '#rmain'); hold(-.3); hl(null);
 /* 4 playbook */
-capS(4, 'The Departmental Playbook costing reports confirm costing for people in your area.');
+capS(4, 'Home, Reporting, Departmental Playbook: its costing reports confirm costing for your area.');
 camTo(null, 1, 0); scene('pbook'); wait(.5); cam('#rcards', 1.2, 0, 40); hl('#rc1'); wait(.6); hl('#rc2'); wait(.6); hl('#rc3'); wait(.6); hl('#rcards'); wait(.4); mark(4, '#rcards'); hold(-.3); hl(null);
 /* 5 security */
 capS(5, 'OTBI applies your Oracle data security. Two people can see different rows.');
 GC('sec'); wait(2.6); mark(5); hold(-.4);
 /* 6 open again */
-capS(6, 'Open Reports and Analytics, search by name or browse Shared Folders, then click the name.');
+capS(6, 'Open the report you need: Search, Recent Items, or the Playbook. It opens with its prompts.');
 camTo(null, 1, 0); scene('home'); card('sec', false); wait(.5); openRA(); wait(.2);
 cam('#ri1', 1.3, -40, 40); hl('#n-ri1'); wait(.7); mark(6, '#n-ri1'); hold(-.3); hl(null); press('#n-ri1', null, .6); camTo(null, 1, 0); scene('an'); wait(.4);
 /* 7 prompts */

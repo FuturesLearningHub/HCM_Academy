@@ -156,7 +156,8 @@ VIDEO.add(C.page('csearch', '<div class="tbar"><div class="tt">' + I('back') + '
 
 var TREE = '<div class="tree" id="tree"><div class="tb"><span class="btn sec" id="b-act">Actions' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span></div>' +
   '<div class="tn"><svg class="i gx"><use href="#i-person"/></svg><span>Payroll Relationship<small>Standard · Monthly</small></span></div>' +
-  '<div class="tn l1" id="t-a1" data-cls="selA:sel"><span data-if="done">' + I('checkc').replace('class="i"', 'class="i gc"') + '</span><svg class="i gx" data-if="!done"></svg><span>E108421<small>Research Coordinator</small></span></div></div>';
+  '<div class="tn l1" id="t-a1" data-cls="selA:sel"><span data-if="done">' + I('checkc').replace('class="i"', 'class="i gc"') + '</span><svg class="i gx" data-if="!done"></svg><span>E108421<small>Research Coordinator</small></span></div>' +
+  '<div class="tn l1" id="t-a2" data-cls="selB:sel">' + I('checkc').replace('class="i"', 'class="i gc"') + '<span>E108421-2<small>Service Stipend</small></span></div></div>';
 var ACTM = '<div class="mnu" id="m-act" data-if="m-act" style="left:166px;top:296px"><div id="m-create" class="hov">Create<span>&rsaquo;</span></div></div>' +
   '<div class="mnu" id="m-sub" data-if="m-act" style="left:390px;top:296px;min-width:260px"><div id="m-cc" data-cls="hcc:hov">Create Costing</div><div id="m-ce" data-cls="hce:hov">Create Costing of Element</div></div>';
 var EDITM = '<div class="mnu" id="m-edit" data-if="m-edit" style="right:236px;top:146px;width:360px">' +
@@ -166,10 +167,11 @@ VIDEO.add(C.page('cover', C.title('Costing for a Person Overview') +
   '<div class="obtns"><span class="btn sec" id="b-hist">History</span><span class="btn sec" id="b-edit">Edit' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span><span class="btn cta" id="b-done">Done</span></div>' + EDITM +
   C.pban(P) + TREE + ACTM +
   '<div class="cacc" id="cacc"><h4>Cost Accounts</h4>' +
-  '<div data-if="!selA" class="hint">Select an assignment or element on the left to see its costing.</div>' +
-  '<div data-if="selA"><div class="nodata" id="nodata">No data to display</div></div></div>' +
+  '<div data-if="!selA"><div data-if="!selB" class="hint">Select an assignment or element on the left to see its costing.</div></div>' +
+  '<div data-if="selA"><div class="nodata" id="nodata">No data to display</div></div>' +
+  '<div data-if="selB" id="cb"><div class="esd">Effective Start Date <b>7/1/2026</b></div>' + line('lnB', '100%', 'COA string', ['450', '05', '46100', '5120', '000', '000', '000', 'VUI', '0']) + '</div></div>' +
   '<div class="hist" id="hist" data-if="hist"><h4>History: E108421</h4>' + C.table({ cols:'1fr 1fr 2.2fr', head:['Effective Start Date', 'Effective End Date', 'Costing'], rows:[
-    { cells:['1/1/2026', '6/30/2026', '100% 450.05.46100 COA'] },
+    { cells:['1/1/2026', '6/30/2026', '100% 450.05.46100.5120 COA'] },
     { id:'h-2', cells:['7/1/2026', '12/31/2026', '100% POET 4100104, ended'] }] }) +
     '<p style="font-size:14px;color:rgba(22,21,19,.68);margin-top:16px">No current or future costing.</p></div>'));
 
@@ -190,12 +192,12 @@ VIDEO.add(C.page('cform', '<div class="ptitle">' + I('back') + '<span data-bind=
   '<div class="scrim" data-if="warn"></div><div class="modal" id="warn" data-if="warn"><h3>Warning</h3><p style="font-size:15px;margin:0">The costing percentages total less than 100%.</p>' +
     '<div style="margin-top:22px;text-align:right"><span class="btn sec" id="b-wc" style="margin-right:8px">Cancel</span><span class="btn cta">OK</span></div></div>'));
 
-VIDEO.add(C.page('rep', C.title('Cost Allocation Verification Report', { sub:'Departmental Playbook' }) +
+VIDEO.add(C.page('rep', C.title('HCM Cost Allocation Verification Plan', { sub:'Departmental Playbook' }) +
   '<div class="rprm"><span class="chip">Business Unit: Arts and Science</span><span class="chip">Pay Period: 1/1/2027</span><span class="btn cta">Apply</span></div>' +
   '<div class="lp" style="top:250px">' + C.table({ cols:'1.1fr .9fr 2fr 1.6fr', head:['Person', 'Assignment', 'Costing String', 'Issue'], rows:[
-    { id:'rp1', cells:['<b>Jordan Lee</b>', 'E107210', '450.05.46100.000.<span class="flag">___</span>.000.000.VUI.0', '<span class="flag">Blank segment</span>'] },
+    { id:'rp1', cells:['<b>Jordan Lee</b>', 'E107210', '450.05.46100.<span class="flag">____</span>.000.000.000.VUI.0', '<span class="flag">Blank segment</span>'] },
     { cells:['<b>Sam Ortiz</b>', 'E106884', 'POET 4100217, Expenditure Type blank', '<span class="flag">Missing POET value</span>'] },
-    { cells:['<b>Riley Chen</b>', 'E108421', '60% 450.05.46100, 40% POET 4100217', 'None'] }] }) +
+    { cells:['<b>Riley Chen</b>', 'E108421', '60% 450.05.46100.5120, 40% POET 4100217', 'None'] }] }) +
   '<p style="font-size:14px;color:rgba(22,21,19,.68);margin-top:14px">Uncorrected entries can affect the paycheck or go to a suspense account.</p></div>'));
 
 /* cards */
@@ -241,24 +243,23 @@ segFill(1, ['450', '05', '46200', '5120', '000', '000', '000', 'VUI', '0']); val
 camTo(null, 1, .5); press('#b-cancel', null, .8); scene('cover'); flag('elm', false); wait(.3);
 /* 6 edit actions */
 capS(6, 'Change existing costing with Edit: Update, Correct, End Date, or Delete Record.');
-press('#b-edit', function(){ flag('m-edit'); }, .8); cam('#m-edit', 1.4, -60, 80);
+press('#t-a2', function(){ flag('selA', false); flag('selB'); }, .7); wait(.5);
+press('#b-edit', function(){ flag('m-edit'); }, .8); cam('#m-edit', 1.25, -60, 140);
 ['m-upd', 'm-cor', 'm-end', 'm-del'].forEach(function(id){ move('#' + id, .4); flag('h-' + id); wait(.5); flag('h-' + id, false); });
 hl('#m-edit'); wait(.6); mark(6, '#m-edit'); hold(-.3); hl(null); flag('m-edit', false);
 /* 7 lines */
 capS(7, 'Each line is one costing string and a percentage. Oracle does not validate the strings.');
-camTo(null, 1, .5); wait(.2); openCreate('#m-cc', 'Create Costing'); cam('#el1', 1.3, 40, 60);
-fill('#f-p1', 'p1', '60', .3); val('k1', 'COA string'); segFill(1, ['450', '05', '46100', '', '000', '000', '000', 'VUI', '0']); val('tot', '60%');
-cam('#el2', 1.3, 40, 40); fill('#f-p2', 'p2', '30', .3); val('k2', 'POET string'); segFill(2, CLR);
-['4100217', '46100', 'SalStaff', '1'].forEach(function(v, i){ move('#b-q' + i, .25); fset('q' + i); val('q' + i, v); wait(.05); }); fset(null); val('tot', '90%');
-hl('#b-q4'); wait(.6); hl('#el2'); wait(.6); mark(7, '#el2'); hold(-.3); hl(null);
+camTo(null, 1, .5); wait(.2); press('#t-a1', function(){ flag('selB', false); flag('selA'); }, .7); openCreate('#m-cc', 'Create Costing'); cam('#el1', 1.3, 40, 60);
+fill('#f-p1', 'p1', '60', .3); val('k1', 'COA string'); segFill(1, ['450', '05', '46100', '5120', '000', '000', '000', 'VUI', '0']); val('tot', '60%');
+cam('#el2', 1.3, 40, 40); fill('#f-p2', 'p2', '40', .3); val('k2', 'POET string'); segFill(2, CLR);
+['4100217', '46100', 'SalStaff', '1'].forEach(function(v, i){ move('#b-q' + i, .25); fset('q' + i); val('q' + i, v); wait(.05); }); fset(null); val('tot', '100%');
+camTo(null, 1, .6); wait(.2); hl('#tot'); wait(.8); mark(7, '#cform'); hold(-.3); hl(null);
 /* 8 submit */
 capS(8, 'Select Submit. A warning that percentages are under 100%? Select Cancel and fix them.');
-camTo(null, 1, .6); wait(.2); press('#b-submit', function(){ flag('warn'); }, .8); cam('#warn', 1.4, 0, 0); hl('#warn'); wait(.8); mark(8, '#warn'); hold(-.3); hl(null);
-press('#b-wc', function(){ flag('warn', false); }, .6); camTo(null, 1, .5); wait(.2);
-move('#f-p2', .6); click(function(){ fset('p2'); val('p2', ''); }); type('p2', '40', .3); fset(null); val('tot', '100%'); hl('#tot'); wait(.6); hl(null);
-press('#b-submit', null, .8); scene('home'); flag('tab-wf'); wait(.8);
+move('#b-submit', .8); hl('#b-submit'); wait(.6); mark(8, '#b-submit'); hold(-.3);
+click(function(){ hl(null); }); scene('home'); flag('tab-wf'); wait(.8);
 /* 9 verification report */
-capS(9, 'Run the Cost Allocation Verification report. Correct errors before the payroll deadline.');
+capS(9, 'Run the HCM Cost Allocation Verification Plan report. Correct errors before the payroll deadline.');
 scene('rep'); wait(.5); cam('#rp1', 1.2, 0, 40); hl('#rp1'); wait(1.2); mark(9, '#rp1'); hold(-.3); hl(null);
 /* outro */
 seg(); card('out'); wait(2); hold(-2.2);

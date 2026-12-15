@@ -11,7 +11,7 @@
     "Create the P O once the contract is in place, and set up the requisition for the agreed model. For search firm only, assign it to internal T A. For split sourcing or dual full search, assign it to the R P O recruiter. Then document the sourcing roles and handoffs, so everyone knows their part.",
     "Sourcing runs, and internal T A stays embedded in all three models. Depending on the model, T A facilitates the Oracle transactions, collaborates with the R P O, the business unit, and the firm, or helps coordinate and reconcile the pipelines.",
     "The offer and hire run through the standard Oracle process, the same in every model. The offer gate comes once the finalist is selected and the required approvals are complete. The hire gate makes sure the required checks are cleared before conversion, with the pre-employment background check team. Oracle starts the background check and creates the pending worker record.",
-    "Three things to remember. Contact internal T A at the first sign of an external search, before the P O, the requisition, or a recruiter. This is for Staff hires only, and hiring only through Oracle is unchanged. And internal T A is your partner in every model, through hiring and onboarding."
+    "Three things to remember. Contact internal T A at the first sign of an external search, before the P O, the requisition, or a recruiter. This is for Staff hires only, and hiring only through Oracle is unchanged. And don't run the hire outside Oracle: the offer and hire go through the standard Oracle process in every model."
   ],
   "clips": [
     [
@@ -51,8 +51,9 @@
       213.8
     ],
     [
-      213.84,
-      235.5
+      0,
+      23.9,
+      "executive-search-g1.mp3"
     ]
   ],
   "locked": true

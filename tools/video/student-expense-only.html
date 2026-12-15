@@ -20,6 +20,10 @@
 .card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
 .card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
 .card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* the closing card has four watch-outs */
+#out .in{ top:110px !important; }
+#out h2{ margin:20px 0 22px; }
+#out ol li{ font-size:32px; margin-bottom:18px; }
 /* Employment Info search */
 .tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
 .tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
@@ -153,7 +157,7 @@
 var I = C.I, E = C.esc;
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
-function outCard(items, mail){ return blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol><div class="meta" style="position:static;margin-top:40px">Questions: ' + (mail || 'pcb@vanderbilt.edu') + '</div>'); }
+function outCard(items, mail){ return blk('out', 'Watch-outs', '<h2>' + ['', 'One thing', 'Two things', 'Three things', 'Four things'][items.length] + ' to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol><div class="meta" style="position:static;margin-top:40px">Questions: ' + (mail || 'pcb@vanderbilt.edu') + '</div>'); }
 /* a Redwood floating-label field: {id, label, bind, value, icon, ro, off, req, dd:[[id, text, code]], ddIf, head, wide, wrap, extra} */
 function fl(o){
   var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
@@ -162,7 +166,6 @@ function fl(o){
   return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + (o.off ? ' data-cls="' + o.off + ':off"' : '') + '>' +
     '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + (o.req ? '<span class="req">Required</span>' : '') + '</div>' + dd + (o.extra || '') + '</div>';
 }
-var L10 = ['Info to include', 'When and why', 'Names', 'Biographical info', 'National identifiers', 'Addresses', 'Assignment', 'Managers', 'Work relationship info', 'Comments and attachments'];
 var L11 = ['Info to include', 'When and why', 'Names', 'Biographical info', 'National identifiers', 'Addresses', 'Position override', 'Assignment', 'Managers', 'Work relationship info', 'Comments and attachments'];
 /* one page of the Create Work Relationship guided flow */
 function G(id, L, k, body, o){ o = o || {};
@@ -189,11 +192,11 @@ VIDEO.add(C.page('emp', '<div class="ebar">' + I('back').replace('class="i"', 'c
   '<div class="ecard2"><h4>Assignment</h4><div class="eg">' + [['Person Number', P.num], ['Business Title', 'Enrolled Student'], ['Assignment Number', 'N' + P.num], ['Assignment Status', 'Active - No Payroll'], ['Worker Type', 'Nonworker'], ['Start Date', '8/19/2025'], ['Legal Employer', 'The Vanderbilt University'], ['Regular or Temporary', 'Temporary'], ['Full Time or Part Time', 'Part time']].map(function(r){ return '<div><small>' + r[0] + '</small>' + r[1] + '</div>'; }).join('') + '</div></div>'));
 /* 1 Info to include */
 var kc = function(t, d){ return '<div class="kc"><b>' + t + '</b>' + d + '<span class="tg"></span></div>'; };
-VIDEO.add(G('p1', L10, 1, '<div class="ksel" id="ks">' + kc('Phone details', 'Add or update phone details.') + kc('Email details', 'Add or update email details.') +
+VIDEO.add(G('p1', L11, 1, '<div class="ksel" id="ks">' + kc('Phone details', 'Add or update phone details.') + kc('Email details', 'Add or update email details.') +
   kc('Payroll details', 'Add details about overtime period, time card required and so on.') + kc('Salary', 'Add details about salary basis, salary amount, next salary review date and so on.') +
   kc('Compensation', 'Add details about spot bonus, sign on bonus, retention bonus, or car allowance.') + kc('Direct reports', 'Add direct reports and other report types.') + '</div>'));
 /* 2 When and why */
-VIDEO.add(G('p2', L10, 2, '<div class="row2">' +
+VIDEO.add(G('p2', L11, 2, '<div class="row2">' +
   fl({ id:'w-wt', label:'Worker Type', bind:'wt', icon:'down', req:true, ddIf:'dd-wt', dd:[['', 'Contingent Worker'], ['o-emp', 'Employee'], ['', 'Nonworker'], ['', 'Pending Worker']] }) +
   fl({ id:'w-sd', label:'When is the work relationship start date?', bind:'sd', icon:'cal' }) + '</div>' +
   '<div class="row2" id="g-why">' + fl({ id:'w-le', label:'Legal Employer', bind:'le', icon:'down' }) +
@@ -264,7 +267,8 @@ VIDEO.add(G('p11', L11, 11, '<div id="cm"><p class="gq">Comments</p><div class="
   { btns:'<span class="lk">Cancel</span><span class="pr" id="b-sub">Submit</span>' }));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Student Employment', '<h1>Set up Student Expense <em>Only</em></h1>', 'A work relationship that lets a student be reimbursed for expenses. Active, with no payroll.'));
-VIDEO.addCard(outCard(['Only for a student with no active employment work relationship. It pays nothing.', 'The start date is the receipt or invoice date, no more than 90 days back.', "Enter the Default Expense Account and attach the student's details."]));
+VIDEO.addCard(outCard(['Only for a student with no active employment work relationship. It pays nothing.', 'The start date is the receipt or invoice date, no more than 90 days back.', "Enter the Default Expense Account and attach the student's details.",
+  'No I-9 and no background check, and excluded from the new hire report. Paid for work? Use the Student Workers setup.']));
 
 var gc = function(sel, dx, dy, s){ camTo(sel, s || 1.3, .8, dx === undefined ? 150 : dx, dy === undefined ? 40 : dy); wait(.3); };
 var next = function(btn, to){ camTo(null, 1, .5); press(btn, null, .7); scene(to); wait(.3); };
@@ -307,7 +311,7 @@ gc('#s-re', -60, 120); pickG('#s-re', 'dd-re', '#o-re', function(){ val('re', 'T
 gc('#s-ac', 250, 60); pickG('#s-ac', 'dd-ac', '#o-ac', function(){ val('ac', 'Affiliated Individual with no employment relationship'); }); mark(12, '#s-ac'); hold(-.3);
 capS(13, 'Hourly Paid or Salaried: Salaried. Working with Minors: No.');
 gc('#s-hs', -60, 60); pickG('#s-hs', 'dd-hs', '#o-sal', function(){ val('hs', 'Salaried'); });
-gc('#s-wm', 250, -20); pickG('#s-wm', 'dd-wm', '#o-no', function(){ val('wm', 'No'); }); mark(13, '#r-wm'); hold(-.3);
+gc('#s-wm', 250, -20); pickG('#s-wm', 'dd-wm', '#o-no', function(){ val('wm', 'No'); }); gc('#s-hs', -60, 180, 1.15); wait(.6); hl('#s-hs'); wait(.3); mark(13, '#s-hs'); hold(-.3); hl(null);
 capS(14, 'Default Expense Account: search the combination. HCMs can use account 6115.');
 gc('#s-dea', -60, -60); press('#s-dots', function(){ flag('m-dea'); }, .7); wait(.3); press('#mi-sfc', function(){ flag('m-dea', false); flag('combo'); }, .6);
 camTo('#combo', 1.1, .8, 0, 0); wait(.3); press('#ch-fu', function(){ flag('fu'); }, .7); wait(.4); press('#ch-fn', function(){ flag('fn'); }, .7); wait(.4);

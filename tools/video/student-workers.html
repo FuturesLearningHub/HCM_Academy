@@ -245,22 +245,25 @@ VIDEO.add(G('w5', 5, '<p class="gq">Comments</p><div class="gta" id="f-com" data
 VIDEO.add(cbm('Create Work Relationship: ' + P.name, 'Change Working Hours: Sam Patel', '1/6/2027'));
 VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · Student Assistant, Library · Person Number ' + P.num }, { style:'top:150px' }) +
   '<div class="einfo" style="top:262px"><div class="ecard" id="asg"><h4>Assignment</h4><dl><dt>Assignment Number</dt><dd>E' + P.num + '</dd><dt>Position</dt><dd>Student Assistant, Library</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd><dt>Start Date</dt><dd>1/11/2027</dd><dt>Projected End Date</dt><dd>5/7/2027</dd></dl></div>' +
-  '<div class="ecard" id="cost"><h4>Costing and time</h4><dl><dt>Element account</dt><dd>5130</dd><dt>Time cards</dt><dd>UKG, approved by the manager each pay period</dd></dl></div></div>'));
+  '<div class="ecard" id="cost"><h4>Costing and time</h4><dl><dt>Costing</dt><dd>Confirm it for the assignment</dd><dt>Time cards</dt><dd>UKG, approved by the manager each pay period</dd></dl></div></div>'));
 
+VIDEO.add(C.page('rec', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Nonworker · Enrolled Student · Person Number ' + P.num }, { style:'top:150px' }) + '<div class="alist" style="top:262px">' +
+  '<div class="arow" id="a0"><div class="grow"><b>Enrolled Student</b><small>N' + P.num + ' · Active - No Payroll · Nonworker</small></div><span class="kebab" id="k0" style="border:1px solid #DCD8D3">' + I('kebab') + '</span>' +
+  '<div class="omenu" id="menu" data-if="m0" style="right:0;top:66px;width:260px"><div>Add Assignment</div><div id="mi-cwr" class="hov">Create Work Relationship</div><div>Change Assignment</div><div>Change Location</div><div>Change Manager</div></div></div></div>'));
 VIDEO.addCard(blk('intro', 'HCM Academy · Student Employment', '<h1>Hire student <em>workers</em></h1>', 'Students paid for work they perform. They need an I-9 but no background check, and their pay runs from approved UKG time cards.'));
 VIDEO.addCard(gold('i9', 'No background check', 'The I-9, within three business days.', [['Deadline', 'Three business days', 'Of the first paid day.'], ['In person', 'Original documents', 'From the Form I-9 lists, physically examined.'], ['F-1 or M-1', 'Same window', 'Check M-274 for their documents.']]));
 VIDEO.addCard(outCard(['An end date that does not match the work period keeps a student active and payable.', 'Review end dates at every term change.', 'Graduate teaching and research assistants: ask Compensation about FLSA exemption.']));
 
-var CWR = '#qa-wf li:nth-child(9)';   /* Create Work Relationship, a direct Our Workforce quick action */
 var gcam = function(sel, dx, dy){ camTo(sel, 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 capS(1, 'Search the student in Our Workforce, Employment Info. Look at the work relationships.');
 card('intro', false); wait(.4); toEI(P.name); hl('#r-n'); wait(1.0); mark(1, '#r-n'); hold(-.3); hl(null);
-capS(2, 'N record only: Create Work Relationship quick action. Legal employer, Employee, start date.');
-scene('home'); wait(.3); toWF(); camTo(CWR, 1.3, .8, 120, -60); wait(.3); hl(CWR); wait(.6); hl(null); press(CWR + ' span', null, .7); camTo(null, 1, 0); scene('w1'); wait(.3);
+capS(2, "Three-dot menu on the student's record: Create Work Relationship (N only) or Add Assignment (E).");
+press('#n-n', null, .7); scene('rec'); wait(.4); cam('#a0', 1.1, 150, 100); press('#k0', function(){ flag('m0'); }, .8); wait(.3); move('#mi-cwr', .6); hl('#mi-cwr'); wait(.9); mark(2, '#menu'); hl(null);
+click(function(){ flag('m0', false); }); camTo(null, 1, .5); scene('w1'); wait(.3);
 gcam('#g-when'); fill('#g-date', 'gdate', '1/11/2027', .7);
 pickG('#g-le', 'dd-le', '#o-le', function(){ val('gle', 'The Vanderbilt University'); });
-pickG('#g-wt', 'dd-wt', '#o-emp', function(){ val('gwt', 'Employee'); }); wait(.3); mark(2, '#g-when'); hold(-.3);
+pickG('#g-wt', 'dd-wt', '#o-emp', function(){ val('gwt', 'Employee'); }); wait(.3); hold(-.3);
 camTo(null, 1, .6); press('#b-w1', null, .7); scene('w2'); wait(.3);
 capS(3, 'Pick the student position and enter the end date that matches the work period.');
 gcam('#g-emp'); move('#g-pos', .7); click(function(){ fset('gpos'); }); type('gpos', 'Student Assistant', .6); flag('dd-pos'); wait(.4);
@@ -274,7 +277,7 @@ camTo(null, 1, .6); press('#b-w3', null, .7); scene('w4'); wait(.3); gcam('#g-ad
 fill('#g-st1', 'gst1', '2210 West End Ave', .7); fill('#g-city', 'gcity', 'Nashville, TN 37203', .7); wait(.3); hold(-.3);
 capS(5, 'I-9 within three business days of the first paid day. Original documents, in person.');
 card('i9'); flag('i9-on'); wait(1.8); mark(5); hold(-.4);
-capS(6, 'Submit and track it in Created by Me. Then confirm the costing (5130) and UKG.');
+capS(6, 'Submit and track it in Created by Me. Then confirm the costing and UKG.');
 camTo(null, 1, 0); scene('w5'); card('i9', false); wait(.4); gcam('#f-com', 160, 80); fill('#f-com', 'com', 'Student worker, Central Library, spring term.', 1.0);
 camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
 scene('cbm'); wait(.5); hl('#r-tx'); wait(.9); hl(null); scene('emp'); wait(.5); hl('#cost'); wait(1.0); mark(6, '#cost'); hold(-.3); hl(null);

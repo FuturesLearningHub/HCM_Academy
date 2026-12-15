@@ -15,26 +15,26 @@
 <script>
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Work to the HR/Payroll ', em:'calendar', post:'.',
   p:'Payroll runs on fixed dates. A transaction has to be approved before its cutoff, and a time card has to be in by its deadline, or the pay waits for the next run.', meta:'HR/Payroll Calendar · People Experience',
-  rail:['Open it', 'Pay group', 'Monthly', 'Weekly and biweekly', 'Time cards', 'Off cycle', 'Approvals', 'If you miss it'],
+  rail:['Open it', 'Pay group', 'Monthly and semi-monthly', 'Weekly and biweekly', 'Time cards', 'Off cycle', 'Approvals', 'If you miss it'],
   pages:[
     { pre:'Open the HR/Payroll ', em:'Calendar', post:'.', lines:['People Experience publishes it on the Pay Calendar page of its site, under Payroll.'],
       art:B.doc(1, 'hr.vanderbilt.edu · Payroll', 'Pay Calendar', [['Format', 'One PDF for each year, a page for each month'], ['Posted', 'The 2026 and 2027 calendars']]) },
     { pre:'Find your pay ', em:'group', post:'.', lines:['Each row is one payroll, with its pay period, paycheck date, HCM Transaction Cutoff, and time card due date.'],
-      art:B.doc(2, 'Pay groups', 'Pay periods', [['Weekly', 'Monday to Sunday'], ['Biweekly', 'Two weeks, Sunday to Saturday'], ['Monthly', 'The calendar month'], ['Academic Monthly', 'The 16th to the 15th'], ['Off Cycle', 'Extra runs, about two a month']]) },
-    { pre:'Monthly: the ', em:'18th', post:'.', lines:['The 2026 HCM Transaction Cutoff for monthly and academic monthly pay.', "It stays the 18th on a weekend, so finish on the last working day before it."],
-      art:B.doc(3, '2026 HCM Transaction Cutoff', 'Monthly and academic monthly', [['Most months', 'The 18th'], ['December', 'The 16th']], 'In 2027 it is the 17th or the 19th in five months.') },
-    { pre:'Weekly and biweekly: a week before ', em:'payday', post:'.', lines:['The cutoff is the Friday a week before the paycheck date.', 'Holiday weeks move it.'],
-      art:B.doc(4, 'HCM Transaction Cutoff', 'Weekly and biweekly', [['Cutoff', 'Seven days before the paycheck date'], ['Holiday weeks', 'Check the calendar']]) },
-    { pre:'Time cards: noon ', em:'Monday', post:'.', lines:['Due at noon on the Monday after the pay period ends.', 'Monthly pay has no time card.'],
-      art:B.doc(5, 'Time Card Due', 'Weekly and biweekly', [['Usually', 'Noon, the Monday after the period ends'], ['Holiday weeks', 'Often 10am, or Tuesday']]) },
-    { pre:'Off cycle: two days ', em:'before', post:'.', lines:['The calendar lists the off-cycle paycheck dates.'],
-      art:B.doc(6, 'Off-cycle runs', 'Cutoff and time cards', [['Deadline', 'Noon, two days before the paycheck date'], ['Usually', 'A Wednesday']]) },
+      art:B.doc(2, 'Pay groups', 'Pay periods', [['Weekly', 'Monday to Sunday'], ['Biweekly', 'Two weeks, Sunday to Saturday'], ['Monthly', 'The calendar month'], ['Semi-monthly', 'Twice a month, added in 2027 for exempt staff in some states'], ['Academic Monthly', 'The 16th to the 15th'], ['Off Cycle', 'Extra runs, about two a month']]) },
+    { pre:'Monthly and semi-monthly: look it ', em:'up', post:'.', lines:['Each payroll has its own HCM Transaction Cutoff.', 'Look it up for the month you need, and finish on the last working day before it.'],
+      art:B.lines(3, 'HCM Transaction Cutoff', 'Monthly and semi-monthly', [[1, 'Look up the cutoff for that payroll and month'], [0, "Don't assume a date"], [1, 'No time cards for monthly and semi-monthly pay']]) },
+    { pre:'Weekly and biweekly: by pay ', em:'period', post:'.', lines:['The HCM Transaction Cutoff comes before payday.', 'Around holidays, check the holiday calendar, then cross-check the payroll calendar.'],
+      art:B.lines(4, 'HCM Transaction Cutoff', 'Weekly and biweekly', [[1, 'Look up the cutoff for the pay period'], [1, 'Holidays: check which payrolls are affected']]) },
+    { pre:'Time cards: the ', em:'Time Card Due', post:' column.', lines:['Time cards are due by the deadline in the Time Card Due column.', 'Deadlines are in Central time.'],
+      art:B.lines(5, 'Time Card Due', 'Weekly and biweekly', [[1, 'Due by the deadline on the calendar'], [0, 'In Central time: plan for New York or California']]) },
+    { pre:'Off cycle: its own ', em:'cutoff', post:'.', lines:['The calendar lists the off-cycle paycheck dates and the cutoff for each one.'],
+      art:B.doc(6, 'Off-cycle runs', 'On the calendar', [['Paycheck dates', 'Listed for each run'], ['Cutoff', 'Its own, for each run']]) },
     { pre:'Leave time for ', em:'approvals', post:'.', lines:['A transaction counts only once it is fully approved.'],
-      art:B.lines(7, 'Before the cutoff', 'Plan for every approver', [[1, 'Submit early enough for every approver to act.'], [1, 'Track it with the notifications bell.']]) },
+      art:B.lines(7, 'Before the cutoff', 'Plan for every approver', [[1, 'Submit early enough for every approver to act.'], [1, 'Track it in Created by Me.']]) },
     { pre:'If you ', em:'miss', post:' it.', lines:['A change after payroll is calculated becomes a retroactive adjustment in a later run.'],
       art:B.lines(8, 'Missed the cutoff', 'The pay waits', [[0, 'The person may be paid late.'], [0, 'Or need a correction.']]) }
   ],
-  out:{ pre:'Two things to ', em:'remember', post:'.', items:["Don't work from memory. Dates move around holidays, and the December cutoff is early.", "Pending approvals don't pay."] } });
+  out:{ pre:'Two things to ', em:'remember', post:'.', items:["Don't work from memory or from last year. Dates move around holidays: check the calendar, don't guess.", "Pending approvals don't pay. A change still waiting in approvals at the cutoff misses that payroll."] } });
 </script>
 </body>
 </html>

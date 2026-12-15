@@ -186,7 +186,7 @@ function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
   '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
-function outCard(items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>Three things to remember.</h2><ol>' +
+function outCard(items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>Two things to remember.</h2><ol>' +
   items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 
@@ -212,7 +212,7 @@ function comments(file){ return '<p class="gq">Comments</p><div class="gta" id="
 function salBody(grade){ return '<div class="sbrow"><div style="width:300px">' + fl({ label:'Salary Basis', value:'VU Annual Salary Basis', icon:'down' }) + '</div><span class="calcb">' + I('calc') + '</span></div>' +
   '<div class="row2" id="g-sal">' + fl({ id:'f-samt', label:'Salary Amount', bind:'samt', suf:'USD Annually' }) + fl({ id:'f-aamt', label:'Adjustment Amount', bind:'aamt', suf:'USD Annually' }) +
   fl({ id:'f-apct', label:'Adjustment Percentage', bind:'apct', suf:'%' }) + fl({ label:'Annual Salary', bind:'asal', ro:true }) +
-  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Grade', value:grade, ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
+  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
   '<div class="scmp" id="g-cmp"><div><small>Current Salary and Range Info</small><b><span data-bind="cur"></span></b><i data-bind="curd"></i></div><div id="g-prop"><small>Proposed Salary and Range Info</small><b><span data-bind="prop"></span></b><i data-bind="propd"></i></div></div>'; }
 
 /* Employment Info search and detail */
@@ -261,7 +261,7 @@ var P = { ini:'CL', c:'#7A5C2E', name:'Casey Lin', title:'Administrative Assista
 var G = { kick:'Promote', P:P, list:['Info to include', 'When and why', 'Assignment', 'Managers', 'Salary', 'Seniority dates'] };
 var ROWS = [['Person Number', '3168820'], ['Business Title', 'Administrative Assistant I', 'Administrative Assistant II', 'done'], ['Assignment Number', 'E3168820'],
   ['Person Type', 'Staff - Exempt'], ['Start Date', '9/9/22'], ['Business Unit', 'Arts and Science'],
-  ['Position', 'Administrative Assistant I, History', 'Administrative Assistant II, History', 'done'], ['Job Code', '120314', '120315', 'done'], ['Grade', '3', '4', 'done'],
+  ['Position', 'Administrative Assistant I, History', 'Administrative Assistant II, History', 'done'], ['Job Code', '120314', '120315', 'done'],
   ['Working Hours', '40 Weekly'], ['Location', 'Nashville'], ['Hourly Paid or Salaried', 'Salaried']];
 
 VIDEO.add(C.home({ toast:'You submitted the promotion for Casey Lin for approval.' }));
@@ -284,7 +284,7 @@ VIDEO.add(gpage('g2', G, 2, '<div class="row2" id="g-when">' +
   fl({ id:'f-why', label:'Why are you promoting the person?', bind:'why', icon:'down', ddIf:'dd-why', dd:[['o-pr', 'Promotion']] }) + fl({ label:'Business Unit', value:'Arts and Science' }) + '</div>', B('g2')));
 VIDEO.add(gpage('g3', G, 3, '<div class="row2" id="g-asg">' +
   fl({ id:'f-pos', label:'Position', bind:'pos', value:'x', icon:'search', ddIf:'dd-pos', dd:[['o-pos', 'Administrative Assistant II, History', '300009114']] }) +
-  fl({ label:'Business Title', bind:'bt', ro:true }) + fl({ label:'Job', bind:'job', ro:true }) + fl({ label:'Grade', bind:'gr', ro:true }) +
+  fl({ label:'Business Title', bind:'bt', ro:true }) + fl({ label:'Job', bind:'job', ro:true }) +
   fl({ label:'Work Unit', bind:'wu', ro:true }) + fl({ label:'Location', value:'Nashville', icon:'search' }) + '</div>', B('g3')));
 VIDEO.add(gpage('g5', G, 5, salBody('4'), B('g5', true)));
 VIDEO.add(cbm('Promote: Casey Lin', ['Change Manager: Sam Patel', '12/2/2026'], '12/14/2026'));
@@ -293,7 +293,7 @@ VIDEO.add(eiDetail('det', P, ROWS));
 VIDEO.addCard(blk('intro', 'HCM Academy · Employee Changes', '<h1>Promote an <em>employee</em></h1>', 'A move to a higher job that usually changes pay. Promote updates the assignment, salary, and payroll details.'));
 VIDEO.addCard(gold('who', 'Before you start', 'Who processes it?', [['Requisition', 'PCB Internal TA', 'You do not submit it.'], ['No requisition', 'You submit', 'The HCM in the current business unit.']]));
 VIDEO.addCard(gold('act', 'Pick the action', 'Promote, or Promote and Change Position?', [['The position stays as is', 'Promote', 'Updates the assignment, salary, and payroll details.'], ['The position changes too', 'Promote and Change Position', 'Changes the position in the same transaction.'], ['More than one incumbent', 'Check first', 'A position change should apply to all of them.']]));
-VIDEO.addCard(outCard(['Person type, location, working hours, and hourly salary don\'t flow from the position.', 'Same level, different position in your business unit: a transfer.', 'Promotion action reasons and Compensation approval are still being confirmed.']));
+VIDEO.addCard(outCard(['Person type, location, working hours, and hourly salary don\'t flow from the position.', 'Same level, different position in your business unit: Change Assignment, reason Position Change Within a Business Unit. Transfer is for another business unit.']));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 capS(1, 'From a requisition: PCB Internal TA processes it. No requisition: you submit it.');
@@ -310,18 +310,18 @@ gcam('#tiles', 1.3, 150, 40); press('#k-managers', function(){ flag('k-managers'
 next('#c-g1', 'g2');
 capS(5, 'When and why: the date the new job starts, and the promotion reason.');
 gcam('#g-when', 1.35, 150, 20); fillG('#f-when', 'when', '2/1/2027', .8); pickG('#f-why', 'dd-why', '#o-pr', function(){ setv('why', 'Promotion'); }); wait(.4); mark(5, '#g-when'); hold(-.3);
-next('#c-g2', 'g3'); val('pos', 'Administrative Assistant I, History'); val('bt', 'Administrative Assistant I'); val('job', 'Administrative Assistant I'); val('gr', '3'); val('wu', 'History');
+next('#c-g2', 'g3'); val('pos', 'Administrative Assistant I, History'); val('bt', 'Administrative Assistant I'); val('job', 'Administrative Assistant I'); val('wu', 'History');
 capS(6, 'Select the new position. Synchronized fields are read only. Then enter the new salary.');
-gcam('#g-asg', 1.3, 150, 20); pickG('#f-pos', 'dd-pos', '#o-pos', function(){ val('pos', 'Administrative Assistant II, History'); val('bt', 'Administrative Assistant II'); val('job', 'Administrative Assistant II'); val('gr', '4'); });
-hl('#g-asg'); wait(.8); hl(null);
+gcam('#g-asg', 1.3, 150, 20); pickG('#f-pos', 'dd-pos', '#o-pos', function(){ val('pos', 'Administrative Assistant II, History'); val('bt', 'Administrative Assistant II'); val('job', 'Administrative Assistant II'); });
+hl('#g-asg'); wait(.8); mark(6, '#g-asg'); hl(null);
 next('#c-g3', 'g5'); setv('samt', '41,600.00'); setv('aamt', '0.00'); setv('apct', '0.00'); val('asal', '41,600.00 USD (FTE 1)'); val('afs', '41,600.00 USD');
 val('cur', '41,600.00 USD Annually'); val('curd', '+1,040.00 ( +2.56% )'); val('prop', '41,600.00 USD Annually'); val('propd', '+0.00 ( +0.00% )');
 gcam('#g-sal', 1.25, 150, 60); fillG('#f-samt', 'samt', '45,760.00', .8); setv('aamt', '4,160.00'); setv('apct', '10.00'); val('asal', '45,760.00 USD (FTE 1)'); val('afs', '45,760.00 USD');
-val('prop', '45,760.00 USD Annually'); val('propd', '+4,160.00 ( +10.00% )'); hl('#g-prop'); wait(1.0); hl(null); mark(6, '#g-sal'); hold(-.3);
+val('prop', '45,760.00 USD Annually'); val('propd', '+4,160.00 ( +10.00% )'); hl('#g-prop'); wait(1.0); hl(null); hold(-.3);
 capS(7, 'Review and Submit. Track it in Created by Me, then check Employment Info.');
 camTo(null, 1, .6); move('#s-g5', .7); hl('#s-g5'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0);
 scene('cbm'); flag('toast', false); wait(.4); hl('#r-tx'); wait(1.0); mark(7, '#r-tx'); hl(null); wait(.3);
-scene('det'); flag('done'); wait(.4); hl('#det-position'); wait(.8); hl('#det-grade'); wait(.6); hl(null); hold(-.3);
+scene('det'); flag('done'); wait(.4); hl('#det-position'); wait(.8); wait(.6); hl(null); hold(-.3);
 seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);
 
 VIDEO.run();

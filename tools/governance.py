@@ -385,6 +385,10 @@ PUBLISHED = {
 }
 _BLOCK_FIX = "Cutoff in Before you submit updated from the published HR/Payroll Calendar."
 
+def learner_watch(c):
+    """Watch-outs a learner sees: internal open items and undecided scope notes stay on the reviewer workbooks only (Dec 15, 2026 audit)."""
+    return [w for w in c["watch"] if not (w.startswith("Open item") or "To be decided by the HCM group" in w)]
+
 def fold_items(items):
     """Drop an open item when most of its words are already in a longer item for the same course, so reviewers answer each point once."""
     import re
@@ -401,8 +405,8 @@ def changes(c):
     """What changed on a course, newest first: (date, text)."""
     import reviews
     s = c["slug"]
-    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11, jobaid_images_dec14, early_faculty_hire_dec14, videos_dec14, term_laws_dec14, staff_supplement_dec14, off_cycle_dec14, ui_nav_dec14, ui_comp_dec14, involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15
-    return sum(([(L.CHANGED_ON, L.NOTES[s])] if s in L.NOTES else [] for L in (involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15)), []) + \
+    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11, jobaid_images_dec14, early_faculty_hire_dec14, videos_dec14, term_laws_dec14, staff_supplement_dec14, off_cycle_dec14, ui_nav_dec14, ui_comp_dec14, involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15, audit_dec15_g1, audit_dec15_g4, audit_dec15_g3, audit_dec15_g2
+    return sum(([(L.CHANGED_ON, L.NOTES[s])] if s in L.NOTES else [] for L in (audit_dec15_g1, audit_dec15_g4, audit_dec15_g3, audit_dec15_g2, involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15)), []) + \
         ([(ui_comp_dec14.CHANGED_ON, ui_comp_dec14.NOTES[s])] if s in ui_comp_dec14.NOTES else []) + \
         ([(ui_nav_dec14.CHANGED_ON, ui_nav_dec14.NOTES[s])] if s in ui_nav_dec14.NOTES else []) + \
         ([(off_cycle_dec14.CHANGED_ON, off_cycle_dec14.NOTES[s])] if s in off_cycle_dec14.NOTES else []) + \

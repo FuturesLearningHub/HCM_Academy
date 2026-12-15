@@ -1,8 +1,8 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Exempt Time Off in Oracle. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Exempt Time Off in Oracle. Cuts set from the ElevenLabs word timings. Paragraphs 0 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
   "script": [
-    "Managing exempt time off in Oracle. Exempt, monthly, employees' time off is managed in Oracle, not U K G. You review it, approve it or follow up on its approval, and enter it on someone's behalf when needed. Oracle gives you three quick actions for this: Add Absence, Existing Absences, and Absence Balance.",
+    "Managing exempt time off in Oracle. Exempt, monthly, employees' time off is managed in Oracle, not U K G. You review it, approve it or follow up on its approval, and enter it on someone's behalf when needed. Oracle gives you three absence actions for this, in the Our Workforce Absences app: Add Absence, Existing Absences, and Absence Balance.",
     "Go to Our Workforce, and under Apps, select Absences. Find the absence actions: Add Absence, Existing Absences, and Absence Balance. Search for the employee when prompted.",
     "Check the balance with Absence Balance before you approve or enter time. It shows what the person has available in each plan. Add Absence also shows the balance once you pick an absence type.",
     "Review what's already recorded in Existing Absences. It lists the person's absences with their status, so you can spot duplicates, overlaps, or requests still awaiting approval.",
@@ -14,40 +14,40 @@
   ],
   "clips": [
     [
-      0,
-      23.88
+      0.0,
+      27.34
     ],
     [
-      23.96,
-      38.18
+      27.34,
+      41.56
     ],
     [
-      38.18,
-      50.74
+      41.56,
+      54.12
     ],
     [
-      50.74,
-      62.52
+      54.12,
+      65.9
     ],
     [
-      62.52,
-      76.52
+      65.9,
+      79.9
     ],
     [
-      76.52,
-      90.34
+      79.9,
+      93.72
     ],
     [
-      90.34,
-      105.32
+      93.72,
+      108.7
     ],
     [
-      105.32,
-      113.2
+      108.7,
+      116.58
     ],
     [
-      113.2,
-      126.22
+      116.58,
+      129.22
     ]
   ],
   "locked": true

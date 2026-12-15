@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Enter costing for a person. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Enter costing for a person. Cuts set from the ElevenLabs word timings. Paragraphs 9 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
   "script": [
     "Enter costing for a person. Use Costing for Persons to enter or change where an assignment, or a single pay element, is charged. You need the H C M role in Oracle to enter costing. Get the C O A or POET string from your F U M before you start.",
     "On the Home page, go to Our Workforce, then Costing for Persons, a quick action. A person search page opens.",
@@ -11,12 +11,12 @@
     "To change existing costing, select Edit, then the action. Update, for a current or future change. Correct, to fix a previous costing for its whole period. End Date, to stop it. Or Delete Record, to remove it. Check the Effective Start Date before you save.",
     "Enter each costing line. Each line is one costing string and a percentage, and percentages must total one hundred percent. Oracle does not validate C O A or POET strings, so check every value against what your F U M gave you. For a POET string, enter the payroll clearing string, then the Project Number, Organization, Expenditure Type, and Task. Leave Allocation Type blank.",
     "Select Submit. If you see a warning that percentages are under one hundred percent, select Cancel and fix them. There's no approval workflow, so you won't get a notification. After you submit, Oracle returns you to the Home page.",
-    "Run the Cost Allocation Verification report, in the Departmental Playbook. It lists entries with common C O A or POET errors. If one of yours appears, correct it before the payroll deadline. Left uncorrected, it could affect the employee's paycheck or send the charge to a suspense account.",
+    "Run the H C M Cost Allocation Verification Plan report, in the Departmental Playbook. It lists entries with common C O A or POET errors. If one of yours appears, correct it before the payroll deadline. Left uncorrected, it could affect the employee's paycheck or send the charge to a suspense account.",
     "Three things to remember. Costing applies to a full pay period; Oracle does not prorate. Enter current and future changes by the H C M Transaction Cutoff. And for prior periods, also submit the Retro Costing Request Form for salary to the Research Finance Team."
   ],
   "clips": [
     [
-      0,
+      0.0,
       18.66
     ],
     [
@@ -37,11 +37,11 @@
     ],
     [
       75.32,
-      99.56
+      99.6
     ],
     [
       99.6,
-      118.84
+      118.88
     ],
     [
       118.88,
@@ -49,15 +49,15 @@
     ],
     [
       146.92,
-      161.96
+      162.0
     ],
     [
       162.0,
-      181.4
+      183.54
     ],
     [
-      181.68,
-      201.5
+      183.54,
+      202.9
     ]
   ],
   "locked": true

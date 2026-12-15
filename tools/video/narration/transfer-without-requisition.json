@@ -9,7 +9,7 @@
     "If someone should start soon and you don't know where they are, ask central recruiting before you do anything. Don't create a direct hire.",
     "No requisition. Only when no requisition is involved: go to Our Workforce, Employment Info, search for the employee, then choose Transfer.",
     "Select extra sections if pay changes. If the move changes pay type, for example non-exempt to exempt, select Payroll details. Select Salary for a salary change, or the award section for an award. Otherwise, continue without them.",
-    "Line the effective date up with payroll. Moving an hourly, biweekly employee to monthly? Use the day after the biweekly pay period ends, and make the offer effective that date.",
+    "Line the effective date up with payroll. Moving an hourly, biweekly employee to monthly? Use the day after the biweekly pay period ends as the effective date.",
     "Pick the transfer type. Usually it's Competitive transfer. Organization transfer is planned within your business unit, such as a July first reorganization. Transfer to faculty status is when a staff member becomes faculty.",
     "Change the position and anything else that changes. Add comments and attachments, then Submit.",
     "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
@@ -46,8 +46,9 @@
       94.36
     ],
     [
-      94.64,
-      107.48
+      0,
+      10.84,
+      "transfer-without-requisition-g3.mp3"
     ],
     [
       107.52,

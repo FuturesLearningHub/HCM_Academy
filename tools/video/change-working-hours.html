@@ -212,7 +212,7 @@ function comments(file){ return '<p class="gq">Comments</p><div class="gta" id="
 function salBody(grade){ return '<div class="sbrow"><div style="width:300px">' + fl({ label:'Salary Basis', value:'VU Annual Salary Basis', icon:'down' }) + '</div><span class="calcb">' + I('calc') + '</span></div>' +
   '<div class="row2" id="g-sal">' + fl({ id:'f-samt', label:'Salary Amount', bind:'samt', suf:'USD Annually' }) + fl({ id:'f-aamt', label:'Adjustment Amount', bind:'aamt', suf:'USD Annually' }) +
   fl({ id:'f-apct', label:'Adjustment Percentage', bind:'apct', suf:'%' }) + fl({ label:'Annual Salary', bind:'asal', ro:true }) +
-  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Grade', value:grade, ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
+  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
   '<div class="scmp" id="g-cmp"><div><small>Current Salary and Range Info</small><b><span data-bind="cur"></span></b><i data-bind="curd"></i></div><div id="g-prop"><small>Proposed Salary and Range Info</small><b><span data-bind="prop"></span></b><i data-bind="propd"></i></div></div>'; }
 
 /* Employment Info search and detail */

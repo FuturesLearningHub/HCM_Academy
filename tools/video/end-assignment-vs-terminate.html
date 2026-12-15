@@ -250,6 +250,7 @@ VIDEO.addCard('<div class="card gold" id="coord"><div class="in" style="top:250p
   '<p>Agree on the date, and on who submits a full termination, so both jobs end correctly.</p></div>' +
   '<div class="mail" data-in="coord-on" data-d=".3"><div class="hd"><div class="av" style="background:#4F4F4F">JA</div><div><b>Jordan Avery</b><small>To: Robin Yates, HCM for the Library</small></div></div>' +
   '<p>Avery Stone is ending the Research Assistant job and keeping the Library Assistant job.</p><div class="kv"><span>End date</span><span><b>1/15/2027</b></span><span>I will submit</span><span>End Assignment</span></div></div></div>');
+VIDEO.addCard(gold('sub', 'Submit with the right dates', 'End one job, or end them all.', [['End Assignment', 'Confirm the entry point', 'Ask HRIS which entry point to use.'], ['Terminate Employment', 'Notification and termination dates', 'Revoke access After termination. Leave payroll eligibility as defaulted.']]));
 VIDEO.addCard(outro(['Terminating someone who keeps another job stops pay for that job too.', 'Move direct reports on the ending assignment to a new manager first.', 'Make the job they keep primary before you end the old one.']));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
@@ -264,21 +265,19 @@ capS(4, 'Ending the only assignment? You must terminate the work relationship.')
 flag('r4'); wait(1.4); mark(4); hold(-.4);
 capS(5, 'Ending the primary assignment? Make another one primary first.');
 flag('r5'); wait(1.4); mark(5); hold(-.4);
-capS(6, 'List every active assignment: business unit, manager, and which is primary.');
+capS(6, "Note each assignment's business unit and manager, so you know who owns each job.");
 scene('asg'); card('rules', false); wait(.6); cam('#asgs', 1.2, 0, -80); hl('#a1'); wait(1); hl('#a2'); wait(1); hl(null); mark(6, '#asgs'); hold(-.3);
 capS(7, 'Ask: is the person leaving all jobs, or only yours?');
 card('ask'); flag('ask-on'); wait(1.8); mark(7); hold(-.4);
 capS(8, 'Coordinate with the HCM who owns the other assignment: the date and who submits.');
 card('coord'); flag('coord-on'); wait(.3); card('ask', false); wait(1.6); mark(8); hold(-.4);
-capS(9, 'Your job is primary and they keep another? Make the kept job primary first.');
+capS(9, 'Your job is primary? Change Assignment on the kept job: Primary Assignment Yes, first.');
 camTo(null, 1, 0); scene('home'); card('coord', false); wait(.5); camTo('#qa-ca', 1.3, .8, 120, 60); wait(.3); press('#qa-ca span', null, .8); camTo(null, 1, 0); scene('ca'); wait(.3);
 cam('#g-ca', 1.4, 120, 120); pickG('#f-prim', 'dd-prim', '#o-py', function(){ val('primv', 'Yes'); }); hl('#ca-note'); wait(.9); hl(null); mark(9, '#f-prim'); hold(-.3);
-bcam('#b-ca'); press('#b-ca', function(){ flag('prim'); }, .8); camTo(null, 1, 0); scene('p1'); wait(.3);
-capS(10, 'Submit End Assignment or Terminate Employment with the right dates.');
-cam('#what', 1.4, 120, 60); press('#f-asg', function(){ flag('asg'); }, .7); wait(.3);
-cam('#dates', 1.5, 120, 130); fill('#f-nd', 'nd', '1/2/2027', .6); val('td', '1/2/2027'); move('#f-td', .6); click(function(){ fset('td'); val('td', ''); }); type('td', '1/15/2027', .6); wait(.2); fset(null); wait(.3); mark(10, '#dates'); hold(1.5);
-bcam('#b-cont'); press('#b-cont', null, .8); camTo(null, 1, 0); scene('p2'); wait(.3); hl('#f-rua'); wait(.8); hl('#f-aspt'); wait(.8); hl(null);
-bcam('#b-sub2'); press('#b-sub2', null, .8); camTo(null, 1, 0); scene('home'); flag('toast'); wait(1); hold(-.3);
+bcam('#b-ca'); press('#b-ca', function(){ flag('prim'); }, .8); camTo(null, 1, 0);
+capS(10, 'End Assignment: confirm the entry point with HRIS. Termination: dates, access, payroll eligibility.');
+card('sub'); flag('sub-on'); wait(2.4); mark(10); hold(-.4);
+scene('home'); card('sub', false); flag('toast'); wait(1); hold(-.3);
 capS(11, 'Confirm in Employment Info: the remaining job is primary and active payroll eligible.');
 scene('asg'); flag('toast', false); flag('done'); wait(.6); cam('#asgs', 1.2, 0, -80); hl('#a2'); wait(1.2); mark(11, '#asgs'); hold(-.3); hl(null);
 seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);

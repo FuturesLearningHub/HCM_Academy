@@ -212,7 +212,7 @@ function comments(file){ return '<p class="gq">Comments</p><div class="gta" id="
 function salBody(grade){ return '<div class="sbrow"><div style="width:300px">' + fl({ label:'Salary Basis', value:'VU Annual Salary Basis', icon:'down' }) + '</div><span class="calcb">' + I('calc') + '</span></div>' +
   '<div class="row2" id="g-sal">' + fl({ id:'f-samt', label:'Salary Amount', bind:'samt', suf:'USD Annually' }) + fl({ id:'f-aamt', label:'Adjustment Amount', bind:'aamt', suf:'USD Annually' }) +
   fl({ id:'f-apct', label:'Adjustment Percentage', bind:'apct', suf:'%' }) + fl({ label:'Annual Salary', bind:'asal', ro:true }) +
-  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Grade', value:grade, ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
+  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
   '<div class="scmp" id="g-cmp"><div><small>Current Salary and Range Info</small><b><span data-bind="cur"></span></b><i data-bind="curd"></i></div><div id="g-prop"><small>Proposed Salary and Range Info</small><b><span data-bind="prop"></span></b><i data-bind="propd"></i></div></div>'; }
 
 /* Employment Info search and detail */
@@ -262,7 +262,7 @@ var G = { kick:'Change Assignment', P:P, list:['Info to include', 'When and why'
 var ROWS = [['Person Number', '3104826'], ['Business Title', 'Program Coordinator'], ['Assignment Number', 'E3104826'],
   ['Person Type', 'Staff - Exempt'], ['Start Date', '3/4/19'], ['Business Unit', 'Arts and Science'],
   ['Position Code', '300007215', '300007388', 'done'], ['Position', "Program Coordinator, Dean's Office", 'Program Coordinator, Graduate Studies', 'done'], ['Job Code', '140211'],
-  ['Job', 'Program Coordinator'], ['Work Unit', "41120 - Dean's Office", '41160 - Graduate Studies', 'done'], ['Grade', '5'],
+  ['Job', 'Program Coordinator'], ['Work Unit', "41120 - Dean's Office", '41160 - Graduate Studies', 'done'],
   ['Location', 'Nashville'], ['Working at Home', 'No'], ['Working Hours', '40 Weekly'],
   ['FTE', '1'], ['Headcount', '1'], ['Assignment Category', 'Professional (Exempt)'],
   ['Hourly Paid or Salaried', 'Salaried'], ['Working as a Manager', 'No'], ['Default Expense Account', '410.12.31200.6740.000.000.000.VUI', undefined, undefined, true],
@@ -281,13 +281,13 @@ VIDEO.add(gpage('g2', G, 2, '<div class="row2" id="g-when">' +
   fl({ label:'Business Unit', value:'Arts and Science' }) + fl({ label:'Position', ro:true }) + '</div>', B('g2')));
 var po = function(id, f, a, p, on){ return '<div class="r" id="' + id + '"><span>' + f + '</span><span>' + a + '</span><span>' + p + '</span><span class="tg' + (on ? ' on' : '') + '"></span></div>'; };
 VIDEO.add(gpage('g3', G, 3, '<div class="gsub">Synchronize from position</div><div class="potab" id="po"><div class="r h"><span>Field</span><span>On the assignment</span><span>On the position</span><span>Sync</span></div>' +
-  po('po-job', 'Job', 'Program Coordinator', 'Program Coordinator', 1) + po('po-wu', 'Work Unit', "Dean's Office", 'Graduate Studies', 1) + po('po-gr', 'Grade', '5', '5', 1) +
+  po('po-job', 'Job', 'Program Coordinator', 'Program Coordinator', 1) + po('po-wu', 'Work Unit', "Dean's Office", 'Graduate Studies', 1) +
   po('po-ft', 'Full Time or Part Time', 'Full time', 'Full time', 1) + po('po-loc', 'Location', 'Nashville', 'Nashville', 0) + po('po-wh', 'Working Hours', '40 Weekly', '40 Weekly', 0) +
   po('po-mgr', 'Manager Name', 'Dana Whitfield', 'Lee Carter', 0) + '</div>', B('g3')));
 VIDEO.add(gpage('g4', G, 4, '<div class="row2" id="g-asg">' +
   fl({ id:'f-pos', label:'Position', bind:'pos', icon:'search', value:"Program Coordinator, Dean's Office", ddIf:'dd-pos', dd:[['o-pos', 'Program Coordinator, Graduate Studies', '300007388'], ['', "Program Coordinator, Dean's Office", '300007215']] }) +
   fl({ id:'f-bt', label:'Business Title', value:'Program Coordinator', ro:true }) + fl({ label:'Job', value:'Program Coordinator', ro:true }) +
-  fl({ id:'f-wu', label:'Work Unit', bind:'wu', ro:true }) + fl({ label:'Grade', value:'5', ro:true }) + fl({ label:'Assignment Category', value:'Professional (Exempt)', icon:'down' }) + '</div>' +
+  fl({ id:'f-wu', label:'Work Unit', bind:'wu', ro:true }) + fl({ label:'Assignment Category', value:'Professional (Exempt)', icon:'down' }) + '</div>' +
   '<div class="row2" id="g-recl">' + fl({ id:'f-pt', label:'Person Type', value:'Staff - Exempt', icon:'down' }) + fl({ id:'f-loc', label:'Location', value:'Nashville', icon:'search' }) +
   fl({ id:'f-wh', label:'Working Hours', value:'40' }) + fl({ id:'f-hp', label:'Hourly Paid or Salaried', value:'Salaried', icon:'down' }) + '</div>', B('g4')));
 var yn = function(id, label, b, dd){ return fl({ id:id, label:label, bind:b, icon:'down', ddIf:dd, dd:[[id + '-y', 'Yes'], [id + '-n', 'No']] }); };
@@ -301,7 +301,7 @@ VIDEO.add(cbm('Change Assignment: Taylor Brennan', ['Change Manager: Sam Patel',
 VIDEO.add(eiDetail('det2', P, ROWS));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Employee Changes', '<h1>Change an <em>assignment</em></h1>', 'Broader changes to an employee\'s current assignment, or several changes in one transaction.'));
-VIDEO.addCard(outCard(['Change Assignment is the whole transaction. Assignment Change is one type inside it.', 'Check Manager Name before you leave its position override on.', 'Oracle maintains the business title. HCMs do not update it.']));
+VIDEO.addCard(outCard(['Change Assignment is the whole transaction. Assignment Change is one type inside it.', 'Check Manager Name before you leave its position override on.', 'Moving to another business unit? Use Transfer, not Change Assignment.']));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 capS(1, 'Our Workforce, Employment Info. Review the current assignment first.');

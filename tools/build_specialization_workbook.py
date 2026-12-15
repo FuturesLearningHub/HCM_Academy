@@ -52,6 +52,9 @@ def sheet(wb, title, headers, rows, widths, links=(), first=False):
 
 # Walk the catalog once.
 oracle, everything, soon = [], [], []
+# Courses added after the Specialization was built in Oracle (Dec 15, 2026) get the next free code in their section,
+# so the codes already in Oracle never change.
+ADDED_LATER = {"student-expense-only": "HCMA-ORA-308"}
 for si, s in enumerate(M.SECTIONS, 1):
     k = 0
     for m in s["modules"]:
@@ -71,8 +74,11 @@ for si, s in enumerate(M.SECTIONS, 1):
                        page=page, vid=vid if has_vid else "", poster=poster if has_vid else "", has_vid=has_vid,
                        steps=len(c.get("steps", [])), quiz=len(c.get("quiz", [])), desc=first_sentence(c), ora=is_ora)
             if is_ora:
-                k += 1
-                row["code"] = f"HCMA-ORA-{si}{k:02d}"; row["order"] = k
+                if l in ADDED_LATER:   # keeps the codes already entered in Oracle; the course is placed in order, numbered last
+                    row["code"] = ADDED_LATER[l]; row["order"] = 0
+                else:
+                    k += 1
+                    row["code"] = f"HCMA-ORA-{si}{k:02d}"; row["order"] = k
                 oracle.append(row)
             everything.append(row)
 
@@ -83,7 +89,7 @@ wb = Workbook()
 # 1. Read me
 ws = sheet(wb, "Read me", ["Item", "Value"], [
     ["Workbook", "Oracle HCM Specialization: build sheet for Oracle Learning"],
-    ["Updated", "Dec 14, 2026"],
+    ["Updated", "Dec 15, 2026"],
     ["Build guide", "docs/Oracle_Specialization_Build.md (step by step)"],
     ["HCM Academy site", SITE + "/"],
     ["Specialization", f"Oracle HCM Specialization: 7 sections, {len(oracle)} courses, about {sum(r['mins'] for r in oracle)} minutes"],
@@ -116,8 +122,8 @@ sheet(wb, "Settings", ["Setting", "Value", "Notes"], [
 # 3. Build checklist
 steps = [
     (1, "Decide the settings", "Settings sheet", "Once"),
-    (2, "Load the content: one video and one web link per course", "My Client Groups > Learning > Learning Content > Create", "37 times, or a bulk load"),
-    (3, "Create the courses, each with a self-paced offering and two activities", "My Client Groups > Learning > Courses > Create", "37 times"),
+    (2, "Load the content: one video and one web link per course", "My Client Groups > Learning > Learning Content > Create", f"{len(oracle)} times, or a bulk load"),
+    (3, "Create the courses, each with a self-paced offering and two activities", "My Client Groups > Learning > Courses > Create", f"{len(oracle)} times"),
     (4, "Create the Specialization, its 7 sections plus Section 0 Pre-Assessment and Section 8 Post-Assessment, and add the courses in order", "My Client Groups > Learning > Specializations > Create", "Once"),
     (5, "Set access (self-enroll) and the required assignment for new HCMs", "Specialization > Access; Learning Assignments > Create > Required", "Once"),
     (6, "Test with a test learner, then publish; repeat in production", "Test environment, then production", "Once"),

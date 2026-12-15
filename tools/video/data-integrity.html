@@ -20,18 +20,18 @@ boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Bad data in, bad data ', 
     { pre:'From position to ', em:'pay', post:'.', lines:['An error at the start repeats at every step.'],
       art:B.doc(1, 'The chain', 'Each record feeds the next', [['Position', 'Feeds the requisition'], ['Requisition', 'Feeds the pending worker'], ['Conversion', 'Creates the assignment'], ['Assignment', 'Drives pay']]) },
     { pre:'Positions push to ', em:'assignments', post:'.', lines:["With position synchronization, values flow to the incumbents' assignments and lock those fields."],
-      art:B.lines(2, 'Synchronized from the position', 'Department, job, location, grade', [[0, 'A wrong position value lands on every person in it.']]) },
+      art:B.lines(2, 'Synchronized from the position', 'For example work unit, job, and location', [[0, 'A wrong position value lands on every person in it.']]) },
     { pre:'Check the ', em:'dates', post:'.', lines:['Oracle records are date effective. Use the date the change takes effect for pay.'],
-      art:B.doc(3, 'Effective dates', 'Update or correction?', [['Update', 'Adds history'], ['Correction', 'Overwrites the old value, with no history']], 'A wrong date can pay too early or too late, or create retro pay.') },
+      art:B.doc(3, 'Effective dates', 'When it takes effect', [['Hires and changes', 'At the start of the effective date'], ['Terminations', 'At the end of the effective date'], ['Update', 'Adds history'], ['Correction', 'Overwrites the old value, with no history']], 'A wrong date can pay too early or too late, or create retro pay.') },
     { pre:'Costing follows the ', em:'data', post:'.', lines:['Pay is charged to the costing on the assignment.'],
-      art:B.doc(4, 'Costing', 'Where pay is charged', [['Blank', "The work unit's default"], ['Wrong work unit', 'Charged to the wrong place'], ['Mistyped string', 'Goes to suspense']]) },
+      art:B.doc(4, 'Costing', 'Where pay is charged', [['Blank', "The work unit's default"], ['Wrong work unit', 'Charged to the wrong place'], ['Mistyped string', 'Goes to suspense until corrected'], ['Transfer', 'Prior costing follows: the new HCM reviews it']]) },
     { pre:"What the position doesn't ", em:'set', post:'.', lines:['After a reclassification, check and update these on the assignment yourself.'],
       art:B.doc(5, "Doesn't flow from the position", 'Check on the assignment', [['Person type', ''], ['Location', ''], ['Working hours', ''], ['Hourly salary', '']]) },
-    { pre:'Review before you ', em:'submit', post:'.', lines:['Read every field back against the source document, then check the costing reports before the cutoff.'],
-      art:B.lines(6, 'Read it back', 'Before you submit', [[1, 'Person and effective date'], [1, 'Position and hours'], [1, 'Pay and costing']]) }
+    { pre:'Review before you ', em:'submit', post:'.', lines:['Read every field back against the source document before you submit.', 'Costing is a separate check after approval: the Cost Allocation Verification Report.'],
+      art:B.lines(6, 'Read it back', 'Before you submit', [[1, 'Person and effective date'], [1, 'Position, hours, and pay'], [1, 'After approval: Cost Allocation Verification Report']]) }
   ],
   out:{ pre:'Two things to ', em:'remember', post:'.', items:['Fixes after payroll runs become retro adjustments, and may mean a late or incorrect paycheck.',
-    "Don't repurpose a position across worker types to save time."] } });
+    'Never repurpose a position. Inactivate one that is no longer used and create a new one.'] } });
 </script>
 </body>
 </html>

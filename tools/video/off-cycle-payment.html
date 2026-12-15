@@ -269,6 +269,10 @@ VIDEO.add(C.page('nlist', C.title('Notifications') + '<div class="lp" style="top
     { cells:['<b style="color:#2a6bb1" id="n-txn">Termination: Morgan Hale</b>', '12/1/2026', 'Approved', 'Today'] },
     { cells:['Change Working Hours: Sam Patel', '11/24/2026', 'Approved', '11/26/2026'] }] }) + '</div></div>'));
 var ok = I('checkc');
+VIDEO.add(C.page('cbm1', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx1', cells:['<b>Termination: Morgan Hale</b>', '12/1/2026', 'Approved', 'Complete'] },
+    { cells:['Change Salary: Sam Patel', '11/20/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>'));
 VIDEO.add(C.page('txd', C.title('Termination: Morgan Hale') + '<div class="lp" style="top:160px;width:760px"><div class="ecard" style="width:100%"><h4>Details</h4><dl><dt>Action</dt><dd>Termination</dd><dt>Termination Date</dt><dd>12/4/2026</dd><dt>Submitted by</dt><dd>Jordan Avery (you)</dd></dl></div>' +
   '<div class="ecard" id="hist" style="width:100%;margin-top:18px"><h4>Approval History</h4><div class="hist">' +
   '<div class="hr"><span class="ok">' + ok + '</span><div>Jordan Avery (you)<small>Submitted · 12/1/2026</small></div><span class="st ok">Submitted</span></div>' +
@@ -305,8 +309,9 @@ function mq(o){
     '<div class="mfi' + (o.ta ? ' mta' : '') + '" id="f-' + o.id + '" data-focus="' + o.id + '">' + val + '<span class="caret" data-caret="' + o.id + '"></span>' +
     (o.ph ? '<span class="ph" data-ph="' + o.id + '">' + o.ph + '</span>' : '') + (o.dd ? I('down') : o.cal ? I('cal') : '') + '</div>' +
     (o.cnt ? '<div class="cnt">' + o.cnt + '</div>' : '') + dd + (o.tip || '') + '</div>'; }
-var ACT = ['Hire action not through workflow by the deadline', 'Hire date after payroll deadline', 'Salary, Stipend, Bonus, Relo not entered by payroll deadline', 'System technical issue- other (must explain in comments)',
-  'Time Card - employee entered Incorrect Time or Assignment #', 'Time Card not submitted by Employee before the deadline', 'Time Card submitted by employee but not approved by manager', 'Other'];
+var ACT = ['Hire action not through workflow by the deadline', 'Hire date after payroll deadline', 'Employee had not completed I-9 by payroll deadline (Not in Oracle)', 'Salary, Stipend, Bonus, Relo not entered by payroll deadline',
+  'System time reporting issue', 'System technical issue- other (must explain in comments)',
+  'Time Card - employee entered Incorrect Time or Assignment #', 'Time Card not submitted by Employee before the deadline', 'Time Card submitted by employee but not approved by manager', 'Payroll Use Only', 'Other'];
 var CAT = ['Faculty', 'Graduate Student Assistant', 'Professional (Exempt)', 'Professional (Salaried, Non-Exempt)', 'Staff (Non-Exempt)', 'Student Worker'];
 var ENT = ['Career Advancement and Engagement', 'Child and Family Centers', 'College of Arts and Science Dean', 'Communications', 'Development and Alumni Relations', 'Divinity School'];
 VIDEO.add('<section class="scr light" data-screen="form">' + brow('forms.monday.com') + '<div class="mfbg"></div><div class="mf" id="mf">' +
@@ -327,7 +332,7 @@ VIDEO.add('<section class="scr light" data-screen="form">' + brow('forms.monday.
   mq({ id:'st', label:'Which state does the employee reside in?', if:'inv' }) +
   mq({ id:'pn', label:'Person Number', hint:'Must be <b>7</b> characters' }) +
   mq({ id:'iss', label:'Issue/Action Details', ta:true, cnt:'<span data-if="!issd">0/2000</span><span data-if="issd">172/2000</span>' }) +
-  mq({ id:'act', label:'Action Requested', dd:ACT, pick:ACT[6] }) +
+  mq({ id:'act', label:'Action Requested', dd:ACT, pick:ACT[8] }) +
   mq({ id:'asg', label:'Assignment Number' }) +
   '<div id="w-prcat">' + mq({ id:'pr', label:'Payroll Relationship', dd:['Biweekly', 'Weekly', 'Regular Monthly', 'Academic Monthly', 'IC20 Monthly'], pick:'Biweekly' }) +
   mq({ id:'cat', label:'Assignment Category', dd:CAT, pick:'Staff (Non-Exempt)' }) + '</div>' +
@@ -359,10 +364,9 @@ VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '',
 var pick1 = function(id, k, v, after){ var sel = '#f-' + id; move(sel, .8); click(function(){ fset(null); flag('dd-' + id); }); wait(.4); move('#o-' + id + '-' + k, .6); click(function(){ flag('dd-' + id, false); val(id, v); if (after) after(); }); wait(.3); };
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-capS(1, 'Enter and approve the Oracle transaction first. Check its status in Created by me.');
-card('intro', false); wait(.4); cam('#bellhit', 1.4, -160, 120); press('#bellhit', function(){ flag('notif'); }, .9); wait(.4); press('#seemore', function(){ flag('notif', false); }, .6);
-camTo(null, 1, 0); scene('nlist'); wait(.4); press('#tab-cbm', function(){ flag('cbmt'); }, .7); wait(.3); press('#n-txn', null, .7); scene('txd'); wait(.4);
-cam('#hist', 1.15, 120, -90); hl('#hist'); wait(1.0); mark(1, '#hist'); hold(-.3); hl(null);
+capS(1, 'Enter and approve the Oracle transaction first. Track it in Created by Me on the Oracle home screen.');
+card('intro', false); wait(.8); scene('cbm1'); wait(.5);
+cam('#r-tx1', 1.2, 200, 80); hl('#r-tx1'); wait(1.0); mark(1, '#r-tx1'); hold(-.3); hl(null);
 capS(2, 'On vanderbilt.edu, search payroll. Payroll Information, then Tax and Forms, then the form.');
 camTo(null, 1, 0); scene('hr'); wait(.4); cam('#w-search', 1.4, -260, 120); fill('#w-search', 'ws', 'payroll', .6); flag('sugg'); wait(.3); press('#sg-pay', function(){ flag('sugg', false); }, .6);
 camTo(null, 1, 0); scene('sr'); wait(.4); cam('#r-pi', 1.3, 0, 60); hl('#r-pi'); wait(.6); press('#r-pi b', function(){ hl(null); }, .6);
@@ -386,8 +390,8 @@ camTo(null, 1, 0); scene('form'); wait(.3); cam('#q-pn', 1.35, 0, 40); fill('#f-
 capS(8, 'Issue/Action Details: give Payroll the hours owed and the payroll dates involved.');
 cam('#q-iss', 1.35, 0, 40); fill('#f-iss', 'iss', ISS, 3.0); flag('issd'); wait(.3); mark(8, '#q-iss'); hold(-.3);
 capS(9, 'Action Requested: pick the reason that matches what happened.');
-cam('#q-act', 1.15, 0, 170); move('#f-act', .8); click(function(){ fset(null); flag('dd-act'); }); wait(.4); move('#o-act-6', .7); wait(.6); mark(9, '#q-act'); hold(-.6);
-click(function(){ flag('dd-act', false); val('act', ACT[6]); }); wait(.3);
+cam('#q-act', 1.15, 0, 170); move('#f-act', .8); click(function(){ fset(null); flag('dd-act'); }); wait(.4); move('#o-act-8', .7); wait(.6); mark(9, '#q-act'); hold(-.6);
+click(function(){ flag('dd-act', false); val('act', ACT[8]); }); wait(.3);
 capS(10, 'Assignment Number: from the same search, copy the assignment this issue relates to.');
 camTo(null, 1, 0); scene('pm'); wait(.4); cam('#c-asg', 1.2, 140, -80); hl('#c-asg'); wait(.6); mark(10, '#c-asg'); hold(-1.6); press('#c-asg', null, .4); hl(null);
 camTo(null, 1, 0); scene('form'); wait(.3); cam('#q-asg', 1.35, 0, 40); fill('#f-asg', 'asg', ASG, .5); wait(.2);
@@ -399,7 +403,7 @@ capS(13, 'Entity is the work unit. Then the HCM Specialist name and email, and w
 cam('#q-ent', 1.25, 0, 150); pick1('ent', 2, 'College of Arts and Science Dean', function(){ flag('v-ent'); }); wait(.2);
 cam('#w-ent', 1.1, 0, 80); fill('#f-hn', 'hn', 'Jordan Avery', .5); fill('#f-he', 'he', 'jordan.avery@vanderbilt.edu', .8); wait(.3); mark(13, '#w-ent'); hold(-.3);
 capS(14, 'Select Submit to send the request to the Payroll team. Keep your email copy.');
-cam('#mbtn', 1.3, -100, -60); press('#b-submit', null, .7); wait(.4); camTo(null, 1, 0); scene('mail'); wait(.5); cam('#mailc', 1.3, 0, 0); mark(14, '#mailc'); hold(-.3);
+cam('#mbtn', 1.3, -100, -60); hl('#b-submit'); wait(.7); mark(14, '#mbtn'); hl(null); press('#b-submit', null, .7); wait(.4); camTo(null, 1, 0); scene('mail'); wait(.5); cam('#mailc', 1.3, 0, 0); hold(-.3);
 capS(15, 'Payroll reviews it. Tell the employee when to expect it, then check the payslip.');
 card('rev'); flag('rev-on'); wait(1.8); mark(15); hold(-.4);
 seg(); card('out'); wait(.6); card('rev', false); wait(2); hold(-2.2);

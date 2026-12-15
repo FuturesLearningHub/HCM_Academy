@@ -3,7 +3,7 @@
   "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Request an off-cycle payment or a watch list item. Cuts set from the ElevenLabs word timings.",
   "script": [
     "Request an off-cycle payment or a watch list item. When a transaction fails to pay through no fault of the employee, such as an Oracle glitch or a missed handoff, an off-cycle payment gets the employee paid before the next regular payroll. Payroll pays these with Oracle's QuickPay process. Your part is the transaction and the request. The same form adds a watch list item, when you have done something in the system and Payroll needs to know.",
-    "First, enter and approve the Oracle transaction. Payroll can only pay what is on the record. The time card, a salary change, or whatever the payment needs must be entered and approved through every workflow step, before the published off-cycle deadline. To check its status, select the bell, then See more, and open the Created by me tab.",
+    "First, enter and approve the Oracle transaction. Payroll can only pay what is on the record. The time card, a salary change, or whatever the payment needs must be entered and approved through every workflow step, before the published off-cycle deadline. To check its status, open Created by Me on the Oracle home screen.",
     "Next, open the form. On vanderbilt dot e d u, search for payroll, and select Payroll Information. Scroll down to Tax and Forms, and select Off Cycle Check Request, Watchlist Item Form.",
     "The top of the form explains that these are requests, and they do not guarantee an off-cycle payment. During holiday weeks, off-cycle processing is subject to change. The first question asks if this is a new request, or an edit to a previous one.",
     "Then, what is this request for? Choose Watchlist when you have done something in the system and Payroll needs to know it happened, to prevent issues with processing payroll. Choose Off Cycle Pay to request a payment outside the regular pay cycle.",
@@ -26,8 +26,9 @@
       29.56
     ],
     [
-      29.56,
-      53.88
+      0,
+      22.2,
+      "off-cycle-payment-g3.mp3"
     ],
     [
       53.88,

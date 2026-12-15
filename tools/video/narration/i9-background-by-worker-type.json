@@ -8,8 +8,8 @@
     "Then look up the requirement. Paid employees need an I-9. Staff and faculty also need a background check. Affiliates need a background check only. Service free stipend and student expense only appointments need neither.",
     "The employee completes I-9 Section 1 by the first day of work for pay. It can be done any time after the offer is accepted.",
     "Section 2 is due within three business days of the start date, after the employer reviews the documents in person. Start Monday, and Section 2 is due Thursday.",
-    "When a background check applies, wait for clear to start. P E B C clears the check, run through HireRight, and emails you. Don't start the person before that email.",
-    "No requisition? Staff checks on requisitions are automated in Oracle Recruiting. Other populations need a manual request through Formstack.",
+    "When a background check applies, wait for clear to start. P E B C clears the check, run through HireRight, and emails clear to start. A pending worker can't be converted until P E B C marks the candidate cleared. A direct hire can be entered earlier, but P E B C won't approve it without cleared checks, so don't enter it early.",
+    "No requisition? Staff checks on requisitions are automated in Oracle Recruiting. Other populations need a manual request through the Compliance Request Form.",
     "Two things to remember. Section 1 can't wait for the three-day window: it's due on day one. And New York requires non-criminal background checks before any conditional offer."
   ],
   "clips": [
@@ -38,16 +38,19 @@
       88.87
     ],
     [
-      89.47,
-      100.43
+      0,
+      23.56,
+      "i9-background-by-worker-type-g1.mp3"
     ],
     [
-      100.95,
-      109.83
+      23.56,
+      33.98,
+      "i9-background-by-worker-type-g1.mp3"
     ],
     [
       110.42,
       122.91
     ]
-  ]
+  ],
+  "locked": true
 }

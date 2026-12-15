@@ -224,15 +224,15 @@ VIDEO.set({ H:1700, steps:10 });
 var P = { ini:'CL', c:'#5A6E8A', name:'Casey Lin', title:'Research Analyst', num:'105220' };
 VIDEO.add(C.home({ toast:'You submitted the termination of Casey Lin for approval.' }));
 VIDEO.add(C.more());
-termPages(P, { acts:[['o-inv', 'Involuntary termination'], [null, 'Resignation']], rsns:[[null, 'Misconduct'], ['o-rif', 'Reduction in force']] });
+termPages(P, { acts:[['o-inv', 'Involuntary Termination'], [null, 'Resignation']], rsns:[[null, 'Misconduct'], ['o-rif', 'Reduction in Force']] });
 VIDEO.add(cbm([{ id:'r-tx', cells:['<b>Terminate Employment: Casey Lin</b>', '10/20/2026', 'Pending approval', 'Business unit approver'] },
   { cells:['Change Working Hours: Sam Patel', '10/14/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }]));
-VIDEO.add(empPage(P, [['Legal Employer', 'The Vanderbilt University'], ['Termination Date', '12/20/2026'], ['Action', 'Involuntary termination'], ['Reason', 'Reduction in force']],
+VIDEO.add(empPage(P, [['Legal Employer', 'The Vanderbilt University'], ['Termination Date', '12/19/2026'], ['Action', 'Involuntary Termination'], ['Reason', 'Reduction in Force']],
   [['Business Title', P.title], ['Assignment Status', 'End - Payroll Eligible'], ['Last Working Day', '10/20/2026']]));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Reduction in <em>force</em></h1>', 'When a position is eliminated. A 60-day notification period, and central HR support from your EC before anything is planned.'));
 VIDEO.addCard(gold('scen', 'Last working day', 'The separation agreement decides.', [['Non-working notice', 'The notification date', 'Paid, no work, equipment returned now.'], ['Working notice', 'Blank, or the last day', 'Finishing projects: leave blank, or the last day of the notice period.']]));
-VIDEO.addCard(outro(['Engage your EC before anything is planned.', 'The separation agreement sets the scenario. Confirm before entering.', 'Most RIFs are non-working notice.']));
+VIDEO.addCard(outro(['The separation agreement sets the scenario. Confirm before entering.', 'Most RIFs are non-working notice.', 'Final pay and vacation payout depend on the employee\'s state. Check the state table; pay due before the next payroll needs an off-cycle request.']));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 capS(1, 'Open Terminate Employment for the employee. A RIF uses the same page as any termination.');
@@ -242,10 +242,10 @@ press('#n-p', null, .7); scene('p1'); wait(.3);
 capS(2, 'Notification date: the day they were notified. This starts the 60-day notice clock.');
 cam('#dates', 1.5, 120, 130); fill('#f-nd', 'nd', '10/20/2026', .7); val('td', '10/20/2026'); wait(.5); mark(2, '#f-nd'); hold(-.3);
 capS(3, 'Termination date: the end of the 60-day notice. Replace any date Oracle fills in.');
-hl('#f-td'); wait(.8); hl(null); move('#f-td', .7); click(function(){ fset('td'); val('td', ''); }); type('td', '12/20/2026', .7); wait(.2); fset(null); wait(.4); mark(3, '#f-td'); hold(-.3);
-capS(4, 'Action: Involuntary termination. Reason: Reduction in force.');
-cam('#f-act', 1.35, 160, -20); pickG('#f-act', 'dd-act', '#o-inv', function(){ val('act', 'Involuntary termination'); val('typ', 'Involuntary'); });
-pickG('#f-rsn', 'dd-rsn', '#o-rif', function(){ val('rsn', 'Reduction in force'); }); wait(.3); mark(4, '#f-rsn'); hold(-.3);
+hl('#f-td'); wait(.8); hl(null); move('#f-td', .7); click(function(){ fset('td'); val('td', ''); }); type('td', '12/19/2026', .7); wait(.2); fset(null); wait(.4); mark(3, '#f-td'); hold(-.3);
+capS(4, 'Action: Involuntary Termination. Reason: Reduction in Force.');
+cam('#f-act', 1.35, 160, -20); pickG('#f-act', 'dd-act', '#o-inv', function(){ val('act', 'Involuntary Termination'); val('typ', 'Involuntary'); });
+pickG('#f-rsn', 'dd-rsn', '#o-rif', function(){ val('rsn', 'Reduction in Force'); }); wait(.3); mark(4, '#f-rsn'); hold(-.3);
 capS(5, 'Click Continue, then set revoke access. Confirm the timing with your PCB consultant.');
 bcam('#b-cont'); press('#b-cont', null, .8); camTo(null, 1, 0); scene('p2'); wait(.3);
 cam('#f-rua', 1.5, 160, 40); move('#f-rua', .8); click(function(){ flag('dd-rua'); }); wait(.9); mark(5, '#f-rua'); hold(.5); move('#o-after', .6); click(function(){ flag('dd-rua', false); }); wait(.3);

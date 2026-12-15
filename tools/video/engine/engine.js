@@ -175,10 +175,11 @@ function draw(s, t){
   document.querySelectorAll('[data-ph]').forEach(function(el){ el.hidden = !!s.vals[el.dataset.ph] || s.focus === el.dataset.ph; });
   document.querySelectorAll('[data-caret]').forEach(function(el){ el.hidden = s.focus !== el.dataset.caret; });
   document.querySelectorAll('[data-focus]').forEach(function(el){ el.classList.toggle('focus', s.focus === el.dataset.focus); });
-  var S = OUT * s.cam.s, tx = 960 - s.cam.x * S, ty = 540 - s.cam.y * S;
+  var camS = window.__stillHl !== undefined ? 1 : s.cam.s;   /* job aid stills: full page width, so nothing is cut at the sides */
+  var S = OUT * camS, tx = 960 - s.cam.x * S, ty = 540 - s.cam.y * S;
   tx = Math.min(0, Math.max(1920 - W * S, tx)); ty = Math.min(0, Math.max(1080 - H * S, ty));
   cam.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + S.toFixed(4) + ')';
-  var inv = 1 / s.cam.s;
+  var inv = 1 / camS;
   cur.style.transform = 'translate(' + (s.cur.x - 4 * inv).toFixed(2) + 'px,' + (s.cur.y - 2.5 * inv).toFixed(2) + 'px) scale(' + inv.toFixed(4) + ')';
   cur.style.display = s.scene ? '' : 'none';
   if (s.click && s.click.p < 1){
