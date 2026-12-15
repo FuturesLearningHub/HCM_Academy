@@ -1,0 +1,25 @@
+/* House look (Dec 14, 2026): black title and closing cards with the gold V, gold mid-video cards, Inter headings.
+   Loaded with engine/house.js by the older scenes so they match the newer explainers. */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk .in{ top:190px; width:1100px; }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk h2 em{ font-family:Inter; font-style:normal; color:#fff; }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 84px/1.04 Inter; letter-spacing:-1.8px; color:#141414; margin:28px 0 30px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p,.card.gold ol li{ color:rgba(20,20,20,.82); }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }

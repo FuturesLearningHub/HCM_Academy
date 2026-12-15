@@ -54,7 +54,7 @@ SECTIONS = [
              dict(slug="student-employment", title="Student Employment",
                   covers=["Student hiring process", "Student workers", "Student expense-only appointments", "Service free stipends"],
                   lessons=["student-hiring-process", "student-workers",
-                           SOON("Student Expense Only", "When and how to use the Student Expense Only setup."),
+                           "student-expense-only",
                            SOON("Service Free Stipend", "Setting up a service free stipend the right way.")]),
              dict(slug="faculty-appointments", title="Faculty & Academic Appointments",
                   covers=["Faculty hiring process", "Faculty transactions", "Emeritus appointments", "FERDC appointments",

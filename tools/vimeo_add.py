@@ -11,6 +11,9 @@ for m in re.finditer(r'player\.vimeo\.com/video/(\d+)\?h=([0-9a-f]+)[^>]*?title=
     if slug not in by:
         print("not a course slug:", slug); continue
     by[slug]["vimeo link"] = f"https://vimeo.com/{vid}/{h}"; print("added", slug)
+    st = by[slug].get("status", "")
+    if st == "Upload": by[slug]["status"] = "Done"
+    elif st.startswith("Wait"): by[slug]["status"] = "Uploaded old look: Replace video with the new file"
 with open(P, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
 print(sum(1 for r in rows if r["vimeo link"]), "of", len(rows), "videos have a Vimeo link")

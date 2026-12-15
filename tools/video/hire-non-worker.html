@@ -3,39 +3,263 @@
 <head>
 <meta charset="UTF-8" />
 <title>Non-workers explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). Pending Workers and Convert follow standard Oracle and the course
-     text (see the course's Screen check). Names are fictional. Every caption and narration line comes from the course "Non-Workers". -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Rebuilt Dec 15, 2026 from the HCM step guide and recording "Adding Non-Workers in Oracle": Our Workforce > Show More > New Person > Add a Nonworker, and the guided flow pages Info to include, When and why (reason list with codes, Nonworker Type list), Personal details with National identifiers, Communication info, Addresses, Position override, Assignment (status, person type, reporting establishment list, working hours), and Comments and attachments follow the recording, in the production look. Names, numbers, addresses, and dates are fictional. Every caption and narration line comes from the course "Non-Workers". -->
 <link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* Redwood fields */
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl .v.ph{ font-size:15px; color:var(--o-ink2); margin-top:8px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.req{ text-align:right; font-size:11.5px; color:var(--o-ink2); margin-top:3px; height:14px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:40px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink); font-size:14.5px; min-width:190px; }
+.gdd div.hd{ font-weight:700; font-size:14px; border-bottom:1px solid #E4E0DB; }
+.gdd div.hd small{ font-weight:700; font-size:14px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gta{ height:110px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:8px 14px; font-size:15.5px; line-height:1.45; }
+.gta.focus{ border:2px solid #1F5BA8; }
+.gta .lb{ font-size:11.5px; color:var(--o-ink2); display:block; }
+.gatt{ display:block; border:1px solid #DCD8D3; border-radius:6px; padding:16px 18px; font-size:13px; color:var(--o-ink2); margin-top:26px; background:#fff; }
+.gatt b{ display:block; font-size:17px; color:#161513; }
+.gurl{ display:flex; gap:10px; margin-top:12px; } .gurl > div{ flex:1; } .gurl .sc{ align-self:center; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
+/* the Add a Nonworker guided flow */
+.icl{ position:absolute; left:0; top:86px; width:1020px; height:1614px; background:#FBFAF9; }
+.ick{ position:absolute; left:46px; top:40px; font-size:15px; font-weight:600; }
+.ph1{ position:absolute; left:46px; top:76px; margin:0; font:400 32px 'Libre Caslon Text'; }
+.nsec{ position:absolute; left:46px; top:150px; width:900px; }
+.g2{ display:grid; grid-template-columns:430px 430px; gap:10px 24px; }
+.g2 > div{ min-height:72px; }
+.nbtn{ display:flex; justify-content:flex-end; gap:10px; margin-top:34px; }
+.nbtn span, .dbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.nbtn .lk{ color:#312D2A; } .sc{ border:1px solid #8F8A85; background:#fff; } .pr{ background:#312D2A; color:#fff; } .pr.off{ background:#E4E1DD; color:#A9A39C; }
+.icside{ position:absolute; left:1020px; top:86px; width:420px; height:1614px; background:#5F5D5B; color:#fff; }
+.icside .ct{ position:absolute; left:46px; top:56px; font:400 30px 'Libre Caslon Text'; }
+.icside .ct small{ font-size:20px; color:#d6d6d6; }
+.icside ul{ position:absolute; left:46px; right:30px; top:330px; margin:0; padding:0; list-style:none; }
+.icside li{ padding:15px 0; font-size:16px; color:rgba(255,255,255,.4); position:relative; border-bottom:1px solid rgba(255,255,255,.12); }
+.icside li.dn{ color:#fff; }
+.icside li.on{ color:#fff; font-weight:600; }
+.icside li.on::before{ content:''; position:absolute; left:-46px; top:17px; border:10px solid transparent; border-left-color:#fff; }
+/* Info to include cards */
+.iig{ display:grid; grid-template-columns:300px 300px; gap:14px 18px; }
+.iic{ background:#fff; border:1px solid #E2DED9; border-radius:6px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.iic b{ display:block; font-size:15px; } .iic p{ margin:6px 0 10px; font-size:13.5px; color:var(--o-ink2); line-height:1.35; }
+.tg{ display:inline-block; width:30px; height:18px; border-radius:5px; border:2px solid #8F8A85; background:#fff; position:relative; vertical-align:middle; }
+.tg::after{ content:''; position:absolute; left:2px; top:2px; width:10px; height:10px; border-radius:3px; background:#8F8A85; }
+.tg.on{ background:#227E8C; border-color:#227E8C; } .tg.on::after{ left:14px; background:#fff; }
+.tg.dis{ border-color:#D3CFCA; background:#EEECE9; } .tg.dis::after{ background:#D3CFCA; }
+/* add buttons and saved rows */
+.addb{ display:inline-flex; gap:8px; align-items:center; border:1px solid #8F8A85; border-radius:6px; padding:9px 14px; font-size:14px; font-weight:600; background:#fff; }
+.addb svg{ width:18px; height:18px; }
+.addt{ font-size:14px; font-weight:700; margin:14px 0 26px 6px; }
+.subf{ border:1.5px dashed #8F8A85; border-radius:4px; padding:16px; margin:8px 0 24px; }
+.subf .g2{ grid-template-columns:400px 400px; }
+.subf .dbtn{ display:flex; justify-content:flex-end; gap:10px; margin-top:6px; }
+.srow{ display:grid; grid-template-columns:400px 400px 40px; gap:6px 16px; padding:10px 8px 14px; margin:6px 0 20px; font-size:15px; }
+.srow small{ display:block; font-size:12px; color:var(--o-ink2); }
+.srow .lnk{ color:#2a6bb1; } .srow svg{ width:20px; height:20px; color:#555; align-self:center; }
+.chip{ display:inline-block; background:#E3EDF2; color:#1F4F62; font-size:12.5px; border-radius:10px; padding:3px 12px; }
+.lcb{ display:flex; gap:10px; align-items:center; font-size:15px; margin:4px 0 16px; } .lcb i{ width:16px; height:16px; border:1.5px solid #8F8A85; border-radius:2px; display:inline-block; }
+.glab{ font-size:15px; font-weight:600; margin:14px 0 12px; }
+.prev{ font-size:14.5px; line-height:1.4; margin:6px 0 10px; } .prev small{ display:block; font-size:12px; color:var(--o-ink2); }
+.elink{ color:#2a6bb1; font-size:14.5px; margin:4px 0 14px; }
+/* Position override */
+.pban2{ display:flex; gap:12px; align-items:flex-start; border:1px solid #CFE3EA; background:#F2F8FA; border-radius:6px; padding:12px 16px; font-size:13.5px; font-weight:600; color:#1F4F62; width:820px; }
+.pban2 svg{ width:18px; height:18px; color:#227E8C; }
+.pot{ width:860px; margin-top:16px; }
+.pot .r{ display:grid; grid-template-columns:90px 230px 260px 1fr; align-items:center; padding:12px 8px; border-bottom:1px solid #E4E0DB; font-size:14.5px; min-height:30px; }
+.pot .r.hd{ font-weight:700; font-size:14px; }
+</style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
-<script src="convert-pages.js"></script>
 <script>
-VIDEO.set({ H:2000, steps:3 });
-var person = { name:'Avery Lane', wtype:'Affiliate', start:'12/14/2026', pos:'BIO-OB-02 Visiting Observer',
-  ban:{ ini:'AL', c:'#6B5B95', name:'Avery Lane', sub:'Pending worker · Visiting Observer · Proposed start 12/14/2026' } };
-var X = function(k){ return convertSection(k, { pos:person.pos, hours:'0', ptype:'Affiliate', whySum:'Hire · Non-employment',
-  asgSum:'Affiliate · Active - No Payroll', mgrSum:'Exclude from the new hire report' }); };
-convertPages({ person:person, toast:'You submitted the conversion of Avery Lane.', sections:[], flow:['why', 'bu', 'bio', 'nid', 'addr', 'ovr', 'asg', 'mgr'].map(X) });
-VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Add a ', em:'non-worker', post:'.', rule:true,
-  p:"Affiliates such as observers and contractors need Oracle access but aren't paid. They're converted like other hires, with three settings that keep them out of payroll.", meta:'Oracle HCM · Convert' }));
-VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Before you ', em:'submit', post:'.', items:[
-  "Never use Active no payroll for someone who should be paid. They won't be.", 'Affiliates on campus need a background check but not an I-9.',
-  'Open item: confirm with HRIS when to use Add a Nonworker or Add a Contingent Worker instead.'], meta:'Questions: pcb@vanderbilt.edu' }));
 
-var cont = function(k){ press('#c-x' + k, function(){ flag('x' + k + '-done'); }); };
-seg(); card('intro'); scene('pw'); wait(3.5); hold(-.5);
-card('intro', false);
-capS(1, 'Hire reason: Non-employment, not Hire employment.');
-wait(.4); press('#kb', function(){ flag('m-kb'); }); press('#m-conv', function(){ flag('m-kb', false); flag('conv'); }, .6); scene('conv'); wait(.3);
-camTo('#xwhy', 1.15, .9, 55, 80); wait(.3); pick('#f-act', 'dd-act', '#o-hire', 'act', 'Hire'); pick('#f-rsn', 'dd-rsn', '#o-nonemp', 'rsn', 'Non-employment'); mark(1, '#f-rsn'); hold(.8);
-cont('why'); flag('xbu-done'); flag('xbio-done'); flag('xnid-done'); flag('xaddr-done'); flag('xovr-done'); hold(-.2);
-capS(2, 'Assignment status: Active no payroll. It keeps them out of payroll.');
-camTo('#xasg', 1.15, .9, 55, 150); wait(.4); pick('#f-ptype', 'dd-ptype', '#o-ptype', 'ptype', 'Affiliate'); pick('#f-stat', 'dd-stat', '#o-np', 'stat', 'Active - No Payroll'); mark(2, '#f-stat'); hold(.8); cont('asg'); hold(-.2);
-capS(3, 'Work relationship: Exclude from the new hire report.');
-camTo('#xmgr', 1.15, .9, 55, 80); wait(.4); pick('#f-nhr', 'dd-nhr', '#o-exc', 'nhr', 'Exclude'); mark(3, '#f-nhr'); hold(-.4);
+var I = C.I, E = C.esc;
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+/* a Redwood field with a floating label. o: {id, label, bind, v, ph, icon, ro, dd:[[id, text, code]], ddIf, ddHead, req} */
+function fl(o){
+  var dd = o.dd ? '<div class="gdd" data-if="' + o.ddIf + '">' + (o.ddHead ? '<div class="hd"><span>' + E(o.ddHead[0]) + '</span><small>' + E(o.ddHead[1]) + '</small></div>' : '') +
+    o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  var v = o.v !== undefined ? '<div class="v">' + E(o.v) + '</div>' : '<div class="v"><span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span></div>';
+  return '<div style="position:relative"><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '><div class="lb">' + E(o.label) + '</div>' + v + (o.icon ? I(o.icon) : '') + '</div>' +
+    (o.req ? '<div class="req">Required</div>' : '') + dd + '</div>';
+}
+var RAIL = ['Info to include', 'When and why', 'Personal details', 'Communication info', 'Addresses', 'Position override', 'Assignment', 'Comments and attachments'];
+function btns(k, last){ return '<div class="nbtn"><span class="lk">Cancel</span>' + (last ? '' : '<span class="sc" id="c' + k + '">Continue</span>') + '<span class="pr' + (k >= 7 ? '' : ' off') + '"' + (last ? ' id="b-sub"' : '') + '>Submit</span></div>'; }
+var DOTS = '&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;';
+function nwFlow(P){
+  var titles = ['Info to include', 'When and why', 'Personal details', 'Communication info', 'Addresses', 'Position override', 'Assignment', 'Comments and attachments'];
+  var card = function(id, t, p, f){ return '<div class="iic" id="' + id + '"><b>' + t + '</b><p>' + p + '</p><span class="tg" data-cls="' + f + ':on"></span></div>'; };
+  var s1 = '<div class="iig" id="ii-grid">' + card('k-comm', 'Communication info', 'Add email and phone details.', 'on-comm') + card('k-addr', 'Addresses', 'Add home or tax addresses.', 'on-addr') +
+    card('k-asg', 'Additional assignment info', 'Add or update additional information for an assignment.', 'on-asg') + card('k-wr', 'Work relationship info', 'Add work relationship details such as employee, contingent worker, or nonworker.', 'on-wr') +
+    card('k-com', 'Comments and attachments', 'Add additional comments and attachments for approver.', 'on-com') + '</div>' + btns(1);
+  var s2 = '<div class="g2" id="ww-grid">' +
+    fl({ id:'f-start', label:'When is the nonworker start date?', bind:'start', icon:'cal', req:true }) +
+    fl({ id:'f-le', label:'Legal Employer', bind:'le', icon:'down', ddIf:'dd-le', dd:[['o-le', 'The Vanderbilt University']] }) +
+    fl({ label:"What's the way to add a nonworker?", v:'Add nonworker', icon:'down' }) +
+    fl({ id:'f-why', label:'Why are you adding a nonworker?', bind:'why', icon:'down', ddIf:'dd-why', ddHead:['Action Reason', 'Action Reason Code'], dd:[['o-why', 'Add Contractor/Visitor', 'CONT_VIST'], ['', 'Add Student Non-Worker', 'CREATE_NW_STUDENT']] }) +
+    fl({ id:'f-bu', label:'Business Unit', bind:'bu', icon:'down', req:true, ddIf:'dd-bu', dd:[['', 'Blair School of Music'], ['o-bu', 'College of Arts and Science'], ['', 'Divinity School']] }) +
+    fl({ id:'f-pos', label:'Position', bind:'pos', icon:'down', ddIf:'dd-pos', ddHead:['Name', 'Code'], dd:[['o-pos', 'Non-Employee Affiliate (Visitor)', '30008812'], ['', 'Research Assistant', '30006140']] }) +
+    fl({ id:'f-nt', label:'Nonworker Type', bind:'nt', icon:'down', req:true, ddIf:'dd-nt', dd:[['', 'Nonworker'], ['o-nt', 'Not Managed by HR'], ['', 'Retiree']] }) +
+    '</div>' + btns(2);
+  var s3 = '<div style="width:440px">' + fl({ label:'Person Number', v:'Generated automatically', ro:true }) + '</div><div class="glab">Global Name</div><div class="g2" id="pd-grid">' +
+    fl({ id:'f-last', label:'Last Name', bind:'last', req:true }) + fl({ id:'f-first', label:'First Name', bind:'first' }) +
+    fl({ label:'Title', bind:'x1', icon:'down' }) + fl({ label:'Prefix', bind:'x2' }) + fl({ label:'Suffix', bind:'x3' }) + fl({ label:'Middle Name', bind:'x4' }) +
+    fl({ label:'Honors', bind:'x5' }) + fl({ label:'Preferred First Name', bind:'x6' }) + fl({ label:'Previous Last Name', bind:'x7' }) + '<div></div></div>' +
+    '<div class="lcb"><i></i>Enter local name</div><div class="g2" id="gd-grid">' +
+    fl({ id:'f-gen', label:'Gender', bind:'gen', icon:'down', ddIf:'dd-gen', dd:[['', 'Female'], ['o-gen', 'Male'], ['', 'Unknown']] }) + fl({ id:'f-dob', label:'Date of Birth', bind:'dob', icon:'cal' }) + '</div>' +
+    '<span class="addb" id="b-nid">' + I('plus') + 'National identifiers</span><div class="addt" data-if="!nid">Add official national identifier information provided by legislative organizations.</div>' +
+    '<div class="subf" id="nid-form" data-if="nid !nidsv"><div class="g2">' + fl({ label:'Country', v:'United States', icon:'down' }) +
+    fl({ id:'f-nidt', label:'National ID Type', bind:'nidt', icon:'down', req:true, ddIf:'dd-nidt', dd:[['', 'Individual Tax Identification Number'], ['o-nidt', 'Place Holder Number'], ['', 'Social Security Number']] }) +
+    fl({ id:'f-nidn', label:'National ID', bind:'nidn', icon:'search', req:true }) + fl({ label:'Issue Date', bind:'x8', icon:'cal' }) + fl({ label:'Expiration Date', bind:'x9', icon:'cal' }) + '</div>' +
+    '<div class="dbtn"><span class="sc">Cancel</span><span class="sc" id="b-nsave">Save</span></div></div>' +
+    '<div class="srow" id="nid-sum" data-if="nidsv"><span><small>Country</small>United States</span><span><small>National ID Type</small>Place Holder Number</span><span></span>' +
+    '<span><small>National ID</small>' + DOTS + '</span><span><small>Issue Date</small>&nbsp;</span>' + I('pen') + '<span><span class="chip">Primary</span></span></div>' + btns(3);
+  var s4 = '<span class="addb">' + I('plus') + 'Phone details</span><div class="addt">Add a phone number for work-related communication purposes.</div>' +
+    '<span class="addb" id="b-email">' + I('plus') + 'Email details</span><div class="addt" data-if="!em">Add an email address for work-related communication purposes.</div>' +
+    '<div class="subf" id="em-form" data-if="em !emsv"><div class="g2">' + fl({ id:'f-emt', label:'Type', bind:'emt', icon:'down', req:true, ddIf:'dd-emt', dd:[['o-emt', 'Home Email'], ['', 'Work Email']] }) +
+    fl({ id:'f-em', label:'Email', bind:'em', req:true }) + '</div><div class="dbtn"><span class="sc">Cancel</span><span class="sc" id="b-esave">Save</span></div></div>' +
+    '<div class="srow" id="em-sum" data-if="emsv"><span><small>Type</small>Home Email</span><span><small>Email</small><span class="lnk">' + E(P.email) + '</span></span>' + I('pen') + '<span><span class="chip">Primary</span></span></div>' + btns(4);
+  var s5 = '<span class="addb" id="b-addr">' + I('plus') + 'Address</span><div class="addt" data-if="!ad">Add personal address details for work-related communication purposes.</div>' +
+    '<div class="subf" id="ad-form" data-if="ad !adsv" style="width:440px;margin-top:16px">' + fl({ label:'Country', v:'United States', icon:'down' }) + '<div style="height:14px"></div>' +
+    fl({ id:'f-adt', label:'Type', bind:'adt', icon:'down', ddIf:'dd-adt', dd:[['o-adt', 'Home Address'], ['', 'Mailing Address']] }) + '<div style="height:14px"></div>' +
+    fl({ id:'f-ads', label:'Address Search', bind:'ads', icon:'down', ddIf:'dd-ads', dd:[['o-ads', P.addr1 + ' NASHVILLE, Davidson TN ' + P.zip]] }) +
+    '<div data-if="adp"><div class="elink" style="margin-top:14px">Edit address</div><div class="prev" id="ad-prev"><small>Preview Address</small>' + E(P.addr1) + '<br>NASHVILLE,<br>Davidson<br>TN<br>' + P.zip + '<br>UNITED STATES</div></div>' +
+    '<div class="dbtn"><span class="sc">Cancel</span><span class="sc" id="b-asave">Save</span></div></div>' +
+    '<div class="srow" id="ad-sum" data-if="adsv"><span><small>Type</small>Home Address</span><span><small>Address</small>' + E(P.addr1) + '<br>NASHVILLE, Davidson TN ' + P.zip + '<br>UNITED STATES</span>' + I('pen') + '<span><span class="chip">Primary</span></span></div>' + btns(5);
+  var po = [['Synchronize from Position', '-', 'dis'], ['Job', 'Non-Employee Affiliate', 'dis'], ['Department', '41870 - Physics Research', 'dis'], ['Location', 'Research Bldg 4th Floor', 'on', 'po-loc'],
+    ['Assignment Category', 'Affiliated Individual with no employment relationship', 'dis'], ['Regular or Temporary', 'Temporary', 'dis'], ['Full Time or Part Time', 'Part time', 'dis'],
+    ['Working Hours', '0 Weekly', 'on', 'po-wh'], ['Derived Standard Working Hours', '40 Weekly', 'dis'], ['Manager Name', P.mgr, 'mgr', 'po-mgr']];
+  var s6 = '<div class="pban2">' + I('info') + '<span>The attribute switch is disabled when position synchronization is enabled. Set it to off to retain the assignment value, or on to synchronize from the position.</span></div>' +
+    '<div class="pot" id="po-tab"><div class="r hd"><span></span><span>Attributes</span><span>Position</span><span>Assignment</span></div>' + po.map(function(r){
+      var tg = r[2] === 'dis' ? '<span class="tg dis"></span>' : r[2] === 'on' ? '<span class="tg on"></span>' : '<span class="tg" id="k-mgr" data-cls="!mgroff:on"></span>';
+      return '<div class="r"' + (r[3] ? ' id="' + r[3] + '"' : '') + '><span>' + tg + '</span><span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span><span>-</span></div>'; }).join('') + '</div>' + btns(6);
+  var s7 = '<div class="g2" id="as-grid">' +
+    fl({ id:'f-as', label:'Assignment Status', bind:'as', icon:'down', ddIf:'dd-as', dd:[['', 'Active - Payroll Eligible'], ['o-as', 'Active - No Payroll']] }) +
+    fl({ id:'f-pt', label:'Person Type', bind:'pt', icon:'down', ddIf:'dd-pt', dd:[['o-pt', 'Affiliate - Not Managed by HR'], ['', 'Not Managed by HR']] }) +
+    fl({ label:'Business Unit', v:'College of Arts and Science', ro:true }) + fl({ label:'Position', v:'Non-Employee Affiliate (Visitor)', ro:true }) +
+    fl({ label:'Job', v:'Non-Employee Affiliate', ro:true }) + fl({ label:'Grade', bind:'x10', icon:'down' }) +
+    fl({ label:'Department', v:'41870 - Physics Research', ro:true }) +
+    fl({ id:'f-re', label:'Reporting Establishment', bind:'re', icon:'down', ddIf:'dd-re', ddHead:['Name', ''], dd:[['', 'Foreign Nationals 1042 (Tax exempt, No W-2)'], ['o-re', 'The Vanderbilt University']] }) +
+    fl({ id:'f-loc', label:'Location', v:'Research Bldg 4th Floor', icon:'down' }) + fl({ label:'Assignment Category', v:'Affiliated Individual with no employment relationship', ro:true }) +
+    fl({ label:'Regular or Temporary', v:'Temporary', ro:true }) + fl({ label:'Full Time or Part Time', v:'Part time', ro:true }) +
+    fl({ id:'f-wh', label:'Working Hours', bind:'wh' }) +
+    fl({ id:'f-whf', label:'Working Hours Frequency', bind:'whf', icon:'down', ddIf:'dd-whf', dd:[['', 'Daily'], ['o-whf', 'Weekly'], ['', 'Biweekly'], ['', 'Semimonthly'], ['', 'Monthly'], ['', 'Yearly']] }) +
+    fl({ id:'f-ot', label:'Overtime Period', bind:'x11', icon:'down' }) + '</div>' + btns(7);
+  var s8 = '<div id="sec8" style="width:860px"><div class="gta" id="f-com" data-focus="com"><span class="lb">Comments</span><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
+    '<div class="req" style="text-align:left">Enter up to 2000 characters.</div>' +
+    '<div class="gatt" id="f-att"><b>Drag and Drop</b>Select or drop files here.</div>' +
+    '<div class="gurl">' + fl({ label:'URL', bind:'x12' }) + '<span class="sc" style="padding:9px 18px;border-radius:6px;font-size:14.5px;font-weight:600">Add URL</span></div>' +
+    '<div class="gfile" data-in="att1">' + I('doc') + E(P.file) + '</div></div>' + btns(8, true);
+  var secs = [s1, s2, s3, s4, s5, s6, s7, s8];
+  return C.page('nw', '<div class="icl"><div class="ick">Add a Nonworker</div>' +
+    titles.map(function(t, i){ return '<h3 class="ph1" data-if="s' + (i + 1) + '">' + t + '</h3>'; }).join('') +
+    secs.map(function(h, i){ return '<div class="nsec" id="sec' + (i + 1) + 'w" data-if="s' + (i + 1) + '">' + h + '</div>'; }).join('') + '</div>' +
+    '<div class="icside"><div class="ct">' + RAIL.map(function(x, i){ return '<span data-if="s' + (i + 1) + '">' + (i + 1) + '</span>'; }).join('') + '<small> | 8</small></div><ul>' +
+    RAIL.map(function(x, i){ return '<li data-cls="s' + (i + 1) + ':on,d' + (i + 1) + ':dn">' + x + '</li>'; }).join('') + '</ul></div>'); }
+/* move from section k to k + 1 */
+function next(k){ camTo(null, 1, .6); wait(.2); cam('#c' + k, 1.3, -200, -60); press('#c' + k, function(){ flag('s' + k, false); flag('d' + k); flag('s' + (k + 1)); }, .7); camTo(null, 1, .5); wait(.4); }
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ fset(null); flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+
+VIDEO.set({ H:1700, steps:15 });
+var P = { first:'Riley', last:'Okafor', email:'riley.okafor@example.com', addr1:'2140 Maple Crest Dr', zip:'37212', mgr:'Jordan Avery', file:'Visiting scholar agreement - Riley Okafor.pdf' };
+VIDEO.add(C.home({ toast:'You submitted the nonworker Riley Okafor.' }));
+VIDEO.add(C.more());
+VIDEO.add(nwFlow(P));
+VIDEO.addCard(blk('intro', 'HCM Academy · New Person', '<h1>Add a <em>non-worker</em></h1>', "For people who need Oracle access but aren't paid, such as visitors and contractors."));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Never use Active - No Payroll for someone who should be paid. They won\'t be.</li><li>Most nonworkers are Not Managed by HR and Active - No Payroll, but it depends on why you add them.</li><li>The manager defaults to you. Turn Manager Name off if you are not their manager.</li></ol>'));
+
+seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+capS(1, 'Our Workforce, then Show More. Under New Person, select Add a Nonworker.');
+card('intro', false); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+cam('#qa-more', 1.35, 120, -120); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.4);
+cam('#more-new-person-add-a-nonworker', 1.35, 120, 40); hl('#more-new-person-add-a-nonworker'); wait(.8); mark(1, '#more-new-person-add-a-nonworker'); hold(-.3); hl(null);
+press('#more-new-person-add-a-nonworker span', function(){ flag('s1'); }, .7); camTo(null, 1, 0); scene('nw'); wait(.4);
+capS(2, 'Info to include: always turn on Comments and attachments. Add email and address if needed.');
+cam('#ii-grid', 1.3, 60, -30);
+press('#k-com .tg', function(){ flag('on-com'); }, .8); wait(.3); press('#k-comm .tg', function(){ flag('on-comm'); }, .7); wait(.3); press('#k-addr .tg', function(){ flag('on-addr'); }, .7); wait(.4);
+hl('#k-wr'); wait(.9); hl(null); mark(2, '#ii-grid'); hold(-.3);
+next(1);
+capS(3, 'When and why: the start date, and The Vanderbilt University as the legal employer.');
+cam('#f-start', 1.35, 200, 80); fill('#f-start', 'start', '12/15/26', .7); wait(.2);
+pickG('#f-le', 'dd-le', '#o-le', function(){ val('le', 'The Vanderbilt University'); }); mark(3, '#f-le'); hold(-.3);
+capS(4, 'Why are you adding a nonworker? Pick the reason that fits, such as Add Contractor/Visitor.');
+cam('#f-why', 1.3, -40, 90); move('#f-why', .8); click(function(){ flag('dd-why'); }); wait(.6); mark(4, '#f-why'); wait(1.0);
+move('#o-why', .6); click(function(){ flag('dd-why', false); val('why', 'Add Contractor/Visitor'); }); wait(.3); hold(-.3);
+capS(5, 'Select the business unit, then the position the nonworker is associated with.');
+cam('#f-bu', 1.3, 220, 90); pickG('#f-bu', 'dd-bu', '#o-bu', function(){ val('bu', 'College of Arts and Science'); });
+pickG('#f-pos', 'dd-pos', '#o-pos', function(){ val('pos', 'Non-Employee Affiliate (Visitor)'); }); mark(5, '#f-pos'); hold(-.3);
+capS(6, 'Nonworker Type: most nonworkers are Not Managed by HR. Then Continue.');
+cam('#f-nt', 1.3, 220, 60); move('#f-nt', .8); click(function(){ flag('dd-nt'); }); wait(.6); mark(6, '#f-nt'); wait(1.0);
+move('#o-nt', .6); click(function(){ flag('dd-nt', false); val('nt', 'Not Managed by HR'); }); wait(.3); hold(-.3);
+next(2);
+capS(7, 'Personal details: last and first name, then gender and date of birth.');
+cam('#f-last', 1.3, 220, 140); fill('#f-last', 'last', P.last, .6); fill('#f-first', 'first', P.first, .6); wait(.3);
+cam('#gd-grid', 1.3, 0, 60); pickG('#f-gen', 'dd-gen', '#o-gen', function(){ val('gen', 'Male'); }); fill('#f-dob', 'dob', '4/12/90', .6); mark(7, '#gd-grid'); hold(-.3);
+capS(8, 'National identifiers: country, type, and number, then Save. A contractor may give a placeholder.');
+cam('#b-nid', 1.3, 200, 160); press('#b-nid', function(){ flag('nid'); }, .7); wait(.3);
+pickG('#f-nidt', 'dd-nidt', '#o-nidt', function(){ val('nidt', 'Place Holder Number'); });
+fill('#f-nidn', 'nidn', '•••••••••', .7); wait(.2);
+press('#b-nsave', function(){ flag('nidsv'); }, .7); wait(.4); hl('#nid-sum'); wait(.8); mark(8, '#nid-sum'); hold(-.3); hl(null);
+next(3);
+capS(9, 'Communication info: add the phone or email, such as Home Email, then Save.');
+cam('#b-email', 1.35, 200, 100); press('#b-email', function(){ flag('em'); }, .7); wait(.3);
+pickG('#f-emt', 'dd-emt', '#o-emt', function(){ val('emt', 'Home Email'); }); fill('#f-em', 'em', P.email, .9);
+press('#b-esave', function(){ flag('emsv'); }, .7); wait(.4); hl('#em-sum'); wait(.8); mark(9, '#em-sum'); hold(-.3); hl(null);
+next(4);
+capS(10, 'Addresses: country and type, then search the address and select the match. Save.');
+cam('#b-addr', 1.3, 220, 200); press('#b-addr', function(){ flag('ad'); }, .7); wait(.3);
+pickG('#f-adt', 'dd-adt', '#o-adt', function(){ val('adt', 'Home Address'); });
+move('#f-ads', .7); click(function(){ fset('ads'); }); type('ads', P.addr1.slice(0, 10), .7); flag('dd-ads'); wait(.4);
+move('#o-ads', .6); click(function(){ fset(null); flag('dd-ads', false); val('ads', P.addr1 + ' NASHVILLE, Davidson TN ' + P.zip); flag('adp'); }); wait(.4);
+cam('#ad-prev', 1.3, 120, 0); hl('#ad-prev'); wait(.8); mark(10, '#ad-form'); hl(null);
+press('#b-asave', function(){ flag('adsv'); }, .7); wait(.4); hold(-.3);
+next(5);
+capS(11, 'Position override: keep the location from the position if it is right, or turn it off.');
+cam('#po-loc', 1.3, 0, 60); hl('#po-loc'); wait(1.0); hl('#po-wh'); wait(.9); mark(11, '#po-loc'); hold(-.3); hl(null);
+capS(12, 'Not their manager? Turn Manager Name off and change it later. Then Continue.');
+cam('#po-mgr', 1.3, 0, 40); hl('#po-mgr'); wait(.7); hl(null); press('#k-mgr', function(){ flag('mgroff'); }, .7); wait(.4); mark(12, '#po-mgr'); hold(-.3);
+next(6);
+capS(13, 'Assignment Status: Active - No Payroll. Person Type: Affiliate - Not Managed by HR.');
+val('as', 'Active - Payroll Eligible'); cam('#f-as', 1.3, 220, 90); wait(.4);
+pickG('#f-as', 'dd-as', '#o-as', function(){ val('as', 'Active - No Payroll'); });
+pickG('#f-pt', 'dd-pt', '#o-pt', function(){ val('pt', 'Affiliate - Not Managed by HR'); }); mark(13, '#f-as'); hold(-.3);
+capS(14, 'Reporting Establishment: The Vanderbilt University. Then the working hours and frequency.');
+cam('#f-re', 1.3, -40, 90); move('#f-re', .8); click(function(){ flag('dd-re'); }); wait(.8); move('#o-re', .6); click(function(){ flag('dd-re', false); val('re', 'The Vanderbilt University'); }); wait(.3);
+cam('#f-wh', 1.3, 220, 60); fill('#f-wh', 'wh', '20', .5);
+pickG('#f-whf', 'dd-whf', '#o-whf', function(){ val('whf', 'Weekly'); }); wait(.2); hl('#f-ot'); wait(.6); hl(null); mark(14, '#f-wh'); hold(-.3);
+next(7);
+capS(15, 'Add a comment and drag and drop the documents, then Submit.');
+cam('#sec8', 1.3, 0, 60); fill('#f-com', 'com', 'Visiting scholar in Physics, spring term. Not paid.', 1.2);
+press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(15, '#sec8'); hold(-.3);
+camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(1.0); flag('toast', false);
 seg(); card('out'); wait(2); hold(-2.2);
+
 VIDEO.run();
 </script>
 </body>

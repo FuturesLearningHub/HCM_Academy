@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <title>Involuntary termination explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). Terminate Employment follows voluntary-termination.html, rebuilt from Vanderbilt's
-     Terminate Employment recording: Our Workforce, Show More, the search, and the Redwood pages When and why and Work relationship termination info.
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Rebuilt Dec 15, 2026 from the HCM guide and recording "Processing Involuntary
+     Terminations Using Oracle": documentation first, Our Workforce, Show More, Employment, Terminate Employment, the dark-band search, When and why
+     (the information banner, Termination Action list with action codes, Termination Type, the Termination Reason list with codes), Work relationship
+     termination info (Revoke User Access, Recommended for Rehire, Recommendation Authorized By, Assignment Status Post Termination, Last Working Day),
+     and Seniority dates follow the recording, in the production look. Comments and attachments, Created by Me, and Employment Info follow the course.
      Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Involuntary termination (misconduct)". -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
@@ -112,37 +115,35 @@
 .chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
 .chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
 </style>
-
 <style>
 .side ul{ top:470px; }
 .row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; }
-.grad.off i{ border:2px solid #8F8A85; }
-.grad{ cursor:default; }
-.gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }
-/* Oracle Absence pages, Redwood look */
-.abs{ position:absolute; left:150px; top:236px; width:1140px; display:flex; gap:26px; align-items:flex-start; }
-.aform{ width:700px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:24px 28px 26px; }
-.aform .gatt{ padding:14px 18px; }
-.bal{ width:410px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:20px 24px; }
-.bal h4{ margin:0 0 10px; font-size:16px; font-weight:600; }
-.bal .br{ display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-top:1px solid #E6E2DD; font-size:14.5px; }
-.bal .br b{ font-size:18px; font-weight:600; }
-.bal small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:8px; }
-.alist{ position:absolute; left:150px; top:236px; width:1140px; }
-.arow{ position:relative; display:grid; grid-template-columns:1.3fr 1.5fr .8fr 1.5fr 36px; align-items:center; gap:14px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:15px 20px; margin-bottom:12px; font-size:15px; }
-.arow small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
-.arow b{ font-weight:600; }
-.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
-.st.ok{ background:#E3EFE0; color:#2F6127; } .st.wait{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
-.arow .omenu{ right:10px; top:54px; }
-.kv2{ display:grid; grid-template-columns:200px 1fr; row-gap:14px; font-size:15px; margin:0; }
-.kv2 dt{ color:var(--o-ink2); } .kv2 dd{ margin:0; font-weight:500; }
-.apanel{ position:absolute; left:150px; top:236px; width:760px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:22px 26px; }
-.apanel h4{ margin:0 0 14px; font-size:17px; font-weight:600; }
-.agrid{ position:absolute; left:150px; top:236px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:22px 26px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px 24px; }
-.agrid div small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-bottom:3px; } .agrid div{ font-size:15.5px; }
-.agrid h4{ grid-column:1 / -1; margin:0; font-size:17px; font-weight:600; }
-.mail .to{ font-size:15px; color:#777; }
+.gdd .gh3{ display:flex; justify-content:space-between; gap:30px; }
+.gdd.tall div{ padding:9px 16px; font-size:14px; }
+/* Terminate Employment search, dark band as on Vanderbilt's screen */
+.ich{ position:absolute; left:110px; top:120px; display:flex; gap:14px; align-items:center; font-size:27px; font-weight:600; color:#fff; }
+.ich svg{ width:22px; height:22px; }
+.icsearch{ position:absolute; left:110px; top:182px; width:820px; }
+.icsearch .field{ background:#3F3D3B; border-color:#6E6A66; color:#fff; } .icsearch .field .ph{ color:#BDB8B2; } .icsearch .field svg{ color:#ddd; }
+.icchips{ position:absolute; left:110px; top:246px; display:flex; gap:8px; font-size:13px; color:#E9E6E2; }
+.icchips span{ padding:6px 10px; border-radius:4px; border:1px solid #6E6A66; }
+.icres{ position:absolute; left:62px; top:300px; width:1316px; height:700px; background:#F1EFED; border-radius:8px 8px 0 0; padding:70px 44px 0; color:var(--o-ink); }
+.icres .sort{ position:absolute; right:84px; top:20px; border:1px solid #CFCAC4; border-radius:6px; padding:8px 14px; font-size:14px; background:#fff; }
+/* When and why: rest of the page shows once the dates are in */
+.ginfo{ display:flex; justify-content:space-between; }
+.ginfo span{ font-size:18px; color:#555; }
+/* Seniority dates */
+.sblk{ border-top:1px solid #DCD8D3; padding:18px 0 22px; display:grid; grid-template-columns:1fr 1fr; gap:10px 28px; font-size:15px; }
+.sblk b{ font-weight:600; display:block; } .sblk small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+/* approval route */
+.aph{ position:absolute; left:110px; top:388px; font-size:17px; font-weight:600; }
+.apch{ position:absolute; left:110px; top:430px; width:1220px; display:flex; gap:26px; align-items:stretch; }
+.apch .an{ flex:1; background:#fff; border:1px solid var(--o-line); border-radius:10px; padding:24px 26px; }
+.apch .an .k{ font:700 15px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.apch .an b{ display:block; font-size:24px; margin:8px 0 6px; }
+.apch .an p{ margin:0; font-size:15px; color:var(--o-ink2); line-height:1.35; }
+.apch .an.cur{ border:2px solid #946E24; }
+.apch .ar{ align-self:center; font-size:30px; color:#946E24; }
 </style>
 </head>
 <body>
@@ -150,116 +151,129 @@
 <script src="engine/engine.js"></script>
 <script>
 var I = C.I, E = C.esc;
-/* a Redwood floating-label field: {id, label, bind, value, icon, ro, dd:[[id, text, small]], ddIf, up, head, wrap} */
+/* a Redwood floating-label field: {id, label, bind, value, icon, ro, dd:[[id, text, small]], ddIf, up, tall, head, wrap} */
 function fl(o){
   var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
-  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
+  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + (o.tall ? ' tall' : '') + '" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
     o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
   return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '>' +
     '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
 }
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
-function gold(id, eyebrow, h, nodes, p, top, flagFor){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
-  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + (flagFor ? flagFor(i) : id + '-on') + '" data-d="' + (flagFor ? .1 : .2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
-function outro(items){ return blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'); }
-function side(k, L){ return '<div class="side"><div class="ct">' + k + '<small> | ' + L.length + '</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
-function gflow(id, flow, P, L, k, body, btns){ return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">' + flow + '</div><div class="gh2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>' + L[k - 1] + '</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
-  '<div class="gbody">' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k, L) + '</div>'); }
-function search(id, title, rows, cols, head){ return C.page(id, '<div class="tbar"><div class="tt">' + I('back') + title + '</div></div>' +
-  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, work email, or person number</span></span></div></div>' +
-  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Termination Date</span><span>Worker Type</span><span>Filters</span></div>' +
-  '<div class="tres" data-if="res">' + C.table({ cols:cols || '1.3fr 1.6fr .9fr 1fr 1.3fr .8fr', head:head || ['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:rows }) + '</div>'); }
-function cbm(rows){ return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
-  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:rows }) + '</div>'); }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx" id="' + id + '-chain">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outCard(items){ return blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol><div class="meta" style="position:static;margin-top:40px">Questions: pcb@vanderbilt.edu</div>'); }
+var TL = ['When and why', 'Work relationship termination info', 'Seniority dates', 'Comments and attachments'];
+function side(k){ return '<div class="side"><div class="ct">' + k + '<small> | ' + TL.length + '</small></div><ul>' + TL.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
+function gflow(id, P, k, body, btns){ return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">Terminate Employment</div><div class="gh2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>' + TL[k - 1] + '</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
+  '<div class="gbody">' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k) + '</div>'); }
 var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.35, .9, dx || 0, dy || 0); wait(.3); };
 var bcam = function(sel){ camTo(sel, 1.25, .7, -260, -280); wait(.3); };
-var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
-function wfMore(id, dx){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
-  camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-  camTo(id, 1.4, .9, dx || 0, -40); wait(.4); press(id + ' span', null, .8); camTo(null, 1, 0); }
-/* Terminate Employment: search, When and why, Work relationship termination info */
-var TL = ['When and why', 'Work relationship termination info', 'Seniority dates', 'Comments and attachments'];
-function termPages(P, o){
-  VIDEO.add(search('search', 'Terminate Employment', [{ id:'r-p', cells:['<b id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] }]));
-  VIDEO.add(gflow('p1', 'Terminate Employment', P, TL, 1,
-    '<div class="row2" id="dates">' + fl({ id:'f-nd', label:'Termination Notification Date', bind:'nd', icon:'cal' }) + fl({ id:'f-td', label:'Termination Date', bind:'td', icon:'cal' }) + '</div>' +
-    '<div id="what"><p class="gq">What are you terminating?</p><div class="grad" id="f-wr" data-cls="asg:off"><i></i>Work relationship</div>' + (o.asg ? '<div class="grad off" id="f-asg" data-cls="!asg:off"><i></i>Assignment</div>' : '') + '</div>' +
-    '<p class="gle">The Vanderbilt University</p><div class="gasg">' + I('back', 'transform:rotate(180deg)') + P.title + '</div>' +
-    '<div class="row2">' + fl({ id:'f-act', label:'Termination Action', bind:'act', icon:'down', ddIf:'dd-act', dd:o.acts }) + fl({ label:'Termination Type', bind:'typ', ro:true }) +
-    fl({ id:'f-rsn', label:'Termination Reason', bind:'rsn', icon:'down', ddIf:'dd-rsn', up:true, dd:o.rsns }) + '</div>',
-    '<span class="lk">Cancel</span><span class="sc" id="b-cont">Continue</span><span class="pr off">Submit</span>'));
-  VIDEO.add(gflow('p2', 'Terminate Employment', P, TL, 2,
-    '<div class="row2" id="g2">' + fl({ id:'f-rua', label:'Revoke User Access', bind:'rua', value:'After termination', icon:'down', ddIf:'dd-rua', dd:[['o-after', 'After termination'], ['o-imm', 'Immediately']] }) +
-    fl({ id:'f-rfr', label:'Recommended for Rehire', bind:'rfr', value:'Not Specified', icon:'down', ddIf:'dd-rfr', dd:[['o-no', 'No'], ['o-ns', 'Not Specified'], ['o-yes', 'Yes']] }) +
-    fl({ id:'f-rab', label:'Recommendation Authorized By', icon:'down' }) +
-    fl({ id:'f-aspt', label:'Assignment Status Post Termination', value:'End - Payroll Eligible', icon:'down' }) +
-    fl({ id:'f-lwd', label:'Last Working Day', bind:'lwd', icon:'cal' }) + '</div>' + (o.p2extra || ''),
-    '<span class="lk">Cancel</span><span class="lk">Skip</span><span class="sc" id="b-cont2">Continue</span><span class="pr" id="b-sub2">Submit</span>'));
-}
-function empPage(P, wr, asg){ return C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · ' + P.title + ' · Person Number ' + P.num }) +
-  '<div class="einfo" style="top:262px"><div class="ecard" id="wr"><h4>Work Relationship</h4><dl>' + wr.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>' +
-  '<div class="ecard"><h4>Assignment</h4><dl>' + asg.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div></div>'); }
-/* home page with a hit area over the header bell (svg has no offsetParent) */
-function homeB(o){ return C.home(o).replace(/<\/section>$/, '<div id="bellhit" style="position:absolute;left:1346px;top:25px;width:36px;height:36px;border-radius:4px"></div></section>'); }
-/* Show More with an Absences group (absence quick actions; their place on Vanderbilt's Show More is not confirmed) */
-function moreAbs(){ var it = function(t){ var sl = t.toLowerCase().replace(/ /g, '-'); return '<div class="mi" id="more-absences-' + sl + '">' + I('absence') + '<span>' + t + '</span></div>'; };
-  return C.more().replace('<h4 id="more-g-time"', '<h4 id="more-g-absences">Absences</h4><div class="mg" id="more-abs">' + ['Absence Balance', 'Add Absence', 'Existing Absences'].map(it).join('') + '</div><h4 id="more-g-time"'); }
-/* Oracle Absence pages */
-function absAdd(P, o){ return C.page('add', C.title('Add Absence') + '<div class="fbtns"><span class="btn sec">Cancel</span><span class="btn cta" id="b-asub">Submit</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
-  '<div class="abs"><div class="aform" id="aform"><div class="row2" id="atop">' +
-  fl({ id:'f-type', label:'Absence Type', bind:'atype', icon:'down', ddIf:'dd-type', dd:o.types }) + fl({ id:'f-arsn', label:'Absence Reason', bind:'arsn', icon:'down' }) + '</div>' +
-  '<div class="row2" id="adates">' + fl({ id:'f-start', label:'Start Date', bind:'astart', icon:'cal' }) + fl({ id:'f-end', label:'End Date', bind:'aend', icon:'cal' }) +
-  fl({ id:'f-dur', label:'Duration', bind:'adur' }) + fl({ id:'f-acom', label:'Comments', bind:'acom' }) + '</div>' +
-  '<div id="aatt"><p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + 'Drag and drop files here or <u>add a file</u></div><div class="gfile" data-in="att1">' + I('clip') + 'Supporting document.pdf</div></div></div>' +
-  '<div class="bal" id="bal" data-if="bal"><h4>Balance</h4>' + o.bal.map(function(r){ return '<div class="br"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '<small>' + (o.balNote || 'For the plans in this absence type') + '</small></div></div>'); }
-function absRow(r){ return '<div class="arow" id="' + r.id + '"' + (r.if ? ' data-if="' + r.if + '"' : '') + '><span><b>' + r.type + '</b><small>' + (r.small || '') + '</small></span><span>' + r.dates + '</span><span>' + r.dur + '</span><span>' + r.st + '</span>' +
-  (r.kb ? '<span class="kebab" id="' + r.id + '-kb">' + I('kebab') + '</span><div class="omenu" data-if="' + r.id + '-m"><div id="' + r.id + '-edit">Edit</div><div id="' + r.id + '-wd" class="hov">Withdraw</div></div>' : '<span></span>') + '</div>'; }
-function absExist(P, rows){ return C.page('exist', C.title('Existing Absences') + '<div class="fbtns"><span class="btn sec">Add</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
-  '<div class="alist" id="alist">' + rows.map(absRow).join('') + '</div>'); }
-function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.name, { sub:'Assigned to you · Absence approval' }) + '<div class="fbtns" id="appr-btns"><span class="btn sec" id="b-pb">Push Back</span><span class="btn sec">Reject</span><span class="btn cta" id="b-appr">Approve</span></div>' +
-  '<div class="apanel" id="apanel" style="top:200px"><h4>Absence details</h4><dl class="kv2">' + kv.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>'); }
+var pickG = function(sel, dd, opt, after, dwell){ move(sel, .8); click(function(){ flag(dd); }); wait(dwell || .5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
 
-VIDEO.set({ H:1700, steps:11 });
-var P = { ini:'DH', c:'#6A5A8A', name:'Drew Hollis', title:'Program Assistant', num:'104731' };
-VIDEO.add(C.home({ toast:'You submitted the termination of Drew Hollis for approval.' }));
+VIDEO.set({ H:1700, steps:15 });
+var P = { ini:'JE', c:'#7A4E3A', name:'Jordan Ellis', title:'Program Coordinator', num:'3108852' };
+var D = '12/15/26';
+/* home and Show More (Employment > Terminate Employment) */
+VIDEO.add(C.home({ toast:'You submitted the termination of Jordan Ellis for approval.' }));
 VIDEO.add(C.more());
-termPages(P, { acts:[['o-inv', 'Involuntary termination'], [null, 'Resignation']], rsns:[['o-mis', 'Misconduct'], [null, 'Reduction in force']] });
-VIDEO.add(cbm([{ id:'r-tx', cells:['<b>Terminate Employment: Drew Hollis</b>', '12/14/2026', 'Pending approval', 'Business unit approver'] },
-  { cells:['Change Working Hours: Sam Patel', '12/3/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }]));
-VIDEO.add(empPage(P, [['Legal Employer', 'The Vanderbilt University'], ['Termination Date', '12/14/2026'], ['Action', 'Involuntary termination'], ['Reason', 'Misconduct']],
-  [['Business Title', P.title], ['Assignment Status', 'End - Payroll Eligible'], ['Effective', '12/14/2026']]));
+/* Terminate Employment search */
+VIDEO.add(C.page('search', '<div class="ich">' + I('back') + 'Terminate Employment</div>' +
+  '<div class="icsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
+  '<div class="icchips"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Termination Date</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="icres"><span class="sort">Sort By Relevance</span>' + C.table({ cols:'1.1fr 1.3fr .9fr 1fr 1.2fr .8fr 1.4fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type', 'Work Email'], rows:[
+    { id:'r-p', if:'res', cells:['<b style="color:#2a6bb1" id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee', 'jordan.ellis@example.edu'] }] }) + '</div>', true));
+/* 1 | 4 When and why */
+VIDEO.add(gflow('p1', P, 1,
+  '<div class="ginfo" data-if="banner"><div><b>Information</b>The employee can see their termination details when the termination type is voluntary.</div><span>&times;</span></div>' +
+  '<div class="row2" id="dates">' + fl({ id:'f-nd', label:'Termination Notification Date', bind:'nd', icon:'cal' }) + fl({ id:'f-td', label:'Termination Date', bind:'td', icon:'cal' }) + '</div>' +
+  '<div data-if="rest"><p class="gq">What are you terminating?</p><div class="grad"><i></i>Work relationship</div>' +
+  '<p class="gle">The Vanderbilt University</p><div class="gasg">' + I('back', 'transform:rotate(180deg)') + P.title + '</div>' +
+  '<div class="row2" id="actrow">' + fl({ id:'f-act', label:'Termination Action', bind:'act', icon:'down', ddIf:'dd-act', up:true, head:['Action Name', 'Action Code'],
+      dd:[[null, 'Death', 'DEATH'], ['o-inv', 'Involuntary Termination', 'INVOLUNTARY_TERMINATION'], [null, 'Resignation', 'RESIGNATION'], [null, 'Retirement', 'RETIREMENT'], ['o-term', 'Termination', 'TERMINATION']] }) +
+    fl({ id:'f-typ', label:'Termination Type', bind:'typ', ro:true }) +
+    fl({ id:'f-rsn', label:'Termination Reason', bind:'rsn', icon:'down', ddIf:'dd-rsn', up:true, tall:true, head:['Action Reason', 'Action Reason Code'],
+      dd:[[null, 'During Orientation', 'TERM_ORIENTATION'], [null, 'End At-Will Administrator Appointment', 'TERM_ATWILL_ADMIN'], [null, 'End of Time-Limited Funding', 'TERM_TIMELIMITED_FUNDING'], [null, 'Ineligible to Work', 'TERM_INELIGIBLE'],
+          [null, 'Job Abandonment', 'TERM_JOB_ABANDONMENT'], ['o-mis', 'Misconduct', 'SEP_VOL_MISCONDUCT'], [null, 'Performance', 'SEP_INVOL_PERFORM'], [null, 'Reduction in Force', 'TERM_RIF'], [null, 'Unable to Return from Leave', 'TERM_UNABLE_RETURN'], [null, 'Vaccine Requirement Non-Compliant', 'TERM_VACCINE']] }) + '</div></div>',
+  '<span class="lk">Cancel</span><span class="sc" id="b-cont">Continue</span><span class="pr off">Submit</span>'));
+/* 2 | 4 Work relationship termination info */
+VIDEO.add(gflow('p2', P, 2,
+  '<div class="row2" id="g2">' + fl({ id:'f-rua', label:'Revoke User Access', bind:'rua', value:'After termination', icon:'down', ddIf:'dd-rua', dd:[['o-after', 'After termination'], ['o-imm', 'Immediately']] }) +
+  fl({ id:'f-rfr', label:'Recommended for Rehire', bind:'rfr', value:'Not Specified', icon:'down', ddIf:'dd-rfr', dd:[['o-no', 'No'], [null, 'Not Specified'], [null, 'Yes']] }) +
+  fl({ id:'f-rab', label:'Recommendation Authorized By', icon:'down' }) +
+  fl({ id:'f-aspt', label:'Assignment Status Post Termination', value:'End - Payroll Eligible', icon:'down' }) +
+  fl({ id:'f-lwd', label:'Last Working Day', bind:'lwd', icon:'cal' }) + '</div>',
+  '<span class="lk">Cancel</span><span class="sc" id="b-cont2">Continue</span><span class="pr">Submit</span>'));
+/* 3 | 4 Seniority dates */
+VIDEO.add(gflow('p3', P, 3,
+  '<div class="ginfo" id="sinfo"><div><b>Information</b>Length of service is the difference between seniority date and the current application date</div><span>&times;</span></div>' +
+  '<div id="sen"><div class="sblk"><span><b>Vanderbilt University</b><small>Enterprise</small></span><span><small>Worker Seniority Date</small>8/3/22</span><span><small>Length of Service</small>4 Years 4 Months 12 Days</span></div>' +
+  '<div class="sblk"><span><b>The Vanderbilt University</b><small>Legal Employer</small></span><span><small>Worker Seniority Date</small>8/3/22</span><span><small>Length of Service</small>4 Years 4 Months 12 Days</span></div></div>',
+  '<span class="lk">Cancel</span><span class="lk">Skip</span><span class="sc" id="b-cont3">Continue</span><span class="pr off">Submit</span>'));
+/* 4 | 4 Comments and attachments */
+VIDEO.add(gflow('p4', P, 4,
+  '<div id="sec4"><p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
+  '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att1">' + I('doc') + 'Termination documentation - Jordan Ellis.pdf</div></div>',
+  '<span class="lk">Cancel</span><span class="pr" id="b-sub">Submit</span>'));
+/* Created by Me, with the approval route */
+VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>Terminate Employment: Jordan Ellis</b>', '12/15/2026', 'Pending approval', 'Manager'] },
+    { cells:['Change Salary: Sam Patel', '12/2/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>' +
+  '<div class="aph" data-if="apch">Approval route</div><div class="apch" id="apch" data-if="apch">' +
+  '<div class="an cur" id="ap1" data-in="apch" data-d=".1"><div class="k">1 · Now</div><b>Manager</b><p>The termination goes to the manager first.</p></div><span class="ar" data-in="apch" data-d=".3">&rarr;</span>' +
+  '<div class="an" data-in="apch" data-d=".5"><div class="k">2 · Next</div><b>Other approvals</b><p>Then through all the necessary approvals.</p></div><span class="ar" data-in="apch" data-d=".7">&rarr;</span>' +
+  '<div class="an" data-in="apch" data-d=".9"><div class="k">3 · Then</div><b>Processed</b><p>The termination is processed in the system.</p></div></div>'));
+/* Employment Info after approval */
+VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · ' + P.title + ' · Person Number ' + P.num }) +
+  '<div class="einfo" style="top:262px"><div class="ecard" id="wr"><h4>Work Relationship</h4><dl><dt>Legal Employer</dt><dd>The Vanderbilt University</dd><dt>Termination Date</dt><dd>12/15/2026</dd><dt>Action</dt><dd>Involuntary Termination</dd><dt>Reason</dt><dd>Misconduct</dd><dt>Recommended for Rehire</dt><dd>No</dd></dl></div>' +
+  '<div class="ecard"><h4>Assignment</h4><dl><dt>Business Title</dt><dd>' + P.title + '</dd><dt>Assignment Status</dt><dd>End - Payroll Eligible</dd><dt>Effective</dt><dd>12/15/2026</dd></dl></div></div>'));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Involuntary <em>termination</em></h1>', 'For misconduct: a termination for behavior or a policy violation.'));
-VIDEO.addCard(gold('first', 'Before you open Oracle', 'Talk to PCB and leadership first.', [['Settle 1', 'When access is revoked', 'Immediately, or After termination.'], ['Settle 2', 'The rehire field', 'How Recommended for Rehire is marked.']]));
-VIDEO.addCard(outro(['Settle access timing and the rehire field before you start.', 'The rehire field is Recommended for Rehire: Yes, No, or Not Specified.', 'Not Specified is the default.']));
+VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Involuntary <em>termination</em></h1>', 'For performance, misconduct, job abandonment, or another involuntary reason. Documentation comes first.'));
+VIDEO.addCard(gold('docs', 'Before you open Oracle', 'Get the documentation first.', [['From', 'The people advisor', 'Documents the reason, and says whether the person is recommended for rehire.'], ['From', 'The hiring manager', 'And the line manager involved, for example when requirements were not met.'], ['Then', 'Terminate Employment', 'Follow the same Oracle process as any termination.']]));
+VIDEO.addCard(outCard(['Termination Action starts as Resignation. Change it to Involuntary Termination: Termination is still voluntary.', 'Revoke User Access starts as After termination. When the last day is today, select Immediately.', 'Recommended for Rehire is No only when the people advisor says so. Attach the documentation.']));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-capS(1, 'Talk to your PCB consultant and leadership first: access timing and the rehire field.');
-card('first'); flag('first-on'); card('intro', false); wait(1.8); mark(1); hold(-.4);
-capS(2, 'Open Terminate Employment: Our Workforce, Show More, Terminate Employment. Select the employee.');
-card('first', false); wait(.5); wfMore('#more-employment-terminate-employment'); scene('search'); wait(.3);
-fill('#t-search', 'ts', P.num, .7); flag('res'); wait(.5); hl('#r-p'); wait(.8); mark(2, '#r-p'); hold(-.3); hl(null);
-press('#n-p', null, .7); scene('p1'); wait(.3);
-capS(3, 'Notification and termination date: usually today. Use the dates your PCB consultant agreed.');
-cam('#dates', 1.5, 120, 130); fill('#f-nd', 'nd', '12/14/2026', .7); val('td', '12/14/2026'); hl('#f-td'); wait(.8); hl(null); mark(3, '#dates'); hold(-.3);
-capS(4, 'Action: Involuntary termination. Reason: Misconduct.');
-cam('#f-act', 1.35, 160, -20); pickG('#f-act', 'dd-act', '#o-inv', function(){ val('act', 'Involuntary termination'); val('typ', 'Involuntary'); });
-pickG('#f-rsn', 'dd-rsn', '#o-mis', function(){ val('rsn', 'Misconduct'); }); wait(.3); mark(4, '#f-rsn'); hold(-.3);
-capS(5, 'Click Continue. This moves you to access, rehire, payroll, and last working day.');
-bcam('#b-cont'); move('#b-cont', .8); hl('#b-cont'); wait(.5); mark(5, '#b-cont'); hold(.4); click(function(){ hl(null); }); camTo(null, 1, 0); scene('p2'); wait(.3);
-capS(6, 'Revoke access: Immediately or After termination, per your PCB consultant.');
-cam('#f-rua', 1.5, 160, 40); move('#f-rua', .8); click(function(){ flag('dd-rua'); }); wait(.8); mark(6, '#f-rua'); move('#o-imm', .6); click(function(){ flag('dd-rua', false); val('rua', 'Immediately'); }); wait(.3); hold(-.3);
-capS(7, 'Recommended for Rehire: No or Not Specified, per your PCB consultant and leadership.');
-cam('#f-rfr', 1.5, -120, 40); pickG('#f-rfr', 'dd-rfr', '#o-no', function(){ val('rfr', 'No'); }); wait(.3); mark(7, '#f-rfr'); hold(-.3);
-capS(8, 'Last working day: today, or leave blank. Leave payroll eligibility as defaulted.');
-cam('#f-lwd', 1.4, 160, -20); fill('#f-lwd', 'lwd', '12/14/2026', .7); hl('#f-aspt'); wait(.8); hl(null); mark(8, '#f-lwd'); hold(-.3);
-capS(9, 'Click Submit. Payroll is notified once it is processed.');
-bcam('#b-sub2'); move('#b-sub2', .8); hl('#b-sub2'); wait(.3); click(function(){ hl(null); }); camTo(null, 1, 0); scene('home'); flag('tab-wf'); flag('toast'); wait(1); mark(9, '.toast'); hold(-.3);
-capS(10, 'Track the approval in Created by Me.');
-scene('cbm'); flag('toast', false); wait(.6); hl('#r-tx'); wait(1.0); mark(10, '#r-tx'); hold(-.3); hl(null);
-capS(11, 'After approval, check the record in Employment Info.');
-scene('emp'); wait(.6); hl('#wr'); wait(1.0); mark(11, '#wr'); hold(-.3); hl(null);
+capS(1, 'Get documentation from the people advisor and the hiring manager first.');
+card('docs'); flag('docs-on'); card('intro', false); wait(2.2); mark(1, '#docs-chain'); hold(-.4);
+capS(2, 'Our Workforce, Quick Actions, Show More. Under Employment, select Terminate Employment.');
+card('docs', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+camTo('#more-employment-terminate-employment', 1.4, .9, 0, -40); wait(.3); hl('#more-employment-terminate-employment'); wait(.8); mark(2, '#more-employment-terminate-employment'); hold(-.3); hl(null);
+press('#more-employment-terminate-employment span', null, .7); camTo(null, 1, 0); scene('search'); wait(.4);
+capS(3, "Search the person's name or person number, then click the name.");
+cam('#t-search', 1.3, 200, 80); fill('#t-search', 'ts', P.name, .8); flag('res'); wait(.4); camTo('#r-p', 1.1, .7, 0, 60); wait(.4); hl('#r-p'); wait(.6); mark(3, '#r-p'); hold(-.3); hl(null);
+press('#n-p', null, .7); camTo(null, 1, 0); scene('p1'); wait(.4);
+capS(4, 'Enter the notification date. Last day is today? Leave the Termination Date as today.');
+cam('#dates', 1.45, 120, 60); fill('#f-nd', 'nd', D, .7); val('td', D); flag('rest'); flag('banner'); val('act', 'Resignation'); val('typ', 'Voluntary'); hl('#f-td'); wait(.8); hl(null); mark(4, '#dates'); hold(-.3);
+capS(5, 'Termination Action populates as Resignation. Change it to Involuntary Termination.');
+camTo(null, 1, .6); wait(.2); cam('#actrow', 1.3, 120, -60); hl('#f-act'); wait(.6); hl(null);
+move('#f-act', .8); click(function(){ flag('dd-act'); }); wait(.6); move('#o-term', .6); wait(.6); move('#o-inv', .6);
+click(function(){ flag('dd-act', false); val('act', 'Involuntary Termination'); val('typ', 'Involuntary'); flag('banner', false); }); wait(.4); hl('#f-typ'); wait(.6); hl(null); mark(5, '#actrow'); hold(-.3);
+capS(6, 'Termination Reason: the one that most aligns with why, such as Misconduct.');
+camTo('#f-rsn', 1.1, .8, 160, -160); wait(.3); move('#f-rsn', .8); click(function(){ flag('dd-rsn'); }); wait(1.2); move('#o-mis', .7); wait(.3); mark(6, '#f-rsn');
+click(function(){ flag('dd-rsn', false); val('rsn', 'Misconduct'); }); wait(.3); hold(-.3);
+capS(7, 'Click Continue. This moves you to Work relationship termination info.');
+bcam('#b-cont'); move('#b-cont', .8); hl('#b-cont'); wait(.5); mark(7, '#b-cont'); hold(.2); click(function(){ hl(null); }); camTo(null, 1, 0); scene('p2'); wait(.4);
+capS(8, 'Last Working Day: if their last day is today, enter today.');
+cam('#f-lwd', 1.45, 160, -60); fill('#f-lwd', 'lwd', D, .7); wait(.3); mark(8, '#f-lwd'); hold(-.3);
+capS(9, 'Revoke User Access defaults to After termination. Select Immediately.');
+cam('#f-rua', 1.45, 160, 60); move('#f-rua', .8); click(function(){ flag('dd-rua'); }); wait(.8); mark(9, '#f-rua'); move('#o-imm', .6); click(function(){ flag('dd-rua', false); val('rua', 'Immediately'); }); wait(.3); hold(-.3);
+capS(10, 'Recommended for Rehire: No if the people advisor says so. No mention or fine? Yes.');
+cam('#f-rfr', 1.45, -120, 60); move('#f-rfr', .8); click(function(){ flag('dd-rfr'); }); wait(.9); mark(10, '#f-rfr'); move('#o-no', .6); click(function(){ flag('dd-rfr', false); val('rfr', 'No'); }); wait(.3); hold(-.3);
+capS(11, 'Click Continue, check Seniority dates, then Continue.');
+bcam('#b-cont2'); press('#b-cont2', null, .7); camTo(null, 1, 0); scene('p3'); wait(.4); cam('#sen', 1.2, 80, -70); hl('#sen'); wait(.8); mark(11, '#sen'); hold(-.3); hl(null);
+camTo(null, 1, .5); bcam('#b-cont3'); press('#b-cont3', null, .7); camTo(null, 1, 0); scene('p4'); wait(.4);
+capS(12, 'Add a comment and attach the documentation from the people advisor and hiring manager.');
+cam('#sec4', 1.3, 60, 40); fill('#f-com', 'com', 'Involuntary termination for misconduct. Documentation from the people advisor and hiring manager attached.', 1.4);
+press('#f-att', function(){ flag('att1'); }, .7); wait(.5); mark(12, '#sec4'); hold(-.3);
+capS(13, 'Click Submit. It goes to the manager, then through all the necessary approvals.');
+bcam('#b-sub'); move('#b-sub', .8); hl('#b-sub'); wait(.4); click(function(){ hl(null); }); camTo(null, 1, 0); scene('home'); flag('tab-wf'); flag('toast'); wait(1); mark(13, '.toast'); hold(-.3);
+capS(14, 'Track the approval in Created by Me.');
+scene('cbm'); flag('toast', false); wait(.6); hl('#r-tx'); wait(.9); hl(null); flag('apch'); wait(1.4); hl('#ap1'); wait(.8); mark(14, '#apch'); hold(-.3); hl(null);
+capS(15, 'After approval, check the record in Employment Info.');
+scene('emp'); wait(.6); hl('#wr'); wait(1.0); mark(15, '#wr'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
 VIDEO.run();
 </script>
