@@ -15,21 +15,23 @@ window.reqPage = function(o){
   var secs = [
     { id:'s1', title:'Basic Information', sum:o.title + ' · New to the department · Limited, 1 opening', body:'' },
     { id:'s2', title:'Hiring Team', sum:'Hiring manager Morgan Ellis · Collaborator Jordan Avery', body:'' },
-    { id:'s3', title:'Requisition Type and Location', sum:o.sum3, body:'<div class="fld3">' +
-      F({ id:p + 'f-type', label:'Requisition Type', bind:p + 'rtype', ph:'Select a value', icon:'down', ddIf:p + 'dd-type', dd:[{ id:p + 'o-std', t:'Standard', s:'The full recruiting process' }, { id:p + 'o-abb', t:'Abbreviated', s:'You already have a candidate' }, { id:p + 'o-exe', t:'Executive search', s:"Cielo's executive search program only" }] }) +
-      F({ id:p + 'f-org', label:'Organization', value:'Vanderbilt', icon:'down' }) +
+    { id:'s3', title:'Requisition Structure', sum:o.sum3, body:'<div class="fld3">' +
+      F({ id:p + 'f-type', label:'Recruiting Type', bind:p + 'rtype', ph:'Select a value', icon:'down', ddIf:p + 'dd-type', dd:[{ id:p + 'o-std', t:'Standard', s:'The full recruiting process' }, { id:p + 'o-abb', t:'Abbreviated', s:'You already have a candidate' }, { id:p + 'o-exe', t:'Executive search', s:'External search firm: the model agreed with internal TA' }] }) +
+      F({ id:p + 'f-org', label:'Organization', value:'Vanderbilt University', icon:'down' }) +
       F({ id:p + 'f-loc', label:'Primary Location', value:o.loc, icon:'search' }) + '</div>' },
-    { id:'s4', title:'Required Details', sum:'Funding internal · Work with minors: Yes · No fingerprinting or MVR', body:'<div class="fld3">' +
-      F({ label:'Funding Source', value:'Internal', icon:'down' }) + F({ label:'Driving', value:'No', icon:'down' }) + F({ label:'Replacing a RIF Role', value:'No', icon:'down' }) +
-      yn('f-fp', 'Fingerprinting', 'fp') + yn('f-mvr', 'Motor Vehicle Record', 'mvr') +
-      F({ id:p + 'f-min', label:'Work With Minors', bind:p + 'min', ph:'Select a value', icon:'down', ddIf:p + 'dd-min', dd:[{ id:p + 'o-miny', t:'Yes', s:'Adds a protection of minors check' }, { t:'No' }] }) + '</div>' },
+    { id:'s4', title:'Details', sum:'Funding internal · No driving · Not replacing a RIF role · Fingerprint required: ' + (o.fp || 'No'), body:'<div class="fld3">' +
+      F({ label:'Funding Source', value:'Internal', icon:'down' }) + F({ label:'Driving Required', value:'No', icon:'down' }) + F({ label:"Replacing a Recently RIF'd Role", value:'No', icon:'down' }) +
+      yn('f-fp', 'Fingerprint Required', 'fp') + F({ label:'Minimum Salary (optional)', ph:'Optional' }) + F({ label:'Tier', ph:'Leave blank' }) + '</div>' },
     { id:'s5', title:'Description', sum:'Internal and external descriptions added', body:'' },
     { id:'s6', title:'Offer Information', sum:'On site', body:'' },
     { id:'s7', title:'Attachments', sum:'Position description and pre-search memo', body:'' },
     { id:'s8', title:'Configuration', sum:o.csp + ' process · HireRight · ' + o.acct, body:'<div class="fld3">' +
-      F({ id:p + 'f-csp', label:'Candidate Selection Process', bind:p + 'csp', ph:'Select a value', icon:'down', ddIf:p + 'dd-csp', dd:[{ id:p + 'o-cstd', t:'Standard' }, { id:p + 'o-cny', t:'New York', s:'New York requisitions' }] }) +
-      F({ id:p + 'f-ven', label:'Background Check Vendor', value:'HireRight', icon:'down' }) +
-      F({ id:p + 'f-acct', label:'Background Check Account', bind:p + 'acct', ph:'Select a value', icon:'down', ddIf:p + 'dd-acct', dd:[{ id:p + 'o-a0', t:'VAN000', s:'Anywhere except New York' }, { id:p + 'o-a9', t:'VAN09', s:'New York' }] }) + '</div>' }
+      F({ id:p + 'f-csp', label:'Candidate Selection Process', bind:p + 'csp', ph:'Select a value', icon:'down', ddIf:p + 'dd-csp', dd:[{ id:p + 'o-cstd', t:'Standard', s:'Standard_CSP' }, { id:p + 'o-cny', t:'New York', s:'New_York_CSP' }] }) + '</div>' +
+      '<p class="flabel" style="margin-top:14px">Background Check <span class="btn sec" id="' + p + 'b-add" style="margin-left:12px">+ Add</span></p>' +
+      '<div class="fld3" data-if="' + p + 'bc">' +
+      F({ id:p + 'f-ven', label:'Partner Name', bind:p + 'ven', ph:'Select a value', icon:'down' }) +
+      F({ id:p + 'f-acct', label:'User Account', bind:p + 'acct', ph:'Select a value', icon:'down', ddIf:p + 'dd-acct', dd:[{ id:p + 'o-a0', t:'VAN000', s:'Anywhere except New York' }, { id:p + 'o-a9', t:'VAN09', s:'New York' }] }) +
+      '<div style="padding-top:18px"><span class="btn sec" id="' + p + 'b-sel">Select</span></div></div>' }
   ];
   var html = '<div class="secs" style="top:160px">' + secs.map(function(x, i){
     return C.sec({ id:p + x.id, n:i + 1, title:x.title, sum:x.sum, done:p + x.id + '-done', open:p + x.id + '-open !' + p + x.id + '-done', later:'!' + p + x.id + '-open !' + p + x.id + '-done', body:x.body + C.cont(p + 'c' + (i + 1)) });

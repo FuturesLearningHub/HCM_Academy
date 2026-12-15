@@ -195,7 +195,7 @@ function side(k){ return '<div class="side"><div class="ct">' + k + '<small> | '
 function gpage(id, k, body, btn){ return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">Hire an Employee</div><div class="gh2"><div class="bx" style="background:' + R.c + '">' + R.ini + '</div><div><h3>' + L[k - 1] + '</h3><small>' + R.name + '</small></div></div>' +
   '<div class="gbody">' + body + '</div><div class="gbtn"><span class="lk">Cancel</span>' + (btn || '<span class="sc" id="b-' + id + '">Continue</span>') + '</div></div>' + side(k) + '</div>'); }
 VIDEO.add(gpage('h1', 1, '<div class="row2" id="g-when">' + fl({ id:'g-date', label:'Hire date', bind:'gdate', icon:'cal' }) + fl({ label:'Hire action', bind:'gact', icon:'down' }) +
-  fl({ label:'Why are you hiring this person?', bind:'gwhy', icon:'down' }) + fl({ label:'Legal employer', bind:'gle', icon:'down' }) + '</div>'));
+  fl({ label:'Why are you hiring this person?', bind:'gwhy', icon:'down' }) + fl({ id:'g-le', label:'Legal employer', bind:'gle', icon:'down' }) + '</div>'));
 VIDEO.add(gpage('h2', 2, '<div class="row2" id="g-pers">' + fl({ label:'Last name', bind:'gln' }) + fl({ label:'First name', bind:'gfn' }) +
   fl({ id:'g-dob', label:'Date of birth', bind:'gdob', icon:'cal' }) + fl({ label:'National ID type', bind:'gidt', icon:'down' }) +
   fl({ id:'g-ssn', label:'National ID', bind:'gssn' }) + fl({ id:'g-addr', label:'Home address', bind:'gaddr' }) + '</div>'));
@@ -229,9 +229,9 @@ capS(2, 'Not eligible: create a position with job code 99032, Compensated, Pre-E
 scene('newpos'); card('route', false); wait(.4); cam('#np', 1.2, 0, 40);
 move('#f-job', .7); click(function(){ fset('job'); }); type('job', '99032', .5); flag('dd-job'); wait(.3); press('#o-job', function(){ flag('dd-job', false); val('job', '99032 Compensated, Pre-Employee'); fset(null); }, .5);
 fill('#f-pname', 'pname', 'Compensated Pre-Employee, History', 1.0); wait(.3); mark(2, '#np'); hold(-.3);
-capS(3, 'Our Workforce, Quick Actions, Hire an Employee. Enter the hire date.');
+capS(3, 'Our Workforce, Quick Actions, Hire an Employee. Enter the hire date and the legal employer.');
 camTo(null, 1, .5); scene('home'); flag('tab-wf'); wait(.4); cam('#qa-wf li:nth-child(7)', 1.4, 160, 60); hl('#qa-wf li:nth-child(7)'); wait(.5); hl(null); press('#qa-wf li:nth-child(7)', null, .7); camTo(null, 1, 0); scene('h1'); wait(.3);
-val('gact', 'Hire'); val('gwhy', 'New Hire'); val('gle', 'Vanderbilt University'); gcam('#g-when'); fill('#g-date', 'gdate', '6/1/2027', .8); wait(.4); mark(3, '#g-when'); hold(-.3);
+val('gact', 'Hire'); val('gwhy', 'New Hire'); gcam('#g-when'); fill('#g-date', 'gdate', '6/1/2027', .8); move('#g-le', .6); click(function(){ val('gle', 'The Vanderbilt University'); }); wait(.4); mark(3, '#g-when'); hold(-.3);
 capS(4, 'Enter the Social Security number, address, and date of birth.');
 camTo(null, 1, .5); press('#b-h1', null, .6); scene('h2'); val('gln', 'Okafor'); val('gfn', 'Riley'); val('gidt', 'Social Security Number'); wait(.3); gcam('#g-pers');
 fill('#g-dob', 'gdob', '3/14/1988', .7); fill('#g-ssn', 'gssn', '***-**-4821', .7); fill('#g-addr', 'gaddr', '418 Maple St, Nashville, TN', .9); wait(.3); mark(4, '#g-pers'); hold(-.3);

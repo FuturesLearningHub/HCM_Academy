@@ -10,7 +10,7 @@
     "Enter When and why: the effective date and the promotion reason. Use the date the new job starts. When and why and Assignment are required steps.",
     "Update the assignment and the salary. Select the new position. Synchronized fields come from the position and are read only. Then enter the new salary on the Salary step, and check the change amount.",
     "Review the transaction and Submit. Then open Created by Me on the Oracle home screen to see where it is in approval. After approval, check the assignment and salary in Employment Info on the effective date.",
-    "Three things to remember. After a position change, person type, location, working hours, and hourly salary do not flow from the position, so check them on the assignment. Moving someone to a different position in your business unit at the same level is a transfer, not a promotion. And Vanderbilt's promotion action reasons, and any Compensation approval for the new salary, are still being confirmed."
+    "Two things to remember. After a position change, person type, location, working hours, and hourly salary do not flow from the position, so check them on the assignment. And moving someone to a different position in your business unit at the same level is not a promotion. Use Change Assignment, with the reason Position Change Within a Business Unit. Transfer is for a move to another business unit."
   ],
   "clips": [
     [
@@ -46,8 +46,9 @@
       122.12
     ],
     [
-      122.24,
-      149.74
+      0,
+      28.19,
+      "promote-g3.mp3"
     ]
   ],
   "locked": true

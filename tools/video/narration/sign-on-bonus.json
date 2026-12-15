@@ -2,7 +2,7 @@
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
   "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a one-time payment (such as a sign-on bonus). Cuts set from the ElevenLabs word timings.",
   "script": [
-    "Add a one-time payment in Oracle HCM. Use this for any taxable one-time individual compensation entered at its gross amount, such as a retention bonus. A sign-on bonus usually goes on the offer and the pending worker transaction, not here. For a payment that repeats each payroll, use Add a staff supplement. For an exact take-home amount, use Process grossed-up individual compensation.",
+    "Add a one-time payment in Oracle HCM. Use this for any taxable one-time individual compensation entered at its gross amount, such as a retention bonus. A sign-on bonus usually goes on the offer and the pending worker transaction. Use this page when one was left off the offer. For a payment that repeats each payroll, use Add a staff supplement. For an exact take-home amount, use Process grossed-up individual compensation.",
     "Go to Our Workforce, then Quick Actions, then Individual Compensation. Set the effective as-of date, search the employee, and pick their assignment. The payment needs an open assignment. Compensation that is not a salary or hourly rate is entered here, because it is not part of the base pay on the assignment.",
     "Click Add, at the top of the payments list. The Additional compensation panel opens. Under Plan, select Add One-Time or Recurring Payment. A sign-on bonus is a one-time payment.",
     "Open the Option list and pick the option that matches the payment, such as Sign on Bonus. The plan and option tie the payment to its pay element. In the award compensation guide, the sign-on bonus element is S G N, and a general bonus is B O N. Not sure which option? Ask your F U M, your financial unit manager.",
@@ -17,7 +17,8 @@
   "clips": [
     [
       0,
-      28.28
+      31.16,
+      "sign-on-bonus-g3.mp3"
     ],
     [
       28.32,

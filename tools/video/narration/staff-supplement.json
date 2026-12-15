@@ -17,7 +17,7 @@
     "In the comments and attachments section, add the documents that support why the person is getting the supplement, such as the interim pay letter. H R I S requires supporting documentation. Then click Submit.",
     "The supplement goes to the Business Officer for approval. Once approved, it goes to H R I S, who approve it. Then it is fed into payroll. Open Created by Me on the Oracle home screen to see where it is.",
     "After approval, return to Employment Info, open the employee's record, and confirm the supplement shows correctly on its effective date.",
-    "Three things to remember. Process Separately is Yes, and only a non-discretionary bonus is processed together. Ongoing supplements keep paying until someone ends them, so set a reminder. And attach the documents that support the supplement. Approval goes to the Business Officer, then H R I S, then payroll."
+    "Three things to remember. Process Separately is Yes, and only a non-discretionary bonus is processed together. Ongoing supplements keep paying until someone ends them, so set a reminder. And this is not for faculty, post-docs, students, or temps. Faculty have their own supplements."
   ],
   "clips": [
     [
@@ -81,8 +81,9 @@
       168.28
     ],
     [
-      168.44,
-      190.46
+      0,
+      21.47,
+      "staff-supplement-g3.mp3"
     ]
   ],
   "locked": true

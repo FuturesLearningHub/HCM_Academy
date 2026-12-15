@@ -117,7 +117,7 @@ VIDEO.add(C.page('term', C.title('Terminate Employment', { sub:'Example: when Ja
   C.sec({ id:'t1', n:1, title:'When and Why', sum:'Notified 6/2/2025 · Terminated 6/30/2025 · Work relationship · Resignation', done:'t-on', open:'t-never', later:'t-never', body:'' }) +
   C.sec({ id:'t2', n:2, title:'Work Relationship Termination Info', sum:'Recommended for rehire: Yes', done:'t2-done', open:'!t2-done', later:'t-never', body:'<div class="fld3">' +
     F({ label:'Last Day Worked', ro:'6/30/2025' }) +
-    F({ id:'f-rr', label:'Recommended for Rehire', bind:'rr', ph:'Not Specified', icon:'down', ddIf:'dd-rr', dd:[{ id:'o-ry', t:'Yes', s:'Eligible' }, { id:'o-rn', t:'No', s:'Not eligible without review' }, { id:'o-rs', t:'Not Specified', s:'A flag: ask before moving forward' }] }) +
+    F({ id:'f-rr', label:'Recommended for Rehire', bind:'rr', ph:'Not Specified', icon:'down', ddIf:'dd-rr', dd:[{ id:'o-ry', t:'Yes', s:'Recommended' }, { id:'o-rn', t:'No', s:'Only when the people advisor says not recommended' }, { id:'o-rs', t:'Not Specified', s:'The default' }] }) +
     '</div>' + C.cont('c-t2') }) + '</div>'));
 
 /* 2. Employment Info: search with terminated work relationships, then the terminated work relationship */
@@ -129,13 +129,7 @@ VIDEO.add(eiDetail('emp', PX, [['Business Title', 'Program Coordinator'], ['Depa
   '<div><small>Status</small><span>Inactive</span></div><div><small>Termination Date</small><span>6/30/2025</span></div><div><small>Action</small><span>Termination · Resignation</span></div>' +
   '<div id="v-rr"><small>Recommended for Rehire</small><span><b>Yes</b></span></div></div></div>'));
 
-/* 4. Possible matching person during the hire */
-VIDEO.add(C.page('match', C.title('Hire an Employee', { sub:'Jamie Ortiz · Research Analyst' }) +
-  '<div class="scrim" data-if="mm"></div><div class="modal" data-if="mm" id="mm" style="width:820px"><h3>Possible Matching Person</h3>' +
-  '<p style="font-size:14.5px;color:rgba(22,21,19,.7);margin:0 0 16px">This person may already exist. Matches are based on name and national identifier.</p>' +
-  C.table({ cols:'40px 1.3fr 1fr 1fr 1.2fr', head:['', 'Name', 'Person Type', 'Person Number', 'National ID'], rows:[
-    { id:'r-m', cells:['<span class="mrd" data-cls="m-sel:on"></span>', '<b>Jamie Ortiz</b>', 'Ex-employee', '103915', 'XXX-XX-4417'] } ] }) +
-  '<div style="margin-top:20px;text-align:right"><span class="btn sec" style="margin-right:8px">Not a Match</span><span class="btn cta" id="b-use">Use Selected Person</span></div></div>'));
+/* 4. On a requisition, PEBC and Internal Talent Acquisition pick the existing person record (the HCM does not) */
 
 /* 6. Costing for Persons */
 VIDEO.add(C.page('cost', C.title('Costing for Persons') + C.pban({ ini:'JO', c:'#2F7D7A', name:'Jamie Ortiz', sub:'Research Analyst · Biological Sciences · Person Number 103915' }) +
@@ -146,12 +140,15 @@ VIDEO.add(C.page('cost', C.title('Costing for Persons') + C.pban({ ini:'JO', c:'
 VIDEO.addCard(blk('intro', 'HCM Academy · Hiring', '<h1>Rehires and eligibility for <em>rehire</em></h1>', 'A rehire worked here before and is coming back. Oracle already has their person record, so the hire adds a new work relationship to it.'));
 VIDEO.addCard(gold('rec', 'Hires through a requisition', 'Let the recruiter review.', [['Recruiter', 'Reviews eligible for rehire', 'During the candidate review.'],
   ['If it says No', 'Stop', 'Talk with the recruiter and your PCB consultant before anyone makes an offer.']]));
-VIDEO.addCard(outCard('Two things to remember.', ['The rehire field is only as good as the termination entry. Set it carefully when you terminate someone; recruiters rely on it later.',
-  'Search inactive records before hiring a familiar name. A duplicate person record is hard to undo.'], 'Questions: pcb@vanderbilt.edu'));
+VIDEO.addCard(gold('one', 'One person, one record', 'Never create a second person record.', [['On a requisition', 'PEBC and Internal Talent Acquisition', 'Select the existing person record.'],
+  ['Your part', 'Convert as usual', 'It looks like any other pending worker.'], ['Never', 'A second person record', 'It splits history, pay, and tax records.']]));
+VIDEO.addCard(outCard('Three things to remember.', ['The rehire field is only as good as the termination entry. Set it carefully when you terminate someone; recruiters rely on it later.',
+  'Search inactive records before hiring a familiar name. A duplicate person record is hard to undo.',
+  "Rehire on a requisition? The work relationship is added on the offer. Don't submit a rehire transaction yourself."], 'Questions: pcb@vanderbilt.edu'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 card('intro', false);
-capS(1, 'The rehire field is set at termination: Recommended for Rehire. Yes is eligible, No needs review, Not Specified is a flag.');
+capS(1, 'Recommended for Rehire is set at termination. No only when the people advisor says not recommended; otherwise Yes.');
 scene('term'); flag('t-on'); wait(.4); camTo('#t2', 1.15, .9, 55, 100); wait(.4);
 move('#f-rr', .8); click(function(){ flag('dd-rr'); }); wait(.4); hl('#o-ry'); wait(1.0); hl('#o-rn'); wait(1.0); hl('#o-rs'); wait(1.0); hl(null);
 move('#o-ry', .5); click(function(){ flag('dd-rr', false); val('rr', 'Yes'); }); wait(.3); mark(1, '#f-rr'); hold(-.3);
@@ -161,11 +158,10 @@ camTo('#ei-q', 1.3, .8, 260, 60); wait(.3); press('#ei-term', function(){ flag('
 hl('#r-jo'); wait(.6); hl(null); press('#r-jo-n', null, .7); scene('emp'); wait(.4); hl('#emp-assignment-status'); wait(1.0); hl('#v-rr'); wait(1.2); mark(2, '#v-rr'); hold(-.3); hl(null);
 capS(3, 'For hires through a requisition, the recruiter reviews eligible for rehire. If it says No, stop before any offer.');
 card('rec'); flag('rec-on'); wait(2.8); mark(3); hold(-.6);
-capS(4, 'Oracle checks for an existing person by name and national identifier. Pick the existing record. Never create a second one.');
-card('rec', false); scene('match'); wait(.3); flag('mm'); wait(.8); hl('#r-m'); wait(.8); press('#r-m .mrd', function(){ flag('m-sel'); }, .7); hl(null);
-move('#b-use', .7); hl('#b-use'); wait(.5); mark(4, '#mm'); hold(-.4); hl(null); click(function(){ flag('mm', false); });
+capS(4, 'On a requisition, PEBC and Internal Talent Acquisition select the existing person record. Never create a second one.');
+card('one'); wait(.3); card('rec', false); flag('one-on'); wait(2.8); mark(4); hold(-.6);
 capS(5, 'Convert the pending worker as you would any hire. Check the new position, location, and pay, not the old ones.');
-scene('home'); flag('tab-wf'); wait(.3); press('#qa-pending span', null, .9); scene('pw'); wait(.3);
+card('one', false); scene('home'); flag('tab-wf'); wait(.3); press('#qa-pending span', null, .9); scene('pw'); wait(.3);
 press('#kb', function(){ flag('m-kb'); }); wait(.2); press('#m-conv', function(){ flag('m-kb', false); }, .6); scene('pick'); wait(.3);
 press('#b-pick', function(){ flag('conv'); flag('xwhy-done'); }); scene('conv'); wait(.3); camTo('#xbu', 1.15, .9, 55, 120); wait(.4);
 hl('#f-pos'); wait(1.2); mark(5, '#f-pos'); hold(-.3); hl(null);

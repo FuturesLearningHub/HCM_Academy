@@ -1,69 +1,99 @@
 {
- "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
- "note": "Recreation of the Guidde walkthrough Managing Time Cards and PTO in Kronos UKG, in HCM Academy style. One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py; the cut between paragraphs 8 and 9 set by hand from the pause list; locked. clips[i] plays when segment i of the scene starts.",
- "script": [
-  "UKG time cards: managing time cards and P T O. As the HCM, you check your non-exempt employees' time cards every week, and step in when an employee can't enter their own time. Entering time is the employee's job. Approving is the line manager's.",
-  "Start in Oracle. On the home page, on the Me tab, under Apps, select UKG, Kronos, Timesheets.",
-  "UKG opens on its home page. Scroll down to Links, and under Time, select By Pay Period. Timesheets, By Pay Period, opens on the most recently completed pay period.",
-  "Filter to your employees. Use the filter row under the column headings. In this example, type the business unit under Business Unit, then select Refresh to update the list.",
-  "Now choose the pay period you're reviewing or updating. Use the arrows on either side of Pay Period to move between periods. The date range shows the pay period for those employees.",
-  "To act on a time card, check the box next to the employee's name. You can submit a time card on their behalf, approve it, or reject it. Remember, entering time is the employee's responsibility. You step in when a system glitch keeps them from entering it, or they need a secondary time type, like P T O.",
-  "To enter time for them, select View. Their time card opens in Timesheet Edit, with a row for each day of the pay period.",
-  "Find the day, and click the plus sign to add a row. The new row shows the employee's assignment.",
-  "This employee requested four hours of P T O. Non-exempt P T O can be entered in four-hour increments, so enter From and To: eight a.m. to twelve p.m.",
-  "Raw Total shows four hours. In the Time Off column, open the list and select Browse. Find the pay code, P T O Vacation, and select it.",
-  "Scroll up and click Save. This is an open pay period, so don't click Submit; you'd have to edit, update, and resubmit the time card later. You can always come back, review the time, and make adjustments.",
-  "Two things to remember. In an open pay period, save, don't submit. And one person doesn't both submit and approve the same time card: if you submit for an employee, the line manager approves it."
- ],
- "clips": [
-  [
-   0.0,
-   17.72
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "Paragraphs 0 to 4 and 12 are the original read (ukg-time-cards.mp3); the rest were re-voiced on Dec 15, 2026 (ukg-time-cards-g3.mp3) when the course was merged to 14 steps. Recreation of the Guidde walkthrough Managing Time Cards and PTO in Kronos UKG, in HCM Academy style. One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py; the cut between paragraphs 8 and 9 set by hand from the pause list; locked. clips[i] plays when segment i of the scene starts.",
+  "script": [
+    "UKG time cards: managing time cards and P T O. As the HCM, you check your non-exempt employees' time cards every week, and step in when an employee can't enter their own time. Entering time is the employee's job. Approving is the line manager's.",
+    "Start in Oracle. On the home page, on the Me tab, under Apps, select UKG, Kronos, Timesheets.",
+    "UKG opens on its home page. Scroll down to Links, and under Time, select By Pay Period. Timesheets, By Pay Period, opens on the most recently completed pay period.",
+    "Filter to your employees. Use the filter row under the column headings. In this example, type the business unit under Business Unit, then select Refresh to update the list.",
+    "Now choose the pay period you're reviewing or updating. Use the arrows on either side of Pay Period to move between periods. The date range shows the pay period for those employees.",
+    "Now check each employee. The Approval State column shows Open, Submitted, or Approved, PayPrep Ready. Open a time card to review the punches. Each row is a day with In and Out punches and the hours they total. A missing punch shows as an exception, in color. Look for a missing In or Out, a scheduled workday with no punches, and unusually long or short days. Where the employee has a schedule, compare the punches with it. Ask the line manager to resolve exceptions before they approve.",
+    "If a time card is missing or late, contact the line manager. Give them the employee's name, the pay period, and what's missing, such as no punches on Tuesday. Ask them to correct and approve it before the Time Card Due deadline on the H R and Payroll Calendar. Holiday weeks move it. Follow up every week, or every pay period for biweekly employees, until every time card shows Approved.",
+    "If there's an error you can't resolve, contact payroll. Give them the employee's name and I D, the pay period, what the time card shows, and what you expected. Payroll decides whether a correction or an off-cycle payment is needed.",
+    "Know the approval chain. The employee submits their time card, and the line manager approves it. The manager's approval is the sign-off. Then payroll locks the time cards to pull the time into Oracle. After that, an approval can't be removed unless payroll unlocks it first.",
+    "If an employee couldn't submit their own time card, check the box next to their name and choose Submit. Then the line manager approves it, not you. Reject sends a time card back so it can be corrected. Remember, entering time is the employee's job. You step in for a system glitch, or a secondary time type, like P T O.",
+    "To enter P T O for an employee, check the box and select View. Their time card opens in Timesheet Edit. Find the day, and click the plus sign to add a new row. A pay code can't go on a row that already has punches. The new row shows the employee's assignment.",
+    "Enter From and To for the hours, in the increment your P T O policy allows. Here, eight a.m. to twelve p.m. Raw Total shows four hours. In the Time Off column, open the list and select Browse. Find the pay code, P T O Vacation, and select it.",
+    "Scroll up and click Save. This is an open pay period, so don't click Submit; you'd have to edit, update, and resubmit the time card later. You can always come back, review the time, and make adjustments.",
+    "Confirm the entry saved. Close the time card and open it again. The row should show the pay code and the hours. If it's missing, the save didn't go through, so enter it again.",
+    "Time off requests. Employees request time off in U K G. The line manager approves or refuses each request in Control Center, under employee requests. Only approved time off appears on the time card, so look for requests still pending.",
+    "Three things to remember. In an open pay period, save, don't submit. One person doesn't both submit and approve the same time card: if you submit for an employee, the line manager approves it. And exempt employees' time off is managed in Oracle, not U K G."
   ],
-  [
-   18.3,
-   25.32
+  "clips": [
+    [
+      0.0,
+      17.72
+    ],
+    [
+      18.3,
+      25.32
+    ],
+    [
+      25.66,
+      36.47
+    ],
+    [
+      36.72,
+      50.02
+    ],
+    [
+      50.39,
+      65.07
+    ],
+    [
+      0,
+      35.08,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      35.08,
+      62.52,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      62.52,
+      77.8,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      77.88,
+      96.7,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      96.7,
+      119.08,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      119.08,
+      137.58,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      137.58,
+      156.46,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      123.46,
+      137.26
+    ],
+    [
+      156.46,
+      168.74,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      168.74,
+      186.68,
+      "ukg-time-cards-g3.mp3"
+    ],
+    [
+      186.8,
+      207.42,
+      "ukg-time-cards-g3.mp3"
+    ]
   ],
-  [
-   25.66,
-   36.47
-  ],
-  [
-   36.72,
-   50.02
-  ],
-  [
-   50.39,
-   65.07
-  ],
-  [
-   65.6,
-   85.01
-  ],
-  [
-   85.49,
-   93.56
-  ],
-  [
-   94.03,
-   100.01
-  ],
-  [
-   100.46,
-   112.2
-  ],
-  [
-   112.45,
-   122.97
-  ],
-  [
-   123.46,
-   137.26
-  ],
-  [
-   137.83,
-   152.26
-  ]
- ],
- "locked": true
+  "locked": true
 }

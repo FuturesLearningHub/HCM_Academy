@@ -1,15 +1,15 @@
 ## Build Guide: Oracle HCM Specialization in Oracle Learning
-**Owner:** HCM Academy (Learning Administrator) | **Last Updated:** Dec 14, 2026 | **Review Cadence:** Each time a course is added or a process document changes
+**Owner:** HCM Academy (Learning Administrator) | **Last Updated:** Dec 15, 2026 | **Review Cadence:** Each time a course is added or a process document changes
 
 ### Purpose
-Deliver the 37 Oracle courses from HCM Academy as one Specialization in Oracle Learning, so HCMs can enroll, see their progress, and leaders can report on completion in Oracle.
+Deliver the 38 Oracle courses from HCM Academy as one Specialization in Oracle Learning, so HCMs can enroll, see their progress, and leaders can report on completion in Oracle.
 
 ### How it fits together
 ```
 Specialization: Oracle HCM Specialization
   Section 0: Pre-Assessment (one course: the pre-assessment SCORM file; not graded)
   Section 1 to 7 (same names as the HCM Academy sections; completion rule: complete all)
-    Course (one per HCM Academy course, 37 in all)
+    Course (one per HCM Academy course, 38 in all)
       Offering (self-paced, always open)
         Activity 1: the explainer video (uploaded to Oracle, tracked)
         Activity 2: the HCM Academy course page (web link: steps, job aid, quiz)
@@ -20,7 +20,7 @@ The course pages stay on the HCM Academy site. Oracle holds the shell, the enrol
 **Before you start**
 - Do the whole build in a test environment first, then repeat it in production.
 - These steps follow standard Oracle Learning (Redwood). Menu names and labels in Vanderbilt's Oracle may differ slightly. Where they do, use the closest match and note it in the Open items table at the end.
-- You need the Learning Administrator role (or Learning Specialist with catalog rights). You also need the course list below, and the 37 video files and poster images from the repo.
+- You need the Learning Administrator role (or Learning Specialist with catalog rights). You also need the course list below, and the 38 video files and poster images from the repo.
 
 ---
 
@@ -33,11 +33,11 @@ The course pages stay on the HCM Academy site. Oracle holds the shell, the enrol
 | Assignment | Recommended (self-enroll) at launch; Required for new HCMs, with a due date (for example, 90 days after the role starts) |
 | Section order | Any order. Section 1 is recommended first. |
 | Section completion rule | Complete all courses in the section |
-| Total effort | 37 courses, about 4 hours 35 minutes |
+| Total effort | 38 courses, about 4 hours 55 minutes |
 | Course code | HCMA-ORA-SNN (S = section, NN = order). Oracle assigns its own course number, so put this code in each course's Keywords. That way admins can search by it. |
 | Cover art | The video poster for each course: courses/&lt;slug&gt;/video/&lt;slug&gt;.jpg |
 
-### Step 2: Load the content (37 times, or by bulk load)
+### Step 2: Load the content (38 times, or by bulk load)
 For each course in the tables below, create two content items in the Learning content library:
 
 1. **Video:**
@@ -55,7 +55,7 @@ If Video is not offered as a content type, skip it and use the web link only. Th
 
 With more than a handful of courses, ask HRIS whether HCM Data Loader (LearningContentItem, LearningItem) is available for a bulk load. The tables below have every value it needs.
 
-### Step 3: Create the 37 courses
+### Step 3: Create the 38 courses
 For each course:
 
 1. Navigator > My Client Groups > Learning > Courses > Create.
@@ -89,7 +89,7 @@ For each course:
    2. Set each section's rule to Complete all.
    3. Add Section 0, Pre-Assessment, first and Section 8, Post-Assessment, last (see "The two assessments" below).
    4. Leave the order of Sections 1 to 7 open (learners may go in any order). If Oracle allows it, make Section 8 available only after Sections 1 to 7 are complete; if not, the post-assessment still works on its own.
-4. Add the courses to each section in the order in the tables.
+4. Add the courses to each section in the order in the tables. HCMA-ORA-308 (Set up Student Expense Only) was added on Dec 15, 2026: it goes second in Section 3, after Hire student workers, and keeps the code 308 so no other code changes.
 
 **The two assessments** (one SCORM file each, built by `python3 tools/build_scorm.py` into `dist/assessments/`; use the SCORM 2004 files unless HRIS says Oracle needs 1.2):
 
@@ -172,11 +172,12 @@ Sections and their descriptions for Step 4:
 | Code | Course title | Module | Effort | Course page (web link) | Video file in the repo |
 |---|---|---|---|---|---|
 | HCMA-ORA-301 | Hire student workers | Student Employment | 6 min | https://hcmacademy-two.vercel.app/courses/student-workers/ | courses/student-workers/video/student-workers.mp4 |
+| HCMA-ORA-308 | Set up Student Expense Only | Student Employment | 8 min | https://hcmacademy-two.vercel.app/courses/student-expense-only/ | courses/student-expense-only/video/student-expense-only.mp4 |
 | HCMA-ORA-302 | Early faculty hire | Faculty & Academic Appointments | 9 min | https://hcmacademy-two.vercel.app/courses/early-faculty-hire/ | courses/early-faculty-hire/video/early-faculty-hire.mp4 |
 | HCMA-ORA-303 | Faculty early retirement (FERDC) | Faculty & Academic Appointments | 8 min | https://hcmacademy-two.vercel.app/courses/ferdc/ | courses/ferdc/video/ferdc.mp4 |
 | HCMA-ORA-304 | FERDC to Emeritus | Faculty & Academic Appointments | 6 min | https://hcmacademy-two.vercel.app/courses/emeritus/ | courses/emeritus/video/emeritus.mp4 |
 | HCMA-ORA-305 | Change student and faculty assignments | Faculty & Academic Appointments | 6 min | https://hcmacademy-two.vercel.app/courses/student-faculty-changes/ | courses/student-faculty-changes/video/student-faculty-changes.mp4 |
-| HCMA-ORA-306 | Add a non-worker | Non-Workers, Interns, & Special Worker Types | 3 min | https://hcmacademy-two.vercel.app/courses/hire-non-worker/ | courses/hire-non-worker/video/hire-non-worker.mp4 |
+| HCMA-ORA-306 | Add a non-worker | Non-Workers, Interns, & Special Worker Types | 8 min | https://hcmacademy-two.vercel.app/courses/hire-non-worker/ | courses/hire-non-worker/video/hire-non-worker.mp4 |
 | HCMA-ORA-307 | Add an assignment, or a work relationship | Multiple Assignments & Work Relationships | 10 min | https://hcmacademy-two.vercel.app/courses/add-assignment/ | courses/add-assignment/video/add-assignment.mp4 |
 
 #### Section 4: Payroll & Compensation
@@ -184,9 +185,9 @@ Sections and their descriptions for Step 4:
 | Code | Course title | Module | Effort | Course page (web link) | Video file in the repo |
 |---|---|---|---|---|---|
 | HCMA-ORA-401 | Add a one-time payment | Individual Compensation | 6 min | https://hcmacademy-two.vercel.app/courses/sign-on-bonus/ | courses/sign-on-bonus/video/sign-on-bonus.mp4 |
-| HCMA-ORA-402 | Add a staff supplement | Individual Compensation | 7 min | https://hcmacademy-two.vercel.app/courses/staff-supplement/ | courses/staff-supplement/video/staff-supplement.mp4 |
+| HCMA-ORA-402 | Add a staff supplement | Individual Compensation | 8 min | https://hcmacademy-two.vercel.app/courses/staff-supplement/ | courses/staff-supplement/video/staff-supplement.mp4 |
 | HCMA-ORA-403 | Process grossed-up additional compensation | Individual Compensation | 6 min | https://hcmacademy-two.vercel.app/courses/net-one-time-stipend/ | courses/net-one-time-stipend/video/net-one-time-stipend.mp4 |
-| HCMA-ORA-404 | Request an off-cycle payment | Individual Compensation | 6 min | https://hcmacademy-two.vercel.app/courses/off-cycle-payment/ | courses/off-cycle-payment/video/off-cycle-payment.mp4 |
+| HCMA-ORA-404 | Request an off-cycle payment or a watch list item | Individual Compensation | 9 min | https://hcmacademy-two.vercel.app/courses/off-cycle-payment/ | courses/off-cycle-payment/video/off-cycle-payment.mp4 |
 
 #### Section 5: Employee Changes
 
@@ -199,7 +200,7 @@ Sections and their descriptions for Step 4:
 | HCMA-ORA-505 | Promote an employee | Promotions, Transfers, & Salary Changes | 6 min | https://hcmacademy-two.vercel.app/courses/promote/ | courses/promote/video/promote.mp4 |
 | HCMA-ORA-506 | Transfer or promote, with or without a requisition | Promotions, Transfers, & Salary Changes | 7 min | https://hcmacademy-two.vercel.app/courses/transfer-without-requisition/ | courses/transfer-without-requisition/video/transfer-without-requisition.mp4 |
 | HCMA-ORA-507 | Voluntary termination | Separations & Offboarding | 8 min | https://hcmacademy-two.vercel.app/courses/voluntary-termination/ | courses/voluntary-termination/video/voluntary-termination.mp4 |
-| HCMA-ORA-508 | Involuntary termination (misconduct) | Separations & Offboarding | 6 min | https://hcmacademy-two.vercel.app/courses/involuntary-termination/ | courses/involuntary-termination/video/involuntary-termination.mp4 |
+| HCMA-ORA-508 | Involuntary termination (misconduct) | Separations & Offboarding | 7 min | https://hcmacademy-two.vercel.app/courses/involuntary-termination/ | courses/involuntary-termination/video/involuntary-termination.mp4 |
 | HCMA-ORA-509 | Reduction in force | Separations & Offboarding | 7 min | https://hcmacademy-two.vercel.app/courses/reduction-in-force/ | courses/reduction-in-force/video/reduction-in-force.mp4 |
 | HCMA-ORA-510 | End one job, or end employment | Separations & Offboarding | 8 min | https://hcmacademy-two.vercel.app/courses/end-assignment-vs-terminate/ | courses/end-assignment-vs-terminate/video/end-assignment-vs-terminate.mp4 |
 
@@ -228,7 +229,7 @@ Sections and their descriptions for Step 4:
 | Exact menu names for Courses, Specializations, Learning Content, and Access in Vanderbilt's Oracle Learning | HRIS |
 | Whether Video is an available content type, and its completion options | HRIS |
 | The rule that defines the HCM audience | HRIS / Employee Records |
-| Whether HCM Data Loader can bulk load the 37 courses | HRIS |
+| Whether HCM Data Loader can bulk load the 38 courses | HRIS |
 | How adding a course to a live section affects learners in progress | Test in the test environment |
 | SCORM 1.2 or 2004 for the two assessment files, and whether a failed post-assessment attempt can be retaken in the same enrollment | HRIS (test both files in the test environment) |
 | Whether Section 8 can be locked until Sections 1 to 7 are complete | HRIS |

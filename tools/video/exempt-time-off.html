@@ -247,7 +247,7 @@ VIDEO.add(absExist(P, [
 VIDEO.add(absAppr(P, [['Absence Type', 'Vacation'], ['Start Date', '12/21/2026'], ['End Date', '12/22/2026'], ['Duration', '2 Days (16 Hours)'], ['Submitted By', P.name], ['Status', 'Awaiting approval']]));
 VIDEO.add(absAdd(P, { types:[['o-vac', 'Vacation'], [null, 'Sick']], bal:[['Vacation', '12 Days']] }));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Manage exempt time <em>off</em></h1>', 'Exempt (monthly) employees\' time off is managed in Oracle, not UKG. Three quick actions: Add Absence, Existing Absences, and Absence Balance.'));
+VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Manage exempt time <em>off</em></h1>', 'Exempt (monthly) employees\' time off is managed in Oracle, not UKG. Three absence actions: Add Absence, Existing Absences, and Absence Balance.'));
 VIDEO.addCard(gold('cut', 'Before payroll', 'Finish before the exempt payroll cutoff.', [['Source of truth', 'HR/Payroll Calendar', 'Check it for the cutoff.'], ['Before the cutoff', 'Approve and enter', 'Exempt time off in Oracle.']]));
 VIDEO.addCard(outro(['Exempt time off belongs in Oracle.', 'Non-exempt time off belongs in UKG.', 'Check exempt status before you enter anything.']));
 

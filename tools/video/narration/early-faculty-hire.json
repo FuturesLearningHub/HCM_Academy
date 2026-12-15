@@ -1,15 +1,15 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Early faculty hire, published from the Early Faculty Hire & Pre-Employment Payments reference guide (Dec 14, 2026). Re-read Dec 14, 2026 with the real Individual Compensation plan and path. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Early faculty hire, published from the Early Faculty Hire & Pre-Employment Payments reference guide (Dec 14, 2026). Re-read Dec 14, 2026 with the real Individual Compensation plan and path. Cuts set from the ElevenLabs word timings. Dec 15, 2026 audit fix: changed paragraphs re-voiced in early-faculty-hire-g2.mp3 (same voice and model).",
   "script": [
     "Early faculty hire in Oracle HCM. Sometimes you pay a new hire before their official start date, such as a relocation amount or a signing bonus that's reported on a W-2.",
     "First, pick the route. Should the person be benefits eligible before they start? If not, you hire them into an affiliate position. If so, and that's most new faculty, you hire them early, with no salary until the academic year. Summer eligibility is a third case.",
     "Not eligible? Create a position for your department with job code nine nine zero three two, Compensated, Pre-Employee.",
-    "Then open Our Workforce, and under Quick Actions, select Hire an Employee. Enter the hire date.",
+    "Then open Our Workforce, and under Quick Actions, select Hire an Employee. Enter the hire date, and the legal employer, The Vanderbilt University.",
     "Enter the person's Social Security number, date of birth, and home address. Oracle needs them, even though the affiliate position needs no I-9.",
     "In employment details, select the nine nine zero three two position. Standard hours zero, F T E zero, Temporary, and Part Time. The assignment category is Affiliated Individual with no employment relationship.",
     "Set the payroll to Regular Monthly, and leave the salary blank.",
-    "Then add the payment in Compensation. Under Plan, choose Add One-Time or Recurring Payment. The option choices are Lump Sum Payment, Sign on Bonus, and Relocation. Enter the amount, and Submit.",
+    "Then add the payment in Compensation. Under Plan, choose Add One-Time or Recurring Payment. The option choices are Lump Sum Payment, Sign on Bonus, and Relocation. Then enter the amount.",
     "A background check is needed only if the person needs access to people, buildings, or systems for more than five days. Otherwise, the affiliate position needs no background check, and no I-9.",
     "After the hire is fully approved, set up costing for the payment. If the person can't get into Oracle for direct deposit, send a form to Payroll. And when employment begins, terminate the affiliate record, and rehire them into their actual position.",
     "Now the second route. If the faculty member should be benefits eligible, hire them on the first period they get paid. Use the payroll for the academic year, such as Academic Monthly.",
@@ -34,8 +34,9 @@
       40.04
     ],
     [
-      40.04,
-      47.72
+      0,
+      11.32,
+      "early-faculty-hire-g2.mp3"
     ],
     [
       47.72,
@@ -50,8 +51,9 @@
       77.42
     ],
     [
-      77.42,
-      92.28
+      11.36,
+      26.86,
+      "early-faculty-hire-g2.mp3"
     ],
     [
       92.32,

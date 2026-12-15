@@ -51,7 +51,7 @@ GUIDE_CHARS = 2200  # a guide with more text than this moves its table to its ow
 def long_table(c):
     """True when the table gets its own page(s): too many rows, or too much text to share the guide's page."""
     if not c.get("table"): return False
-    text = sum(len(s["t"]) + sum(map(len, s.get("sub", []))) for s in c["steps"]) + sum(map(len, c["watch"]))
+    text = sum(len(s["t"]) + sum(map(len, s.get("sub", []))) for s in c["steps"]) + sum(map(len, G.learner_watch(c)))
     text += sum(len(" ".join(map(str, r))) for r in c["table"]["rows"])
     return len(c["table"]["rows"]) > TABLE_ROWS or text > GUIDE_CHARS
 
@@ -68,7 +68,7 @@ STEP_LINES = (24, 40)   # lines of steps on a guide's first page, and on a conti
 def guide_pages(c, topic, start):
     """A guide, continued onto extra pages when its steps don't fit on one."""
     draft = '<span class="tag">Pending SME review</span>' if c.get("pending", "").startswith("Built from") else ""
-    watch = "".join(f"<li>{E(w)}</li>" for w in c["watch"])
+    watch = "".join(f"<li>{E(w)}</li>" for w in G.learner_watch(c))
     tb = "" if long_table(c) else table_html(c.get("table"))   # a long table gets its own pages
     tail = (f'{tb}{before_html(c)}<div class="watch"><p class="wh">Watch-outs</p><ul>{watch}</ul></div>'
             f'<p class="src">Course: {SITE}/courses/{E(c["slug"])}/ &middot; Sources: {E("; ".join(c["sources"]))}</p>')
@@ -81,7 +81,7 @@ def guide_pages(c, topic, start):
             chunks.append(cur); cur, room = [], STEP_LINES[1]
         cur.append(s)
     chunks.append(cur)
-    tail_lines = (len(c.get("table", {}).get("rows", [])) * 1.6 if tb else 0) + (6 if before_html(c) else 0) + sum(1 + len(w) / 95 for w in c["watch"]) + 3
+    tail_lines = (len(c.get("table", {}).get("rows", [])) * 1.6 if tb else 0) + (6 if before_html(c) else 0) + sum(1 + len(w) / 95 for w in G.learner_watch(c)) + 3
     split_tail = len(chunks) > 1 and sum(map(_w, chunks[-1])) + tail_lines > STEP_LINES[1] + 6
     pages, n = [], 1
     for k, ch in enumerate(chunks):

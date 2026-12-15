@@ -212,7 +212,7 @@ function comments(file){ return '<p class="gq">Comments</p><div class="gta" id="
 function salBody(grade){ return '<div class="sbrow"><div style="width:300px">' + fl({ label:'Salary Basis', value:'VU Annual Salary Basis', icon:'down' }) + '</div><span class="calcb">' + I('calc') + '</span></div>' +
   '<div class="row2" id="g-sal">' + fl({ id:'f-samt', label:'Salary Amount', bind:'samt', suf:'USD Annually' }) + fl({ id:'f-aamt', label:'Adjustment Amount', bind:'aamt', suf:'USD Annually' }) +
   fl({ id:'f-apct', label:'Adjustment Percentage', bind:'apct', suf:'%' }) + fl({ label:'Annual Salary', bind:'asal', ro:true }) +
-  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Grade', value:grade, ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
+  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
   '<div class="scmp" id="g-cmp"><div><small>Current Salary and Range Info</small><b><span data-bind="cur"></span></b><i data-bind="curd"></i></div><div id="g-prop"><small>Proposed Salary and Range Info</small><b><span data-bind="prop"></span></b><i data-bind="propd"></i></div></div>'; }
 
 /* Employment Info search and detail */
@@ -312,7 +312,7 @@ next('#c-g1', 'g2');
 capS(7, 'Hourly to monthly? Use the day after the biweekly pay period ends.');
 gcam('#g-when', 1.3, 150, 50); fillG('#f-when', 'when', '1/10/2027', .8); flag('pay'); wait(1.0); mark(7, '#g-when'); hold(-.3);
 capS(8, 'Pick the transfer type. Usually Competitive Transfer.');
-move('#f-why', .8); click(function(){ flag('dd-why'); }); wait(.6); hl('#o-ot'); wait(.6); hl('#o-tf'); wait(.6); hl(null); move('#o-ct', .5); click(function(){ flag('dd-why', false); setv('why', 'Competitive Transfer'); }); wait(.4); mark(8, '#g-when'); hold(-.3);
+flag('pay', false); move('#f-why', .8); click(function(){ flag('dd-why'); }); wait(.6); hl('#o-ot'); wait(.6); hl('#o-tf'); wait(.6); hl(null); move('#o-ct', .5); click(function(){ flag('dd-why', false); setv('why', 'Competitive Transfer'); }); wait(.4); mark(8, '#g-when'); hold(-.3);
 next('#c-g2', 'g4'); val('pos', 'Lab Technician, Chemistry'); val('bt', 'Lab Technician'); val('job', 'Lab Technician'); val('pt', 'Staff - Non-Exempt'); val('hp', 'Hourly');
 capS(9, 'Change the position and anything else that changes. Add comments, then Submit.');
 gcam('#g-asg', 1.3, 150, 20); pickG('#f-pos', 'dd-pos', '#o-pos', function(){ val('pos', 'Research Coordinator, Chemistry'); val('bt', 'Research Coordinator'); val('job', 'Research Coordinator'); });

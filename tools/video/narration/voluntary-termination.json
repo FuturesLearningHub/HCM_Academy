@@ -17,7 +17,7 @@
     "The termination goes to your business unit approver, then to HRIS. Once HRIS approves it, the employee is officially resigned in Oracle, and payroll is notified.",
     "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
     "After approval, open Employment Info, and confirm the termination shows on its effective date.",
-    "Three things to remember. Change the termination date to their last day. A No for rehire needs documentation from P C B. And the termination stops pay, so don't send a separate payroll request."
+    "Three things to remember. Change the termination date to their last day. A No for rehire needs documentation from P C B. And final pay timing and accrued vacation payout depend on the state the employee lives in. Check the state table, and if pay is due before the next regular payroll, submit an off-cycle request with the state."
   ],
   "clips": [
     [
@@ -81,8 +81,10 @@
       176.13
     ],
     [
-      176.68,
-      191.01
+      0,
+      23.64,
+      "voluntary-termination-g3.mp3"
     ]
-  ]
+  ],
+  "locked": true
 }

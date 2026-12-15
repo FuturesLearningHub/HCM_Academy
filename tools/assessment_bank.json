@@ -705,7 +705,7 @@
    "topic": "records",
    "course": "enter-edit-costing",
    "src": "If one of yours appears, correct it before the payroll deadline.",
-   "q": "Two days before the HCM Transaction Cutoff, the Cost Allocation Verification report lists a costing entry you made. What do you do?",
+   "q": "Two days before the HCM Transaction Cutoff, the HCM Cost Allocation Verification Plan report lists a costing entry you made. What do you do?",
    "o": [
     "Leave it; payroll fixes flagged entries",
     "Fix it with a retro cost transfer later",

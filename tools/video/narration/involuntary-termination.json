@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Involuntary termination (misconduct), rebuilt Dec 15, 2026 from the HCM guide and recording Processing Involuntary Terminations Using Oracle. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Involuntary termination (misconduct), rebuilt Dec 15, 2026 from the HCM guide and recording Processing Involuntary Terminations Using Oracle. Cuts set from the ElevenLabs word timings. Paragraphs 16 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
   "script": [
     "Processing an involuntary termination in Oracle H C M. Use this when an employee is terminated involuntarily, for example for performance, misconduct, or job abandonment.",
     "First, get the documentation. For an involuntary termination, get documentation from the people advisor and the hiring manager. For example, if someone wasn't meeting certain requirements, the documentation should include the hiring manager, the line manager, and the people advisor involved. Once you have it, follow the same process as any termination.",
@@ -18,16 +18,16 @@
     "Click Submit. The termination goes to the manager, then through all the necessary approvals. Then it is processed in the system.",
     "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
     "After approval, return to Employment Info, open the employee's record, and confirm the termination shows correctly on its effective date.",
-    "Three things to remember. Termination Action starts as Resignation. Change it to Involuntary Termination, because Termination is still voluntary. Revoke User Access starts as After termination. When the last day is today, select Immediately. And Recommended for Rehire is No only when the people advisor says so. Attach the documentation."
+    "Four things to remember. Get the documentation from the people advisor and the hiring manager first, and attach it. Termination Action starts as Resignation. Change it to Involuntary Termination, because Termination is still voluntary. When the last day is today, set Revoke User Access to Immediately, and select No for Recommended for Rehire only when the people advisor says so. And final pay timing and vacation payout depend on the state the employee lives in. Check the state table, and if pay is due before the next regular payroll, submit an off-cycle request."
   ],
   "clips": [
     [
-      0,
-      13.4
+      0.0,
+      13.56
     ],
     [
       13.56,
-      37.16
+      37.28
     ],
     [
       37.28,
@@ -43,23 +43,23 @@
     ],
     [
       67.68,
-      83.64
+      83.8
     ],
     [
       83.8,
-      94.92
+      94.96
     ],
     [
       94.96,
-      100.2
+      100.32
     ],
     [
       100.32,
-      105.88
+      106.0
     ],
     [
       106.0,
-      120.2
+      120.36
     ],
     [
       120.36,
@@ -71,7 +71,7 @@
     ],
     [
       147.82,
-      155.16
+      155.2
     ],
     [
       155.2,
@@ -83,11 +83,11 @@
     ],
     [
       173.88,
-      183.16
+      183.2
     ],
     [
       183.2,
-      209.58
+      223.62
     ]
   ],
   "locked": true

@@ -139,6 +139,8 @@
 .u .bsm .bi .r.on{ border:4px solid #1F5FBF; }
 .u .bsm .bi span.n{ width:202px; } .u .bsm .bh span.n{ width:202px; margin-left:37px; }
 .u .bsm .cl{ position:absolute; right:22px; bottom:14px; height:26px; padding:0 18px; border-radius:13px; background:#f1f1f1; font-size:12px; display:flex; align-items:center; }
+.u .gr.pr{ height:40px; } .u .gr .sch{ top:23px; left:20px; font-size:10px; color:#1d5ea8; }
+.u .gr.exc{ background:#FDE8E6; } .u .gr .miss{ color:#C62828; font-weight:700; }
 .u .scrim2{ position:absolute; inset:0; background:rgba(0,0,0,.35); z-index:5; }
 </style>
 </head>
@@ -146,7 +148,7 @@
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script>
-VIDEO.set({ H:1200, steps:10 });
+VIDEO.set({ H:1200, steps:14 });
 var I = C.I;
 /* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
@@ -214,7 +216,7 @@ var ts = U('ts', '<span class="bc">Time &nbsp;&rsaquo;&nbsp; Timesheets</span><d
   '<div class="tb">' + tableHead +
   '<div data-if="!flt">' + all.map(function(r, i){ return row(r, null, i === 0 || i === 5); }).join('') + '</div>' +
   '<div data-if="flt !pp2">' + comm('Approved (PayPrep Ready)').map(function(r){ return row(r, null, true); }).join('') + '<div class="tr" style="font-weight:600"><span style="left:14px">Page Total</span></div></div>' +
-  '<div data-if="flt pp2">' + comm('Open').map(function(r, i){ return row(r, i ? null : 'u-r1', true); }).join('') + '</div>' +
+  '<div data-if="flt pp2">' + comm('Open').map(function(r, i){ return row(r, i ? 'u-r2' : 'u-r1', true); }).join('') + '</div>' +
   '<div class="tr ft" style="height:70px;border:0"><span class="hs" style="top:8px"><i></i></span>' +
   '<span class="pg" style="left:985px;top:36px"><span data-if="!flt">1&ndash;50 of 2505</span><span data-if="flt">1&ndash;2 of 2</span><span class="bx">50 per page &#9662;</span>Page <span class="bx">1</span> <span data-if="!flt">of 51</span><span data-if="flt">of 1</span> &nbsp;&#8676; &nbsp;&lsaquo; &nbsp;&rsaquo; &nbsp;&#8677;</span></div></div>');
 VIDEO.add(ts);
@@ -229,7 +231,7 @@ var grid = '<div class="grid"><div class="gr hd"><span style="left:4px">&rsaquo;
   days.map(function(d, i){
     if (i !== 9) return '<div class="gr"><span style="left:4px">&rsaquo;&nbsp; ' + d + '</span><span class="pls">+</span>' + z() + '</div>';
     return '<div class="gr" data-if="!row"><span style="left:4px">&rsaquo;&nbsp; ' + d + '</span><span class="pls" id="u-plus">+</span>' + z() + '</div>' +
-      '<div data-if="row"><div class="gr ex"><span style="left:4px">&#8964;&nbsp; ' + d + '</span><span style="left:20px;top:22px;font-size:10px;color:#1d5ea8">No Schedule</span><span class="pls" style="font-size:13px;top:8px">' + I('doc', 'width:13px;height:13px') + '</span>' +
+      '<div data-if="row"><div class="gr ex" id="u-prow"><span style="left:4px">&#8964;&nbsp; ' + d + '</span><span style="left:20px;top:22px;font-size:10px;color:#1d5ea8">No Schedule</span><span class="pls" style="font-size:13px;top:8px">' + I('doc', 'width:13px;height:13px') + '</span>' +
       '<span class="cel" style="left:' + (GX.pa - 14 + 8) + 'px;width:520px">Communications/41000 - Communications and Marketing: General/E0127415<span style="margin-left:auto">&#8855;</span>' + I('search') + '</span>' +
       '<span class="cel" id="u-from" data-cls="ffrom:foc" style="left:' + (GX.from - 14 + 6) + 'px;width:92px"><span class="ph" data-if="!vfrom">From</span><span data-if="vfrom">08:00</span><span class="am">am</span></span>' +
       '<span class="cel" id="u-to" data-cls="fto:foc" style="left:' + (GX.to - 14 + 6) + 'px;width:88px"><span class="ph" data-if="!vto">To</span><span data-if="vto">12:00</span><span class="am"><span data-if="!vto">am</span><span data-if="vto">pm</span></span></span>' +
@@ -254,37 +256,70 @@ VIDEO.add(U('edit', '<span class="bc" style="top:64px">Time</span><div class="tt
   '<div class="tot" style="left:368px"><b><span data-if="!vto">0.00</span><span data-if="vto">4.00</span><small>hrs</small></b><div>Raw</div></div><div class="tot" style="left:470px"><b>0.00<small>hrs</small></b><div>Calc</div></div>' +
   grid + bsm));
 VIDEO.add('<style>#u-blist.sc{ transform:translateY(-87px); }</style>');
+/* Morgan Lin's time card with punches, a schedule, and one missing Out punch (an exception) */
+var pgrid = '<div class="grid"><div class="gr hd"><span style="left:4px">&rsaquo;&nbsp; Date</span><span style="left:' + (GX.pa - 14 + 10) + 'px">Person Assignments</span><span style="left:' + (GX.from - 14 + 9) + 'px">In</span>' +
+  '<span style="left:' + (GX.to - 14 + 9) + 'px">Out</span><span style="left:' + (GX.raw - 14 + 9) + 'px">Raw Total</span><span style="left:' + (GX.calc - 14 + 9) + 'px">Calc. Total</span>' +
+  '<span style="left:' + (GX.ind - 14 + 9) + 'px">In Date</span><span style="left:' + (GX.toff - 14 + 9) + 'px">Time Off</span><span style="left:' + (GX.act - 14 + 6) + 'px">Ac</span></div>' +
+  days.map(function(d, i){
+    var wk = !/SUN|SAT/.test(d), past = i <= 10, miss = i === 9;
+    var sch = wk ? '<span class="sch">8:00a - 4:30p</span>' : '';
+    var pa = (wk && past) ? '<span style="left:' + (GX.pa - 14 + 10) + 'px">Communications/41000 - Communications and Marketing: General/E3071184</span>' : '';
+    var io = (wk && past) ? '<span style="left:' + (GX.from - 14 + 9) + 'px">08:00 am</span>' + (miss ? '<span class="miss" style="left:' + (GX.to - 14 + 9) + 'px">Missing</span>' : '<span style="left:' + (GX.to - 14 + 9) + 'px">04:30 pm</span>') : '';
+    var tot = (wk && past && !miss) ? '<span style="left:' + (GX.raw - 14 + 9) + 'px">8.00 hrs</span><span style="left:' + (GX.calc - 14 + 9) + 'px">8.00 hrs</span>' : z();
+    return '<div class="gr pr' + (miss ? ' exc" id="u-exc' : '') + '"><span style="left:4px">&rsaquo;&nbsp; ' + d + '</span>' + sch + pa + io + tot + '</div>'; }).join('') + '</div>';
+VIDEO.add(U('punch', '<span class="bc" style="top:64px">Time</span><div class="ttl" style="top:92px">' + I('back') + 'Timesheet Edit</div>' +
+  '<span class="abt on" style="left:1226px;top:93px">Save</span><span class="abt on" style="left:1317px;top:93px">Submit</span><span class="dots" style="left:1395px;top:92px">&middot;&middot;&middot;</span>' +
+  '<div class="pl"><span class="pa">ML</span><b>Morgan Lin</b><small>(3071184)</small>' + I('person', 'width:14px;height:14px;color:#777') + '<span class="vr"></span>' + I('cal', 'width:16px;height:16px;color:#555') +
+  '<span style="margin-left:12px">&#9666; &nbsp;October 11, 2026 - October 24, 2026&nbsp; &#9656;</span><span style="margin-left:14px;color:#555">Open &#128275;</span></div>' +
+  '<div class="etabs"><span class="on" style="left:15px">Time Entry</span><i></i><span style="left:115px;color:#C62828;font-weight:600">Exceptions (1)</span><span style="left:240px">Calc Detail</span><span style="left:333px">Calc Summary</span><span style="left:447px">Counters</span><span style="left:531px">Summary By Day</span></div>' +
+  '<div class="tot" style="left:368px"><b>56.00<small>hrs</small></b><div>Raw</div></div><div class="tot" style="left:470px"><b>56.00<small>hrs</small></b><div>Calc</div></div>' + pgrid));
+
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Payroll &amp; Timecards', '<h1>Check, fix, and add time off on UKG <em>time cards</em></h1>', "Your part as the HCM is to check, follow up, and step in when an employee can't enter their own time. Entering time is the employee's job. Approving is the line manager's."));
-VIDEO.addCard(outCard('Two things to remember.', ["In an open pay period, Save. Don't Submit. Submitting means you must edit, update, and resubmit later.",
-  'One person does not both submit and approve the same time card. If you submit for an employee, the line manager approves it.'], 'Questions: pcb@vanderbilt.edu'));
+VIDEO.addCard(gold('mgr', 'Missing or late time card', 'Contact the line manager.', [['Tell them', 'Who and when', "The employee's name and the pay period."], ['And', "What's missing", 'For example, no punches Tuesday.'], ['Deadline', 'Time Card Due', 'On the HR/Payroll Calendar. Holiday weeks move it.']], 'Follow up every week, or every pay period for biweekly employees, until every time card shows Approved.', 180));
+VIDEO.addCard(gold('pay', "An error you can't resolve", 'Contact payroll.', [['Send', 'Name and ID', 'The employee, and the pay period.'], ['Explain', 'Shows vs. expected', 'What the time card shows, and what you expected.'], ['Payroll', 'Decides', 'A correction, or an off-cycle payment.']]));
+VIDEO.addCard(gold('chain', 'Know the approval chain', 'The manager signs off.', [['1 · Employee', 'Submits', 'Their own time card.'], ['2 · Line manager', 'Approves', "The manager's approval is the sign-off."], ['3 · Payroll', 'Locks the time cards', 'To pull the time into Oracle. Only payroll can unlock.']]));
+VIDEO.addCard(gold('req', 'Time off requests', "Check what's pending.", [['Employee', 'Requests time off', 'In UKG.'], ['Line manager', 'Approves or refuses', 'In Control Center, under employee requests.'], ['Time card', 'Approved time off only', 'Look for requests still pending.']]));
+VIDEO.addCard(outCard('Three things to remember.', ["In an open pay period, Save. Don't Submit. Submitting means you must edit, update, and resubmit later.",
+  'One person does not both submit and approve the same time card. If you submit for an employee, the line manager approves it.',
+  "Exempt employees' time off is managed in Oracle, not UKG."], 'Questions: pcb@vanderbilt.edu'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 card('intro', false);
 capS(1, 'On the Oracle home page, on the Me tab, under Apps, select UKG (Kronos) Timesheets.');
 wait(.5); move('#u-app', 1.1); hl('#u-app'); wait(.8); mark(1, '#u-app'); hold(-.6); click(function(){ hl(null); }); scene('uhome'); wait(.2);
-capS(2, 'On the UKG home page, scroll down to Links and select By Pay Period.');
+capS(2, 'On the UKG home page, scroll down to Links and, under Time, select By Pay Period.');
 wait(.4); camTo('#u-links', 1.15, 1.4, 0, 120); wait(1.2); move('#u-bpp', .8); hl('#u-bpp'); wait(.6); mark(2, '#u-bpp'); hold(-.3); click(function(){ hl(null); }); camTo(null, 1, 0); scene('ts');
 capS(3, 'Filter to your employees: type the business unit under Business Unit, then select Refresh.');
 wait(.6); move('#u-fbu', .9); click(function(){ flag('fbu'); fset('bu'); }); type('bu', 'Communications', .9); wait(.2); fset(null); flag('fbu', false);
 press('#u-ref', function(){ flag('flt'); }, .8); wait(.6); mark(3); hold(-.3);
-capS(4, 'Use the arrows beside Pay Period to choose the period. The date range shows the period you\'re reviewing.');
+capS(4, 'Use the arrows beside Pay Period to move to the current period. You are checking an open period, not approving.');
 move('#u-next', .9); hl('#u-pp'); wait(.4); click(function(){ flag('pp2'); }); wait(.9); mark(4, '#u-pp'); hold(-.3); hl(null);
-capS(5, 'Check the box next to the employee\'s name. Then Submit, Approve, or Reject. Entering time is the employee\'s job.');
-press('#u-r1-cb', function(){ flag('u-r1-sel'); flag('acts'); }, .9); wait(.5); hl('#u-b1'); wait(.5); hl('#u-b2'); wait(.5); hl('#u-b3'); wait(.5); hl(null); mark(5, '#u-r1'); hold(-.3);
-capS(6, 'To enter PTO for them, select View. Their time card opens in Timesheet Edit.');
-move('#u-b0', .8); hl('#u-b0'); wait(.4); click(function(){ hl(null); }); scene('edit'); wait(.8); mark(6); hold(-.3);
-capS(7, 'Find the day and click + to add a row. The new row shows the employee\'s assignment.');
-camTo('#u-plus', 1, 1.0, 0, 40); wait(1.0); press('#u-plus', function(){ flag('row'); }, .9); wait(.8); mark(7); hold(-.3);
-capS(8, 'Non-exempt PTO can be entered in 4-hour increments. Enter From and To: 8:00 am to 12:00 pm.');
-press('#u-from', function(){ flag('ffrom'); }, .9); wait(.4); flag('vfrom'); flag('ffrom', false); wait(.3); press('#u-to', function(){ flag('fto'); }, .8); wait(.4); flag('vto'); flag('fto', false); wait(.8); mark(8); hold(-.3);
-capS(9, 'Raw Total shows 4.00. In the Time Off column, click Browse and pick the pay code: PTO-Vacation.');
+capS(5, 'Check the Approval State, then open the time card. A missing punch shows as an exception, in color.');
+hl('#u-r1'); wait(.8); hl('#u-r2'); wait(.8); hl(null); scene('punch'); wait(.6); hl('#u-exc'); wait(1.0); mark(5, '#u-exc'); hold(-.3); hl(null);
+capS(6, 'Missing or late? Contact the line manager with the name, the pay period, and what is missing.');
+card('mgr'); flag('mgr-on'); wait(1.8); mark(6); hold(-.4);
+capS(7, "An error you can't resolve? Contact payroll. Payroll decides: a correction or an off-cycle payment.");
+card('pay'); flag('pay-on'); card('mgr', false); wait(1.8); mark(7); hold(-.4);
+capS(8, 'The employee submits. The line manager approves. Payroll locks the time cards.');
+card('chain'); flag('chain-on'); card('pay', false); wait(1.8); mark(8); hold(-.4);
+capS(9, 'Employee couldn\'t submit? Check the box, then Submit. The line manager approves it, not you.');
+scene('ts'); card('chain', false); wait(.5); press('#u-r1-cb', function(){ flag('u-r1-sel'); flag('acts'); }, .9); wait(.4); hl('#u-b1'); wait(.9); mark(9, '#u-r1'); wait(.3); hl('#u-b3'); wait(.8); hl(null); hold(-.3);
+capS(10, 'To enter PTO, select View. Find the day and click + to add a row.');
+move('#u-b0', .8); hl('#u-b0'); wait(.4); click(function(){ hl(null); }); scene('edit'); wait(.8);
+camTo('#u-plus', 1, 1.0, 0, 40); wait(.8); press('#u-plus', function(){ flag('row'); }, .9); wait(.8); mark(10, '#u-prow'); hold(-.3);
+capS(11, 'Enter From and To, in the increment your PTO policy allows. Then Time Off, Browse, PTO-Vacation.');
+press('#u-from', function(){ flag('ffrom'); }, .9); wait(.4); flag('vfrom'); flag('ffrom', false); wait(.3); press('#u-to', function(){ flag('fto'); }, .8); wait(.4); flag('vto'); flag('fto', false); wait(.6);
 press('#u-toff', function(){ flag('ftoff'); flag('ddoff'); }, .9); wait(.6); move('#u-browse', .5); click(function(){ flag('ddoff', false); flag('bsm'); }); wait(.6);
-flag('bscroll'); wait(.6); move('#u-ptov', .8); hl('#u-ptov'); wait(.4); click(function(){ hl(null); flag('ptosel'); flag('ptohl'); }); wait(.6); mark(9, '#u-bsm'); hold(-1.2);
+flag('bscroll'); wait(.6); move('#u-ptov', .8); hl('#u-ptov'); wait(.4); click(function(){ hl(null); flag('ptosel'); flag('ptohl'); }); wait(.6); mark(11, '#u-bsm'); hold(-1.2);
 flag('bsm', false); flag('pto'); flag('ftoff', false); wait(.4); hold(-.3);
-capS(10, 'Scroll up and click Save. In an open pay period, leave it saved. Don\'t Submit.');
-camTo(null, 1, 1.0); wait(.8); move('#u-save', .9); hl('#u-save'); wait(.6); mark(10, '#u-save'); hold(-.4); click(function(){ hl(null); });
-seg(); card('out'); wait(2); hold(-2.2);
+capS(12, 'Scroll up and click Save. In an open pay period, leave it saved. Don\'t Submit.');
+camTo(null, 1, 1.0); wait(.8); move('#u-save', .9); hl('#u-save'); wait(.6); mark(12, '#u-save'); hold(-.4); click(function(){ hl(null); });
+capS(13, 'Close the time card and open it again. The row should show the pay code and the hours.');
+scene('ts'); wait(.9); scene('edit'); wait(.6); camTo('#u-prow', 1.2, .9, 0, 40); hl('#u-prow'); wait(1.0); mark(13, '#u-prow'); hold(-.3); hl(null); camTo(null, 1, .4);
+capS(14, 'Time off requests: the line manager approves or refuses them in Control Center. Look for pending ones.');
+card('req'); flag('req-on'); wait(1.8); mark(14); hold(-.4);
+seg(); card('out'); wait(.6); card('req', false); wait(2); hold(-2.2);
 VIDEO.run();
 </script>
 </body>

@@ -222,10 +222,10 @@ function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.n
 
 VIDEO.set({ H:1700, steps:9 });
 var pages = [
-  { pre:'Confirm the type of ', em:'exit', post:'.', lines:['Get advice when needed.'], art:C.doc({ kicker:'Step 1', title:'Type of exit', rows:[['Misconduct', 'PCB consultant and leadership first', 'st-1', .6], ['Reduction in force', "60 days' notice", 'st-1', 1.0]] }) },
+  { pre:'Confirm the type of ', em:'exit', post:'.', lines:['Get advice when needed.'], art:C.doc({ kicker:'Step 1', title:'Type of exit', rows:[['Misconduct', 'Documentation from the people advisor and hiring manager first', 'st-1', .6], ['Reduction in force', "60 days' notice", 'st-1', 1.0]] }) },
   { pre:'Check for other ', em:'assignments', post:'.', lines:['In Employment Info.'], art:C.doc({ kicker:'Step 2', title:'Employment Info', rows:[['Other assignments?', 'Check', 'st-2', .6], ['Keeps one', 'End only yours', 'st-2', 1.0]] }) },
   { pre:'Move direct reports ', em:'first', post:'.', lines:['To a new manager.'], art:C.doc({ kicker:'Step 3', title:'Direct reports', rows:[['Move to', 'A new manager', 'st-3', .6], ['When', 'Before the termination date', 'st-3', 1.0]] }) },
-  { pre:'Submit Terminate ', em:'Employment', post:'.', lines:['With the right dates.'], art:C.doc({ kicker:'Step 4', title:'Terminate Employment', rows:[['Dates', 'Notification and termination', 'st-4', .5], ['Revoke access', 'After termination (standard)', 'st-4', .8], ['Payroll eligibility', 'Leave as defaulted', 'st-4', 1.1], ['Rehire, misconduct', 'No or Not specified', 'st-4', 1.4]] }) },
+  { pre:'Submit Terminate ', em:'Employment', post:'.', lines:['With the right dates.'], art:C.doc({ kicker:'Step 4', title:'Terminate Employment', rows:[['Dates', 'Notification and termination', 'st-4', .5], ['Revoke access', 'After termination (standard)', 'st-4', .8], ['Payroll eligibility', 'Leave as defaulted', 'st-4', 1.1], ['Recommended for Rehire', 'No only if the people advisor says so', 'st-4', 1.4]] }) },
   { pre:'Payroll handles final ', em:'pay', post:'.', lines:['Once the termination is in.'], art:C.doc({ kicker:'Step 5', title:'Final pay', rows:[['Termination', 'Stops pay', 'st-5', .6], ['Oracle', 'Notifies payroll', 'st-5', 1.0]] }) },
   { pre:'Final UKG time ', em:'card', post:'.', lines:['For non-exempt employees.'], art:C.doc({ kicker:'Step 6', title:'UKG time card', rows:[['Final pay', 'Depends on it', 'st-6', .6], ['Follow up', 'Until it shows Approved', 'st-6', 1.0]] }) },
   { pre:'Costing ends with the ', em:'assignment', post:'.', lines:['Those pay elements won\'t run anymore.'], art:C.doc({ kicker:'Step 7', title:'Costing', rows:[['Set up on the assignment', 'Ends with it', 'st-7', .6]] }) },
@@ -234,8 +234,8 @@ var pages = [
 ];
 VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Close out every <em>exit</em></h1>', 'The termination stops pay, notifies payroll, and ends access. Everything around it still needs you.'));
 VIDEO.addCard(C.board({ id:'board', steps:['Exit type', 'Other jobs', 'Reports', 'Terminate', 'Final pay', 'Time card', 'Costing', 'Records', 'Close out'], pages:pages }));
-VIDEO.addCard(outro(["Don't terminate someone who keeps another job. End only your assignment.", 'Move direct reports before the termination date.', 'A termination can be reversed. Fix it fast so pay is not affected.']));
-var CAPS = ["Confirm the type of exit. Misconduct: PCB consultant first. A RIF needs 60 days' notice.",
+VIDEO.addCard(outro(["Don't terminate someone who keeps another job. End only your assignment.", 'A termination can be reversed. Fix it fast so pay is not affected.', 'Final pay and vacation payout depend on the employee\'s state. Check the state table; pay due before the next payroll needs an off-cycle request.']));
+var CAPS = ["Confirm the type of exit. Misconduct: documentation from the people advisor first. A RIF needs 60 days' notice.",
   'Check for other assignments in Employment Info. End only yours if they keep one.',
   'Move direct reports to a new manager before the termination date.',
   'Submit Terminate Employment with the right dates. Access: After termination is standard.',

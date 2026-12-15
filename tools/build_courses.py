@@ -154,7 +154,7 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
     for qi, q in enumerate(c["quiz"]):
         opts = "".join(f'<label><input type="radio" name="q{qi}" value="{oi}" />{E(o)}</label>' for oi, o in enumerate(q["o"]))
         quiz.append(f'<fieldset data-a="{q["a"]}" data-why="{E(q["why"])}" data-hint="Look back at the walkthrough."><legend><span class="qn">Q{qi+1}</span>{E(q["q"])}</legend>{opts}<p class="fb" aria-live="polite"></p></fieldset>')
-    watch = "".join(f"<li>{E(w)}</li>" for w in c["watch"])
+    watch = "".join(f"<li>{E(w)}</li>" for w in G.learner_watch(c))
     m = c["module"]; back = f'../../modules/{m["slug"]}/'
     docs_box = ""
     if c.get("docs"):

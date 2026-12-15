@@ -1,63 +1,63 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Offboarding process requirements. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Offboarding process requirements. Cuts set from the ElevenLabs word timings. Paragraphs 1, 4, 10 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
   "script": [
     "Closing out every exit. When someone leaves, the termination in Oracle drives what happens next: it stops pay, notifies payroll, and ends access. Everything around it still needs you. Use this checklist so nothing is left open after the last day.",
-    "First, confirm the type of exit, and get advice when needed. For misconduct, talk to your P C B consultant and leadership before you act. A reduction in force needs sixty days' notice.",
+    "First, confirm the type of exit, and get advice when needed. For misconduct, get documentation from the people advisor and the hiring manager before you act. A reduction in force needs sixty days' notice.",
     "Check for other assignments. In Employment Info, check whether the person has other assignments. If they keep one, end only yours.",
     "Move any direct reports to a new manager before the termination date.",
-    "Submit Terminate Employment with the right dates. Enter the notification date and the termination date. Revoke access After termination, which is standard. Use Immediately only when needed. Leave payroll eligibility as defaulted. And set eligible for rehire. For misconduct, that's No or Not specified, per your P C B consultant.",
+    "Submit Terminate Employment with the right dates. Enter the notification date and the termination date. Revoke access After termination, which is standard. Use Immediately only when needed. Leave payroll eligibility as defaulted. And set Recommended for Rehire: No only when the people advisor says the person is not recommended, otherwise Yes. Not Specified is the default.",
     "Let payroll handle final pay once the termination is in. The termination stops pay, and Oracle notifies payroll.",
     "For non-exempt employees, get the final U K G time card approved. Final weekly or biweekly pay depends on the approved time card. Follow up with the manager until it shows Approved.",
     "Know that costing ends with the assignment. Costing set up on the assignment ends with it, because those pay elements won't run anymore.",
     "File records in Document Records. Add any final documents, for example Performance and Discipline, to the person's Document Records.",
     "Close out the rest. Collect equipment, and follow up on any exit survey.",
-    "Three things to remember. Don't terminate someone who keeps another job. End only your assignment. Move direct reports before the termination date. And if a termination must be undone, Oracle can reverse it and re-enable access, but fix it fast so pay is not affected."
+    "Three things to remember. Don't terminate someone who keeps another job. End only your assignment. If a termination must be undone, Oracle can reverse it and re-enable access, but fix it fast so pay is not affected. And final pay timing and vacation payout depend on the state the employee lives in. Check the state table, and if pay is due before the next regular payroll, submit an off-cycle request."
   ],
   "clips": [
     [
-      0,
-      19.28
+      0.0,
+      19.38
     ],
     [
       19.38,
-      32.66
+      34.8
     ],
     [
-      32.66,
-      41.68
+      34.8,
+      43.82
     ],
     [
-      41.68,
-      46.6
+      43.82,
+      48.74
     ],
     [
-      46.6,
-      71.3
+      48.74,
+      76.56
     ],
     [
-      71.3,
-      79.36
+      76.56,
+      84.62
     ],
     [
-      79.36,
-      92.28
+      84.62,
+      97.54
     ],
     [
-      92.28,
-      100.76
+      97.54,
+      106.02
     ],
     [
-      100.76,
-      109.68
+      106.02,
+      114.94
     ],
     [
-      109.68,
-      115.28
+      114.94,
+      120.54
     ],
     [
-      115.28,
-      135.58
+      120.54,
+      150.0
     ]
   ],
   "locked": true

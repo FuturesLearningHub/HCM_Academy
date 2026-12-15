@@ -255,7 +255,8 @@ VIDEO.add(C.page('done', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c,
   '<div class="ecard"><h4>Graduate Teaching Assistant</h4><dl><dt>Assignment Number</dt><dd>E' + P.num + '</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd></dl></div></div>'));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Faculty &amp; Academic Appointments', '<h1>Change student and faculty <em>assignments</em></h1>', 'Use the narrowest action that fits, and end assignments on time so people are not paid after their work stops.'));
-VIDEO.addCard(outCard(['An assignment left open past term end keeps the person active and payable.', 'Moving someone to another position in the BU is a transfer, not Change Assignment.', 'A staff transfer from a requisition is processed by Internal Talent Acquisition.']));
+VIDEO.addCard(gold('move', 'Moving to another position', 'Same business unit, or another?', [['Same business unit', 'Change Assignment', 'Reason: Position Change Within a Business Unit.'], ['Another business unit', 'Transfer', 'Without a requisition, the HCM in the current business unit submits it.'], ['On a requisition', 'Staff transfer', 'Internal Talent Acquisition processes it, not you.']]));
+VIDEO.addCard(outCard(['An assignment left open past term end keeps the person active and payable.', 'Another position in the same BU: Change Assignment, reason Position Change Within a Business Unit. Another BU: Transfer.', 'A staff transfer from a requisition is processed by Internal Talent Acquisition.']));
 
 var gcam = function(sel, dx, dy){ camTo(sel, 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
@@ -270,11 +271,10 @@ gcam('#g-when'); fill('#g-date', 'gdate', '5/15/2027', .7);
 pickG('#g-way', 'dd-way', '#o-end', function(){ val('gway', 'End Assignment'); flag('endst'); val('gast', 'End - Payroll Eligible'); }); wait(.3);
 hl('#g-ast'); wait(.8); hl(null); mark(3, '#g-when'); hold(-.3);
 camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
-capS(4, 'Moving to another position in the BU? Use a transfer, not Change Assignment.');
-camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-camTo('#more-employment-transfer', 1.4, 1.0, 0, -40); wait(.4); move('#more-employment-transfer span', .7); hl('#more-employment-transfer'); wait(.9); mark(4, '#more-employment-transfer'); hold(-.3); hl(null);
+capS(4, 'Same business unit: Change Assignment, reason Position Change Within a Business Unit. Another BU: Transfer.');
+card('move'); flag('move-on'); wait(2.2); mark(4); hold(-.4);
 capS(5, 'Review costing, and the fields that do not flow from the position.');
-camTo(null, 1, 0); scene('grid'); wait(.4); cam('#eg', 1.12, 0, 60); flag('rv'); wait(1.0); flag('cost-on'); wait(.8); mark(5, '#eg'); hold(-.3);
+camTo(null, 1, 0); scene('grid'); card('move', false); wait(.4); cam('#eg', 1.12, 0, 60); flag('rv'); wait(1.0); flag('cost-on'); wait(.8); mark(5, '#eg'); hold(-.3);
 capS(6, 'Submit before payroll cutoff. Track it in Created by Me, then confirm in Employment Info.');
 flag('rv', false); camTo(null, 1, .5); scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(6, '#r-tx'); hold(-1.6); hl(null);
 scene('done'); wait(.5); hl('#ended'); wait(1.0); hold(-.3); hl(null);

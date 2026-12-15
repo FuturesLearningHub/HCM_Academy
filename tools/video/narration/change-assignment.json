@@ -15,7 +15,7 @@
     "After a position reclassification, some assignment fields may need a manual update. Check person type, location, working hours, and hourly salary.",
     "Review the transaction and Submit. Then open Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
     "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
-    "Three things to remember. Change Assignment is the whole transaction, and Assignment Change is one type of change inside it. Check Manager Name before you leave its position override on. And Oracle maintains the business title. H C Ms do not update it."
+    "Three things to remember. Change Assignment is the whole transaction, and Assignment Change is one type of change inside it. Check Manager Name before you leave its position override on. And when the employee moves to another business unit, use Transfer, not Change Assignment."
   ],
   "clips": [
     [
@@ -71,8 +71,9 @@
       191.48
     ],
     [
-      191.52,
-      209.74
+      0,
+      19.64,
+      "change-assignment-g3.mp3"
     ]
   ],
   "locked": true

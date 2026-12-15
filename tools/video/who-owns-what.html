@@ -21,18 +21,18 @@ boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Know who owns ', em:'what
       art:B.lines(1, 'Your part as the HCM', 'Payroll can only pay what the record says', [[1, 'Hires, changes, and terminations'], [1, 'Weekly time card checks']]) },
     { pre:'Compensation owns the ', em:'job', post:' behind the pay.', lines:['They pick the job code and level, and issue the pre-search and reclass memos.'],
       art:B.lines(2, 'Compensation', 'Not yours to decide', [[0, "Don't decide exempt or non-exempt status yourself."]]) },
-    { pre:'Recruiting and central HR own ', em:'requisition', post:' moves.', lines:['A transfer or promotion that came from a job application is processed by central HR.'],
-      art:B.lines(3, 'From a requisition', 'Central HR processes it', [[0, "Don't submit it yourself."]]) },
-    { pre:'Employees and managers own the ', em:'hours', post:'.', lines:['You check that nothing is stuck.'],
-      art:B.doc(4, 'Time cards', 'Who approves', [['Employee', 'Approves their time card'], ['Manager', 'Approves it'], ['Payroll', 'Signs off']]) },
+    { pre:'Recruiting and central HR own ', em:'requisition', post:' moves.', lines:['Recruiting and central HR close the loop on the requisition and the internal application.', 'Your part comes after it is final: review the assignment.'],
+      art:B.lines(3, 'From a requisition', 'Central HR processes it', [[0, "Don't submit the transfer or promotion yourself."], [1, 'Review the assignment once it is final.'], [0, 'Exceptions only at the direction of HRIS.']]) },
+    { pre:'Employees and managers own the ', em:'hours', post:'.', lines:["You don't do these tasks, but you make sure employees and managers are held accountable for them."],
+      art:B.doc(4, 'Time cards', 'Who does what', [['Employee', 'Submits their time card'], ['Manager', 'Approves it'], ['Payroll', 'Locks it to process pay']]) },
     { pre:'FUMs own the ', em:'funding', post:'.', lines:['FUMs are financial unit managers. Get the costing string from your FUM.'],
       art:B.lines(5, 'Costing', 'Confirm who enters it', [[1, 'In many areas the FUM also enters costing.'], [1, 'Confirm who owns it in your department.']]) },
-    { pre:'Payroll owns the run and every ', em:'correction', post:'.', lines:['Payroll decides how and when to correct the pay.'],
-      art:B.doc(6, 'Bring payroll the facts', 'What payroll needs', [['Expected', 'What should have been paid'], ['Paid', 'What was paid'], ['Record', 'What the record shows']]) },
-    { pre:'Track it until it is ', em:'approved', post:'.', lines:['Check the notifications bell daily, and before the cutoff.'],
-      art:B.lines(7, 'Pending approval', 'Still pending means not paid', [[0, "A transaction that's still pending doesn't pay."]]) }
+    { pre:'Payroll owns the run and every ', em:'correction', post:'.', lines:["Never correct pay yourself by editing the assignment, a salary or pay rate, or individual compensation.", 'Payroll decides the corrective action.'],
+      art:B.doc(6, 'Send payroll a request', 'What payroll needs', [['What happened', 'Before the pay went wrong'], ['The outcome', 'What you need'], ['The details', 'Person, dates, and amounts']]) },
+    { pre:'Track it until it is ', em:'approved', post:'.', lines:['Open Created by Me on the Oracle home screen to see where each transaction is in approval.', 'Check it before the cutoff.'],
+      art:B.lines(7, 'Created by Me', 'Still pending means not paid', [[1, 'Where each transaction is in approval'], [0, "A transaction that's still pending doesn't pay."]]) }
   ],
-  out:{ pre:'Two things to ', em:'remember', post:'.', items:['Never try to run or rerun payroll yourself.', 'Never create a direct hire for someone already in a recruiting process.'] } });
+  out:{ pre:'Three things to ', em:'remember', post:'.', items:['Never try to correct payroll by editing the assignment or adding individual compensation. Send payroll a request with the details.', 'Never create a direct hire for someone already in a recruiting process, unless HRIS directs you to.', 'Who else acts on most Oracle transactions: your business unit entity (BU-E) approver, then HRIS.'] } });
 </script>
 </body>
 </html>

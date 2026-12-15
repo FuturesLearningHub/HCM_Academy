@@ -158,7 +158,7 @@ VIDEO.add(C.page('cover', C.title('Costing for a Person Overview') +
   '<div class="cacc" id="cacc"><h4>Cost Accounts</h4>' +
   '<div data-if="!selA !selB !selN" class="hint">Select an assignment or element on the left to see its costing.</div>' +
   '<div data-if="selA"><div class="esd">Effective Start Date <b>1/1/2027</b></div>' +
-    line('ln1', '60%', 'COA string', ['450', '05', '46100', '', '000', '000', '000', 'VUI', '0']) +
+    line('ln1', '60%', 'COA string', ['450', '05', '46100', '5120', '000', '000', '000', 'VUI', '0']) +
     line('ln2', '40%', 'POET string', CLR, ['4100217', '46100', 'SalStaff', '1']) +
     '<div class="ctot" id="tot">Total <b>100%</b></div></div>' +
   '<div data-if="selB"><div class="esd">Effective Start Date <b>1/1/2027</b></div>' +
@@ -167,7 +167,7 @@ VIDEO.add(C.page('cover', C.title('Costing for a Person Overview') +
   '<div data-if="selN"><div class="nodata" id="nodata">No data to display</div>' +
     '<div class="dflt" id="dflt">No specific costing. Salary charges to the work unit default: work unit <b>46100</b>, program <b>000</b>.</div></div></div>' +
   '<div class="hist" id="hist" data-if="hist"><h4>History: E108421</h4>' + C.table({ cols:'1fr 1fr 2.2fr', head:['Effective Start Date', 'Effective End Date', 'Costing'], rows:[
-    { cells:['7/1/2026', '12/31/2026', '100% 450.05.46100 COA'] },
+    { cells:['7/1/2026', '12/31/2026', '100% 450.05.46100.5120 COA'] },
     { cells:['1/1/2027', '6/30/2027', '60% COA, 40% POET 4100217'], id:'h-cur' },
     { cells:['7/1/2027<span class="pill2">Future</span>', '', '100% POET 4100217'] }] }) + '</div>'));
 
@@ -175,12 +175,12 @@ VIDEO.add(C.page('pbook', C.title('Departmental Playbook', { sub:'Reporting' }) 
   '<div class="pb"><h4>Costing</h4><div class="rcards" id="rcards">' +
   [['HCM Assignment Cost Allocation Plan', 'Costing on each assignment', 'rc1'], ['HCM Element Cost Allocation Plan', 'Costing on each element', 'rc2'], ['HCM Cost Allocation Verification Plan', 'Flags mismatched data', 'rc3']].map(function(r){
     return '<div class="rc" id="' + r[2] + '">' + I('chart') + '<b>' + r[0] + '</b><small>' + r[1] + '</small></div>'; }).join('') + '</div></div>'));
-VIDEO.add(C.page('rep', C.title('Cost Allocation Verification Report', { sub:'Departmental Playbook' }) +
+VIDEO.add(C.page('rep', C.title('HCM Cost Allocation Verification Plan', { sub:'Departmental Playbook' }) +
   '<div class="rprm"><span class="chip">Business Unit: Arts and Science</span><span class="chip">Pay Period: 1/1/2027</span><span class="btn cta">Apply</span></div>' +
   '<div class="lp" style="top:250px">' + C.table({ cols:'1.1fr .9fr 2fr 1.6fr', head:['Person', 'Assignment', 'Costing String', 'Issue'], rows:[
     { id:'rp1', cells:['<b>Jordan Lee</b>', 'E107210', '450.05.46100.<span class="flag">____</span>.000.000.000.VUI.0', '<span class="flag">Blank segment</span>'] },
-    { cells:['<b>Sam Ortiz</b>', 'E106884', '60% 450.05.46100, 30% POET 4100217', '<span class="flag">Total 90%</span>'] },
-    { cells:['<b>Riley Chen</b>', 'E108421', '60% 450.05.46100, 40% POET 4100217', 'None'] }] }) + '</div>'));
+    { cells:['<b>Sam Ortiz</b>', 'E106884', '60% 450.05.46100.5120, 30% POET 4100217', '<span class="flag">Total 90%</span>'] },
+    { cells:['<b>Riley Chen</b>', 'E108421', '60% 450.05.46100.5120, 40% POET 4100217', 'None'] }] }) + '</div>'));
 
 /* cards */
 VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Costing <em>essentials</em></h1>', "What payroll costing is, why it matters, and when to update it, in Vanderbilt's Oracle HCM."));
@@ -276,7 +276,7 @@ GC('award'); wait(2.4); mark(21); hold(-.4);
 capS(22, 'Multiple funding sources: two or more costing lines that total 100%.');
 camTo(null, 1, 0); flag('selB', false); flag('selA'); card('award', false); wait(.4); cam('#cacc', 1.2, 0, 0); hl('#ln1'); wait(.6); hl('#ln2'); wait(.6); hl('#tot'); wait(.8); mark(22, '#tot'); hold(-.3); hl(null);
 /* 23 before cutoff */
-capS(23, 'Before every HCM Transaction Cutoff, run the Cost Allocation Verification Report.');
+capS(23, 'Before every HCM Transaction Cutoff, run the HCM Cost Allocation Verification Plan report.');
 camTo(null, 1, 0); scene('rep'); wait(.5); cam('#rp1', 1.2, 0, 40); hl('#rp1'); wait(1.2); mark(23, '#rp1'); hold(-.3); hl(null);
 /* outro */
 seg(); card('out'); wait(2); hold(-2.2);

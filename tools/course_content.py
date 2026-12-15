@@ -924,6 +924,12 @@ import student_expense_only_dec15
 student_expense_only_dec15.apply(COURSES, VERIFY)   # Student Expense Only from the HCM guide and recording (Dec 15, 2026)
 import executive_search_dec15
 executive_search_dec15.apply(COURSES, VERIFY)   # Executive and external search, a new Hiring module, from the program update (Dec 15, 2026)
+import audit_dec15_g1
+audit_dec15_g1.apply(COURSES, VERIFY)   # course, job aid and video audit fixes, group 1 (Dec 15, 2026)
+import audit_dec15_g4
+audit_dec15_g4.apply(COURSES, VERIFY)   # course, job aid and video audit fixes, group 4 (Dec 15, 2026)
+import audit_dec15_g3
+audit_dec15_g3.apply(COURSES, VERIFY)   # course, job aid and video audit fixes, group 3 (Dec 15, 2026)
 import term_laws_dec14
 term_laws_dec14.apply(COURSES)   # final pay and vacation payout by state on the termination courses (Dec 14, 2026)
 import ui_comp_dec14
@@ -932,6 +938,8 @@ import ui_nav_dec14
 ui_nav_dec14.apply(COURSES, VERIFY)   # navigation matched to the real Oracle screens (Dec 14, 2026)
 import videos_dec14
 videos_dec14.apply(COURSES)   # narrated explainers for every remaining course (Dec 14, 2026)
+import audit_dec15_g2
+audit_dec15_g2.apply(COURSES, VERIFY)   # course, job aid and video audit fixes, group 2 (Dec 15, 2026); after ui_nav and videos_dec14, because it edits the matched navigation text and rebuilds job aids
 import jobaid_images_dec14
 jobaid_images_dec14.apply(COURSES)   # every job aid step for a video course gets a still from the video (Dec 14, 2026)
 import modules

@@ -245,7 +245,7 @@ VIDEO.add(ssFlow(P));
 VIDEO.add(cbm2());
 VIDEO.add(empInfo(P, [['Plan', 'Add Staff Supplement'], ['Option', 'Administrative Supplement'], ['Amount', 'USD 2,000.00'], ['Start Date', '12/14/2026'], ['End Date', '6/30/2027'], ['Periodicity', 'Periodically'], ['Process Separately', 'Yes']]));
 VIDEO.addCard(blk('intro', 'HCM Academy · Individual Compensation', '<h1>Add a staff <em>supplement</em></h1>', 'Extra pay for extra duties over a period. It keeps paying each payroll until its end date.'));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Process Separately is Yes. Only a non-discretionary bonus is processed together.</li><li>Ongoing supplements keep paying until someone ends them. Set a reminder.</li><li>Attach supporting documents. Approval: Business Officer, then HRIS, then payroll.</li></ol>'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Process Separately is Yes. Only a non-discretionary bonus is processed together.</li><li>Ongoing supplements keep paying until someone ends them. Set a reminder.</li><li>Not for faculty, post-docs, students, or temps. Faculty have their own supplements.</li></ol>'));
 
 seg(); card('intro'); scene('home'); flag('ongoing'); wait(3.5); hold(-.5);
 capS(1, 'Our Workforce, then Quick Actions, then Individual Compensation.');

@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Costing essentials: what it is, why it matters, and when to update it. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Costing essentials: what it is, why it matters, and when to update it. Cuts set from the ElevenLabs word timings. Paragraphs 23 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
   "script": [
     "Costing essentials in Oracle H C M. Payroll costing decides which costing string, C O A or POET, pays for a person's compensation, and for which periods. Each payroll run turns pay into costing results that move to the General Ledger, so wrong costing means wrong department, grant, and project financials. An assignment with no costing is not an error: the work unit default applies.",
     "First, know the three levels Vanderbilt uses. Oracle uses the most specific costing it finds: the element, then the assignment, then the work unit default. An element is a type of pay, such as a lump sum. If the assignment is costed, all pay on the job follows it. With no specific costing, pay goes to the work unit's entity and financial unit, general unrestricted funds, zero five, and program and activity zero zero zero.",
@@ -25,13 +25,13 @@
     "Should a bonus, lump sum, or interim pay charge a different funding source than salary? If yes, cost the element, so only that payment goes to the other funding source. The salary stays where it is.",
     "When another business unit funds an award for your employee, the H C M who owns the employee enters the award compensation and its costing, based on an email request from the funding business unit. Get the request in writing.",
     "When salary is distributed across multiple funding sources, enter two or more costing lines that total one hundred percent.",
-    "Before every H C M Transaction Cutoff, check costing for your unit. Run the Cost Allocation Verification Report; it flags mismatched data. The H C M Assignment Cost Allocation Plan report shows the costing that will apply.",
+    "Before every H C M Transaction Cutoff, check costing for your unit. Run the H C M Cost Allocation Verification Plan report; it flags mismatched data. The H C M Assignment Cost Allocation Plan report shows the costing that will apply.",
     "Three things to remember. Costing affects budgets, and some costing changes can't be corrected, so validate with your F U M. After a business unit transfer, costing does not reset on its own, so review it every time. And blank costing is not wrong by itself; confirm the work unit default is where the pay should go."
   ],
   "clips": [
     [
-      0,
-      29.16
+      0.0,
+      29.32
     ],
     [
       29.32,
@@ -43,7 +43,7 @@
     ],
     [
       72.74,
-      93.96
+      94.08
     ],
     [
       94.08,
@@ -75,7 +75,7 @@
     ],
     [
       189.86,
-      202.44
+      202.46
     ],
     [
       202.46,
@@ -123,11 +123,11 @@
     ],
     [
       348.58,
-      364.08
+      366.36
     ],
     [
-      364.08,
-      387.7
+      366.36,
+      389.52
     ]
   ],
   "locked": true

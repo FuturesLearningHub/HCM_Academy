@@ -28,9 +28,9 @@ boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Match the checks to the w
     { pre:'Section 2 in three business ', em:'days', post:'.', lines:["The employer reviews the employee's documents in person."],
       art:B.doc(5, 'I-9 Section 2', 'Within three business days', [['Start Monday', 'Due Thursday'], ['Job under three days', 'Finish it on day one']]) },
     { pre:'Wait for clear to ', em:'start', post:'.', lines:['PEBC clears the check, run through HireRight, and emails clear to start.'],
-      art:B.lines(6, 'Background check', 'Before day one', [[1, 'Clear to start email from PEBC'], [0, "Don't start the person before it."]]) },
+      art:B.lines(6, 'Background check', 'Before day one', [[1, 'Clear to start email from PEBC'], [0, "A pending worker can't be converted until PEBC marks the candidate cleared."], [0, "Don't enter a direct hire early: PEBC won't approve it without cleared checks."]]) },
     { pre:'No requisition? Request it ', em:'manually', post:'.', lines:['Checks for staff on requisitions are automated in Oracle Recruiting.'],
-      art:B.doc(7, 'Formstack', 'Manual background check request', [['Use it for', 'Populations not on a requisition']]) }
+      art:B.doc(7, 'Compliance Request Form', 'Manual background check request', [['Use it for', 'Populations not on a requisition'], ['Where', 'A Formstack form']]) }
   ],
   out:{ pre:'Two things to ', em:'remember', post:'.', items:["Section 1 can't wait for the three-day window. It's due on day one.", 'New York requires non-criminal background checks before any conditional offer.'] } });
 </script>

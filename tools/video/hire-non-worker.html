@@ -8,6 +8,8 @@
 <style>
 /* black title and closing cards, with the Vanderbilt logo */
 .card.blk{ background:#000; color:#F5F3EF; }
+#out .in{ top:130px !important; }
+#out ol li{ font-size:33px; margin-bottom:20px; }
 .card.blk .vmark{ display:none; }
 .card.blk .e{ color:var(--gold); }
 .card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
@@ -192,10 +194,10 @@ VIDEO.add(C.home({ toast:'You submitted the nonworker Riley Okafor.' }));
 VIDEO.add(C.more());
 VIDEO.add(nwFlow(P));
 VIDEO.addCard(blk('intro', 'HCM Academy · New Person', '<h1>Add a <em>non-worker</em></h1>', "For people who need Oracle access but aren't paid, such as visitors and contractors."));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Never use Active - No Payroll for someone who should be paid. They won\'t be.</li><li>Most nonworkers are Not Managed by HR and Active - No Payroll, but it depends on why you add them.</li><li>The manager defaults to you. Turn Manager Name off if you are not their manager.</li></ol>'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Four things to remember.</h2>', '', '<ol><li>Never use Active - No Payroll for someone who should be paid. They won\'t be.</li><li>Most nonworkers are Not Managed by HR and Active - No Payroll, but it depends on why you add them.</li><li>The manager defaults to you. Turn Manager Name off if you are not their manager.</li><li>Affiliates on campus need a background check but not an I-9.</li></ol>'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-capS(1, 'Our Workforce, then Show More. Under New Person, select Add a Nonworker.');
+capS(1, 'Our Workforce, Show More, New Person, Add a Nonworker. RPO recruiters are a direct hire instead.');
 card('intro', false); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9);
 cam('#qa-more', 1.35, 120, -120); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.4);
 cam('#more-new-person-add-a-nonworker', 1.35, 120, 40); hl('#more-new-person-add-a-nonworker'); wait(.8); mark(1, '#more-new-person-add-a-nonworker'); hold(-.3); hl(null);

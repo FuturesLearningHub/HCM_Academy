@@ -13,7 +13,7 @@
 <script src="engine/engine.js"></script>
 <script src="engine/house.js"></script>
 <script>
-VIDEO.set({ H:2000, steps:6 });
+VIDEO.set({ H:2000, steps:7 });
 var F = C.field;
 VIDEO.add(C.home());
 VIDEO.add(C.more());
@@ -21,9 +21,9 @@ VIDEO.add(C.page('positions', C.title('Positions') + C.btns([{ t:'Add', cta:true
   '<div class="lp" style="top:160px"><div class="bar"><div class="field" id="p-search" data-focus="ps">' + C.I('search') + '<span class="grow"><span data-bind="ps"></span><span class="caret" data-caret="ps"></span><span class="ph" data-ph="ps">Search by name or code</span></span></div>' +
   '<span class="chip">Business Unit: Arts and Science</span><span class="chip on">Status: Active</span><span class="btn sec">Search</span></div>' +
   C.table({ cols:'1.4fr .8fr 1.5fr 1.2fr 1.2fr .7fr .7fr', head:['Name', 'Code', 'Job', 'Work Unit', 'Location', 'Status', 'Incumbents'], rows:[
-    { id:'r-pc', cells:['<b style="color:#2a6bb1">Program Coordinator</b>', 'BIO-PC-01', '104221 Program Coordinator', 'Biological Sciences', 'Nashville Main Campus', 'Active', '1'] },
-    { cells:['Lab Manager', 'BIO-LM-01', '104118 Lab Manager', 'Biological Sciences', 'Nashville Main Campus', 'Active', '1'], if:'!pfilter' },
-    { cells:['Research Analyst', 'BIO-RA-03', '104305 Research Analyst', 'Biological Sciences', 'Nashville Main Campus', 'Active', '2'], if:'!pfilter' } ] }) + '</div>'));
+    { id:'r-pc', cells:['<b style="color:#2a6bb1">Program Coordinator</b>', '300051104', '104221 Program Coordinator', 'Biological Sciences', 'Nashville Main Campus', 'Active', '1'] },
+    { cells:['Lab Manager', '300050872', '104118 Lab Manager', 'Biological Sciences', 'Nashville Main Campus', 'Active', '1'], if:'!pfilter' },
+    { cells:['Research Analyst', '300050913', '104305 Research Analyst', 'Biological Sciences', 'Nashville Main Campus', 'Active', '2'], if:'!pfilter' } ] }) + '</div>'));
 
 /* the position, then the update */
 var view = '<div class="ecard" style="width:520px"><h4>Position Details</h4><dl>' +
@@ -50,12 +50,16 @@ VIDEO.add(C.page('pos', C.title('Program Coordinator', { id:'pos-top' }) +
     F({ id:'f-reason', label:'Action Reason', bind:'reason', ph:'Select a value', icon:'down', ddIf:'dd-reason', dd:[{ id:'o-reclass', t:'Reclassification to a higher range' }, { t:'Assignment category change' }, { t:'Work unit change' }, { t:'Location change' }] }) +
     '</div><div style="margin-top:22px;text-align:right"><span class="btn sec" style="margin-right:8px">Cancel</span><span class="btn cta" id="b-ok">OK</span></div></div>'));
 VIDEO.add(C.home({ toast:'You submitted the update to Senior Program Coordinator.' }).replace('data-screen="home"', 'data-screen="done"'));
+VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>Update Position: Senior Program Coordinator</b>', '8/18/2027', 'Pending approval', 'Business unit approver'] },
+    { cells:['Change Working Hours: Riley Thompson', '8/2/2027', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>'));
 
 VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Update a ', em:'position', post:'.', rule:true,
   p:"When the role changes: its name, a reclassification with a new job code, its category, its work unit, or its work location. Some changes reach the incumbent's assignment once approved. Others don't.", meta:'Oracle HCM · Workforce Structures' }));
-VIDEO.addCard(C.card({ id:'sync', theme:'cream', eyebrow:'Step 6 of 6 · After approval', pre:"What doesn't ", em:'flow', post:' to the assignment.', top:220,
+VIDEO.addCard(C.card({ id:'sync', theme:'cream', eyebrow:'Step 7 of 7 · After approval', pre:"What doesn't ", em:'flow', post:' to the assignment.', top:220,
   items:['Person type', 'Location', 'Working hours', 'Hourly salary'],
-  p:"Open the employee's Employment Info and use Change Assignment (position change within business unit) to update these and the business title.", meta:'Then Change Assignment' }));
+  p:"Approved position changes sync many, not all, fields. Check each incumbent's assignment, then use Change Assignment (position change within business unit) to update these.", meta:'Then Change Assignment' }));
 VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Two things to ', em:'remember', post:'.', items:[
   'Position changes never reach an existing requisition. The requisition keeps the position as it was when submitted.',
   "Reclassifications need Compensation's reclass memo before you update the position."], meta:'Questions: pcb@vanderbilt.edu' }));
@@ -83,8 +87,10 @@ camTo('#s2', 1.15, .9, 55, 150); wait(.4); press('#f-att', function(){ flag('att
 fill('#f-com', 'com', 'Reclassification per the attached reclass memo, effective 9/1/2027.', 1.6); mark(5);
 press('#c2', function(){ flag('s2-done'); flag('can-submit'); flag('upd'); }); camTo(null, 1, .8); wait(.5);
 move('#b-submit', .8); hl('#b-submit'); wait(.3); hold(.3); click(function(){ hl(null); }); scene('done'); flag('tab-wf'); flag('toast'); wait(.6); hold(-.3);
-capS(6, "After approval, use Change Assignment for what didn't flow to the assignment.");
-wait(.3); flag('toast', false); move('#qa-ca span', 1.0); hl('#qa-ca'); wait(.8); mark(6); wait(.6); card('sync'); wait(1.0); hold(-.6); hl(null);
+capS(6, 'Track the approval in Created by Me on the Oracle home screen.');
+wait(.3); flag('toast', false); scene('cbm'); wait(.5); hl('#r-tx'); wait(1.0); mark(6, '#r-tx'); hold(-.3); hl(null);
+capS(7, "After approval, check each incumbent's assignment, and use Change Assignment for what didn't flow.");
+scene('done'); flag('tab-wf'); wait(.4); move('#qa-ca span', 1.0); hl('#qa-ca'); wait(.8); mark(7); wait(.6); card('sync'); wait(1.0); hold(-.6); hl(null);
 seg(); card('out'); wait(.6); card('sync', false); wait(1.4); hold(-2.2);
 VIDEO.run();
 </script>

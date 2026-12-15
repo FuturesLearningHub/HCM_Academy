@@ -249,7 +249,7 @@ VIDEO.addCard(outro(['Intermittent leave entered as one long block overstates th
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 capS(1, 'Confirm the approval and how it will be taken: continuous, intermittent, or reduced schedule.');
 card('how'); flag('how-on'); card('intro', false); wait(1.8); mark(1); hold(-.4);
-capS(2, 'Open Add Absence and pick the absence type that matches the approval.');
+capS(2, 'Our Workforce, Apps, Absences, Add Absence. Pick the type that matches the approval.');
 card('how', false); wait(.5); wfAbs('#abs-add'); scene('search'); wait(.3);
 fill('#t-search', 'ts', P.name, .7); flag('res'); wait(.4); press('#n-p', null, .7); scene('add'); wait(.3);
 cam('.abs', 1.15, 0, -50); pickG('#f-type', 'dd-type', '#o-fmla', function(){ val('atype', 'FMLA'); flag('bal'); }); hl('#bal'); wait(.8); hl(null); hl('#f-arsn'); wait(.6); hl(null); mark(2, '#atop'); hold(-.3);

@@ -177,7 +177,7 @@ VIDEO.add(C.page('ag', C.title('New Agent', { sub:'Runs HCM Assignment Cost Allo
   '<div class="agp" id="agsch" data-if="agS"><div class="row">' + fl({ id:'f-freq', label:'Frequency', bind:'freq', icon:'down', ddIf:'dd-freq', dd:[[null, 'Once'], [null, 'Daily'], ['o-wk', 'Weekly'], [null, 'Monthly']] }) +
     fl({ id:'f-st', label:'Start', bind:'st', icon:'cal' }) + fl({ id:'f-end', label:'End', bind:'end', icon:'cal' }) + '</div>' +
     '<p style="font-size:14px;color:rgba(22,21,19,.68);margin-top:22px">The agent runs the analysis on this schedule and delivers it to you.</p></div>' +
-  '<div class="agp" id="agcond" data-if="agC"><div class="rad" id="c-alw" data-cls="!ccond:on"><i></i>Always deliver content</div><div class="rad" id="c-cond" data-cls="ccond:on"><i></i>Deliver content only if the condition is met</div></div>'));
+  '<div class="agp" id="agcond" data-if="agC"><div style="font-size:15px;margin-bottom:22px;padding:12px 16px;background:#F4F1EC;border-radius:6px">Schedule: <b>Weekly</b>, starts <b>1/4/2027</b>, ends <b>6/28/2027</b></div><div class="rad" id="c-alw" data-cls="!ccond:on"><i></i>Always deliver content</div><div class="rad" id="c-cond" data-cls="ccond:on"><i></i>Deliver content only if the condition is met</div></div>'));
 VIDEO.add(navDrawer());
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Filter, schedule, and export your <em>reports</em></h1>', 'Narrow reports to your area, export them, and have them delivered on a schedule. Save changes as your own copy.'));
