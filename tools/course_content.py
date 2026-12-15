@@ -922,6 +922,8 @@ import non_worker_dec15
 non_worker_dec15.apply(COURSES, VERIFY)   # non-workers from the HCM guide and recording (Dec 15, 2026)
 import student_expense_only_dec15
 student_expense_only_dec15.apply(COURSES, VERIFY)   # Student Expense Only from the HCM guide and recording (Dec 15, 2026)
+import executive_search_dec15
+executive_search_dec15.apply(COURSES, VERIFY)   # Executive and external search, a new Hiring module, from the program update (Dec 15, 2026)
 import term_laws_dec14
 term_laws_dec14.apply(COURSES)   # final pay and vacation payout by state on the termination courses (Dec 14, 2026)
 import ui_comp_dec14

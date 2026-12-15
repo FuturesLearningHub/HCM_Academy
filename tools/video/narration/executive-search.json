@@ -1,33 +1,59 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Executive and external search\" (Executive Search Program Update, Dec 14, 2026). Cuts set from the ElevenLabs word timings.",
   "script": [
-    "Executive or external search. Most staff recruiting runs through Cielo, Vanderbilt's recruiting partner, which focuses on roles at M four and below. Executive roles usually go to a search firm, and that changes how the requisition is created.",
-    "For Cielo's executive search program, create a recruiting requisition, and pick Executive search as the requisition type. A Cielo liaison takes the requisition, and a separate Cielo team recruits.",
-    "Any other firm, for example Korn Ferry, needs a P O requisition, not a recruiting requisition. Outside firms are paid differently, so the search can't be a requisition in Oracle Recruiting. Work with your procurement contact on the P O.",
-    "Everything else is Standard or Abbreviated. Executive search isn't for regular roles. See the course, Create a requisition.",
-    "One thing to remember. Confirm with central recruiting before you start an executive search."
+    "Executive and external search. When a Staff hire uses an external search firm, engage internal Talent Acquisition, or T A, first. Do it before you create a purchase order, or P O, and before you create a requisition in Oracle. This process applies to Staff hires only. Student workers, affiliates, and faculty are not included. The regular Staff hiring process through a requisition is not changing. What is changing: Staff hires through external search firms now go through the same Oracle hiring and onboarding processes as other Staff members. Business units have often been on their own with these hires. Now internal T A partners with you, using existing Oracle automations and protocols.",
+    "Start by checking that this process applies. It is for a Staff hire that uses an external search firm. Student workers, affiliates, and faculty are not included. And if you are hiring only through Oracle, with no outside firm, it is business as usual.",
+    "Next, the business unit does its pre-work. Finalize the position description, request the pre-search memo, secure any required approvals, and confirm the funding and the intended scope of the search.",
+    "Then contact internal T A, before you create the P O or the Oracle requisition, and before anyone assigns a recruiter. T A reviews the hiring need with you. The order is simple: the hiring need, then the sourcing model, then the P O and the requisition.",
+    "Rather than memorizing the models, start with one question. What sourcing needs to happen within Oracle? If none, because the firm owns the entire search, that is search firm only. If Oracle will manage internal candidate interest, that is split sourcing. If Oracle will support internal and external sourcing, that is dual full search.",
+    "Agree the model with T A. This is the launch gate: the model, who owns recruiting, and the handoffs. In search firm only, the firm sources, and internal T A is the Oracle recruiter in a transactional role. In split sourcing, the R P O manages internal interest in Oracle and is the Oracle recruiter, while the firm sources externally. In dual full search, the R P O and the firm both source, and the R P O is the Oracle recruiter.",
+    "Create the P O once the contract is in place, and set up the requisition for the agreed model. For search firm only, assign it to internal T A. For split sourcing or dual full search, assign it to the R P O recruiter. Then document the sourcing roles and handoffs, so everyone knows their part.",
+    "Sourcing runs, and internal T A stays embedded in all three models. Depending on the model, T A facilitates the Oracle transactions, collaborates with the R P O, the business unit, and the firm, or helps coordinate and reconcile the pipelines.",
+    "The offer and hire run through the standard Oracle process, the same in every model. The offer gate comes once the finalist is selected and the required approvals are complete. The hire gate makes sure the required checks are cleared before conversion, with the pre-employment background check team. Oracle starts the background check and creates the pending worker record.",
+    "Three things to remember. Contact internal T A at the first sign of an external search, before the P O, the requisition, or a recruiter. This is for Staff hires only, and hiring only through Oracle is unchanged. And internal T A is your partner in every model, through hiring and onboarding."
   ],
   "clips": [
     [
-      0.0,
-      16.33
+      0,
+      50.12
     ],
     [
-      16.84,
-      29.6
+      50.2,
+      67.88
     ],
     [
-      30.04,
-      45.55
+      67.88,
+      80.88
     ],
     [
-      46.01,
-      54.62
+      80.88,
+      99.06
     ],
     [
-      55.41,
-      61.47
+      99.06,
+      123.04
+    ],
+    [
+      123.04,
+      153.68
+    ],
+    [
+      153.68,
+      173.56
+    ],
+    [
+      173.56,
+      190.44
+    ],
+    [
+      190.48,
+      213.8
+    ],
+    [
+      213.84,
+      235.5
     ]
-  ]
+  ],
+  "locked": true
 }

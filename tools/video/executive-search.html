@@ -2,43 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Executive or external search explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). Our Workforce follows Vanderbilt's screens; the requisition
-     follows standard Oracle Recruiting and the course text (see the course's Screen check). Names are fictional.
-     A PO requisition for an outside firm is not in Oracle Recruiting, so that step is a card.
-     Every caption and narration line comes from the course "Executive or External Search". -->
+<title>Executive and external search explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A branded process board, not Oracle steps: the source is the
+     Executive Search Program Update recording (Dec 14, 2026), which shows no Oracle screens. Every caption and narration line
+     comes from the course "Executive and external search" (tools/executive_search_dec15.py). -->
 <link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:19px; color:rgba(28,28,28,.75); line-height:1.45; }
+.chainx .nd p i{ font-style:normal; color:rgba(28,28,28,.55); }
+.art .tb{ display:grid; gap:0; font:400 21px/1.3 Inter; }
+.art .tb div{ display:grid; padding:13px 0; border-top:1px solid rgba(28,28,28,.12); gap:12px; }
+.art .tb div.h{ font-weight:600; color:rgba(28,28,28,.6); font-size:18px; border-top:0; }
+.art .tb div span:first-child{ font-weight:600; }
+.board .btext h2 em{ white-space:nowrap; }
+</style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
-<script src="req-pages.js"></script>
 <script>
-VIDEO.set({ H:2000, steps:3 });
-VIDEO.add(C.home());
-reqCommon();
-reqPage({ id:'a', title:'Associate Dean', loc:'Nashville', sum3:'Executive search · Vanderbilt · Nashville', csp:'Standard', acct:'VAN000' });
-
-VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Executive or external ', em:'search', post:'.', rule:true,
-  p:"Most staff recruiting runs through Cielo, Vanderbilt's recruiting partner, which focuses on roles at M4 and below. Executive roles usually go to a search firm, and that changes how the requisition is created.", meta:'Oracle Recruiting · Job Requisitions' }));
-VIDEO.addCard(C.card({ id:'po', theme:'cream', eyebrow:'Step 2 of 3 · Any other search firm', pre:'Any other firm: a PO ', em:'requisition', post:'.', top:220,
-  items:['For example, Korn Ferry.', "Outside firms are paid differently, so the search can't be a requisition in Oracle Recruiting.", 'Work with your procurement contact on the PO.'], meta:'Not a recruiting requisition' }));
-VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-out', pre:'Before you ', em:'start', post:'.',
-  items:['Confirm with central recruiting before you start an executive search.'], meta:'Questions: pcb@vanderbilt.edu' }));
-
-seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-card('intro', false);
-capS(1, "Cielo's executive search program: create a recruiting requisition and pick Executive search as the requisition type.");
-wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#app-hiring', null, .9); scene('hiring'); wait(.3);
-press('#h-reqs span', null, .8); scene('reqs'); wait(.3); press('#b-create', function(){ reqAt('a', 3); }, .8); scene('a'); wait(.3);
-camTo('#as3', 1.15, .9, 55, 100); wait(.4);
-move('#af-type', .8); click(function(){ flag('add-type'); }); wait(.8); move('#ao-exe', .6); hl('#ao-exe'); wait(.6); click(function(){ hl(null); flag('add-type', false); val('artype', 'Executive search'); }); wait(.3);
-mark(1, '#af-type'); hold(-.3);
-capS(2, 'Any other firm, for example Korn Ferry: a PO requisition, not a recruiting requisition.');
-card('po'); wait(2.8); mark(2); hold(-.6);
-capS(3, "Everything else: Standard or Abbreviated. Executive search isn't for regular roles.");
-card('po', false); wait(.4); move('#af-type', .8); click(function(){ flag('add-type'); }); wait(.5); hl('#ao-std'); wait(.9); hl('#ao-abb'); wait(.9); hl(null); mark(3); hold(-.8);
-seg(); flag('add-type', false); card('out'); wait(2); camTo(null, 1, 0); hold(-2.2);
+var I = C.I, E = C.esc;
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+var BD = {
+  doc: function(n, kicker, title, rows, foot){ return C.doc({ kicker:kicker, title:title, rows:rows.map(function(r, i){ return [r[0], r[1], 'st-' + n, .5 + i * .3]; }),
+      foot:foot ? '<span data-in="st-' + n + '" data-d="' + (.6 + rows.length * .3) + '">' + E(foot) + '</span>' : null }); },
+  lines: function(n, kicker, title, items){ return '<div class="art"><div class="dk">' + E(kicker) + '</div><b>' + E(title) + '</b>' + items.map(function(x, i){
+      return '<div class="ln' + (x[0] ? '' : ' no') + '" data-in="st-' + n + '" data-d="' + (.6 + i * .4) + '">' + I(x[0] ? 'checkc' : 'info') + '<span>' + E(x[1]) + '</span></div>'; }).join('') + '</div>'; },
+  table: function(n, kicker, title, cols, head, rows){ return '<div class="art"><div class="dk">' + E(kicker) + '</div><b>' + E(title) + '</b><div class="tb"><div class="h" style="grid-template-columns:' + cols + '">' + head.map(function(h){ return '<span>' + E(h) + '</span>'; }).join('') + '</div>' +
+      rows.map(function(r, i){ return '<div style="grid-template-columns:' + cols + '" data-in="st-' + n + '" data-d="' + (.5 + i * .3) + '">' + r.map(function(c){ return '<span>' + E(c) + '</span>'; }).join('') + '</div>'; }).join('') + '</div></div>'; }
+};
+var N = 8;
+VIDEO.set({ H:1700, steps:N });
+VIDEO.addCard(blk('intro', 'HCM Academy · Hiring &amp; Position Management', '<h1>Executive and external <em>search</em></h1>',
+  'Staff hires through an external search firm now follow the same Oracle hiring and onboarding as every other Staff hire. Engage internal TA first.'));
+VIDEO.addCard(C.board({ id:'board', steps:['In scope?', 'Pre-work', 'Call TA first', 'One question', 'Agree the model', 'PO and requisition', 'Sourcing', 'Offer and hire'], pages:[
+  { pre:'Is it a ', em:'Staff', post:' search?', lines:['This process is for Staff hires that use an external search firm.', 'Student workers, affiliates, and faculty are not included.', 'Hiring only through Oracle is business as usual.'],
+    art:BD.table(1, 'Scope', 'Who this is for', '1.4fr 1fr', ['Hire', 'This process?'], [['Staff, with an external search firm', 'Yes'], ['Student workers', 'Not included'], ['Affiliates', 'Not included'], ['Faculty', 'Not included'], ['Staff, only through Oracle', 'No change']]) },
+  { pre:'Do the ', em:'pre-work', post:'.', lines:['The business unit gets the search ready.', 'Then it contacts internal TA.'],
+    art:BD.lines(2, 'Business unit', 'Before you call TA', [[1, 'Finalize the position description'], [1, 'Request the pre-search memo'], [1, 'Secure any required approvals'], [1, 'Confirm the funding and the scope of the search']]) },
+  { pre:'Call ', em:'TA', post:' first.', lines:['Before the PO, before the requisition, and before a recruiter is assigned.', 'Internal TA reviews the hiring need with you.'],
+    art:BD.doc(3, 'The order', 'Need, model, then Oracle', [['1. Hiring need', 'Business unit'], ['2. Sourcing model', 'With internal TA'], ['3. PO and requisition', 'In Oracle']], 'Nothing in Oracle until the model is agreed.') },
+  { pre:'Ask one ', em:'question', post:'.', lines:['What sourcing needs to happen within Oracle?', 'The answer points to the model.'],
+    art:BD.table(4, 'One question', 'Sourcing within Oracle?', '1.1fr 1fr', ['Sourcing in Oracle', 'Model'], [['None: the firm owns the search', 'Search firm only'], ['Internal candidate interest', 'Split sourcing'], ['Internal and external', 'Dual full search']]) },
+  { pre:'Agree the ', em:'model', post:'.', lines:['The launch gate: the model, who owns recruiting, and the handoffs.', 'Internal TA is engaged in all three.'],
+    art:BD.table(5, 'Launch gate', 'Who does what', '1fr 1fr .9fr', ['Model', 'Who sources', 'Oracle recruiter'], [['Search firm only', 'The firm', 'Internal TA'], ['Split sourcing', 'RPO internal, firm external', 'RPO'], ['Dual full search', 'RPO and firm', 'RPO']]) },
+  { pre:'PO and ', em:'requisition', post:'.', lines:['Create the PO once the contract is in place.', 'Assign the requisition by model, and document the roles and handoffs.'],
+    art:BD.doc(6, 'Assign the requisition', 'By sourcing model', [['Search firm only', 'Internal TA'], ['Split sourcing', 'RPO recruiter'], ['Dual full search', 'RPO recruiter']], 'Document the sourcing roles and handoffs.') },
+  { pre:'Source, with ', em:'TA', post:' embedded.', lines:['Internal TA is a consistent partner in every model.', 'Its role differs by model.'],
+    art:BD.lines(7, 'Internal TA', 'Embedded in all three', [[1, 'Search firm only: facilitates the Oracle transactions'], [1, 'Split sourcing: collaborates with the RPO, the business unit, and the firm'], [1, 'Dual full search: coordinates and reconciles the pipelines']]) },
+  { pre:'Offer and ', em:'hire', post:' in Oracle.', lines:['The same offer and hire process in every model.', 'Checks are cleared before conversion.'],
+    art:BD.doc(8, 'Three gates', 'Launch, offer, hire', [['Launch', 'Model, ownership, handoffs'], ['Offer', 'Finalist selected, approvals done'], ['Hire', 'Checks cleared, with PEBC']], 'Oracle starts the background check and creates the pending worker.') }
+] }));
+VIDEO.addCard(gold('gq', 'One question', 'What sourcing needs to happen within Oracle?', [
+  ['None', 'Search firm only', 'The firm owns the entire search.<br><i>Oracle recruiter:</i> internal TA'],
+  ['Internal interest', 'Split sourcing', 'Oracle manages internal candidate interest.<br><i>Oracle recruiter:</i> the RPO'],
+  ['Internal and external', 'Dual full search', 'Oracle supports internal and external sourcing.<br><i>Oracle recruiter:</i> the RPO']]));
+VIDEO.addCard(gold('gm', 'Three sourcing models', 'Internal TA is embedded in all three.', [
+  ['1 · Search firm only', 'The firm sources', '<i>Oracle recruiter:</i> internal TA<br><i>TA:</i> transactional support: the Oracle application, offer letter, and background check'],
+  ['2 · Split sourcing', 'RPO internal, firm external', '<i>Oracle recruiter:</i> the RPO<br><i>TA:</i> stays engaged and supports collaboration'],
+  ['3 · Dual full search', 'RPO and firm both source', '<i>Oracle recruiter:</i> the RPO<br><i>TA:</i> coordinates and reconciles the pipelines']]));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Contact internal TA before the PO, the requisition, or a recruiter.</li><li>Staff hires only. Hiring only through Oracle is unchanged.</li><li>Internal TA is your partner in every model, through hiring and onboarding.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: pcb@vanderbilt.edu</div>'));
+var CAPS = ['This process is for Staff hires that use an external search firm. Hiring only through Oracle is business as usual.',
+  'Do the pre-work: position description, pre-search memo, approvals, funding, and scope.',
+  'Contact internal TA before you create the PO or the Oracle requisition.',
+  'Ask one question: what sourcing needs to happen within Oracle?',
+  'Agree the sourcing model with TA: who sources, and who is the Oracle recruiter.',
+  'Create the PO once the contract is in place. Assign the requisition by model.',
+  'Sourcing runs, and internal TA stays embedded in all three models.',
+  'Offer and hire through the standard Oracle process, the same in every model.'];
+seg(); card('intro'); wait(3.5); hold(-.5);
+for (var k = 1; k <= N; k++){
+  capS(k, CAPS[k - 1]);
+  if (k === 1){ card('board'); wait(.6); card('intro', false); }
+  stepTo(k, N); wait(.1);
+  if (k === 5) card('gq', false);
+  if (k === 6) card('gm', false);
+  wait(3.1); mark(k);
+  if (k === 4){ wait(3.5); card('gq'); flag('gq-on'); }
+  if (k === 5){ wait(5); card('gm'); flag('gm-on'); }
+  hold(-.7);
+}
+seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
 VIDEO.run();
 </script>
 </body>
