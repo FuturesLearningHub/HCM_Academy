@@ -22,7 +22,7 @@ for m in re.finditer(r'<section class="card[^"]*" id="([a-z]+)" data-short="([^"
     sub = ""; live = soon = 0
     for part in re.split(r'(<h4 class="subhead">.*?</h4>)', body):
         h = re.match(r'<h4 class="subhead">(.*?)</h4>', part)
-        if h: sub = html.unescape(h.group(1)); continue
+        if h: sub = html.unescape(re.sub(r"<[^>]+>", "", h.group(1))); continue
         for li in re.finditer(r'<li([^>]*)><span class="nm"><span class="tt">(.*?)</span>', part):
             attrs, title = li.group(1), html.unescape(li.group(2))
             if "data-see" in attrs or "data-assess" in attrs: continue
