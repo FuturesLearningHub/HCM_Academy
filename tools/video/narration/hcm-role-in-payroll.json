@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Payroll essentials: your role, pay rules, and common errors. Cuts set from the ElevenLabs word timings. Paragraphs 4 and 20 to 30 were re-voiced on Dec 15, 2026 (hcm-role-in-payroll-g3.mp3).",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Payroll essentials: your role, pay rules, and common errors. Cuts set from the ElevenLabs word timings. Paragraphs 4 and 20 to 30 were re-voiced on Dec 15, 2026 (hcm-role-in-payroll-g3.mp3). Paragraph 7 re-voiced Dec 16, 2026 to add the state and local overtime rule, in hcm-role-in-payroll-ot.mp3 (same voice and model; whole file is the paragraph).",
   "script": [
     "Get pay right: your role, the rules, and the common errors. H C Ms don't run payroll. Payroll runs payroll. Your job is getting records and time cards right so payroll can run cleanly. This course covers what you own and what payroll owns, the pay rules that change non-exempt pay, which paycheck a change will hit, and the errors that most often cause a late or wrong paycheck.",
     "All new hires: you own the hire. Pay starts with the hire record. If an element is missing or the hire is converted incorrectly, the first paycheck is wrong, and payroll can only pay what the record says. Process the hire correctly. Confirm every payroll element is on the record.",
@@ -8,7 +8,7 @@
     "Weekly and biweekly employees: check time cards every week. Hourly pay depends on submitted, approved time cards. A missing time card means a missing or short paycheck, so this is the one recurring payroll task that is yours. Confirm every time card is submitted. Follow up with line managers on missing or late time cards. Payroll usually notifies the line manager when a time card isn't approved. Escalate errors you can't resolve to payroll.",
     "Errors: you fix the record, and work with payroll when you need more information. Fixing an error means correcting the record so retro processing can run. It doesn't mean calculating a correction and adding it as a lump sum. Work with payroll when you need information only payroll has, such as an overpayment amount. When a correction needs an off-cycle payment, you submit the off-cycle request, and payroll approves or denies it.",
     "Pay rules: start with who they apply to. Weekly and biweekly, non-exempt, employees are paid from approved time cards, so these rules apply to them. Monthly, exempt, employees are paid a salary. Do not decide exempt or non-exempt status yourself; Compensation does.",
-    "Overtime: more than forty hours worked in a workweek. Federal law requires at least one and one-half times the regular rate for hours worked over forty in a workweek. It does not require overtime only because the work fell on a weekend, a holiday, or a day off. Over forty hours worked in the workweek: overtime. Weekend or holiday work by itself: not overtime under federal law.",
+    "Overtime: more than forty hours worked in a workweek. Federal law requires at least one and one-half times the regular rate for hours worked over forty in a workweek. It does not require overtime only because the work fell on a weekend, a holiday, or a day off. Over forty hours worked in the workweek: overtime. Weekend or holiday work by itself: not overtime under federal law. Where state or local rules provide greater protections, such as daily overtime or double-time thresholds, we follow those requirements.",
     "Count each workweek on its own. A workweek is a fixed, repeating period of seven days. Hours are not averaged across two weeks, even for an employee paid biweekly: thirty hours one week and fifty the next is ten overtime hours.",
     "Count hours worked, not hours paid. Under federal law, paid time that was not worked, such as P T O, a holiday, or sick time, does not count toward the forty hours. An employer's own policy can be more generous.",
     "Holidays: paid by policy, not by federal law. Federal law does not require pay for a holiday that is not worked, or extra pay for working one. Both come from the employer's policy, so the pay code on the time card matters.",
@@ -62,8 +62,9 @@
       158.28
     ],
     [
-      158.32,
-      185.96
+      0.0,
+      37.0,
+      "hcm-role-in-payroll-ot.mp3"
     ],
     [
       185.96,

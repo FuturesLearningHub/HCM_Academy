@@ -942,6 +942,12 @@ import audit_dec15_g2
 audit_dec15_g2.apply(COURSES, VERIFY)   # course, job aid and video audit fixes, group 2 (Dec 15, 2026); after ui_nav and videos_dec14, because it edits the matched navigation text and rebuilds job aids
 import payroll_docs_dec15
 payroll_docs_dec15.apply(COURSES, VERIFY)   # payroll-impacting changes: one document, attached and in Document Records (Dec 15, 2026); after audit_dec15_g2 because it edits the final step text
+import overtime_state_dec16
+overtime_state_dec16.apply(COURSES, VERIFY)   # overtime: greater state or local rules apply; quiz says federal guidelines (Dec 16, 2026)
+import faculty_dec16
+faculty_dec16.apply(COURSES, VERIFY)   # faculty position, hire and ABBR from HCM recordings; new course Hire a faculty member (Dec 16, 2026)
+import tracker_dec16
+tracker_dec16.apply(COURSES, VERIFY)   # Content Validation Tracker V2: ABBR rule, remote offboarding, dashboard and org chart open items (Dec 16, 2026)
 import jobaid_images_dec14
 jobaid_images_dec14.apply(COURSES)   # every job aid step for a video course gets a still from the video (Dec 14, 2026)
 import modules

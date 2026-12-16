@@ -1,99 +1,99 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "Original read cut at the pauses between paragraphs; segments changed by the November 2026 SME review come from <scene>-r1.mp3 and review-r2.mp3 (third element names the file). Cut points set by hand from the pause list; locked so align.py leaves them. clips[i] plays when segment i of the scene starts.",
+  "note": "One read of the whole script, re-voiced Dec 16, 2026 after the New Position page was matched to an HCM recording, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts.",
   "script": [
-    "Create a position. Every hire starts with a position. The requisition is built from it, and the new hire's assignment inherits from it, so a mistake here follows the person all the way through. Have the position description, and for a staff position, the pre-search memo from Compensation.",
+    "Create a position. Every hire starts with a position. The requisition is built from it, and the new hire's assignment inherits from it, so a mistake here follows the person all the way through. Have the position description, and for a staff position, the pre-search memo from Compensation. For a faculty position, have the signed appointment letter.",
     "First, decide: do you need a new position, or an update? A new role, or a seat in a different location or business unit, needs a new position. The same role changing, such as its name, job code, work unit, location, or headcount, is an update to the existing position.",
-    "Open Positions. On the Home page, go to Our Workforce, and select Show More. Under Workforce Structures, select Positions. Search with the status filter set to Active, to see every active position in your business unit. The Incumbents column shows who sits in each one.",
-    "Click Add. A new position opens at the When and Why section.",
-    "Make the effective date today, not the start date. The position must be approved and active before it can be posted.",
-    "Set status to Active, and the action reason to New Position. New positions always use these two values.",
-    "Pick your business unit, and enter the name: what you call the position. You don't enter a code. Oracle generates the position code after you submit, so note it to find the position later.",
-    "Work unit is what we call the department. Oracle calls it work unit.",
-    "For Job, type the job code from the pre-search memo, and select it from the list. The job name becomes the employee's business title. Leave Manager blank. Managers change, and the manager belongs on the assignment.",
-    "For Location, use the A I M location where the incumbent would sit on site. The position location and the requisition's primary location should align: a position in Nashville should not be used to post a requisition for New York.",
-    "For assignment category, use the one on the pre-search memo. The most used are professional exempt, staff non-exempt, and V T S.",
-    "Keep standard working hours at forty, and set working hours to the actual hours. For a twenty-hour position: twenty divided by forty is F T E point five. This is the most common position error.",
-    "Headcount one is single incumbent. More than one is pooled, and the F T E multiplies. Seats in different locations need separate positions.",
-    "Set overlap allowed to Yes, so you can recruit while the current incumbent is still on payroll. Then set Regular or Temporary, and Term or Flex. Term or Flex is a required field, so set it on purpose.",
-    "Attach the pre-search memo and the position description, add comments, and submit. For a staff position, central H R approves only with the memo attached. Approval goes to your business unit approver, then to central H R.",
+    "Open Positions. On the Home page, go to Our Workforce, and select Show More. Under Workforce Structures, select Positions. Search by name, code, parent position, or incumbent, and use the Status filter, set to Active, to see every active position in your business unit.",
+    "Click Add Position. The New Position page opens: one long form, starting with Basic details. Cancel and Submit stay at the top.",
+    "Make the effective date today, not the start date. The position must be approved and active before it can be posted. For a faculty position, set it about a month before the start date, so it's approved by the hire date. For a January first start, use December first.",
+    "Set the action reason to New Position. Status defaults to Active. Leave it. New positions always use these two values.",
+    "Type your business unit slowly, and select it. Then enter the name: what you call the position. For faculty, paste the title from the appointment letter, so the spelling matches. You don't enter a code. Oracle fills in the code: that's the position number you'll use on the requisition or the hire. Note it.",
+    "Work unit is what we call the department. Oracle calls it work unit. Select it from the list.",
+    "For Job, type the job code from the pre-search memo, and select it from the list. Job Code fills in. For faculty, type the title or the faculty job code. The job name becomes the employee's business title. Leave Manager blank. Managers change, and the manager belongs on the assignment.",
+    "For Location, use the A I M location where the incumbent would sit: the building and floor. The position location and the requisition's primary location should align: a position in Nashville should not be used to post a requisition for New York.",
+    "For assignment category, use the one on the pre-search memo. The most used are professional exempt, staff non-exempt, and V T S. Faculty positions use Faculty.",
+    "Keep standard working hours at forty, and set working hours to the actual hours. For a twenty-hour position: twenty divided by forty is F T E point five. This is the most common position error. Thirty to forty hours is full time. Under thirty, set part time. Leave both frequency fields at Weekly.",
+    "Hiring status defaults to Approved. Leave it. Headcount one is single incumbent. More than one is pooled, and the F T E multiplies. Faculty positions are always single incumbent.",
+    "Leave overlap allowed set to Yes, so you can recruit while the current incumbent is still on payroll. Leave start time and end time blank: entering them has stopped hires from processing. Then set Term or Flex. It's required, so set it on purpose. Faculty positions use N A.",
+    "Attach the pre-search memo and the position description, add comments, and submit. For a staff position, central H R approves only with the memo attached. For a faculty position, attach the signed appointment letter, and put the name, department, and start date in the comment. It shows in the approval email. Approval goes to your business unit approver, then to central H R.",
     "Track the approval in Created by Me. Open Created by Me on the Oracle home screen: it lists the transactions you submitted, and shows where each one is in approval.",
     "After approval, open the position, and confirm it's active with the details you entered, before you use it on a requisition.",
     "Three things to remember. Never repurpose a position that is no longer used: inactivate it, and create a new one. The requisition copies the position when it's submitted, so fix the position first. And watch the fields that get positions sent back: standard working hours, job, assignment category, manager, and attachments."
   ],
   "clips": [
     [
-      0,
-      19.72
+      0.0,
+      23.19
     ],
     [
-      19.84,
-      40.24
+      24.05,
+      41.29
     ],
     [
-      40.26,
-      60.26
+      41.67,
+      59.62
     ],
     [
-      60.26,
-      65.24
+      60.01,
+      70.53
     ],
     [
-      65.24,
-      73.14
+      70.87,
+      91.06
     ],
     [
-      73.14,
-      81.24
+      91.46,
+      100.31
     ],
     [
-      81.28,
-      93.32
+      100.69,
+      120.31
     ],
     [
-      93.4,
-      98.68
+      120.66,
+      128.22
     ],
     [
-      98.68,
-      113.08
+      128.63,
+      148.79
     ],
     [
-      113.12,
-      128.5
+      149.19,
+      164.32
     ],
     [
-      128.5,
-      138.26
+      164.69,
+      177.63
     ],
     [
-      138.26,
-      152.44
+      177.86,
+      200.97
     ],
     [
-      152.48,
-      163.22
+      201.45,
+      214.24
     ],
     [
-      163.22,
-      178.28
+      214.68,
+      235.25
     ],
     [
-      178.28,
-      193.56
+      235.67,
+      257.79
     ],
     [
-      193.6,
-      204.76
+      258.27,
+      273.15
     ],
     [
-      204.8,
-      212.36
+      273.6,
+      280.74
     ],
     [
-      212.44,
-      235.9
+      281.22,
+      303.39
     ]
   ],
-  "locked": true
+  "locked": false
 }

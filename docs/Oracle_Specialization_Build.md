@@ -89,7 +89,7 @@ For each course:
    2. Set each section's rule to Complete all.
    3. Add Section 0, Pre-Assessment, first and Section 8, Post-Assessment, last (see "The two assessments" below).
    4. Leave the order of Sections 1 to 7 open (learners may go in any order). If Oracle allows it, make Section 8 available only after Sections 1 to 7 are complete; if not, the post-assessment still works on its own.
-4. Add the courses to each section in the order in the tables. HCMA-ORA-308 (Set up Student Expense Only) was added on Dec 15, 2026: it goes second in Section 3, after Hire student workers, and keeps the code 308 so no other code changes.
+4. Add the courses to each section in the order in the tables. HCMA-ORA-308 (Set up Student Expense Only) was added on Dec 15, 2026: it goes second in Section 3, after Hire student workers, and keeps the code 308 so no other code changes. HCMA-ORA-309 (Hire a faculty member) was added on Dec 16, 2026: it goes before Early faculty hire in Section 3 and keeps the code 309, for the same reason.
 
 **The two assessments** (one SCORM file each, built by `python3 tools/build_scorm.py` into `dist/assessments/`; use the SCORM 2004 files unless HRIS says Oracle needs 1.2):
 
@@ -175,6 +175,7 @@ Sections and their descriptions for Step 4:
 |---|---|---|---|---|---|
 | HCMA-ORA-301 | Hire student workers | Student Employment | 6 min | https://hcmacademy-two.vercel.app/courses/student-workers/ | courses/student-workers/video/student-workers.mp4 |
 | HCMA-ORA-308 | Set up Student Expense Only | Student Employment | 8 min | https://hcmacademy-two.vercel.app/courses/student-expense-only/ | courses/student-expense-only/video/student-expense-only.mp4 |
+| HCMA-ORA-309 | Hire a faculty member | Faculty & Academic Appointments | 14 min | https://hcmacademy-two.vercel.app/courses/hire-faculty/ | courses/hire-faculty/video/hire-faculty.mp4 |
 | HCMA-ORA-302 | Early faculty hire | Faculty & Academic Appointments | 9 min | https://hcmacademy-two.vercel.app/courses/early-faculty-hire/ | courses/early-faculty-hire/video/early-faculty-hire.mp4 |
 | HCMA-ORA-303 | Faculty early retirement (FERDC) | Faculty & Academic Appointments | 8 min | https://hcmacademy-two.vercel.app/courses/ferdc/ | courses/ferdc/video/ferdc.mp4 |
 | HCMA-ORA-304 | FERDC to Emeritus | Faculty & Academic Appointments | 6 min | https://hcmacademy-two.vercel.app/courses/emeritus/ | courses/emeritus/video/emeritus.mp4 |

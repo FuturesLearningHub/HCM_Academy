@@ -498,7 +498,7 @@
    "topic": "payroll",
    "course": "hcm-role-in-payroll",
    "src": "Hours are not averaged across two weeks, even for an employee paid biweekly: 30 hours one week and 50 the next is 10 overtime hours.",
-   "q": "A biweekly employee works 45 hours in week one and 35 hours in week two. How many overtime hours are owed?",
+   "q": "Based on federal guidelines, a biweekly employee works 45 hours in week one and 35 hours in week two. How many overtime hours are owed?",
    "o": [
     "None, since the period totals 80",
     "5",
