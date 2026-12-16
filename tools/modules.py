@@ -59,9 +59,10 @@ SECTIONS = [
                            "student-expense-only",
                            SOON("Service Free Stipend", "Setting up a service free stipend the right way.")]),
              dict(slug="faculty-appointments", title="Faculty & Academic Appointments",
-                  covers=["Faculty hiring process", "Faculty transactions", "Emeritus appointments", "FERDC appointments",
+                  covers=["Faculty positions", "Faculty hiring process", "Faculty transactions", "Emeritus appointments", "FERDC appointments",
                           "Faculty assignment changes"],
-                  lessons=["hire-faculty",   # covers the faculty Oracle transactions and approvals, so that coming-soon topic was folded in (Dec 16, 2026)
+                  lessons=["create-position-faculty",   # new course from an HCM recording; Hire a faculty member step 1 points here (Dec 16, 2026)
+                           "hire-faculty",   # covers the faculty Oracle transactions and approvals, so that coming-soon topic was folded in (Dec 16, 2026)
                            "early-faculty-hire",
                            "ferdc", "emeritus",
                            "student-faculty-changes"]),
