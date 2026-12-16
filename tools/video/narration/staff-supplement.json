@@ -1,13 +1,13 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a staff supplement. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a staff supplement. Cuts set from the ElevenLabs word timings. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>).",
   "script": [
     "Add a staff supplement in Oracle HCM. A staff supplement pays someone extra for extra duties over a period, such as acting in a vacant leadership role at two thousand dollars a month until the backfill. It is recurring, so it keeps paying each payroll until its end date. You add it in Individual Compensation with the Add Staff Supplement plan.",
     "On the Oracle home page, go to Our Workforce. Under Quick Actions, select Individual Compensation. Supplements are recurring payments in addition to their base salary.",
     "Search for the employee by name, business title, work email, or person number, then select them in the results.",
     "Check for previous compensation. Select Show prior compensation to see any compensation already on the record. If there is none, you won't see any information there.",
     "Click Add. This opens the Additional compensation panel. Under Plan, select Add Staff Supplement.",
-    "Under Option, choose the one that best fits why the person is getting the supplement: Administrative Supplement, Interim Appointment Supplement, or Temporary Supplement. Ask your F U M, your financial unit manager, which one they want.",
+    "Under Option, choose the one that best fits why the person is getting the supplement: Administrative Supplement, Interim Appointment Supplement, or Temporary Supplement. Ask your eff you em, your financial unit manager, which one they want.",
     "For the start date, put the date you are entering the supplement.",
     "If the supplement is ongoing, leave Ongoing on, and put a reminder on your calendar to end it. If it has an end date, turn Ongoing off and enter the end date.",
     "For Periodicity, select Periodically.",
@@ -41,8 +41,9 @@
       63.24
     ],
     [
-      63.28,
-      79.32
+      0.0,
+      15.73,
+      "staff-supplement-fum5.mp3"
     ],
     [
       79.32,

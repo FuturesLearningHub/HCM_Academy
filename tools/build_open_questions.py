@@ -100,6 +100,51 @@ for e in Q.values():
     e["team"] = e["votes"].most_common(1)[0][0]
     e["also"] = sorted((e["also"] | set(e["votes"])) - {e["team"]})
 
+# what the course says now: the closest sentences in the affected courses' steps, watch-outs, and intro
+STOP = set("the a an of to in is it and or for on at by you your with that this be are as from not do does can if then than they their its who what which "
+           "whether how when where confirm vanderbilt vanderbilt's exact each any must still yet hcm hcms oracle add sees see".split())
+toks = lambda s: {w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP and len(w) > 2}
+
+
+def units(c, opens):
+    out = []
+    for i, st in enumerate(c["steps"], 1):
+        for t in [st["t"], st.get("d", "")] + list(st.get("sub") or []):
+            out += [(f"Step {i}", x) for x in re.split(r"(?<=[.!?])\s+", t) if x]
+    out += [("Watch-outs", w) for w in c["watch"] if not w.startswith("Open item")]
+    out += [("Intro", c[k]) for k in ("intro", "use_when") if isinstance(c.get(k), str)]
+    return [(loc, x) for loc, x in out if x.strip().rstrip(".") not in opens]
+
+
+# Answers given by the course owner in the build sessions; the course and video already reflect them.
+ANSWERED = {
+    "employment model (single vs. multiple assignments)": (
+        "Staff hold only one assignment. More than one assignment applies to students and faculty.", "Course owner", "Dec 16, 2026"),
+    "Compliance Request Form and which populations use it": (
+        "Populations hired without a requisition, including direct-hire faculty and early faculty hires who need a background check. "
+        "PEBC (the Pre-Employment Background Check team) runs the check.", "Course owner", "Dec 16, 2026"),
+}
+
+
+def says_now(q, slugs):
+    if "super-user" in q:
+        return "Each course shows the Our Workforce path and quick action as recorded with super-user access; regular HCM access is unconfirmed."
+    qt, hits = toks(q), []
+    for sl in dict.fromkeys(slugs):
+        c = BY[sl]; opens = set(items(c))
+        for loc, sen in units(c, opens):
+            n = len(qt & toks(sen))
+            if n >= 2 and n >= 0.3 * len(qt): hits.append((n / max(1, len(qt)) ** .5 + n * .1, sl, loc, sen))
+    if not hits: return "Not in the course yet."
+    hits.sort(key=lambda h: -h[0])
+    many = len(dict.fromkeys(slugs)) > 1
+    pick, seen = [], set()
+    for h in hits:
+        if h[3] in seen or (pick and h[0] < .8 * pick[0][0]) or len(pick) == 2: continue
+        seen.add(h[3]); pick.append(h)
+    return "\n".join((BY[h[1]]["name"] + ", " if many else "") + f"{h[2]}: {h[3]}" for h in pick)
+
+
 # workbook
 wb = Workbook()
 thin = Side(style="thin", color=SAND); BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
@@ -121,7 +166,7 @@ lines = [("HCM Academy: open questions for owner teams", True),
          ("Every open item from the courses, as one list per team. A question that several courses raise appears once, with every course it affects.", False),
          ("", False),
          ("1. Open your team's sheet. The Summary sheet shows how many questions each team has.", False),
-         ("2. Type the answer in the Answer column, your name in Answered by, and set Status to Answered or Not applicable.", False),
+         ("2. Read What the course says now. If it is right, type Correct in Answer; if not, type the right answer. Then fill in Answered by, and set Status to Answered or Not applicable.", False),
          ("3. Also involves names other teams that share the course; check with them if the answer is theirs.", False),
          ("4. Screen check questions are answered fastest in a recorded demo of Vanderbilt's Oracle.", False),
          ("5. Needs a source lists course topics with no content yet: point us to an SME session, guide, or recording.", False),
@@ -136,7 +181,7 @@ header(summ, [("Team", 30), ("Questions", 12), ("Screen checks", 14), ("Rules or
 summ.freeze_panes = "A2"
 
 ST = DataValidation(type="list", formula1='"Open,Answered,Not applicable"', allow_blank=True)
-COLS = [("ID", 8), ("Question", 70), ("Type", 14), ("Courses it affects", 46), ("Section", 26), ("Links", 46), ("Also involves", 22),
+COLS = [("ID", 8), ("Question", 60), ("What the course says now", 70), ("Type", 14), ("Courses it affects", 46), ("Section", 26), ("Links", 46), ("Also involves", 22),
         ("Answer", 60), ("Answered by", 18), ("Date", 12), ("Status", 14)]
 n_id = 0
 for ti, team in enumerate(TEAMS):
@@ -147,22 +192,23 @@ for ti, team in enumerate(TEAMS):
     qs.sort(key=lambda e: (-len(e["courses"]), e["secs"][0], e["q"]))
     for e in qs:
         n_id += 1
-        row = [f"Q{n_id:03d}", e["q"], kind(e["q"]), "\n".join(dict.fromkeys(e["courses"])), "\n".join(e["secs"]),
-               "\n".join(dict.fromkeys(SITE + "courses/" + s + "/" for s in e["slugs"])), ", ".join(e["also"]), "", "", "", "Open"]
+        ans = next((v for k, v in ANSWERED.items() if k in e["q"]), None)
+        row = [f"Q{n_id:03d}", e["q"], says_now(e["q"], e["slugs"]), kind(e["q"]), "\n".join(dict.fromkeys(e["courses"])), "\n".join(e["secs"]),
+               "\n".join(dict.fromkeys(SITE + "courses/" + s + "/" for s in e["slugs"])), ", ".join(e["also"])] + (list(ans) + ["Answered"] if ans else ["", "", "", "Open"])
         ws.append(row)
         rr = ws.max_row
         for ci in range(1, len(COLS) + 1):
             cell = ws.cell(row=rr, column=ci); cell.alignment = WRAP; cell.font = F(); cell.border = BORDER
-            if ci >= 8: cell.fill = INPUT
-        dv.add(f"K{rr}")
+            if ci >= 9: cell.fill = INPUT
+        dv.add(f"L{rr}")
     last = ws.max_row
     r = summ.max_row + 1
     summ.cell(row=r, column=1, value=team)
     summ.cell(row=r, column=2, value=f"=COUNTA('{ws.title}'!B2:B{last})")
-    summ.cell(row=r, column=3, value=f"=COUNTIF('{ws.title}'!C2:C{last},\"Screen check\")")
-    summ.cell(row=r, column=4, value=f"=COUNTIF('{ws.title}'!C2:C{last},\"Rule or owner\")")
-    summ.cell(row=r, column=5, value=f"=COUNTIF('{ws.title}'!C2:C{last},\"Content to add\")")
-    summ.cell(row=r, column=6, value=f"=COUNTIF('{ws.title}'!K2:K{last},\"Answered\")+COUNTIF('{ws.title}'!K2:K{last},\"Not applicable\")")
+    summ.cell(row=r, column=3, value=f"=COUNTIF('{ws.title}'!D2:D{last},\"Screen check\")")
+    summ.cell(row=r, column=4, value=f"=COUNTIF('{ws.title}'!D2:D{last},\"Rule or owner\")")
+    summ.cell(row=r, column=5, value=f"=COUNTIF('{ws.title}'!D2:D{last},\"Content to add\")")
+    summ.cell(row=r, column=6, value=f"=COUNTIF('{ws.title}'!L2:L{last},\"Answered\")+COUNTIF('{ws.title}'!L2:L{last},\"Not applicable\")")
     summ.cell(row=r, column=7, value=f"=IFERROR(F{r}/B{r},0)").number_format = "0%"
 r = summ.max_row + 1
 summ.cell(row=r, column=1, value="All teams").font = F(bold=True)

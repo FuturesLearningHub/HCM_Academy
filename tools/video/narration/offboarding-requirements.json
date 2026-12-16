@@ -1,10 +1,10 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Offboarding process requirements. Cuts set from the ElevenLabs word timings. Paragraphs 1, 4, 10 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Offboarding process requirements. Cuts set from the ElevenLabs word timings. Paragraphs 1, 4, 10 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Dec 16, 2026: paragraph 2 adds that staff hold only one assignment (-staff1).",
   "script": [
     "Closing out every exit. When someone leaves, the termination in Oracle drives what happens next: it stops pay, notifies payroll, and ends access. Everything around it still needs you. Use this checklist so nothing is left open after the last day.",
     "First, confirm the type of exit, and get advice when needed. For misconduct, get documentation from the people advisor and the hiring manager before you act. A reduction in force needs sixty days' notice.",
-    "Check for other assignments. In Employment Info, check whether the person has other assignments. If they keep one, end only yours.",
+    "Check for other assignments. Staff can hold only one assignment, so for staff, go straight to the termination. For a student or faculty member, check Employment Info for other assignments. If they keep one, end only yours.",
     "Move any direct reports to a new manager before the termination date.",
     "Submit Terminate Employment with the right dates. Enter the notification date and the termination date. Revoke access After termination, which is standard. Use Immediately only when needed. Leave payroll eligibility as defaulted. And set Recommended for Rehire: No only when the people advisor says the person is not recommended, otherwise Yes. Not Specified is the default.",
     "Let payroll handle final pay once the termination is in. The termination stops pay, and Oracle notifies payroll.",
@@ -24,8 +24,9 @@
       34.8
     ],
     [
-      34.8,
-      43.82
+      0.0,
+      15.73,
+      "offboarding-requirements-staff1.mp3"
     ],
     [
       43.82,

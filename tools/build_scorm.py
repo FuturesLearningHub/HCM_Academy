@@ -29,6 +29,9 @@ DIST = os.path.join(ROOT, "dist")
 INCLUDE = ["index.html", "assets", "courses", "sections", "modules", "assessment", "changes",
            "playbook/index.html", "playbook/playbook.css", "playbook/HCM_Playbook.pdf"]
 SKIP = re.compile(r"(^|/)(__pycache__|\.DS_Store|Thumbs\.db)(/|$)|\.pyc$")
+# Videos play from Vimeo (tools/vimeo_links.csv), so packages leave the MP4 files out. VIDEO_FILES=1 keeps them.
+if os.environ.get("VIDEO_FILES") != "1":
+    SKIP = re.compile(SKIP.pattern + r"|\.mp4$")
 TITLE = "HCM Academy"
 IDENT = "vu-hcm-academy"
 
@@ -309,6 +312,48 @@ def build_section(version, s):
     return out
 
 
+def build_course(version, s, n, slug):
+    """One course on its own (one Oracle Learning offering): opens on the course page, complete when the course is."""
+    from course_content import COURSES
+    c = {x["slug"]: x for x in COURSES}[slug]
+    tag = "1.2" if version == "1.2" else "2004"
+    minutes = int(re.match(r"\d+", c["time"]).group())
+    d = os.path.join(DIST, "courses", f"{s['no']}_{re.sub(r'[^A-Za-z0-9]+', '_', s['title']).strip('_')}")
+    os.makedirs(d, exist_ok=True)
+    stage = os.path.join(d, f"stage-{slug}-{tag}")
+    if os.path.isdir(stage): shutil.rmtree(stage)
+    os.makedirs(stage)
+    stage_files(stage, ["assets", "courses/course.css", "courses/course.js", f"courses/{slug}"])
+    start = f"courses/{slug}/index.html"
+    pages = rewrite(stage)
+    outside(stage, start)
+    os.makedirs(os.path.join(stage, "scorm"))
+    for f in ("runtime.js", "bridge.js"): shutil.copy2(os.path.join(SRC, f), os.path.join(stage, "scorm", f))
+    title = f"{TITLE}: {c['name']}"
+    cfg = dict(version=tag, mode="section", slugs=[slug], start=start, title=title, edition=G.EDITION)
+    shell = open(os.path.join(SRC, "scorm.html"), encoding="utf-8").read()
+    shell = shell.replace("<title>HCM Academy</title>", f"<title>{html.escape(title)}</title>").replace('title="HCM Academy"', f'title="{html.escape(title)}"')
+    open(os.path.join(stage, "scorm.html"), "w", encoding="utf-8").write(shell.replace("/*CONFIG*/{}", json.dumps(cfg)))
+    missing = check_links(stage)
+    if missing:
+        print("\n".join(missing[:40])); sys.exit(f"SCORM {tag} course {slug}: {len(missing)} links point outside the package")
+    files = []
+    for dp, _, fn in os.walk(stage):
+        for f in fn: files.append(os.path.relpath(os.path.join(dp, f), stage).replace(os.sep, "/"))
+    files.sort(key=lambda f: (f != "scorm.html", f))
+    xsd_dir = os.path.join(SRC, "xsd", "12" if tag == "1.2" else "2004")
+    for f in sorted(os.listdir(xsd_dir)): shutil.copy2(os.path.join(xsd_dir, f), os.path.join(stage, f))
+    man = (manifest_12 if tag == "1.2" else manifest_2004)(files, minutes, ident=f"{IDENT}-{slug}", title=html.escape(f"{title}, about {minutes} min"), mastery=False)
+    man = man.replace("<title>HCM Academy (", f"<title>{html.escape(title)} (", 1)
+    open(os.path.join(stage, "imsmanifest.xml"), "w", encoding="utf-8").write(man)
+    subprocess.run(["xmllint", "--noout", os.path.join(stage, "imsmanifest.xml")], check=True)
+    out = os.path.join(d, f"HCM_Academy_{s['no']}-{n}_{slug}_SCORM_{tag}.zip")
+    zip_stage(stage, files, out)
+    shutil.rmtree(stage)
+    print(f"  {os.path.relpath(out, DIST)} ({os.path.getsize(out) / 1e6:.1f} MB, {len(pages)} pages)")
+    return out
+
+
 ASSESS_FILES = {"pre": ("00", "Pre-Assessment", "Pre-assessment"), "final": ("08", "Post-Assessment", "Post-assessment (final)")}
 
 
@@ -367,8 +412,24 @@ if __name__ == "__main__":
     minutes = course_minutes()
     print(f"{len(SLUGS)} courses, {minutes} minutes of courses, pass mark {MASTERY}%, progress record up to {worst} characters")
     os.makedirs(DIST, exist_ok=True)
-    for v in ("1.2", "2004"): build(v, minutes)
+    if not (os.environ.get("SECTION") or os.environ.get("COURSES") or os.environ.get("ASSESS")):
+        for v in ("1.2", "2004"): build(v, minutes)
     from modules import SECTIONS
+    if os.environ.get("ASSESS"):   # ASSESS=1: only the pre- and post-assessment files
+        os.makedirs(os.path.join(DIST, "assessments"), exist_ok=True)
+        for v in ("1.2", "2004"):
+            for k in ("pre", "final"): build_assessment(v, k)
+        sys.exit(0)
+    if os.environ.get("COURSES"):   # COURSES=1: one file per course in that section (Oracle Learning offerings)
+        sec = SECTIONS[int(os.environ["COURSES"]) - 1]
+        slugs = [x for m in sec["modules"] for x in m["slugs"]]
+        for v in ("1.2", "2004"):
+            for n, slug in enumerate(slugs, 1): build_course(v, sec, n, slug)
+        sys.exit(0)
+    if os.environ.get("SECTION"):   # SECTION=1: only that section's files
+        os.makedirs(os.path.join(DIST, "sections"), exist_ok=True)
+        for v in ("1.2", "2004"): build_section(v, SECTIONS[int(os.environ["SECTION"]) - 1])
+        sys.exit(0)
     os.makedirs(os.path.join(DIST, "sections"), exist_ok=True)
     print(f"section files ({len(SECTIONS)} sections):")
     for v in ("1.2", "2004"):

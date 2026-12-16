@@ -152,7 +152,7 @@ VIDEO.add(hp('h11', 13, '<div id="g-cmt">' + RW.comments({ id:'g-com', bind:'gco
 VIDEO.add(cbm('Hire an Employee: Avery Lindqvist', 'New Position: Assistant Professor, Economics', '12/2/2026'));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Faculty & Academic Appointments', '<h1>Hire a faculty <em>member</em></h1>', 'Hire an Employee, from the position to the appointment letter.'));
-VIDEO.addCard(gold('start', 'Before you start', 'Have three things ready.', [['1', 'The position', 'Created for this faculty member. Note its number.'], ['2', 'New employee form', 'Personal details and preferred email.'], ['3', 'Appointment letter', 'Signed. It drives dates, salary, and type.']]));
+VIDEO.addCard(gold('start', 'Before you start', 'Have four things ready.', [['1', 'The position', 'Created for this faculty member. Note its number.'], ['2', 'New employee form', 'Personal details and preferred email.'], ['3', 'Appointment letter', 'Signed. It drives dates, salary, and type.'], ['4', 'Background check', 'No requisition: PEBC runs it from the Compliance Request Form.']]));
 VIDEO.addCard(gold('pay', 'What changes', 'Semester, or 9 over 12?', [['Semester', 'Regular Monthly', 'Annual salary, plus the ABBR with an end date.'], ['9 over 12', 'Academic Monthly', 'The letter\'s salary. No ABBR.'], ['Early start, no salary', 'ABBR until 8/15', 'With the actual salary.']]));
 VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Check the Social Security number before you save it.</li><li>Never leave an ABBR ongoing.</li><li>Include faculty in the new hire report.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: HRIS-VU@vanderbilt.edu</div>'));
 
@@ -160,7 +160,7 @@ var gcam = function(sel){ camTo(sel, 1.25, .8, 150, 30); wait(.3); };
 var nxt = function(btn, pg){ camTo(null, 1, .4); press(btn, null, .5); scene(pg); wait(.3); };
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-capS(1, 'Before you start: the position, the new employee form, and the signed appointment letter.');
+capS(1, 'Before you start: the position, the new employee form, the signed letter, and a background check through the Compliance Request Form.');
 card('start'); flag('start-on'); card('intro', false); wait(1.8); mark(1); hold(-.4);
 capS(2, 'Our Workforce, Quick Actions, Hire an Employee.');
 card('start', false); flag('tab-wf'); wait(.4); cam('#qa-wf li:nth-child(7)', 1.4, 160, 60); hl('#qa-wf li:nth-child(7)'); wait(.5); hl(null); press('#qa-wf li:nth-child(7)', null, .7); camTo(null, 1, 0); scene('h0'); wait(.3); mark(2, '#g-info'); hold(-.3);

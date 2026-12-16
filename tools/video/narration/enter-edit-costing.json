@@ -1,15 +1,15 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Enter costing for a person. Cuts set from the ElevenLabs word timings. Paragraphs 9 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Enter costing for a person. Cuts set from the ElevenLabs word timings. Paragraphs 9 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>).",
   "script": [
-    "Enter costing for a person. Use Costing for Persons to enter or change where an assignment, or a single pay element, is charged. You need the H C M role in Oracle to enter costing. Get the C O A or POET string from your F U M before you start.",
+    "Enter costing for a person. Use Costing for Persons to enter or change where an assignment, or a single pay element, is charged. You need the H C M role in Oracle to enter costing. Get the C O A or POET string from your eff you em before you start.",
     "On the Home page, go to Our Workforce, then Costing for Persons, a quick action. A person search page opens.",
     "Costing is date-effective, so the date you search on is the date your entry applies to. Type the person's name, select Advanced Search, open Effective As-of Date, and enter the date. Use the Pay Period Begin Date, from the payroll calendar, of the period the costing should start. Then select OK, and search.",
     "Select the person. Select the assignment or element on the left to see its costing. Then select History, at the top right, to see every past, current, and future costing period before you change anything.",
     "To cost the assignment, select the assignment, then Actions above the tree, then Create, then Create Costing. Check the Effective Start Date above the costing lines.",
     "To cost an element, select Actions, then Create, and add the element with Create Costing of Element. Pick the Element Name ending in Earnings Results, for example, BON Earnings Results. For an element, enter the account: five one one zero for faculty, five one two zero for staff, or five one three zero for students.",
     "To change existing costing, select Edit, then the action. Update, for a current or future change. Correct, to fix a previous costing for its whole period. End Date, to stop it. Or Delete Record, to remove it. Check the Effective Start Date before you save.",
-    "Enter each costing line. Each line is one costing string and a percentage, and percentages must total one hundred percent. Oracle does not validate C O A or POET strings, so check every value against what your F U M gave you. For a POET string, enter the payroll clearing string, then the Project Number, Organization, Expenditure Type, and Task. Leave Allocation Type blank.",
+    "Enter each costing line. Each line is one costing string and a percentage, and percentages must total one hundred percent. Oracle does not validate C O A or POET strings, so check every value against what your eff you em gave you. For a POET string, enter the payroll clearing string, then the Project Number, Organization, Expenditure Type, and Task. Leave Allocation Type blank.",
     "Select Submit. If you see a warning that percentages are under one hundred percent, select Cancel and fix them. There's no approval workflow, so you won't get a notification. After you submit, Oracle returns you to the Home page.",
     "Run the H C M Cost Allocation Verification Plan report, in the Departmental Playbook. It lists entries with common C O A or POET errors. If one of yours appears, correct it before the payroll deadline. Left uncorrected, it could affect the employee's paycheck or send the charge to a suspense account.",
     "Three things to remember. Costing applies to a full pay period; Oracle does not prorate. Enter current and future changes by the H C M Transaction Cutoff. And for prior periods, also submit the Retro Costing Request Form for salary to the Research Finance Team."
@@ -17,7 +17,8 @@
   "clips": [
     [
       0.0,
-      18.66
+      18.76,
+      "enter-edit-costing-fum0.mp3"
     ],
     [
       18.66,
@@ -44,8 +45,9 @@
       118.88
     ],
     [
-      118.88,
-      146.92
+      0.0,
+      28.29,
+      "enter-edit-costing-fum7.mp3"
     ],
     [
       146.92,
