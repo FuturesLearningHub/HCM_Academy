@@ -1,5 +1,6 @@
 {
  "pass": 0.8,
+  "tries": 2,
  "topics": {
   "foundations": "HCM Foundations",
   "hiring": "Hiring & Position Management",

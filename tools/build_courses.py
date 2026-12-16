@@ -294,8 +294,8 @@ ASSESS = {
                 lede="Answer every question, then submit. It is not graded. Your results show your score, each section where you scored below 80% (the final assessment's pass mark), and the questions you missed with the right answers."),
     "final": dict(name="Final assessment", crumb="Finish HCM Academy", h1='Show what you <em>know</em>.', time="About 15 min",
                   desc="Five questions on each section, mostly workplace scenarios. Score 80% or higher to complete HCM Academy.",
-                  meta=["80% to pass", "Retake if you need to"],
-                  lede="Answer every question, then submit. You need 80% or higher to complete HCM Academy. If you miss it, your results show the sections below 80% and the questions you missed, so you can review before you retake it."),
+                  meta=["80% to pass", "One retake allowed"],
+                  lede="Answer every question, then submit. You need 80% or higher to complete HCM Academy. You get one retake: if you miss 80%, your results show the sections below 80% and the questions you missed, so you can review before you retake it. If you miss 80% on the retake, your manager is notified."),
 }
 
 def ver(rel):
@@ -349,6 +349,13 @@ def assessment_page(kind, count):
       <p class="mono num">Locked</p>
       <h2 id="hl">Finish every <em>course</em> first.</h2>
       <p>The final assessment unlocks when every course on your HCM Academy page is complete.</p>
+      <div class="acts"><a class="btn" href="{back}">Back to all courses</a></div>
+    </section>
+    <section class="part" id="closed" aria-labelledby="hc" hidden>
+      <p class="mono num">Closed</p>
+      <h2 id="hc">You've used your <em>retake</em>.</h2>
+      <p>You didn't reach 80% on the final assessment or on its one retake. Your manager will be notified, and the HCM Academy team will contact you about next steps. Review the sections where you scored below 80% while you wait.</p>
+      <p>Questions: <a href="mailto:pcb@vanderbilt.edu">pcb@vanderbilt.edu</a></p>
       <div class="acts"><a class="btn" href="{back}">Back to all courses</a></div>
     </section>
     <section class="part quiz" id="questions" aria-labelledby="hq">

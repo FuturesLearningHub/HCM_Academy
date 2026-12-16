@@ -141,7 +141,7 @@ ws = sheet(wb, "Assessments", ["Section", "Course title", "Code", "SCORM file (2
      f"{len(BANK['pre'])}: {len(BANK['pre']) // 7} per section", "Completed when submitted; not graded",
      "Score; each answer as an interaction", "", "", "", "", ""],
     ["8 Post-Assessment", "HCM Academy Post-Assessment", "HCMA-ORA-POST", "HCM_Academy_08_Post-Assessment_SCORM_2004.zip",
-     f"{len(BANK['final'])}: {len(BANK['final']) // 7} per section", f"Passed at {int(BANK['pass'] * 100)}% ({-(-len(BANK['final']) * int(BANK['pass'] * 100) // 100)} of {len(BANK['final'])}); retake until passed",
+     f"{len(BANK['final'])}: {len(BANK['final']) // 7} per section", f"Passed at {int(BANK['pass'] * 100)}% ({-(-len(BANK['final']) * int(BANK['pass'] * 100) // 100)} of {len(BANK['final'])}); one retake; a second failure closes it and flags the manager notification",
      "Score, passed or failed, the pre-assessment score, each answer as an interaction; the learner sees growth by section", "", "", "", "", ""],
 ], [18, 30, 16, 46, 18, 34, 50, 14, 14, 16, 12, 30])
 for col in "HIJK":

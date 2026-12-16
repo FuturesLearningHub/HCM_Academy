@@ -12,7 +12,9 @@
    every course in the section is complete.
    Assessment packages (CFG.mode 'assessment', CFG.kind 'pre' or 'final', one file each): the assessment alone, open at once.
    Pre: completed with the score once submitted (not graded). Final: completed, with passed or failed against the pass mark
-   and the score; a retake can move failed to passed, never the other way. */
+   and the score; a retake can move failed to passed, never the other way. One retake is allowed (CFG tries, default 2
+   attempts): each final attempt is logged as a learner comment, the objective ...:final-attempts holds the attempts used,
+   and a second failure closes the final and marks that objective failed, the flag for the manager notification. */
 (function(){
   'use strict';
   var CFG = window.HCM_SCORM_CONFIG || { version: '1.2', slugs: [], title: 'HCM Academy' };
@@ -68,20 +70,20 @@
 
   /* ---------- progress ---------- */
   var S = blank();
-  function blank(){ return { p: 0, f: 0, d: [], t: 0, b: null, a: null, o: {} }; }
+  function blank(){ return { p: 0, f: 0, d: [], t: 0, b: null, a: null, n: 0, o: {} }; }
   function total(){ return S.t || CFG.slugs.length; }
   function load(text){
     var s = blank();
     try {
       var j = JSON.parse(text || '{}');
-      s.p = j.p ? 1 : 0; s.f = j.f ? 1 : 0; s.t = +j.t || 0; s.b = typeof j.b === 'number' ? j.b : null; s.a = typeof j.a === 'number' ? j.a : null;
+      s.p = j.p ? 1 : 0; s.f = j.f ? 1 : 0; s.t = +j.t || 0; s.b = typeof j.b === 'number' ? j.b : null; s.a = typeof j.a === 'number' ? j.a : null; s.n = +j.n || 0;
       s.d = Array.isArray(j.d) ? j.d.filter(function(x){ return typeof x === 'string'; }) : [];
       s.o = j.o && typeof j.o === 'object' ? j.o : {};
     } catch(e){}
     return s;
   }
   function pack(){
-    var out = { p: S.p, f: S.f, d: S.d, t: S.t, b: S.b, a: S.a };
+    var out = { p: S.p, f: S.f, d: S.d, t: S.t, b: S.b, a: S.a, n: S.n };
     var withO = JSON.stringify(Object.keys(S.o).length ? Object.assign({ o: S.o }, out) : out);
     return lms && lms.v === '1.2' && withO.length > 4096 ? JSON.stringify(out) : withO;
   }
@@ -171,6 +173,7 @@
       if (k === 'hcm-final') return S.f ? 'true' : null;
       if (k === 'hcm-done') return JSON.stringify(S.d.map(function(s){ return 'c-' + s; }));
       if (k === 'hcm-total') return String(total());
+      if (k === 'hcm-final-fails') return String(S.n);
       return S.o.hasOwnProperty(k) ? S.o[k] : null;
     },
     set: function(k, json){
@@ -178,6 +181,7 @@
       if (k === 'hcm-pre') S.p = v ? 1 : 0;
       else if (k === 'hcm-final'){ if (v) S.f = 1; }
       else if (k === 'hcm-total') S.t = +v || 0;
+      else if (k === 'hcm-final-fails') S.n = Math.max(S.n, +v || 0);   /* never goes down: only a reset in the LMS reopens a closed final */
       else if (k === 'hcm-done'){
         var next = [];
         (Array.isArray(v) ? v : []).forEach(function(id){ var s = slugOf(id); if (s && next.indexOf(s) < 0) next.push(s); });
@@ -193,7 +197,7 @@
       if (r.kind !== 'pre' && r.kind !== 'final') return;
       if (r.kind === 'final' && r.passed){ S.f = 1; S.b = S.b === null ? r.pct : Math.max(S.b, r.pct); }
       if (ASSESS && r.kind === CFG.kind){ S.a = r.pct; if (r.kind === 'pre') S.p = 1; }
-      if (lms){ assessment(r.kind, r.pct, !!r.passed); if (r.kind === 'final' && typeof r.pre === 'number') assessment('pre', r.pre, false); interactions(r); }   /* the pre score rides along so the LMS can compare them */
+      if (lms){ assessment(r.kind, r.pct, !!r.passed); if (r.kind === 'final' && typeof r.pre === 'number') assessment('pre', r.pre, false); interactions(r); if (r.kind === 'final') attempts(r); }   /* the pre score rides along so the LMS can compare them */
       save();
     },
     page: function(href){
@@ -207,6 +211,26 @@
 
   /* each assessment answer as an interaction (answer letters follow the question's original option order) */
   function pad(n){ return (n < 10 ? '0' : '') + n; }
+  /* the final's attempts, for the retake limit and the manager notification: an objective holding the attempts used
+     (failed once the final is closed) and one learner comment per attempt */
+  function attempts(r){
+    var tries = +r.tries || 2, n = Math.min(+r.attempt || 1, tries), k = objective(objId('assessment', 'final-attempts'));
+    var line = 'HCM Academy post-assessment, attempt ' + n + ' of ' + tries + ': ' + r.pct + '%, ' + (r.passed ? 'passed.' : 'failed.') +
+               (r.closed ? ' Final closed: no retakes left. Notify the manager.' : '');
+    lms.set(k + 'score.raw', n); lms.set(k + 'score.min', 0); lms.set(k + 'score.max', tries);
+    if (lms.v === '1.2'){
+      lms.set(k + 'status', r.passed ? 'passed' : r.closed ? 'failed' : 'incomplete');
+      lms.set('cmi.comments', line + ' ');
+    } else {
+      lms.set(k + 'score.scaled', (n / tries).toFixed(2));
+      lms.set(k + 'completion_status', r.passed || r.closed ? 'completed' : 'incomplete');
+      lms.set(k + 'success_status', r.passed ? 'passed' : r.closed ? 'failed' : 'unknown');
+      lms.set(k + 'description', line.slice(0, 250));
+      var c = parseInt(lms.get('cmi.comments_from_learner._count'), 10) || 0, ck = 'cmi.comments_from_learner.' + c + '.';
+      lms.set(ck + 'comment', line); lms.set(ck + 'location', 'final-attempt-' + n); lms.set(ck + 'timestamp', stampNow());
+    }
+  }
+  function stampNow(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
   function interactions(r){
     var L = 'abcdefghij', now = new Date();
     var clock = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());

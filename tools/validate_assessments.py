@@ -50,7 +50,7 @@ HEADER = """/* HCM Academy pre-assessment and final (post) assessment. GENERATED
 def write_js():
     """assets/assessments.js, the file the assessment pages inline and the review document reads."""
     B = load_bank()
-    lines = ["window.HCM_ASSESS = {", f"  pass: {B['pass']},", "  topics: " + json.dumps(B["topics"], ensure_ascii=False) + ","]
+    lines = ["window.HCM_ASSESS = {", f"  pass: {B['pass']},", f"  tries: {B.get('tries', 2)},", "  topics: " + json.dumps(B["topics"], ensure_ascii=False) + ","]
     for form in ("pre", "final"):
         lines.append(f"  {form}: [")
         lines += ["    " + json.dumps(q, ensure_ascii=False) + "," for q in B[form]]
