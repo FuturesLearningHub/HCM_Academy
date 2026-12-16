@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Student Expense Only. Cuts set from the ElevenLabs word timings. Dec 15, 2026 audit fix: changed paragraphs re-voiced in student-expense-only-g2.mp3 (same voice and model).",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Student Expense Only. Cuts set from the ElevenLabs word timings. Dec 15, 2026 audit fix: changed paragraphs re-voiced in student-expense-only-g2.mp3 (same voice and model). Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>).",
   "script": [
     "Set up Student Expense Only in Oracle H C M. Student Expense Only is how you set up a student so they can be reimbursed for expenses. You create a work relationship with the Student Expense Only position. Oracle sees the student as an employee when they create the expense, but the assignment pays nothing. Use it only for a student with no active employment work relationship with the University.",
     "On the Oracle home page, go to Our Workforce. Under Quick Actions, select Employment Info. Search for the student and select them.",
@@ -17,7 +17,7 @@
     "Reporting Establishment is The Vanderbilt University. Assignment Category is Affiliated Individual with no employment relationship.",
     "Hourly Paid or Salaried is a required field. Choose Salaried. It cuts down on the chance of conflicts with payroll. For Working with Minors, select No.",
     "Enter the Default Expense Account so payroll can submit an expense report. Click the three dots and search for the combination, starting with the financial unit of the program. H C Ms can use account six one one five, other supplies. Highlight the right combination and click Apply.",
-    "This is the default line manager. It defaults to the F U M for the financial unit. You can continue through this section.",
+    "This is the default line manager. It defaults to the eff you em for the financial unit. You can continue through this section.",
     "In Work relationship info, you only update New Hire Status. Select Excluded from the new hire report, then click Continue.",
     "In Comments and attachments, add any screenshots from the student that show their address, the timeframe, or other details, so the approver can verify the request. Then click Submit. The request is routed to the Chief Business Officer.",
     "Approval can take a day or two. You get an approval notification once the student expense relationship is established. Then connect with the student and tell them how to submit an expense report.",
@@ -85,8 +85,9 @@
       175.56
     ],
     [
-      175.56,
-      183.72
+      0.0,
+      8.44,
+      "student-expense-only-fum15.mp3"
     ],
     [
       183.72,

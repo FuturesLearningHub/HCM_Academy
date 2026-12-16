@@ -177,7 +177,7 @@ VIDEO.add(cbm('Hire an Employee: Riley Okafor', 'Change Salary: Riley Okafor', '
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Faculty & Academic Appointments', '<h1>Early faculty <em>hire</em></h1>', 'Paying a relocation amount or a signing bonus before the start date.'));
 VIDEO.addCard(gold('route', 'Before you start', 'Benefits eligible before the start date?', [['No', '99032 affiliate hire', 'Compensated, Pre-Employee. No salary.'], ['Yes', 'Hire early', 'Most new faculty. Salary comes later.'], ['Summer', 'Hire when eligible', 'Add ABBR with the salary.']]));
-VIDEO.addCard(gold('checks', 'Affiliate route', 'Background check? I-9?', [['More than 5 days', 'Background check', 'Access to people, buildings, or systems.'], ['5 days or fewer', 'No check, no I-9', 'For the affiliate position.'], ['Always', 'SSN, address, birth date', 'Entered on the hire.']]));
+VIDEO.addCard(gold('checks', 'Affiliate route', 'Background check? I-9?', [['More than 5 days', 'Background check', 'Access to people, buildings, or systems. Request it from PEBC on the Compliance Request Form.'], ['5 days or fewer', 'No check, no I-9', 'For the affiliate position.'], ['Always', 'SSN, address, birth date', 'Entered on the hire.']]));
 VIDEO.addCard(gold('after', 'Affiliate route', 'After approval.', [['1', 'Costing', 'Set it up for the payment.'], ['2', 'Direct deposit', 'No Oracle access? A form to payroll@vanderbilt.edu.'], ['3', 'At the start', 'Terminate the affiliate record. Rehire into the real position.']]));
 VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Pick the route by benefits eligibility before the start date.</li><li>No salary on an early hire. The salary change comes later.</li><li>Affiliates: terminate and rehire when they start.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: HRIS-VU@vanderbilt.edu</div>'));
 
@@ -210,7 +210,7 @@ capS(7, 'Plan: Add One-Time or Recurring Payment. Option: Lump Sum Payment, Sign
 camTo(null, 1, .5); scene('h7'); wait(.3); press('#g-add', function(){ flag('drw'); flag('ong', false); }, .6); wait(.3); camTo('#drw', 1.15, .8, 0, 0);
 pickG('#g-plan', 'dd-plan', '#o-otrp', function(){ val('gplan', 'Add One-Time or Recurring Payment'); }); move('#g-opt', .7); click(function(){ flag('dd-opt'); }); wait(1.4); move('#o-sign', .5); click(function(){ flag('dd-opt', false); val('gopt', 'Sign on Bonus'); val('gpd', '6/1/27'); }); wait(.3);
 fill('#g-amt', 'gamt', '10,000.00', .7); wait(.3); press('#b-dsave', function(){ flag('drw', false); flag('cmp1'); val('gpt2', 'Once'); }, .6); camTo(null, 1, .4); gcam('#g-comp'); mark(7, '#g-comp'); hold(-.3);
-capS(8, 'Background check only for more than five days of access. Otherwise, no check and no I-9.');
+capS(8, 'More than five days of access? Request a background check on the Compliance Request Form. Otherwise, no check and no I-9.');
 camTo(null, 1, .5); press('#b-sub', null, .6); card('checks'); flag('checks-on'); wait(1.8); mark(8); hold(-.4);
 capS(9, 'After approval: costing, direct deposit, then terminate and rehire at the start.');
 card('after'); flag('after-on'); wait(.2); card('checks', false); wait(1.8); mark(9); hold(-.4);

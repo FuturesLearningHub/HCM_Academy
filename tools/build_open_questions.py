@@ -116,6 +116,16 @@ def units(c, opens):
     return [(loc, x) for loc, x in out if x.strip().rstrip(".") not in opens]
 
 
+# Answers given by the course owner in the build sessions; the course and video already reflect them.
+ANSWERED = {
+    "employment model (single vs. multiple assignments)": (
+        "Staff hold only one assignment. More than one assignment applies to students and faculty.", "Course owner", "Dec 16, 2026"),
+    "Compliance Request Form and which populations use it": (
+        "Populations hired without a requisition, including direct-hire faculty and early faculty hires who need a background check. "
+        "PEBC (the Pre-Employment Background Check team) runs the check.", "Course owner", "Dec 16, 2026"),
+}
+
+
 def says_now(q, slugs):
     if "super-user" in q:
         return "Each course shows the Our Workforce path and quick action as recorded with super-user access; regular HCM access is unconfirmed."
@@ -182,8 +192,9 @@ for ti, team in enumerate(TEAMS):
     qs.sort(key=lambda e: (-len(e["courses"]), e["secs"][0], e["q"]))
     for e in qs:
         n_id += 1
+        ans = next((v for k, v in ANSWERED.items() if k in e["q"]), None)
         row = [f"Q{n_id:03d}", e["q"], says_now(e["q"], e["slugs"]), kind(e["q"]), "\n".join(dict.fromkeys(e["courses"])), "\n".join(e["secs"]),
-               "\n".join(dict.fromkeys(SITE + "courses/" + s + "/" for s in e["slugs"])), ", ".join(e["also"]), "", "", "", "Open"]
+               "\n".join(dict.fromkeys(SITE + "courses/" + s + "/" for s in e["slugs"])), ", ".join(e["also"])] + (list(ans) + ["Answered"] if ans else ["", "", "", "Open"])
         ws.append(row)
         rr = ws.max_row
         for ci in range(1, len(COLS) + 1):

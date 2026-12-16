@@ -1,9 +1,9 @@
 {
   "voice": "Nhs7eitvQWFTQBsf0yiT",
-  "note": "One read of the whole script, Dec 16, 2026, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Hire a faculty member, built from the HCM recordings of a faculty hire and the ABBR.",
+  "note": "One read of the whole script, Dec 16, 2026, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Hire a faculty member, built from the HCM recordings of a faculty hire and the ABBR. Dec 16, 2026: Compliance Request Form added for the background check (-crf).",
   "script": [
     "Hire a faculty member in Oracle HCM. Faculty are hired with Hire an Employee, into a position you created for that faculty member. The signed appointment letter drives the dates, the salary, and the appointment type.",
-    "Before you start, have three things. The position, created for this faculty member, and its number. The new employee form, with the person's details and preferred email. And the signed appointment letter.",
+    "Before you start, have four things. The position, created for this faculty member, and its number. The new employee form, with the person's details and preferred email. The signed appointment letter. And a background check. Faculty hires don't go through a requisition, so request the check from PEBC, the Pre-Employment Background Check team, on the Compliance Request Form.",
     "On the Home page, go to Our Workforce. Under Quick Actions, select Hire an Employee.",
     "On Info to include, turn on Payroll details, Salary, and Compensation. Leave Direct reports off, unless the person is coming in as a chair or director. Click Continue.",
     "On When and why, enter the hire date from the letter, such as January first. The legal employer is The Vanderbilt University. The way to hire is Hire, and the reason is Hire - Employment.",
@@ -31,8 +31,9 @@
       15.21
     ],
     [
-      15.76,
-      29.51
+      0.0,
+      26.12,
+      "hire-faculty-crf.mp3"
     ],
     [
       30.07,
