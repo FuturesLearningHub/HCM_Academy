@@ -1,0 +1,105 @@
+{
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script (Dec 16, 2026), from the HCM recording Creating Position Numbers for Faculty Appointments, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i starts. Clips 8 to 10 set by hand from a word-level transcript (the job code read as twenty thirty-five threw the automatic match). Paragraph 1 re-voiced as a pickup (create-position-faculty-part1.mp3) to say this is Part 1 of a faculty hire (course owner, Dec 16, 2026).",
+ "script": [
+  "Create a position for a faculty member. This is part one of hiring a faculty member: you create the position before you can hire them, and its number is what you use on the hire. It's different from creating a staff position: there's no pre-search memo, and the signed appointment letter drives every field.",
+  "Before you start, have the signed appointment letter. It comes from your faculty affairs team, and in most schools, from the dean's office. Every faculty position is unique to one faculty member: single incumbent, never pooled or shared. Create it about a month ahead, so it's approved by the hire date.",
+  "Open Positions. On the Home page, go to Our Workforce, and select Show More. Under Workforce Structures, select Positions.",
+  "Click Add Position. The New Position page opens, starting with Basic details.",
+  "Set the effective start date about a month before the faculty member's start date, or earlier. Then the position is ready on the hire date, even if that falls on a weekend. For a January first start, use December first.",
+  "Set the action reason to New Position. Status defaults to Active. Leave it.",
+  "For business unit, start typing, slowly, and select it from the list. Here, College of Arts and Science. If you type too fast, the list can miss it.",
+  "For Name, paste the title from the appointment letter, so the spelling matches. Oracle fills in the code. That's the position number you'll use when you hire them.",
+  "Work unit is the department. Select it. Here, Economics.",
+  "For Job, start typing the title, such as assistant, or type the job code, such as twenty thirty-five, and select it. Job Code fills in.",
+  "For Location, use the building and floor where they'll work, such as Calhoun Hall, fourth floor. For New York, or one of our satellite offices, select the state.",
+  "Leave Manager blank. It changes with the chair. Assignment category is always Faculty.",
+  "Thirty to forty hours is full time. Leave it at Full time and Regular. Always leave standard working hours at forty.",
+  "For a part-time position, change only working hours. Twenty hours makes F T E point five. For a full-time position, working hours stay at forty, and F T E is one.",
+  "Leave both frequencies at Weekly, and hiring status at Approved. Type is always single incumbent: faculty positions are never pooled. Head count stays at one.",
+  "Leave start time and end time blank. Entering them has stopped hires from processing. Leave overlap allowed at Yes. Term or Flex is required. For a faculty position, it's N A.",
+  "In comments, put the name, the department, and the hire date. The comment shows in the approval email. Attach the signed appointment letter, then click Submit.",
+  "Track the approval in Created by Me. After approval, the position is active, and its number is ready for the hire.",
+  "Three things to remember. Every faculty position is unique: single incumbent, never pooled. Attach the signed appointment letter, and make sure it's signed. And leave manager, start time, and end time blank."
+ ],
+ "clips": [
+  [
+   0.0,
+   20.27,
+   "create-position-faculty-part1.mp3"
+  ],
+  [
+   8.96,
+   28.74
+  ],
+  [
+   29.42,
+   39.14
+  ],
+  [
+   39.51,
+   45.15
+  ],
+  [
+   45.62,
+   59.25
+  ],
+  [
+   59.66,
+   65.72
+  ],
+  [
+   66.23,
+   76.67
+  ],
+  [
+   77.16,
+   86.72
+  ],
+  [
+   86.8,
+   91.5
+  ],
+  [
+   91.68,
+   101.95
+  ],
+  [
+   102.13,
+   112.75
+  ],
+  [
+   113.15,
+   119.4
+  ],
+  [
+   119.81,
+   127.93
+  ],
+  [
+   128.39,
+   140.38
+  ],
+  [
+   140.84,
+   152.23
+  ],
+  [
+   152.68,
+   165.76
+  ],
+  [
+   166.31,
+   176.3
+  ],
+  [
+   176.71,
+   184.16
+  ],
+  [
+   184.76,
+   200.59
+  ]
+ ],
+ "locked": true
+}

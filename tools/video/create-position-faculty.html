@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Create a position for a faculty member explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the HCM recording "Creating Position Numbers
+     for Faculty Appointments" (Dec 15, 2026). Our Workforce and Show More follow Vanderbilt's screens; the New Position page
+     follows the recording. The faculty member's name is fictional. Every caption and narration line is the course
+     "Create a position for a faculty member". -->
+<link rel="stylesheet" href="engine/engine.css" />
+<link rel="stylesheet" href="engine/redwood.css" />
+<style>
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* gold cards */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h2{ font:800 84px/1.02 Inter; letter-spacing:-1.8px; color:#141414; margin:28px 0 30px; }
+.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script src="engine/redwood.js"></script>
+<script>
+/* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outCard(h, items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>' + h + '</h2><ol>' +
+  items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+VIDEO.set({ H:2500, steps:17 });
+var F = RW.fl;
+VIDEO.add(C.home());
+VIDEO.add(C.more());
+VIDEO.add(C.page('positions', RW.band({ title:'Positions', search:'Search by name, code, parent position, or incumbent' }) +
+  RW.chips(['Effective Date', { t:'Status', id:'f-status', cls:'searched:on' }, 'Incumbent', 'Parent Position Code', 'Parent Position Name', 'Hiring Status', 'Type', 'Filters']) +
+  '<div class="rwcard"><div class="empty" data-if="!searched"><b>Search for positions to see matching results here.</b><span class="ob" id="b-add0">Add Position</span></div>' +
+  '<div data-if="searched"><div style="margin-bottom:14px"><span class="ob" id="b-add">Add Position</span></div>' + C.table({ id:'ptab', cols:'1.4fr .8fr 1.3fr 1.4fr 1.4fr .6fr .7fr', head:['Name', 'Code', 'Job', 'Work Unit', 'Location', 'Status', 'Incumbent'], rows:[
+    { cells:['Associate Professor', '300050877', 'Associate Professor', '12740 - Economics', 'Calhoun Hall 4th Floor', 'Active', '1'] },
+    { cells:['Assistant Professor', '300050921', 'Assistant Professor', '12740 - Economics', 'Calhoun Hall 3rd Floor', 'Active', '1'] },
+    { cells:['Professor', '300050644', 'Professor', '12740 - Economics', 'Calhoun Hall 4th Floor', 'Active', '1'] },
+    { id:'r-new', cells:['<b style="color:#2a6bb1">Assistant Professor</b>', '300051166', 'Assistant Professor', '12740 - Economics', 'Calhoun Hall 4th Floor', 'Active', '0'], if:'approved' } ] }) + '</div></div>'));
+
+var form = '<div class="npf" id="npf"><h4>Basic details</h4><div class="g3">' +
+  F({ id:'f-date', label:'Effective Start Date', bind:'date', icon:'cal', req:true }) +
+  F({ id:'f-reason', label:'Action Reason', bind:'reason', icon:'down', ddIf:'dd-reason', dd:[['o-new', 'New Position'], ['', 'Reorganization']] }) +
+  F({ id:'f-status2', label:'Status', value:'Active', icon:'down' }) +
+  F({ id:'f-bu', label:'Business Unit', bind:'bu', icon:'down', req:true, ddIf:'dd-bu', dd:[['o-bu', 'College of Arts and Science'], ['', 'College of Connected Computing']] }) +
+  F({ id:'f-name', label:'Name', bind:'name', req:true }) +
+  F({ id:'f-code', label:'Code', ro:'300051166' }) +
+  F({ id:'f-wu', label:'Work Unit', bind:'wu', icon:'down', req:true, ddIf:'dd-wu', dd:[['o-wu', '12740 - Economics'], ['', '12750 - English']] }) +
+  F({ id:'f-job', label:'Job', bind:'job', icon:'down', req:true, ddIf:'dd-job', dd:{ cols:'1.6fr .7fr 1fr', w:520, head:['Name', 'Code', 'Job Family'], rows:[['o-job', 'Assistant Professor', '2035', ''], ['', 'Adjunct Assistant Professor', '2405', '']], more:true } }) +
+  F({ id:'f-jcode', label:'Job Code', ro:'', bind:'jcode' }).replace('<span></span>', '<span data-bind="jcode"></span>') +
+  F({ id:'f-loc', label:'Location', bind:'loc', icon:'down', ddIf:'dd-loc', dd:[['o-loc', 'Calhoun Hall 4th Floor'], ['', 'Garland Hall 1st Floor'], ['o-ny', 'New York']] }) +
+  F({ id:'f-lcode', label:'Location Code', ro:'' }).replace('<span></span>', '<span data-bind="lcode"></span>') +
+  F({ id:'f-mgr', label:'Manager', bind:'mgr', icon:'down' }) +
+  F({ id:'f-cat', label:'Assignment Category', bind:'cat', icon:'down', req:true, ddIf:'dd-cat', dd:[['', 'Professional exempt'], ['', 'Staff non-exempt'], ['', 'VTS (Vanderbilt Temporary Services)'], ['o-cat', 'Faculty']] }) +
+  F({ id:'f-ft', label:'Full Time or Part Time', bind:'ft', icon:'down' }) +
+  F({ id:'f-rt', label:'Regular or Temporary', bind:'rt', icon:'down' }) +
+  F({ id:'f-std', label:'Standard Working Hours', bind:'std' }) + F({ label:'Frequency', value:'Weekly', icon:'down' }) + '<div></div>' +
+  F({ id:'f-wh', label:'Working Hours', bind:'wh' }) + F({ label:'Frequency', value:'Weekly', icon:'down' }) + '<div></div>' +
+  F({ label:'Standard Annual Working Duration', ro:'' }) + '<div></div><div></div>' +
+  F({ label:'Annual Working Duration', bind:'awd' }) + F({ label:'Annual Working Duration Units', ro:'' }) + '<div></div>' +
+  F({ id:'f-hs', label:'Hiring Status', value:'Approved', icon:'down' }) +
+  F({ id:'f-type', label:'Type', bind:'ptype', icon:'down', ddIf:'dd-type', dd:[['o-single', 'Single incumbent'], ['', 'Pooled']] }) + '<div></div>' +
+  F({ id:'f-hc', label:'Head Count', bind:'hc' }) + F({ label:'Remaining Headcount Allocation', ro:'-' }) + F({ id:'f-fte', label:'FTE', bind:'fte' }) +
+  F({ label:'Remaining FTE Allocation', ro:'-' }) + '<div></div><div></div>' +
+  F({ label:'Union', bind:'un', icon:'down' }) + F({ label:'Bargaining Unit', bind:'bun', icon:'down' }) + F({ id:'f-st', label:'Start Time', bind:'stt' }) +
+  F({ id:'f-et', label:'End Time', bind:'ett' }) + '<div></div><div></div>' +
+  F({ label:'Probation Period', bind:'pp' }) + F({ label:'Probation Period Unit', bind:'ppu', icon:'down' }) + '<div></div>' +
+  '<div id="f-ovl"><p class="rwlab">Overlap Allowed</p><div class="rwrad"><span><i></i>No</span><span><i class="on"></i>Yes</span></div></div><div></div><div></div>' +
+  F({ id:'f-tf', label:'Term/Flex', bind:'tf', icon:'down', req:true, ddIf:'dd-tf', dd:[['', 'Term'], ['', 'Flex'], ['o-na', 'NA']] }) +
+  F({ label:'JCAT', bind:'jcat', icon:'down' }) + '<div></div>' +
+  '</div>' +
+  '<h4>Budget details</h4><div class="g3">' + F({ label:'Cost Center', bind:'cc', icon:'down' }) + '</div>' +
+  '<h4>Grades</h4><h5>Valid grades</h5><span class="gob">' + C.I('plus') + 'Add</span><div class="grow2"><div><b>VU - Default Grade</b><small>VU-1</small><small>Common Set</small></div></div>' +
+  '<h5>Entry grade</h5><div class="g3">' + F({ label:'Entry Grade', value:'VU - Default Grade', icon:'down' }) + '</div>' +
+  '<h4>Additional info</h4>' +
+  '<h4 id="s3">Comments and attachments</h4>' + RW.comments({ id:'f-com', bind:'com', drop:'f-att', files:[['att1', 'Signed appointment letter.pdf']] }) + '</div>';
+VIDEO.add(C.page('form', RW.band({ title:'New Position', submit:'b-submit' }) + form));
+VIDEO.add(C.home({ toast:'You submitted the position Assistant Professor for approval.' }).replace('data-screen="home"', 'data-screen="done"'));
+VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>New Position: Assistant Professor</b>', '12/16/2026', 'Pending approval', 'Business unit approver'] },
+    { cells:['Change Working Hours: Riley Thompson', '11/10/2026', '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>'));
+
+VIDEO.addCard(blk('intro', 'Faculty hiring · Part 1 of 2', '<h1>Create a position for a <em>faculty member</em></h1>', 'Part 1: create the position. Part 2: Hire a faculty member, using its number. No pre-search memo: the signed appointment letter drives every field.'));
+VIDEO.addCard(gold('start', 'Before you start', 'Have the signed appointment letter.', [['From', 'Faculty affairs', 'In most schools, the dean\'s office.'],
+  ['One per person', 'Every position is unique', 'Single incumbent. Never pooled or shared.'], ['Timing', 'About a month ahead', 'So it\'s approved by the hire date.']]));
+VIDEO.addCard(outCard('Three things to remember.', ['Every faculty position is unique: single incumbent, never pooled.',
+  'Attach the signed appointment letter. Make sure it is signed.',
+  'Leave Manager, Start Time, and End Time blank.'], 'Questions: pcb@vanderbilt.edu'));
+
+/* ---------- timeline: one segment per narration paragraph, one step per course step ---------- */
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
+seg(); card('start'); flag('start-on'); wait(.6); card('intro', false); wait(4); mark(1); hold(-.6); card('start', false); wait(.6);
+capS(2, 'Open Positions: Our Workforce, Show More, then Positions under Workforce Structures.');
+wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, 1.0); wait(.5);
+camTo('#qa-more', 1.3, .8, 120, -120); wait(.4); press('#qa-more span', null, .9); camTo(null, 1, 0); scene('more'); wait(.3);
+camTo('#more-workforce-structures-positions', 1.3, 1.4, 120, -40); wait(1.5); move('#more-workforce-structures-positions span', .9); hl('#more-workforce-structures-positions'); wait(.3); hold(.6);
+click(function(){ hl(null); }); camTo(null, 1, 0); scene('positions'); wait(.6); mark(2); hold(-.2);
+capS(3, 'Click Add Position. The New Position page opens, starting with Basic details.');
+wait(.3); move('#b-add0', .9); hl('#b-add0'); wait(.3); click(function(){ hl(null); }); scene('form'); wait(.5); camTo('#npf', 1.05, .8, 0, 200); mark(3, '#npf'); hold(-.2);
+capS(4, 'Effective date: about a month before the start date. A January 1 start uses December 1.');
+camTo('#f-date', 1.3, .9, 300, 120); wait(.4); fill('#f-date', 'date', '12/1/2026', 1.0); mark(4, '#f-date'); hold(-.2);
+capS(5, 'Action Reason: New Position. Leave Status at Active.');
+pick('#f-reason', 'dd-reason', '#o-new', 'reason', 'New Position'); hl('#f-status2'); wait(.8); hl(null); mark(5); hold(-.2);
+capS(6, 'Business unit: type it slowly, then select it.');
+move('#f-bu', .8); click(function(){ fset('bu'); }); type('bu', 'College of Arts', 1.4); flag('dd-bu'); wait(.6); press('#o-bu', function(){ flag('dd-bu', false); val('bu', 'College of Arts and Science'); fset(null); }, .6); mark(6, '#f-bu'); hold(-.2);
+capS(7, "Name: paste the title from the appointment letter. Code fills in: that's the position number.");
+fill('#f-name', 'name', 'Assistant Professor', .5); hl('#f-code'); wait(1.4); hl(null); mark(7, '#f-code'); hold(-.2);
+capS(8, 'Work unit: the department.');
+camTo('#f-wu', 1.3, .8, 300, 60); pick('#f-wu', 'dd-wu', '#o-wu', 'wu', '12740 - Economics'); mark(8, '#f-wu'); hold(-.2);
+capS(9, 'Job: type the title or the job code, and select it.');
+move('#f-job', .8); click(function(){ fset('job'); }); type('job', 'Assist', .7); flag('dd-job'); wait(.8); press('#o-job', function(){ flag('dd-job', false); val('job', 'Assistant Professor'); val('jcode', '2035'); fset(null); }, .6); mark(9, '#f-job'); hold(-.2);
+capS(10, 'Location: the building and floor. New York or a satellite office: select the state.');
+camTo('#f-cat', 1.3, .9, 300, 40); move('#f-loc', .8); click(function(){ flag('dd-loc'); }); wait(.6); hl('#o-ny'); wait(1.0); hl(null); move('#o-loc', .5); click(function(){ flag('dd-loc', false); val('loc', 'Calhoun Hall 4th Floor'); val('lcode', 'AIM-17-4'); }); mark(10, '#f-loc'); hold(-.2);
+capS(11, 'Leave Manager blank. Assignment category: always Faculty.');
+hl('#f-mgr'); wait(1.2); hl(null); move('#f-cat', .8); click(function(){ flag('dd-cat'); }); wait(1.0); move('#o-cat', .5); click(function(){ flag('dd-cat', false); val('cat', 'Faculty'); val('ft', 'Full time'); val('rt', 'Regular'); }); wait(.3); mark(11, '#f-cat'); hold(-.2);
+capS(12, '30 to 40 hours is Full time, Regular. Standard working hours: always 40.');
+camTo('#f-wh', 1.25, .9, 300, 60); hl('#f-ft'); wait(.6); hl('#f-rt'); wait(.6); hl(null); fill('#f-std', 'std', '40', .4); fill('#f-wh', 'wh', '40', .4); mark(12, '#f-std'); hold(-.2);
+capS(13, 'Part time: change only Working hours. 20 hours is FTE 0.5. Full time stays 40, FTE 1.');
+camTo('#f-hc', 1.2, .9, 300, 40); fill('#f-wh', 'wh', '20', .4); val('ft', 'Part time'); val('fte', '0.5'); hl('#f-fte'); wait(1.4); hl(null); fill('#f-wh', 'wh', '40', .4); val('ft', 'Full time'); val('fte', '1'); hl('#f-fte'); wait(1.0); hl(null); mark(13, '#f-fte'); hold(-.2);
+capS(14, 'Frequency: Weekly. Hiring Status: Approved. Type: always Single incumbent. Head Count: 1.');
+hl('#f-hs'); wait(.6); hl(null); pick('#f-type', 'dd-type', '#o-single', 'ptype', 'Single incumbent'); fill('#f-hc', 'hc', '1', .3); mark(14, '#f-type'); hold(-.2);
+capS(15, 'Leave Start Time and End Time blank. Overlap Allowed: Yes. Term/Flex: NA.');
+camTo('#f-ovl', 1.25, .9, 300, -60); hl('#f-st'); wait(.5); hl('#f-et'); wait(.5); hl('#f-ovl'); wait(.6); hl(null);
+move('#f-tf', .8); click(function(){ flag('dd-tf'); }); wait(1.0); move('#o-na', .5); click(function(){ flag('dd-tf', false); val('tf', 'NA'); }); wait(.2); mark(15, '#f-tf'); hold(.2);
+capS(16, 'Comments: the name, department, and hire date. Attach the signed appointment letter. Submit.');
+camTo('#s3', 1.15, .9, 0, 220); wait(.4);
+fill('#f-com', 'com', 'Jordan Ellis, Economics. New hire as of 1/1/2027.', 1.6); press('#f-att', function(){ flag('att1'); }, .5); mark(16);
+camTo(null, 1, .9); wait(.6);
+move('#b-submit', .9); hl('#b-submit'); wait(.3); hold(.4); click(function(){ hl(null); }); scene('done'); flag('tab-wf'); flag('toast'); wait(.8); hold(-.6);
+capS(17, 'Track it in Created by Me. After approval, use the position number on the hire.');
+flag('toast', false); scene('cbm'); wait(.5); hl('#r-tx'); wait(1.0); hl(null); scene('positions'); flag('searched'); flag('approved'); wait(.5); hl('#r-new'); wait(1.2); mark(17, '#r-new'); hold(-.3); hl(null);
+seg(); card('out'); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>
