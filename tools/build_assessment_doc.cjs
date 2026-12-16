@@ -54,7 +54,7 @@ out.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun({te
  'Under each question, click a box to mark Approve, Edit, or Remove, and click in the Notes box to type. Return the file to pcb@vanderbilt.edu.'].forEach(t=>out.push(new Paragraph({numbering:{reference:'b',level:0},children:[new TextRun({text:t,font:F})]})));
 out.push(new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun({text:'Decisions needed'})]}));
 [`Final length: ${A.final.length} questions means ${A.final.length-NPASS} misses still pass at ${Math.round(A.pass*100)}%. Is that the right bar?`,
- 'Retakes: show the same questions, or draw from a larger pool so retakes can\'t be memorized?',
+ 'The one retake: show the same questions, or draw from a larger pool so the retake can\'t be memorized? (A second failure closes the final and notifies the manager.)',
  'Any question whose rule your area handles differently: mark Edit and note the rule.'].forEach(t=>out.push(new Paragraph({numbering:{reference:'n',level:0},children:[new TextRun({text:t,font:F})]})));
 section('Pre-assessment',`${A.pre.length} questions, not graded.`+' Three per section. A section below '+Math.round(A.pass*100)+'% is recommended as a place to start.',PRE);
 section('Final assessment',`${A.final.length} questions. ${NPASS} correct (${Math.round(A.pass*100)}%) is required to pass.`,FIN);

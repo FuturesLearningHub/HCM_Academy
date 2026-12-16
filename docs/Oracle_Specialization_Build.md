@@ -96,9 +96,11 @@ For each course:
 | Section | Course title | Code | File | Completion |
 |---|---|---|---|---|
 | 0 Pre-Assessment | HCM Academy Pre-Assessment | HCMA-ORA-PRE | HCM_Academy_00_Pre-Assessment_SCORM_2004.zip | Completed when submitted. 21 questions, 3 per section. Not graded: results show the sections below 80%. |
-| 8 Post-Assessment | HCM Academy Post-Assessment | HCMA-ORA-POST | HCM_Academy_08_Post-Assessment_SCORM_2004.zip | Passed at 80% (28 of 35). 35 questions, 5 per section. Retakes allowed: a failed attempt can be retaken until passed. |
+| 8 Post-Assessment | HCM Academy Post-Assessment | HCMA-ORA-POST | HCM_Academy_08_Post-Assessment_SCORM_2004.zip | Passed at 80% (28 of 35). 35 questions, 5 per section. One retake: a second failure closes the assessment and flags the manager notification (see below). |
 
 For each: Learning Content > Create > SCORM, upload the zip, then a course with one self-paced offering whose only activity is that content. The post-assessment's file carries the 80% mastery score, so Oracle records passed or failed. It also reports the learner's pre-assessment score, and shows the learner their growth from pre to post, overall and by section. Every answer is recorded as an interaction for item analysis.
+
+**One retake, then the manager is notified.** A learner gets two attempts at the post-assessment. Each attempt is recorded on the learner's record as a learner comment (for example, "attempt 2 of 2: 74%, failed. Final closed: no retakes left. Notify the manager.") and in an objective named urn:vu:hcm-academy:assessment:final-attempts that holds the attempts used. A second failure marks that objective failed and closes the assessment, even after relaunch. Set the content so a relaunch resumes the same attempt (it keeps the learner's saved data); a setting that starts a new attempt on each launch would reset the count. To reopen a closed assessment after the learner has met with their manager, reset the learner's post-assessment attempt in Oracle, which gives them two more attempts. The manager notification itself is set up in Oracle: see the completion report job aid, Part 6.
 5. Completion rule for the Specialization: Complete all sections.
 6. Save. Keep it unpublished (hidden from the catalog) until Step 6 is done.
 
@@ -231,7 +233,8 @@ Sections and their descriptions for Step 4:
 | The rule that defines the HCM audience | HRIS / Employee Records |
 | Whether HCM Data Loader can bulk load the 38 courses | HRIS |
 | How adding a course to a live section affects learners in progress | Test in the test environment |
-| SCORM 1.2 or 2004 for the two assessment files, and whether a failed post-assessment attempt can be retaken in the same enrollment | HRIS (test both files in the test environment) |
+| SCORM 1.2 or 2004 for the two assessment files, and whether a relaunch keeps the saved attempt count (it must, for the one-retake limit) | HRIS (test both files in the test environment) |
+| Where Oracle shows the post-assessment's learner comments and the final-attempts objective, so the manager notification can use them | HRIS (test in the test environment) |
 | Whether Section 8 can be locked until Sections 1 to 7 are complete | HRIS |
 
 The workbook docs/Oracle_Specialization_Build.xlsx has every value in this guide, with links, ready for entry or a bulk load.

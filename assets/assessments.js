@@ -3,6 +3,7 @@
    that teaches it; src = the course text that supports the answer; a = index of the correct option. pass = the final's pass mark. */
 window.HCM_ASSESS = {
   pass: 0.8,
+  tries: 2,
   topics: {"foundations": "HCM Foundations", "hiring": "Hiring & Position Management", "populations": "Special Employee Populations", "payroll": "Payroll & Compensation", "changes": "Employee Changes", "leave": "Leave Administration", "records": "Costing, Records, & Reporting"},
   pre: [
     {"topic": "foundations", "course": "shared-calendar", "src": "Pending approvals do not pay. A change still waiting in approvals at the cutoff misses that payroll.", "q": "A transaction you submitted is still waiting on an approver when the HCM Transaction Cutoff passes. What happens?", "o": ["It misses that payroll", "It pays in that payroll, since you submitted it on time", "Payroll approves it so it can pay on time"], "a": 0, "why": "A transaction counts only once it is fully approved, so a change still pending at the cutoff misses that payroll."},

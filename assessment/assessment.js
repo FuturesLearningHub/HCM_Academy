@@ -1,12 +1,13 @@
 /* HCM Academy pre-assessment and final assessment pages.
    Questions come from assets/assessments.js. Results are saved only in this browser:
-   hcm-pre (pre-assessment taken), hcm-final (final passed). The landing page writes
+   hcm-pre (pre-assessment taken), hcm-final (final passed), hcm-final-fails (failed final attempts: one retake is allowed,
+   and a second failure closes the final and the LMS record flags it for the manager notification). The landing page writes
    hcm-total (number of courses) so the final can tell when every course is complete. */
 (function(){
   'use strict';
   var BANK = window.HCM_ASSESS || { pass:0.8, pre:[], final:[] }, main = document.querySelector('main'), kind = main.dataset.kind;
   BANK.topics = BANK.topics || {};
-  var list = kind === 'pre' ? BANK.pre : BANK.final, PASS = BANK.pass, home = '../../index.html';
+  var list = kind === 'pre' ? BANK.pre : BANK.final, PASS = BANK.pass, TRIES = BANK.tries || 2, home = '../../index.html';
   /* in the SCORM package, scorm/bridge.js supplies HCM_STORE (results saved in the LMS) and HCM_REPORT */
   var store = window.HCM_STORE || {
     get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
@@ -69,6 +70,7 @@
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var sets = qs.querySelectorAll('fieldset'), right = 0, missed = [], left = 0;
+    if (!sets.length || qsec.hidden) return;   /* nothing to score, or the final is closed */
     sets.forEach(function(fs){
       var c = fs.querySelector('input:checked');
       if (!c) left++; else if (c.value === '1') right++; else if (missed.indexOf(fs.dataset.topic) < 0) missed.push(fs.dataset.topic);
@@ -80,7 +82,10 @@
     }
     var pct = Math.round(right / sets.length * 100), ok = right / sets.length >= PASS, msg;
     var pr = kind === 'final' ? preResult() : null;
-    if (window.HCM_REPORT) window.HCM_REPORT({ kind: kind, right: right, total: sets.length, pct: pct, passed: ok, pass: PASS, pre: pr ? pr.pct : null,
+    var fails = kind === 'final' ? +store.get('hcm-final-fails', 0) || 0 : 0, attempt = fails + 1;
+    if (kind === 'final' && !ok){ fails++; store.set('hcm-final-fails', fails); }
+    var closed = kind === 'final' && !ok && fails >= TRIES;
+    if (window.HCM_REPORT) window.HCM_REPORT({ kind: kind, right: right, total: sets.length, pct: pct, passed: ok, pass: PASS, pre: pr ? pr.pct : null, attempt: attempt, tries: TRIES, closed: closed,
       items: Array.prototype.map.call(sets, function(fs, i){ var c = fs.querySelector('input:checked'); return { n: i + 1, topic: fs.dataset.topic, q: list[i].q, chose: +c.dataset.j, answer: list[i].a, options: list[i].o.length, correct: c.value === '1' }; }) });
     /* each section is scored against the same pass mark; sections below it are the ones to study */
     var by = {};
@@ -95,7 +100,9 @@
       msg = pct + '%. ' + right + ' of ' + sets.length + ' correct. ' + (weak.length ? 'The final assessment needs ' + bar + '. Start with the sections where you scored below ' + bar + ':' : 'You scored ' + bar + ' or higher in every section. Take the courses in any order.');
     } else {
       if (ok) store.set('hcm-final', true);
-      msg = pct + '%. ' + right + ' of ' + sets.length + ' correct. ' + (ok ? 'You passed. HCM Academy is complete.' : 'You need ' + bar + ' to complete HCM Academy. Review the sections below ' + bar + ', then retake it:');
+      msg = pct + '%. ' + right + ' of ' + sets.length + ' correct. ' + (ok ? 'You passed. HCM Academy is complete.' :
+        closed ? 'You needed ' + bar + ' and have used your one retake. Your manager will be notified, and the HCM Academy team will contact you about next steps. Review the sections below ' + bar + ':' :
+        'You need ' + bar + ' to complete HCM Academy. You have one retake. Review the sections below ' + bar + ' first, then retake it:');
     }
     growth(kind === 'final' ? preResult() : null, pct, secPct);
     var score = document.getElementById('ascore'), tl = document.getElementById('atopics'), acts = document.getElementById('aacts');
@@ -132,7 +139,7 @@
     }
     var go = document.createElement('a'); go.className = 'btn'; go.href = home; go.textContent = kind === 'pre' ? 'Start learning' : 'Back to all courses';
     acts.appendChild(go);
-    if (kind === 'final' && !ok){
+    if (kind === 'final' && !ok && !closed){
       var again = document.createElement('button'); again.type = 'button'; again.className = 'btn ghost'; again.textContent = 'Retake the final assessment';
       again.addEventListener('click', function(){ build(); window.scrollTo(0, qsec.offsetTop); qs.querySelector('input').focus(); });
       acts.appendChild(again);
@@ -143,6 +150,7 @@
   /* the final unlocks when every course is complete */
   if (kind === 'final'){
     var total = store.get('hcm-total', 0), done = store.get('hcm-done', []);
+    if (!store.get('hcm-final', false) && (+store.get('hcm-final-fails', 0) || 0) >= TRIES){ qsec.hidden = true; document.getElementById('closed').hidden = false; return; }
     if (!store.get('hcm-standalone', false) && (!total || done.length < total)){ qsec.hidden = true; document.getElementById('locked').hidden = false; return; }
   }
   build();
