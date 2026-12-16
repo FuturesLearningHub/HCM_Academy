@@ -952,5 +952,7 @@ import create_position_dec16
 create_position_dec16.apply(COURSES, VERIFY)   # Create a position: reviewer edits; steps mirror the video (Dec 16, 2026)
 import jobaid_images_dec14
 jobaid_images_dec14.apply(COURSES)   # every job aid step for a video course gets a still from the video (Dec 14, 2026)
+import steps_follow_videos_dec16
+steps_follow_videos_dec16.apply(COURSES)   # the video is the source of truth: step titles are its captions (Dec 16, 2026)
 import modules
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)
