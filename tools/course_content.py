@@ -948,6 +948,8 @@ import faculty_dec16
 faculty_dec16.apply(COURSES, VERIFY)   # faculty position, hire and ABBR from HCM recordings; new course Hire a faculty member (Dec 16, 2026)
 import tracker_dec16
 tracker_dec16.apply(COURSES, VERIFY)   # Content Validation Tracker V2: ABBR rule, remote offboarding, dashboard and org chart open items (Dec 16, 2026)
+import create_position_dec16
+create_position_dec16.apply(COURSES, VERIFY)   # Create a position: reviewer edits; steps mirror the video (Dec 16, 2026)
 import jobaid_images_dec14
 jobaid_images_dec14.apply(COURSES)   # every job aid step for a video course gets a still from the video (Dec 14, 2026)
 import modules

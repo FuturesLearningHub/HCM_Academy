@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, re-voiced Dec 16, 2026 after the New Position page was matched to an HCM recording, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts.",
+  "note": "One read of the whole script, re-voiced Dec 16, 2026 after the New Position page was matched to an HCM recording, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Paragraphs 11, 13, and 14 are pickup lines re-read on Dec 16, 2026 (-hrs, -tf, -att).",
   "script": [
     "Create a position. Every hire starts with a position. The requisition is built from it, and the new hire's assignment inherits from it, so a mistake here follows the person all the way through. Have the position description, and for a staff position, the pre-search memo from Compensation. For a faculty position, have the signed appointment letter.",
     "First, decide: do you need a new position, or an update? A new role, or a seat in a different location or business unit, needs a new position. The same role changing, such as its name, job code, work unit, location, or headcount, is an update to the existing position.",
@@ -13,10 +13,10 @@
     "For Job, type the job code from the pre-search memo, and select it from the list. Job Code fills in. For faculty, type the title or the faculty job code. The job name becomes the employee's business title. Leave Manager blank. Managers change, and the manager belongs on the assignment.",
     "For Location, use the A I M location where the incumbent would sit: the building and floor. The position location and the requisition's primary location should align: a position in Nashville should not be used to post a requisition for New York.",
     "For assignment category, use the one on the pre-search memo. The most used are professional exempt, staff non-exempt, and V T S. Faculty positions use Faculty.",
-    "Keep standard working hours at forty, and set working hours to the actual hours. For a twenty-hour position: twenty divided by forty is F T E point five. This is the most common position error. Thirty to forty hours is full time. Under thirty, set part time. Leave both frequency fields at Weekly.",
+    "Keep standard working hours at forty, and set working hours to the actual hours. For a twenty-hour position: twenty divided by forty is F T E point five. This is the most common position error. Thirty to forty hours is full time. Under thirty, set part time. Regular or temporary: temporary means less than six months. Leave both frequency fields at Weekly.",
     "Hiring status defaults to Approved. Leave it. Headcount one is single incumbent. More than one is pooled, and the F T E multiplies. Faculty positions are always single incumbent.",
-    "Leave overlap allowed set to Yes, so you can recruit while the current incumbent is still on payroll. Leave start time and end time blank: entering them has stopped hires from processing. Then set Term or Flex. It's required, so set it on purpose. Faculty positions use N A.",
-    "Attach the pre-search memo and the position description, add comments, and submit. For a staff position, central H R approves only with the memo attached. For a faculty position, attach the signed appointment letter, and put the name, department, and start date in the comment. It shows in the approval email. Approval goes to your business unit approver, then to central H R.",
+    "Leave overlap allowed set to Yes, so you can recruit while the current incumbent is still on payroll. Leave start time and end time blank: entering them has stopped hires from processing. Then set Term or Flex. It's required, and it offers Term, Flex, or N A. Faculty positions use N A.",
+    "Attach the pre-search memo and the position description, add comments, and submit. Central H R approves only with the memo attached. V T S staff, our temporary employees, don't need a pre-search memo. For a faculty position, attach the signed appointment letter, and put the name, department, and start date in the comment. It shows in the approval email. Approval goes to your business unit approver, then to central H R.",
     "Track the approval in Created by Me. Open Created by Me on the Oracle home screen: it lists the transactions you submitted, and shows where each one is in approval.",
     "After approval, open the position, and confirm it's active with the details you entered, before you use it on a requisition.",
     "Three things to remember. Never repurpose a position that is no longer used: inactivate it, and create a new one. The requisition copies the position when it's submitted, so fix the position first. And watch the fields that get positions sent back: standard working hours, job, assignment category, manager, and attachments."
@@ -67,20 +67,23 @@
       177.63
     ],
     [
-      177.86,
-      200.97
+      0.0,
+      24.8,
+      "create-position-hrs.mp3"
     ],
     [
       201.45,
       214.24
     ],
     [
-      214.68,
-      235.25
+      0.0,
+      19.3,
+      "create-position-tf.mp3"
     ],
     [
-      235.67,
-      257.79
+      0.0,
+      23.6,
+      "create-position-att.mp3"
     ],
     [
       258.27,

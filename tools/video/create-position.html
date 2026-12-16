@@ -91,7 +91,7 @@ var form = '<div class="npf" id="npf"><h4>Basic details</h4><div class="g3">' +
   F({ id:'f-et', label:'End Time', bind:'ett' }) + '<div></div><div></div>' +
   F({ label:'Probation Period', bind:'pp' }) + F({ label:'Probation Period Unit', bind:'ppu', icon:'down' }) + '<div></div>' +
   '<div id="f-ovl"><p class="rwlab">Overlap Allowed</p><div class="rwrad"><span><i></i>No</span><span><i class="on"></i>Yes</span></div></div><div></div><div></div>' +
-  F({ id:'f-tf', label:'Term/Flex', bind:'tf', icon:'down', req:true, ddIf:'dd-tf', dd:[['o-na', 'NA'], ['', 'Term'], ['', 'Flex']] }) +
+  F({ id:'f-tf', label:'Term/Flex', bind:'tf', icon:'down', req:true, ddIf:'dd-tf', dd:[['', 'Term'], ['', 'Flex'], ['o-na', 'NA']] }) +
   F({ label:'JCAT', bind:'jcat', icon:'down' }) + '<div></div>' +
   '</div>' +
   '<h4>Budget details</h4><div class="g3">' + F({ label:'Cost Center', bind:'cc', icon:'down' }) + '</div>' +
@@ -141,13 +141,13 @@ camTo('#f-cat', 1.3, .9, 300, 40); pick('#f-loc', 'dd-loc', '#o-loc', 'loc', 'St
 capS(10, 'Assignment category: the one on the memo. Faculty positions: Faculty.');
 move('#f-cat', .8); click(function(){ flag('dd-cat'); }); wait(1.2); move('#o-cat', .5); click(function(){ flag('dd-cat', false); val('cat', 'Professional exempt'); val('ft', 'Full time'); val('rt', 'Regular'); }); wait(.3); mark(10, '#f-cat'); hold(-.2);
 capS(11, 'Standard working hours: always 40. Working hours: the actual hours. 20 of 40 is FTE 0.5.');
-camTo('#f-wh', 1.25, .9, 300, 60); fill('#f-std', 'std', '40', .4); fill('#f-wh', 'wh', '20', .4); val('ft', 'Part time'); hl('#f-ft'); wait(.6); hl(null); mark(11, '#f-wh'); hold(-.2);
+camTo('#f-wh', 1.25, .9, 300, 60); fill('#f-std', 'std', '40', .4); fill('#f-wh', 'wh', '20', .4); val('ft', 'Part time'); hl('#f-ft'); wait(.6); hl('#f-rt'); wait(.6); hl(null); mark(11, '#f-wh'); hold(-.2);
 capS(12, 'Hiring Status: Approved. Head Count 1 is Single incumbent. Faculty: always Single incumbent.');
 camTo('#f-hc', 1.25, .9, 300, 0); hl('#f-hs'); wait(.6); hl(null); pick('#f-type', 'dd-type', '#o-single', 'ptype', 'Single incumbent'); fill('#f-hc', 'hc', '1', .3); val('fte', '0.5'); hl('#f-fte'); wait(.8); hl(null); mark(12, '#f-type'); hold(-.2);
-capS(13, 'Overlap Allowed: Yes. Leave Start Time and End Time blank. Term/Flex is required: faculty use NA.');
+capS(13, 'Overlap Allowed: Yes. Leave Start Time and End Time blank. Term/Flex: Term, Flex, or NA. Faculty use NA.');
 camTo('#f-ovl', 1.25, .9, 300, -60); hl('#f-st'); wait(.5); hl('#f-et'); wait(.5); hl('#f-ovl'); wait(.6); hl(null);
 move('#f-tf', .8); click(function(){ flag('dd-tf'); }); wait(1.0); move('#o-na', .5); click(function(){ flag('dd-tf', false); val('tf', 'NA'); }); wait(.2); mark(13, '#f-tf'); hold(.2);
-capS(14, 'Attach the documents, add comments, and click Submit. Faculty: the signed appointment letter.');
+capS(14, 'Attach the pre-search memo, add comments, and click Submit. Faculty: the signed appointment letter.');
 camTo('#s3', 1.15, .9, 0, 220); wait(.4);
 press('#f-att', function(){ flag('att1'); }); wait(.3); press('#f-att', function(){ flag('att2'); }, .4);
 fill('#f-com', 'com', 'New Program Coordinator position for the lab. Pre-search memo attached.', 1.8); mark(14);
