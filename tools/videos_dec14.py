@@ -54,7 +54,9 @@ def apply(courses):
         c = by[slug]
         name = f"{c['title_pre']} {c['title_em']}".strip()
         title, aid = name, f"{name}, step by step"
-        if not os.path.exists(os.path.join(root, slug, "video", f"{slug}.mp4")):
+        from retire_individual_comp_dec16 import RETIRED   # retired Dec 16, 2026: media removed, the course leaves at the end
+        from promotions_transfers_dec16 import RETIRED as R2
+        if slug not in RETIRED and slug not in R2 and not os.path.exists(os.path.join(root, slug, "video", f"{slug}.mp4")):
             # Still rendering: leave the course as it was. VIDEOS_STRICT=1 makes the final build fail instead.
             assert not os.environ.get("VIDEOS_STRICT"), f"no video for {slug}"
             continue

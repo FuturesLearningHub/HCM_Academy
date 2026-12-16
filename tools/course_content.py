@@ -954,9 +954,24 @@ import jobaid_images_dec14
 jobaid_images_dec14.apply(COURSES)   # every job aid step for a video course gets a still from the video (Dec 14, 2026)
 import create_position_faculty_dec16
 create_position_faculty_dec16.apply(COURSES, VERIFY)   # new course Create a position for a faculty member, from an HCM recording (Dec 16, 2026)
+import additional_compensation_dec16
+additional_compensation_dec16.apply(COURSES, VERIFY)   # new course Add additional compensation, replacing three Individual Compensation courses (Dec 16, 2026)
+import interns_dec16
+interns_dec16.apply(COURSES, VERIFY)   # Interns (Paid and Unpaid) rebuilt as an Oracle walkthrough from an HCM recording (Dec 16, 2026)
 import video_edits_dec16
 video_edits_dec16.apply(COURSES)   # What is an HCM confidentiality reminder; F U M read as letters (Dec 16, 2026)
 import steps_follow_videos_dec16
 steps_follow_videos_dec16.apply(COURSES)   # the video is the source of truth: step titles are its captions (Dec 16, 2026)
+import retire_individual_comp_dec16
+retire_individual_comp_dec16.apply(COURSES)   # the three retired Individual Compensation courses leave; links point to the new course (Dec 16, 2026)
+for _s in retire_individual_comp_dec16.RETIRED: VERIFY.pop(_s, None)
+import promotions_transfers_dec16
+promotions_transfers_dec16.apply(COURSES, VERIFY)   # Promote and Transfers retire: HCMs email PEBC for clearance (Dec 16, 2026)
+import governance as _G   # the Who owns what and What to attach tables read governance: drop retired rows and rebuild them
+for _s in list(retire_individual_comp_dec16.RETIRED) + list(promotions_transfers_dec16.RETIRED): _G.BEFORE.pop(_s, None)
+for _c in COURSES:
+    _t = _c.get("table") or {}
+    if _t.get("title", "").startswith("Who owns what"): _t["rows"] = _G.who_rows()
+    if _t.get("title", "").startswith("What to attach"): _t["rows"] = _G.docs_rows()
 import modules
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)

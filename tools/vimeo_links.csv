@@ -13,9 +13,10 @@ direct-reports,Employee Changes,Direct Reports,direct-reports.mp4,Done,https://v
 end-assignment-vs-terminate,Employee Changes,"End an assignment or terminate employment, including multiple assignments",end-assignment-vs-terminate.mp4,Done,https://vimeo.com/1255309237/0ce15417f1
 involuntary-termination,Employee Changes,Involuntary termination (misconduct),involuntary-termination.mp4,Done,https://vimeo.com/1255309240/fc5079f34c
 offboarding-requirements,Employee Changes,Offboarding process requirements,offboarding-requirements.mp4,Done,https://vimeo.com/1255309241/70c15a252b
-promote,Employee Changes,Promote,promote.mp4,Done,https://vimeo.com/1255309242/1dfd158e0d
+promote,Employee Changes,Promote,promote.mp4,"Retired Dec 16, 2026 (replaced by promotions-transfers): delete from Vimeo when ready",https://vimeo.com/1255309242/1dfd158e0d
 reduction-in-force,Employee Changes,Reduction in force (RIF),reduction-in-force.mp4,Done,https://vimeo.com/1255552925
-transfer-without-requisition,Employee Changes,Transfers and promotions: with or without a requisition,transfer-without-requisition.mp4,Done,https://vimeo.com/1255309253/d50fd669a7
+transfer-without-requisition,Employee Changes,Transfers and promotions: with or without a requisition,transfer-without-requisition.mp4,"Retired Dec 16, 2026 (replaced by promotions-transfers): delete from Vimeo when ready",https://vimeo.com/1255309253/d50fd669a7
+promotions-transfers,Employee Changes,Transfers and promotions: email PEBC for clearance,promotions-transfers.mp4,"To upload (new, Dec 16, 2026)",
 voluntary-termination,Employee Changes,Voluntary termination,voluntary-termination.mp4,Done,https://vimeo.com/1255309257/1ae4e2db4f
 ferpa-for-staff,HCM Foundations,FERPA Tutorial for Staff,ferpa-for-staff.mp4,Done,https://vimeo.com/1255308325/9ef11948f4
 hcm-structure,HCM Foundations,Oracle HCM structure and data integrity,hcm-structure.mp4,Done,https://vimeo.com/1255308328/831ebca709
@@ -41,10 +42,11 @@ update-position,Hiring & Position Management,Update a position,update-position.m
 fmla-tmla-transactions,Leave Administration,Entering and managing FMLA/TMLA absences (continuous vs. intermittent),fmla-tmla-transactions.mp4,Done,https://vimeo.com/1255309349/15df28de54
 leave-workflows,Leave Administration,Leave administration workflows within Oracle,leave-workflows.mp4,Done,https://vimeo.com/1255309352/6f5ee169fc
 exempt-time-off,Leave Administration,Managing Exempt Time Off in Oracle,exempt-time-off.mp4,Done,https://vimeo.com/1255309350/978ed4bf21
-sign-on-bonus,Payroll & Compensation,Add a one-time payment (such as a sign-on bonus),sign-on-bonus.mp4,Done,https://vimeo.com/1255308964/425c578603
-staff-supplement,Payroll & Compensation,Add a staff supplement,staff-supplement.mp4,Done,https://vimeo.com/1255308981/9f63ab0eab
-hcm-role-in-payroll,Payroll & Compensation,"Payroll essentials: your role, pay rules, and common errors",hcm-role-in-payroll.mp4,Done,https://vimeo.com/1255308961/bed5dfd702
-net-one-time-stipend,Payroll & Compensation,Process grossed-up individual compensation,net-one-time-stipend.mp4,Done,https://vimeo.com/1255308962/55b9931ce6
+sign-on-bonus,Payroll & Compensation,Add a one-time payment (such as a sign-on bonus),sign-on-bonus.mp4,"Retired Dec 16, 2026 (replaced by additional-compensation): delete from Vimeo when ready",https://vimeo.com/1255308964/425c578603
+staff-supplement,Payroll & Compensation,Add a staff supplement,staff-supplement.mp4,"Retired Dec 16, 2026 (replaced by additional-compensation): delete from Vimeo when ready",https://vimeo.com/1255308981/9f63ab0eab
+hcm-role-in-payroll,Payroll & Compensation,"Payroll essentials: your role, pay rules, and common errors",hcm-role-in-payroll.mp4,"Replace video (new MP4, Dec 16, 2026): same link",https://vimeo.com/1255308961/bed5dfd702
+net-one-time-stipend,Payroll & Compensation,Process grossed-up individual compensation,net-one-time-stipend.mp4,"Retired Dec 16, 2026 (replaced by additional-compensation): delete from Vimeo when ready",https://vimeo.com/1255308962/55b9931ce6
+additional-compensation,Payroll & Compensation,Add additional compensation,additional-compensation.mp4,"To upload (new, Dec 16, 2026)",
 off-cycle-payment,Payroll & Compensation,Request an off-cycle payment or a watch list item,off-cycle-payment.mp4,Done,https://vimeo.com/1255308963/7e9fab6811
 ukg-time-cards,Payroll & Compensation,"UKG time cards: the weekly check, edits, and time off",ukg-time-cards.mp4,Done,https://vimeo.com/1255308982/d24cddb61f
 add-assignment,Special Employee Populations,"Add Assignment, or add a work relationship?",add-assignment.mp4,Done,https://vimeo.com/1255308710/d3536c63fc
@@ -53,7 +55,7 @@ hire-faculty,Special Employee Populations,Hire a faculty member,hire-faculty.mp4
 early-faculty-hire,Special Employee Populations,Early faculty hire,early-faculty-hire.mp4,Done,https://vimeo.com/1255308711/16e541fe79
 emeritus,Special Employee Populations,Emeritus,emeritus.mp4,Done,https://vimeo.com/1255308709/fb3eb66f99
 ferdc,Special Employee Populations,FERDC,ferdc.mp4,Done,https://vimeo.com/1255554028/0922d78488
-hire-interns,Special Employee Populations,Interns (Paid and Unpaid),hire-interns.mp4,Done,https://vimeo.com/1255308708/e949a7a1fe
+hire-interns,Special Employee Populations,Interns (Paid and Unpaid),hire-interns.mp4,"Replace video (new MP4, Dec 16, 2026): same link",https://vimeo.com/1255308708/e949a7a1fe
 hire-non-worker,Special Employee Populations,Non-Workers,hire-non-worker.mp4,Done,https://vimeo.com/1255308723/a025425023
 student-workers,Special Employee Populations,Student Workers,student-workers.mp4,Done,https://vimeo.com/1255308740/c49f48f105
 student-faculty-changes,Special Employee Populations,Student and faculty assignment changes,student-faculty-changes.mp4,Done,https://vimeo.com/1255308730/e302f65d32

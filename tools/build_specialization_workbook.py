@@ -54,7 +54,14 @@ def sheet(wb, title, headers, rows, widths, links=(), first=False):
 oracle, everything, soon = [], [], []
 # Courses added after the Specialization was built in Oracle (Dec 15, 2026) get the next free code in their section,
 # so the codes already in Oracle never change.
-ADDED_LATER = {"student-expense-only": "HCMA-ORA-308", "hire-faculty": "HCMA-ORA-309", "create-position-faculty": "HCMA-ORA-310"}
+ADDED_LATER = {"student-expense-only": "HCMA-ORA-308", "hire-faculty": "HCMA-ORA-309", "create-position-faculty": "HCMA-ORA-310",
+               "hire-interns": "HCMA-ORA-311", "additional-compensation": "HCMA-ORA-405"}
+PINNED = {"off-cycle-payment": "HCMA-ORA-404",   # keeps its code after HCMA-ORA-401 to 403 were retired (Dec 16, 2026)
+          # keep their codes after HCMA-ORA-505 and 506 were retired (Dec 16, 2026)
+          "voluntary-termination": "HCMA-ORA-507", "involuntary-termination": "HCMA-ORA-508",
+          "reduction-in-force": "HCMA-ORA-509", "end-assignment-vs-terminate": "HCMA-ORA-510"}
+RETIRED_CODES = [("HCMA-ORA-401", "Add a one-time payment"), ("HCMA-ORA-402", "Add a staff supplement"), ("HCMA-ORA-403", "Process grossed-up additional compensation"),
+                 ("HCMA-ORA-505", "Promote an employee"), ("HCMA-ORA-506", "Transfer or promote, with or without a requisition")]
 for si, s in enumerate(M.SECTIONS, 1):
     k = 0
     for m in s["modules"]:
@@ -78,7 +85,7 @@ for si, s in enumerate(M.SECTIONS, 1):
                     row["code"] = ADDED_LATER[l]; row["order"] = 0
                 else:
                     k += 1
-                    row["code"] = f"HCMA-ORA-{si}{k:02d}"; row["order"] = k
+                    row["code"] = PINNED.get(l, f"HCMA-ORA-{si}{k:02d}"); row["order"] = k
                 oracle.append(row)
             everything.append(row)
 
@@ -89,7 +96,8 @@ wb = Workbook()
 # 1. Read me
 ws = sheet(wb, "Read me", ["Item", "Value"], [
     ["Workbook", "Oracle HCM Specialization: build sheet for Oracle Learning"],
-    ["Updated", "Dec 15, 2026"],
+    ["Updated", "Dec 16, 2026"],
+    ["Retired Dec 16, 2026", "; ".join(f"{c} {t}" for c, t in RETIRED_CODES) + ". HCMA-ORA-401 to 403 are replaced by HCMA-ORA-405 Add additional compensation. HCMA-ORA-505 and 506 are replaced by Transfers and promotions: email PEBC for clearance, a process course outside Oracle with no code. Remove them from the Specialization in Oracle."],
     ["Build guide", "docs/Oracle_Specialization_Build.md (step by step)"],
     ["HCM Academy site", SITE + "/"],
     ["Specialization", f"Oracle HCM Specialization: 7 sections, {len(oracle)} courses, about {sum(r['mins'] for r in oracle)} minutes"],

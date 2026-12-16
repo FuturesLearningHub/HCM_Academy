@@ -1,6 +1,6 @@
 {
  "pass": 0.8,
-  "tries": 2,
+ "tries": 2,
  "topics": {
   "foundations": "HCM Foundations",
   "hiring": "Hiring & Position Management",
@@ -118,15 +118,15 @@
   {
    "topic": "populations",
    "course": "hire-interns",
-   "src": "If yes, the intern is an employee. Hire them through the process for their worker type",
+   "src": "A paid intern is an employee.",
    "q": "A department will pay an intern. How is the intern set up?",
    "o": [
     "As a nonworker, since internships are temporary",
-    "As an employee, hired for their worker type",
+    "As an employee: payroll eligible, as a Student Worker",
     "As an affiliate with a stipend for the term"
    ],
    "a": 1,
-   "why": "A paid intern is an employee and is hired, paid, and set up like any other worker of their type."
+   "why": "A paid intern is an employee: turn on Payroll details and Salary from the requisition, and set them up as Active - Payroll Eligible, Student Worker, not as an affiliate."
   },
   {
    "topic": "payroll",
@@ -195,16 +195,16 @@
   },
   {
    "topic": "changes",
-   "course": "promote",
-   "src": "If the promotion came from an Oracle Recruiting requisition, PCB Internal Talent Acquisition processes it and you do not submit it.",
-   "q": "An employee is promoted after applying to a posted requisition in Oracle Recruiting. Do you submit the promotion?",
+   "course": "promotions-transfers",
+   "src": "For both, email PEBC, at PEBC@vanderbilt.edu, for clearance.",
+   "q": "A manager wants to promote someone on their team. What do you do first?",
    "o": [
-    "No, it is processed centrally from the requisition",
-    "Yes, as the HCM in their business unit",
-    "Yes, after the new manager approves it"
+    "Submit Promote in Oracle",
+    "Email PEBC@vanderbilt.edu for clearance",
+    "Create a direct hire"
    ],
-   "a": 0,
-   "why": "Moves that come from a requisition are processed centrally, so you do not submit them. You submit a promotion only when there is no requisition."
+   "a": 1,
+   "why": "Promotions and transfers start with an email to PEBC for clearance, not a transaction in Oracle."
   },
   {
    "topic": "leave",
@@ -471,7 +471,7 @@
   {
    "topic": "populations",
    "course": "hire-interns",
-   "src": "DOL Fact Sheet #71 lists seven factors courts weigh to decide who benefits most. No single factor decides it.",
+   "src": "An internship can be unpaid only when the intern, not Vanderbilt, is the primary beneficiary.",
    "q": "A department plans an unpaid internship and says the intern signed a form agreeing to no pay. Is that enough to make it unpaid?",
    "o": [
     "Yes, a signed agreement settles it",
@@ -509,8 +509,8 @@
   },
   {
    "topic": "payroll",
-   "course": "staff-supplement",
-   "src": "No known end: leave Ongoing on, and put a reminder on your calendar to end it.",
+   "course": "additional-compensation",
+   "src": "No known end? Leave Ongoing on, and set a reminder to end it.",
    "q": "A staff member takes on interim duties with a supplement, and no one knows when the role will be filled. How do you handle the end date?",
    "o": [
     "Guess an end date one year out",
@@ -522,8 +522,8 @@
   },
   {
    "topic": "payroll",
-   "course": "net-one-time-stipend",
-   "src": "Net is what the employee takes home, and Oracle grosses it up to cover the taxes.",
+   "course": "additional-compensation",
+   "src": "Use Net only when the employee should take home an exact amount: Oracle grosses it up to cover the taxes.",
    "q": "A manager wants an employee to take home exactly $500 for a home office payment. How do you set it up?",
    "o": [
     "As a $500 gross one-time payment",

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Transfers and promotions explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A process outside Oracle, shown as a branded board.
+     Every line comes from the course "Transfers and promotions: email PEBC for clearance" (Dec 16, 2026). -->
+<link rel="stylesheet" href="engine/engine.css" />
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script src="engine/house.js"></script>
+<script src="board-scene.js"></script>
+<script>
+boardScene({ eyebrow:'HCM Academy · Employee Changes', pre:'Transfers and promotions: email PEBC for ', em:'clearance', post:'.',
+  p:"You don't process a promotion or a transfer in Oracle. When an employee is moving to a new job, your part is one email.", meta:'Promotions and transfers',
+  rail:['Email PEBC', 'What to include', 'Wait for clearance'],
+  pages:[
+    { pre:'Moving to a new job? Email ', em:'PEBC', post:'.', lines:['Promotion or transfer: email PEBC@vanderbilt.edu for clearance.', "You don't process the move in Oracle."],
+      art:B.doc(1, 'Promotions and transfers', 'Two kinds of move, one first step', [['Promotion', 'A move up to a higher job, usually with a level increase and a pay change'], ['Transfer', 'A move to another job or business unit: up, across, or down'], ['First step for both', 'Email PEBC@vanderbilt.edu for clearance']]) },
+    { pre:'Say who is moving, and to ', em:'what', post:'.', lines:['Name the employee and the new job, and give the date.'],
+      art:B.doc(2, 'Email to PEBC@vanderbilt.edu', 'What to include', [['Employee', 'Name and employee ID'], ['Today', 'Current job and business unit'], ['Moving to', 'New job and business unit'], ['Date', 'When the move should take effect']]) },
+    { pre:'Wait for ', em:'clearance', post:'.', lines:['PEBC replies when the move is cleared.'],
+      art:B.lines(3, 'Until PEBC replies', 'Hold off', [[0, "Don't start Promote or Transfer in Oracle"], [0, "Don't tell the employee the move is final"], [1, 'Answer any questions PEBC sends']]) }
+  ],
+  out:{ pre:'Three things to ', em:'remember', post:'.', items:['A promotion or a transfer starts with an email to PEBC@vanderbilt.edu for clearance, not a transaction in Oracle.',
+    'Include the employee, their current job, the new job, and the date.',
+    'Same level, same business unit? That is Change Assignment, with the reason Position Change Within a Business Unit.'] } });
+</script>
+</body>
+</html>
