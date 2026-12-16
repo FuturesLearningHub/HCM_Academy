@@ -562,6 +562,15 @@ def main():
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(c, i, total))
     print(f"built {total} courses")
+    import retire_individual_comp_dec16 as R, promotions_transfers_dec16 as PT   # retired courses: old links land on the course that replaced them
+    moved = [(old, R.NEW, "Add additional compensation") for old in R.RETIRED] + \
+            [(old, PT.SLUG, PT.COURSE["name"]) for old in PT.RETIRED]
+    for old, new, name in moved:
+        d = os.path.join(ROOT, "courses", old); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Moved: {name}</title>'
+                    f'<meta http-equiv="refresh" content="0; url=../{new}/"><link rel="canonical" href="../{new}/"></head>'
+                    f'<body><p>This course is now part of <a href="../{new}/">{name}</a>.</p></body></html>')
     build_assessments()
     build_changes()
     import build_modules
