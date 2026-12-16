@@ -89,6 +89,9 @@
 .gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
 .gdd div small{ color:var(--o-ink2); font-size:12.5px; }
 .gdd div.hov{ background:#EFEDEA; }
+#f-why ~ .gdd > div:first-child{ font-weight:600; font-size:12.5px; color:var(--o-ink2); border-bottom:1px solid #DCD8D3; }
+#f-why ~ .gdd > div:first-child small{ font-weight:600; }
+#f-why ~ .gdd div{ padding:8px 16px; }
 .gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
 .gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
 .gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
@@ -223,7 +226,7 @@ function eiSearch(rows){
     '<div class="ewrap"><div class="sortby"><span>Sort By Relevance' + I('down') + '</span></div><div class="etab" data-if="eires"><div class="r h"><span>Name</span><span>Business Title</span><span>Person Number</span><span>Assignment Number</span><span>Assignment Status</span><span>Worker Type</span></div>' +
     rows.map(function(r){ return '<div class="r"' + (r[0] ? ' id="' + r[0] + '"' : '') + '><span><b' + (r[0] ? ' id="' + r[0] + '-n"' : '') + '>' + E(r[1]) + '</b></span><span>' + E(r[2]) + '</span><span>' + r[3] + '</span><span>' + r[4] + '</span><span>' + r[5] + '</span><span>' + r[6] + '</span></div>'; }).join('') + '</div></div>');
 }
-var MENU = ['Change Assignment', 'Change Location', 'Change Manager', 'Change Salary', 'Change Working Hours', 'Direct Reports', 'Promote', 'Transfer', 'Terminate Employment'];
+var MENU = ['Individual Compensation', 'Change Salary', 'Add Assignment', 'Create Work Relationship', 'Additional Assignment Info', 'Cancel Work Relationship', 'Change Location', 'Change Manager', 'Change Worker Type', 'Change Working Hours', 'Direct Reports'];
 /* rows: [label, value, newValue, flag]; a newValue shows (highlighted) once its flag is on */
 function eiDetail(id, P, rows, extra){
   return C.page(id, '<div class="eband2"></div><div class="etitle">' + I('back') + 'Employment Info</div>' +
@@ -275,13 +278,17 @@ VIDEO.add(eiSearch([['r-p', P.name, P.title, '3051192', 'E3051192', 'Active - Pa
 VIDEO.add(eiDetail('det', P, ROWS));
 VIDEO.add(gpage('g1', G, 1, '<div class="row2" id="g-when">' +
   fl({ id:'f-when', label:'When does the salary change start?', bind:'when', icon:'cal', req:true }) +
-  fl({ id:'f-way', label:"What's the way to change the salary?", bind:'way', icon:'down', ddIf:'dd-way', dd:[['o-cs', 'Change salary']] }) +
-  fl({ id:'f-why', label:'Why are you changing the salary?', bind:'why', icon:'down', ddIf:'dd-why', dd:[['o-ret', 'Retention'], ['', 'Reclass'], ['', 'Market'], ['', 'Counteroffer'], ['', 'Equity'], ['', 'Central HR update'], ['', 'Exempt / non-exempt change'], ['', 'Change in working hours']] }) +
+  fl({ id:'f-way', label:"What's the action name?", bind:'way', icon:'down', ddIf:'dd-way', dd:[['o-cs', 'Change Salary']] }) +
+  fl({ id:'f-why', label:'Why are you changing the salary?', bind:'why', icon:'down', ddIf:'dd-why', dd:[['', 'Action Reason', 'Action Reason Code'], ['', 'Assignment during PYS Leave', 'PYSCHG'], ['', 'Career Progression', 'CMP_PROG'], ['', 'Central HR Update', 'CENTRAL_HR_UPDATE'],
+    ['', 'Change in Appointment Basis (9/12)', 'CMP_PAY_CHG_APPT_BASIS'], ['', 'Change in Work Hours', 'CMP_WKHR'], ['', 'Change to FLSA Exempt Salaried', 'CMP_FLSA_EXEMPT'], ['', 'Change to FLSA Non-Exempt Hourly', 'CMP_FLSA_NE'],
+    ['', 'End Assignment', 'CMP_END_ASSIGN'], ['', 'New Hire', 'CMP_NEWH'], ['', 'Pay Decrease - Reclass', 'CMP_RECLASS_REDUCEPAY'], ['', 'Pay Increase - Annual Increase', 'CMP_ANNUAL_INCREASE'],
+    ['', 'Pay Increase - Collective Bargaining', 'CMP_COLLECTIVE_BARGAIN'], ['', 'Pay Increase - Competencies', 'CMP_COMPETENCIES']] }) +
   fl({ label:'Business Unit', value:'Arts and Science' }) + '</div>', B('g1')));
 VIDEO.add(gpage('g2', G, 2, salBody('7'), B('g2', true)));
-VIDEO.add(gpage('g3', G, 3, '<div id="g-doc"><div class="row2">' + fl({ id:'f-dt', label:'Document Type', bind:'dt', icon:'down', ddIf:'dd-dt', dd:[['o-dt', 'Retention Letter']] }) + fl({ id:'f-dn', label:'Name', bind:'dn' }) + '</div>' +
+VIDEO.add(gpage('g3', G, 3, '<div id="g-doc"><div style="margin:0 0 14px"><span id="f-dadd" style="display:inline-block;border:1px solid #bdb9b3;border-radius:4px;padding:5px 12px;font-size:13px;color:#555;background:#fff">+ Add</span></div><div class="row2">' + fl({ id:'f-dt', label:'Document Type', bind:'dt', icon:'down', ddIf:'dd-dt', dd:[['o-dt', 'Salary Increase', 'All Countries · Audit']] }) + fl({ label:'Category', bind:'cat', ro:true }) +
+  fl({ id:'f-dn', label:'Name', bind:'dn' }) + fl({ id:'f-iss', label:'Issued On', bind:'iss', icon:'cal' }) + '</div>' +
   '<p class="gq">Attachments</p><div class="gatt" id="f-datt">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="datt">' + I('doc') + 'Signed retention letter.pdf</div></div>', B('g3', true)));
-VIDEO.add(gpage('g4', G, 4, comments('Retention approval.pdf'), B('g4', true)));
+VIDEO.add(gpage('g4', G, 4, comments('Signed retention letter.pdf'), B('g4', true)));
 VIDEO.add(cbm('Change Salary: Morgan Ashby', ['Change Working Hours: Sam Patel', '12/3/2026'], '12/14/2026'));
 VIDEO.add(eiDetail('det2', P, ROWS, SAL('det2')));
 
@@ -295,9 +302,9 @@ action('det', 'Change Salary'); mark(1, '#det-m-change-salary'); hold(-.3);
 hl(null); press('#det-m-change-salary', null, .5); camTo(null, 1, 0); scene('g1'); wait(.3);
 capS(2, 'Enter the effective date: when the new salary starts.');
 gcam('#g-when', 1.35, 150, 20); fillG('#f-when', 'when', '1/1/2027', .8); wait(.4); mark(2, '#f-when'); hold(-.3);
-capS(3, 'Action: Change salary. Then pick the reason.');
-pickG('#f-way', 'dd-way', '#o-cs', function(){ setv('way', 'Change salary'); }); wait(.2);
-move('#f-why', .8); click(function(){ flag('dd-why'); }); wait(1.4); move('#o-ret', .6); click(function(){ flag('dd-why', false); setv('why', 'Retention'); }); wait(.4); mark(3, '#g-when'); hold(-.3);
+capS(3, 'Action name: Change Salary. Then pick the reason.');
+pickG('#f-way', 'dd-way', '#o-cs', function(){ setv('way', 'Change Salary'); }); wait(.2);
+move('#f-why', .8); click(function(){ flag('dd-why'); }); wait(.3); camTo('#f-why ~ .gdd', 1.15, .7, 0, 40); wait(2.4); camTo('#g-when', 1.35, .7, 150, 20); click(function(){ flag('dd-why', false); }); fillG('#f-why', 'why', 'Retention', .6); wait(.4); mark(3, '#g-when'); hold(-.3);
 capS(4, 'Continue. The salary section shows the current salary and salary basis.');
 camTo(null, 1, .6); press('#c-g1', null, .7); scene('g2'); setv('samt', '80,000.00'); setv('aamt', '0.00'); setv('apct', '0.00'); val('asal', '80,000.00 USD (FTE 1)'); val('afs', '80,000.00 USD');
 val('cur', '80,000.00 USD Annually'); val('curd', '+2,000.00 ( +2.56% )'); val('prop', '80,000.00 USD Annually'); val('propd', '+0.00 ( +0.00% )'); wait(.3);
@@ -308,11 +315,11 @@ val('prop', '85,000.00 USD Annually'); val('propd', '+5,000.00 ( +6.25% )'); wai
 capS(6, 'Review the amount, the percentage change, and the date. Then Continue.');
 hl('#g-prop'); wait(1.2); hl(null); mark(6, '#g-prop'); hold(-.3);
 next('#c-g2', 'g3');
-capS(7, 'Add the signed letter in Document Records. It files once approved.');
-gcam('#g-doc', 1.3, 150, 40); pickG('#f-dt', 'dd-dt', '#o-dt', function(){ setv('dt', 'Retention Letter'); }); fillG('#f-dn', 'dn', 'Retention letter, Morgan Ashby', .9);
-press('#f-datt', function(){ flag('datt'); }, .7); wait(.5); mark(7, '#g-doc'); hold(-.3);
+capS(7, 'Document Records section: add the approved document (type Salary Increase).');
+gcam('#g-doc', 1.3, 150, 40); press('#f-dadd', function(){}, .6); wait(.2); pickG('#f-dt', 'dd-dt', '#o-dt', function(){ setv('dt', 'Salary Increase'); val('cat', 'Audit'); });
+press('#f-datt', function(){ flag('datt'); }, .7); wait(.3); fillG('#f-dn', 'dn', 'Retention Increase', .8); fillG('#f-iss', 'iss', '1/1/2027', .7); wait(.4); mark(7, '#g-doc'); hold(-.3);
 next('#c-g3', 'g4');
-capS(8, 'Explain why, as if the approver has no backstory. Attach, then Submit.');
+capS(8, 'Explain why, as if the approver has no backstory. Attach the same document, then Submit.');
 gcam('#f-com', 1.3, 150, 80); fillG('#f-com', 'com', 'Retention increase for Morgan Ashby. Signed retention letter attached.', 1.4); press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(8); hold(-.3);
 camTo(null, 1, .6); move('#s-g4', .7); hl('#s-g4'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0);
 capS(9, 'Track the approval in Created by Me.');
