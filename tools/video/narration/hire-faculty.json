@@ -1,0 +1,119 @@
+{
+  "voice": "Nhs7eitvQWFTQBsf0yiT",
+  "note": "One read of the whole script, Dec 16, 2026, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Hire a faculty member, built from the HCM recordings of a faculty hire and the ABBR.",
+  "script": [
+    "Hire a faculty member in Oracle HCM. Faculty are hired with Hire an Employee, into a position you created for that faculty member. The signed appointment letter drives the dates, the salary, and the appointment type.",
+    "Before you start, have three things. The position, created for this faculty member, and its number. The new employee form, with the person's details and preferred email. And the signed appointment letter.",
+    "On the Home page, go to Our Workforce. Under Quick Actions, select Hire an Employee.",
+    "On Info to include, turn on Payroll details, Salary, and Compensation. Leave Direct reports off, unless the person is coming in as a chair or director. Click Continue.",
+    "On When and why, enter the hire date from the letter, such as January first. The legal employer is The Vanderbilt University. The way to hire is Hire, and the reason is Hire - Employment.",
+    "Type the business unit slowly, and select it. Then paste the position number into Position, and select the position. The list shows each position's name, code, job, and department.",
+    "On Personal details, enter the last and first name as on the appointment letter. Use Preferred First Name for a professional name the person goes by. Then gender, date of birth, and citizenship.",
+    "Click National identifiers. Enter the Social Security number, and check it before you save. A wrong number is very hard to fix. Leave the issue and expiration dates blank.",
+    "On Communication info, click Email details, select Home Email, and enter the preferred email from the new employee form. A phone is optional.",
+    "On Addresses, enter the home address, not a mailing address, and select the match Oracle suggests. It shows as Primary. On Position override, leave the boxes as they are, and continue.",
+    "On Assignment, set Assignment Status to Active - Payroll Eligible. Active - No Payroll means the person isn't paid. Set Person Type to Faculty. The business unit, position, job, department, and category come from the position.",
+    "Select the location where they will work. All faculty are salaried. Enter the weekly working hours, such as ten for one course.",
+    "Faculty Appointment Type defaults to Non-Faculty Appointment. Change it, for example to Faculty - Independent Appointment for someone hired only to teach. Working with Minors is required. Then the department's default expense account.",
+    "On Managers, click Add, select the manager, set Manager Type to Line manager, and save.",
+    "On Work relationship info, select Include in the new hire report. Every faculty employee needs an I-9, and Payroll uses the report to report new hires to the State of Tennessee. Exclude is only for people who aren't employees.",
+    "On Payroll details, use Regular Monthly for a semester appointment, and Academic Monthly for nine over twelve. Monthly payrolls need no time card.",
+    "On Salary, the basis is V U Annual Salary Basis, and the amount is annual. For nine over twelve, use the salary on the letter. For a semester appointment, use an annual amount that pays the letter's amount over the semester.",
+    "On Compensation, add the Annual Base Benefit Rate, A B B R, for a semester hire. Enter the actual salary from the letter, clear Ongoing, and set the end date, such as May fifteenth. Never leave it ongoing.",
+    "A relocation goes on the same hire. Add One-Time or Recurring Payment, with the option Relocation, and the amount. Nine over twelve hires get no A B B R, unless they start early with no salary.",
+    "On Comments and attachments, attach the signed appointment letter, and the salary spreadsheet if you used one. Add a comment that says what the hire is and who pays for it. Then submit.",
+    "Track the approval in Created by Me, on the Oracle home screen.",
+    "Three things to remember. Check the Social Security number before you save it. Never leave an A B B R ongoing. And include faculty in the new hire report."
+  ],
+  "clips": [
+    [
+      0.0,
+      15.21
+    ],
+    [
+      15.76,
+      29.51
+    ],
+    [
+      30.07,
+      36.87
+    ],
+    [
+      37.33,
+      49.93
+    ],
+    [
+      50.42,
+      61.6
+    ],
+    [
+      61.91,
+      75.19
+    ],
+    [
+      75.44,
+      90.97
+    ],
+    [
+      91.41,
+      103.29
+    ],
+    [
+      103.8,
+      113.74
+    ],
+    [
+      114.28,
+      127.07
+    ],
+    [
+      127.51,
+      144.36
+    ],
+    [
+      144.77,
+      153.45
+    ],
+    [
+      153.88,
+      172.0
+    ],
+    [
+      172.32,
+      176.83
+    ],
+    [
+      177.28,
+      193.32
+    ],
+    [
+      193.75,
+      204.2
+    ],
+    [
+      204.63,
+      219.99
+    ],
+    [
+      220.44,
+      235.48
+    ],
+    [
+      235.81,
+      249.81
+    ],
+    [
+      250.28,
+      261.75
+    ],
+    [
+      262.16,
+      266.18
+    ],
+    [
+      266.67,
+      278.44
+    ]
+  ],
+  "locked": false
+}

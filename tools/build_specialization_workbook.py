@@ -54,7 +54,7 @@ def sheet(wb, title, headers, rows, widths, links=(), first=False):
 oracle, everything, soon = [], [], []
 # Courses added after the Specialization was built in Oracle (Dec 15, 2026) get the next free code in their section,
 # so the codes already in Oracle never change.
-ADDED_LATER = {"student-expense-only": "HCMA-ORA-308"}
+ADDED_LATER = {"student-expense-only": "HCMA-ORA-308", "hire-faculty": "HCMA-ORA-309"}
 for si, s in enumerate(M.SECTIONS, 1):
     k = 0
     for m in s["modules"]:

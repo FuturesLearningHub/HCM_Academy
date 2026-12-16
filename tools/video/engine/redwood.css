@@ -1,0 +1,120 @@
+/* Redwood pages as recorded at Vanderbilt (Dec 2026 HCM recordings): the Positions search and New Position form, the Hire an
+   Employee guided flow with its step rail, Info to include toggles, saved rows, and the Additional compensation drawer.
+   Load after engine.css; builders in redwood.js. */
+
+/* ---------- dark band pages (Positions search, New Position) ---------- */
+.rwb{ position:absolute; left:0; top:86px; width:1440px; height:118px; background:#3A3836; color:#fff; }
+.rwb .tt{ position:absolute; left:110px; top:20px; display:flex; gap:12px; align-items:center; font-size:24px; font-weight:700; }
+.rwb .tt svg{ width:20px; height:20px; color:#fff; }
+.rwb .sb{ position:absolute; left:110px; top:62px; width:860px; height:38px; border:1px solid rgba(255,255,255,.55); border-radius:4px; background:#2C2A28; display:flex; align-items:center; padding:0 12px; font-size:14px; color:rgba(255,255,255,.72); }
+.rwb .sb .grow{ flex:1; white-space:nowrap; overflow:hidden; } .rwb .sb svg{ width:18px; height:18px; color:#fff; }
+.rwb .sb .caret{ background:#fff; }
+.rwb .btn2{ position:absolute; top:18px; height:36px; padding:0 18px; border-radius:4px; font:600 14px Inter; display:flex; align-items:center; }
+.rwb .btn2.cx{ right:200px; border:1px solid rgba(255,255,255,.7); color:#fff; }
+.rwb .btn2.sx{ right:110px; background:#fff; color:#1c1c1c; }
+.rwchips{ position:absolute; left:110px; top:212px; display:flex; gap:8px; }
+.rwchips span{ border:1px solid #8F8A85; border-radius:4px; padding:5px 10px; font-size:12.5px; background:#fff; color:#312D2A; }
+.rwchips span.on{ background:#E8EEF6; border-color:#1F5BA8; color:#1F5BA8; font-weight:600; }
+.rwcard{ position:absolute; left:110px; top:252px; width:1220px; background:#fff; border:1px solid #E2DED9; border-radius:6px; padding:34px 40px; }
+.rwcard .empty b{ display:block; font-size:19px; margin-bottom:16px; }
+.rwcard .ob{ display:inline-flex; height:34px; align-items:center; padding:0 16px; border:1px solid #8F8A85; border-radius:4px; font:600 14px Inter; background:#fff; }
+
+/* New Position: a long white form under the band; three columns */
+.npf{ position:absolute; left:250px; top:176px; width:940px; background:#fff; border:1px solid #E2DED9; border-radius:6px; padding:28px 34px 40px; }
+.npf h4{ margin:26px 0 14px; font-size:18px; font-weight:700; } .npf h4:first-child{ margin-top:0; }
+.npf h5{ margin:14px 0 8px; font-size:14px; font-weight:700; }
+.g3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px 18px; }
+.g3 .sp{ grid-column:span 1; }
+.req{ position:absolute; right:2px; bottom:-17px; font-size:11px; color:rgba(22,21,19,.55); }
+.rwrad{ display:flex; gap:22px; align-items:center; font-size:14.5px; padding-top:4px; }
+.rwrad i{ display:inline-block; width:16px; height:16px; border-radius:50%; border:1.5px solid #6F6A65; vertical-align:-3px; margin-right:6px; }
+.rwrad i.on{ border:5px solid #312D2A; }
+.rwlab{ font-size:12px; color:var(--o-ink2); margin-bottom:6px; }
+.grow2{ display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid #E2DED9; padding:10px 0; font-size:14.5px; }
+.grow2 small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.rwta{ min-height:88px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:10px 14px; font-size:15px; line-height:1.45; }
+.rwta.focus{ border:2px solid #1F5BA8; }
+.rwhelp{ font-size:11.5px; color:var(--o-ink2); margin-top:4px; }
+.rwdrop{ margin-top:16px; border:1px dashed #8F8A85; border-radius:6px; padding:16px; text-align:center; font-size:13px; color:var(--o-ink2); }
+.rwdrop b{ display:block; color:#312D2A; font-size:14px; }
+.rwfile{ display:flex; gap:10px; align-items:center; margin-top:10px; padding:10px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:14.5px; }
+.rwfile svg{ width:18px; height:18px; color:#946E24; }
+
+/* ---------- guided flow (Hire an Employee, Individual Compensation) ---------- */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:150px; top:0; width:800px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:950px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; bottom:40px; margin:0; padding:0; list-style:none; }
+.side li{ padding:10px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14px; color:rgba(255,255,255,.55); position:relative; }
+.side li.dn{ color:#fff; }
+.side li.on{ color:#fff; font-weight:700; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:13px; border:8px solid transparent; border-left-color:#fff; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:54px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 32px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:136px; width:704px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F1EFED; border-color:#F1EFED; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl .v{ font-size:15.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px 24px; margin-bottom:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:10px 16px; font-size:14px; display:grid; gap:24px; white-space:nowrap; }
+.gdd div.hd{ font-weight:600; font-size:12px; color:var(--o-ink2); border-bottom:1px solid #E2DED9; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .more{ color:#1F5BA8; font-size:13px; }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.gsub{ font-size:14px; font-weight:700; margin:4px 0 12px; }
+.gob{ display:inline-flex; gap:6px; align-items:center; height:34px; padding:0 14px; border:1px solid #8F8A85; border-radius:4px; font:600 14px Inter; background:#fff; }
+.gob svg{ width:16px; height:16px; }
+.gobx{ font-size:13.5px; font-weight:600; margin:8px 0 18px; }
+/* Info to include */
+.tg4{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.tgc{ background:#fff; border:1px solid #E2DED9; border-radius:8px; padding:18px 20px 16px; height:150px; position:relative; }
+.tgc b{ font-size:16px; } .tgc p{ margin:8px 0 0; font-size:13.5px; color:var(--o-ink2); line-height:1.4; }
+.tgs{ position:absolute; left:20px; bottom:16px; width:40px; height:22px; border-radius:11px; background:#C9C4BE; }
+.tgs::after{ content:''; position:absolute; left:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .2s; }
+.tgs.on{ background:#1E7B8A; } .tgs.on::after{ left:21px; }
+/* saved rows (national ID, email, address, manager, compensation) */
+.svd{ display:flex; gap:28px; align-items:flex-start; border-bottom:1px solid #E2DED9; padding:12px 0; font-size:14px; position:relative; }
+.svd small{ display:block; color:var(--o-ink2); font-size:11.5px; }
+.svd .pill{ display:inline-block; background:#E8E4DF; border-radius:10px; padding:2px 10px; font-size:12px; font-weight:600; }
+.svd .pill.g{ background:#DDEFE0; color:#2E6B3A; }
+.svd .ed{ position:absolute; right:4px; top:16px; width:18px; height:18px; color:#555; }
+.cmp{ border-bottom:1px solid #E2DED9; padding:14px 0; font-size:14px; position:relative; }
+.cmp b{ font-size:15.5px; } .cmp .ln{ color:var(--o-ink2); font-size:13px; margin-top:4px; }
+.cmp .kv2{ display:flex; gap:40px; margin-top:8px; } .cmp .kv2 small{ display:block; color:var(--o-ink2); font-size:11.5px; }
+.cmp .mo{ position:absolute; right:6px; top:14px; font-weight:700; letter-spacing:2px; }
+.ymenu{ position:absolute; right:0; top:38px; background:#fff; border:1px solid #DCD8D3; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); z-index:7; }
+.ymenu div{ padding:9px 22px; font-size:14px; } .ymenu div.hov{ background:#EFEDEA; }
+.warnb{ display:flex; gap:10px; align-items:center; background:#FFF4D6; border:1px solid #E9C770; border-radius:6px; padding:9px 14px; font-size:13.5px; margin-bottom:16px; }
+.rng{ margin-top:8px; font-size:12.5px; color:var(--o-ink2); }
+.rng b{ display:block; font-size:16px; color:#161513; margin:2px 0 8px; }
+.rng .bar{ height:4px; background:#DCD8D3; border-radius:2px; position:relative; }
+.rng .bar i{ position:absolute; left:4%; top:-4px; width:12px; height:12px; border-radius:50%; background:#2E8B4A; }
+/* drawer */
+.dscrim{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:rgba(60,58,56,.45); z-index:8; }
+.drw{ position:absolute; right:0; top:86px; width:560px; height:914px; background:#fff; z-index:9; box-shadow:-10px 0 30px rgba(0,0,0,.25); padding:30px 32px; }
+.drw h3{ margin:0 0 24px; font-size:22px; font-weight:700; }
+.drw .ft{ position:absolute; right:32px; bottom:36px; display:flex; gap:10px; }
+.drw .ft span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.drw .ft .c{ border:1px solid #8F8A85; } .drw .ft .s{ background:#312D2A; color:#fff; }
+.rwchk{ display:flex; gap:10px; align-items:center; font-size:14.5px; margin:6px 0 20px; }
+.rwchk i{ width:18px; height:18px; border:1.5px solid #6F6A65; border-radius:3px; display:inline-flex; align-items:center; justify-content:center; }
+.rwchk i.on{ background:#312D2A; border-color:#312D2A; }
+.rwchk i.on::after{ content:''; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); margin-top:-2px; }
+/* Individual Compensation person search */
+.icres .tr span:first-child{ color:#1F5BA8; font-weight:600; }
+.chips2 .x{ margin-left:6px; }

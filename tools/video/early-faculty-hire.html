@@ -10,6 +10,7 @@
      Payment, Sign on Bonus, and Relocation are Options under Add One-Time or Recurring Payment (option labels to be confirmed).
      Every caption and narration line comes from the course "Early faculty hire". -->
 <link rel="stylesheet" href="engine/engine.css" />
+<link rel="stylesheet" href="engine/redwood.css" />
 <style>
 /* gold title cards, after the recording */
 .card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
@@ -55,60 +56,6 @@
 .tsearch{ position:absolute; left:110px; top:176px; width:620px; }
 .tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
 .tres{ position:absolute; left:110px; top:268px; width:1220px; }
-/* Redwood guided flow */
-.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
-.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
-.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
-.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
-.side .ct small{ font-size:22px; color:#cfcfcf; }
-.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
-.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
-.side li.on{ color:#fff; font-weight:600; }
-.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
-.side li.help{ color:#fff; border-bottom:0; }
-.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
-.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
-.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
-.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
-.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
-.gbody{ position:absolute; left:48px; top:140px; width:624px; }
-.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
-.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
-.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
-.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
-.fl .ph{ color:rgba(22,21,19,.5); }
-.fl.empty .lb{ font-size:15px; margin-top:9px; }
-.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
-.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
-.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
-.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
-.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
-.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
-.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
-.gasg svg{ width:18px; height:18px; }
-.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
-.gdd.up{ top:auto; bottom:58px; }
-.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
-.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
-.gdd div.hov{ background:#EFEDEA; }
-.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
-.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
-.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
-.gbtn .lk{ color:#312D2A; }
-.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
-.gbtn .pr{ background:#312D2A; color:#fff; }
-.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
-.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
-.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
-.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
-.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
-.gatt svg{ width:20px; height:20px; }
-.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
-.gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
 .chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
@@ -129,11 +76,12 @@
 .tag{ display:inline-block; background:#F1E6CC; color:#6E5318; border-radius:14px; padding:3px 12px; font-size:13px; margin-left:10px; }
 .xn{ text-decoration:line-through; opacity:.7; }
 </style>
-<style>.side ul{ top:360px; } .row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; } .gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }</style>
+<style>.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; } .gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }</style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
+<script src="engine/redwood.js"></script>
 <script>
 
 var I = C.I, E = C.esc, F = C.field;
@@ -181,33 +129,46 @@ var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag
 VIDEO.set({ H:1700, steps:15 });
 var R = { ini:'RO', c:'#4E7A5C', name:'Riley Okafor', sub:'New hire · History · Person Number 311540' };
 VIDEO.add(C.home({ toast:'You submitted the hire for approval.' }));
-VIDEO.add(C.page('newpos', C.title('Create Position') + C.btns([{ t:'Cancel' }, { t:'Submit', cta:true }]) +
-  '<div class="cpanel" style="top:170px;width:900px" id="np"><h4>Position Details</h4><div class="fld2" style="grid-template-columns:400px 400px;row-gap:20px">' +
-  F({ label:'Business Unit', ro:'Arts and Science' }) + F({ label:'Work Unit', ro:'History' }) +
-  F({ id:'f-job', label:'Job', bind:'job', ph:'Search', icon:'search', ddIf:'dd-job', dd:[{ id:'o-job', t:'99032 Compensated, Pre-Employee' }] }) +
-  F({ id:'f-pname', label:'Name', bind:'pname' }) + '</div></div>'));
-function fl(o){
-  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span></div>'; }).join('') + '</div>' : '';
-  return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '><div class="lb">' + E(o.label) + '</div><div class="v"><span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span></div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
-}
-var L = ['When and why', 'Personal details', 'Addresses', 'Employment details', 'Payroll details', 'Salary', 'Compensation', 'Comments and attachments'];
-function side(k){ return '<div class="side"><div class="ct">' + k + '<small> | ' + L.length + '</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
-function gpage(id, k, body, btn){ return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">Hire an Employee</div><div class="gh2"><div class="bx" style="background:' + R.c + '">' + R.ini + '</div><div><h3>' + L[k - 1] + '</h3><small>' + R.name + '</small></div></div>' +
-  '<div class="gbody">' + body + '</div><div class="gbtn"><span class="lk">Cancel</span>' + (btn || '<span class="sc" id="b-' + id + '">Continue</span>') + '</div></div>' + side(k) + '</div>'); }
-VIDEO.add(gpage('h1', 1, '<div class="row2" id="g-when">' + fl({ id:'g-date', label:'Hire date', bind:'gdate', icon:'cal' }) + fl({ label:'Hire action', bind:'gact', icon:'down' }) +
-  fl({ label:'Why are you hiring this person?', bind:'gwhy', icon:'down' }) + fl({ id:'g-le', label:'Legal employer', bind:'gle', icon:'down' }) + '</div>'));
-VIDEO.add(gpage('h2', 2, '<div class="row2" id="g-pers">' + fl({ label:'Last name', bind:'gln' }) + fl({ label:'First name', bind:'gfn' }) +
-  fl({ id:'g-dob', label:'Date of birth', bind:'gdob', icon:'cal' }) + fl({ label:'National ID type', bind:'gidt', icon:'down' }) +
-  fl({ id:'g-ssn', label:'National ID', bind:'gssn' }) + fl({ id:'g-addr', label:'Home address', bind:'gaddr' }) + '</div>'));
-VIDEO.add(gpage('h4', 4, '<div class="row2" id="g-emp">' + fl({ label:'Position', bind:'gpos', icon:'search' }) + fl({ label:'Assignment category', bind:'gcat', icon:'down' }) +
-  fl({ id:'g-rt', label:'Regular or temporary', bind:'grt', icon:'down' }) + fl({ id:'g-ft', label:'Full time or part time', bind:'gft', icon:'down' }) +
-  fl({ id:'g-hrs', label:'Standard hours', bind:'ghrs' }) + fl({ id:'g-fte', label:'FTE', bind:'gfte' }) +
-  fl({ id:'g-fat', label:'Faculty appointment type', bind:'gfat', icon:'down', wrap:'fac', up:true, ddIf:'dd-fat', dd:[['o-fat', 'Faculty-Full Status Partial Load'], ['', 'Faculty-Full Status'], ['', 'Faculty-Part Time']] }) + '</div>'));
-VIDEO.add(gpage('h5', 5, '<div class="row2" id="g-pay" style="grid-template-columns:1fr">' + fl({ id:'g-payf', label:'Payroll', bind:'gpay', icon:'down', ddIf:'dd-pay', dd:[['o-rm', 'Regular Monthly'], ['o-am', 'Academic Monthly'], ['', 'Regular Biweekly']] }) +
-  '<div class="gnote" id="nosal">Salary: leave it blank on this hire.</div></div>'));
-VIDEO.add(gpage('h7', 7, '<div class="row2" id="g-comp">' + fl({ id:'g-plan', label:'Plan', bind:'gplan', icon:'down', ddIf:'dd-plan', dd:[['o-otrp', 'Add One-Time or Recurring Payment'], ['', 'Add Staff Supplement'], ['o-abbr', 'Annual Base Benefit Rate'], ['', 'Record Taxable Item']] }) +
-  fl({ id:'g-opt', label:'Option', bind:'gopt', icon:'down', ddIf:'dd-opt', dd:[['o-lump', 'Lump Sum Payment'], ['o-sign', 'Sign on Bonus'], ['o-rel', 'Relocation']] }) + fl({ id:'g-amt', label:'Amount', bind:'gamt' }) + fl({ label:'Date', bind:'gpd', icon:'cal' }) + '</div>',
-  '<span class="sc">Continue</span><span class="pr" id="b-sub">Submit</span>'));
+var FL = RW.fl, FLR = function(o){ return RW.fl(o).replace('class="fl"', 'class="fl ro"'); };
+VIDEO.add(C.page('newpos', RW.band({ title:'New Position', submit:'b-np' }) + '<div class="npf" id="np"><h4>Basic details</h4><div class="g3">' +
+  FL({ label:'Business Unit', value:'College of Arts and Science', icon:'down' }) + FL({ id:'f-pname', label:'Name', bind:'pname', req:true }) + FL({ label:'Code', ro:'300051322' }) +
+  FL({ label:'Work Unit', value:'12460 - History', icon:'down' }) +
+  FL({ id:'f-job', label:'Job', bind:'job', icon:'down', req:true, ddIf:'dd-job', dd:{ cols:'1.8fr .6fr', w:420, head:['Name', 'Code'], rows:[['o-job', 'Compensated, Pre-Employee', '99032']], more:true } }) +
+  FLR({ label:'Job Code', bind:'jc' }) + '</div></div>'));
+var HS = ['Info to include', 'When and why', 'Personal details', 'Communication info', 'Addresses', 'Position override', 'Assignment', 'Managers', 'Work relationship info', 'Payroll details', 'Compensation', 'Comments and attachments'];
+function hp(id, k, body, foot, btnId, extra){ return RW.flow({ id:id, kicker:'Hire an Employee', title:HS[k - 1], steps:HS, k:k, body:body, foot:foot, btnId:btnId, extra:extra }); }
+VIDEO.add(hp('h0', 1, '<div id="g-info">' + RW.toggles([
+  { id:'tg-pay', t:'Payroll details', p:'Add details about overtime period, time card required and so on.', flag:'t-pay' },
+  { id:'tg-sal', t:'Salary', p:'Add details about salary basis, salary amount, next salary review date and so on.', flag:'t-sal' },
+  { id:'tg-comp', t:'Compensation', p:'Add details about spot bonus, sign on bonus, retention bonus, or car allowance.', flag:'t-comp' },
+  { id:'tg-dr', t:'Direct reports', p:'Add direct reports and other report types.' }]) + '</div>'));
+VIDEO.add(hp('h1', 2, '<div class="row2" id="g-when">' + FL({ id:'g-date', label:'When is the employee hire date?', bind:'gdate', icon:'cal', req:true }) + FL({ id:'g-le', label:'Legal Employer', bind:'gle', icon:'down' }) +
+  FL({ label:"What's the way to hire an employee?", bind:'gact', icon:'down' }) +
+  FL({ id:'g-why', label:'Why are you hiring an employee?', bind:'gwhy', icon:'down', ddIf:'dd-why', dd:{ cols:'1.5fr 1.2fr', w:520, head:['Action Reason', 'Action Reason Code'], rows:[['o-why', 'Hire - Employment', 'HIRE_EMPLOYMENT'], ['', 'Hire - Non-Employment Status', 'HIRE_NONEMPLOYMENT'], ['', 'Hire - Service Free Appointment', 'HIRE_SERVICE_FREE'], ['', 'Reestablish Employment', 'HIRE_REESTABLISH']] } }) +
+  FL({ id:'g-bu', label:'Business Unit', bind:'gbu', icon:'down', req:true }) + FL({ id:'g-pos', label:'Position', bind:'gpos', icon:'search' }) + '</div>'));
+VIDEO.add(hp('h2', 3, '<div id="g-pers"><div class="row2">' + FLR({ label:'Person Number', bind:'gpn' }) + '<div></div></div><div class="gsub">Global Name</div><div class="row2">' +
+  FL({ label:'Last Name', bind:'gln', req:true }) + FL({ label:'First Name', bind:'gfn' }) + FL({ label:'Gender', bind:'ggen', icon:'down', req:true }) + FL({ id:'g-dob', label:'Date of Birth', bind:'gdob', icon:'cal', req:true }) +
+  FL({ label:'US Citizen or Permanent Resident', bind:'gcit', icon:'down', req:true }) + '<div></div></div>' +
+  '<span class="gob" id="g-nid">' + I('plus') + 'National identifiers</span><div class="gobx">Add official national identifier information provided by legislative organizations.</div>' +
+  '<div class="row2" data-if="nidf">' + FL({ label:'Country', value:'United States', icon:'down' }) + FL({ label:'National ID Type', bind:'gidt', icon:'down' }) + FL({ id:'g-ssn', label:'National ID', bind:'gssn', req:true }) + FL({ label:'Issue Date', bind:'gid1', icon:'cal' }) + '</div>' +
+  '<div class="svd" data-if="nid"><div><small>Country</small>United States</div><div><small>National ID Type</small><span data-bind="gidt"></span></div><div><small>National ID</small>••••••••</div><div><span class="pill">Primary</span></div>' + I('pen').replace('class="i"', 'class="i ed"') + '</div></div>'));
+VIDEO.add(hp('h3', 5, '<div id="g-addr"><span class="gob">' + I('plus') + 'Address</span><div class="svd" style="margin-top:14px" data-if="addr"><div><small>Type</small>Home Address</div><div><small>Address</small>418 Maple St<br>NASHVILLE, Davidson, TN 37203<br>UNITED STATES</div><div><span class="pill">Primary</span></div>' + I('pen').replace('class="i"', 'class="i ed"') + '</div></div>'));
+VIDEO.add(hp('h4', 7, '<div class="row2" id="g-emp" style="gap:14px 24px">' + FL({ label:'Assignment Status', value:'Active - Payroll Eligible', icon:'down' }) + FL({ id:'g-pt', label:'Person Type', bind:'gpt', icon:'down' }) +
+  FLR({ label:'Business Unit', bind:'gbu2' }) + FLR({ id:'g-posr', label:'Position', bind:'gpos2' }) + FLR({ label:'Job', bind:'gjob' }) + FL({ label:'Grade', value:'VU - Default Grade', icon:'down' }) +
+  FLR({ label:'Department', bind:'gdep' }) + FL({ label:'Reporting Establishment', value:'The Vanderbilt University', icon:'down' }) +
+  FLR({ id:'g-cat', label:'Assignment Category', bind:'gcat' }) + FLR({ id:'g-rt', label:'Regular or Temporary', bind:'grt' }) + FLR({ id:'g-ft', label:'Full Time or Part Time', bind:'gft' }) + FL({ label:'Hourly Paid or Salaried', value:'Salaried', icon:'down' }) +
+  FL({ id:'g-hrs', label:'Working Hours', bind:'ghrs' }) + FL({ label:'Working Hours Frequency', value:'Weekly', icon:'down' }) +
+  FL({ id:'g-fat', label:'Faculty Appointment Type', bind:'gfat', icon:'down', up:true, ddIf:'dd-fat', dd:[['', 'Non-Faculty Appointment'], ['', 'Faculty - Independent Appointment'], ['o-fat', 'Faculty-Full Status Partial Load']] }) + FL({ label:'Working with Minors', value:'No', icon:'down', req:true }) + '</div>'));
+VIDEO.add(hp('h5', 10, '<div id="g-pay"><div class="gsub">Payroll Frequency</div><div class="row2">' + FL({ id:'g-payf', label:'Payroll', bind:'gpay', icon:'down', ddIf:'dd-pay', dd:[['o-am', 'Academic Monthly'], ['', 'Biweekly'], ['', 'IC16 Monthly'], ['', 'IC19 Regular Monthly'], ['', 'IC20 Biweekly'], ['', 'IC20 Regular Monthly'], ['o-rm', 'Regular Monthly'], ['', 'Service Free Stipends']] }) +
+  FL({ label:'Overtime Period for Payroll', bind:'gotp', icon:'down' }) + '</div>' +
+  '<div id="nosal" style="margin-top:220px;padding:12px 16px;background:#FBF6EA;border:1px dashed #B08A3E;border-radius:6px;font-size:14.5px;color:#6E5318">No Salary step: Salary was left off on Info to include.</div></div>'));
+VIDEO.add(hp('h7', 11, '<div id="g-comp"><span class="gob" id="g-add">' + I('plus') + 'Add</span>' +
+  '<div class="cmp" data-if="cmp1"><b data-bind="gplan"></b><div class="ln">&bull; <span data-bind="gopt"></span> &nbsp; <span data-bind="gpd"></span></div><div class="kv2"><div><small>Amount</small>USD <span data-bind="gamt"></span></div><div><small>Processing Type</small><span data-bind="gpt2"></span></div></div><span class="mo">&middot;&middot;&middot;</span></div></div>',
+  'both', 'b-sub', RW.drawer({ if:'drw', body:'<div class="row2">' +
+    FL({ id:'g-plan', label:'Plan', bind:'gplan', icon:'down', ddIf:'dd-plan', dd:[['o-otrp', 'Add One-Time or Recurring Payment'], ['', 'Add Staff Supplement'], ['o-abbr', 'Annual Base Benefit Rate'], ['', 'Record Taxable Item']] }) +
+    FL({ id:'g-opt', label:'Option', bind:'gopt', icon:'down', ddIf:'dd-opt', dd:[['o-lump', 'Lump Sum Payment'], ['o-sign', 'Sign on Bonus'], ['o-rel', 'Relocation']] }) + '</div><div class="row2">' +
+    FL({ id:'g-amt', label:'Amount', bind:'gamt' }) + FL({ label:'Start Date', bind:'gpd', icon:'cal' }) + '</div>' +
+    RW.check('Ongoing', 'ong', 'g-ong') + '<div class="row2" data-if="!ong">' + FL({ id:'g-ed', label:'End Date', bind:'ged', icon:'cal' }) + '</div>' })));
 VIDEO.add(C.page('sal', C.title('Change Salary') + C.pban(R, { style:'top:150px' }) +
   '<div class="cpanel" style="top:250px;width:760px" id="salp"><h4>Salary</h4><div class="fld2" style="grid-template-columns:330px 330px;row-gap:20px">' +
   F({ id:'f-sdate', label:'Effective date', bind:'sdate', ph:'m/d/yyyy', icon:'cal' }) + F({ id:'f-samt', label:'Salary amount', bind:'samt' }) + F({ label:'Salary basis', ro:'Academic Monthly' }) + '</div>' +
@@ -227,40 +188,49 @@ capS(1, 'Paying before the start date? Pick the route by benefits eligibility.')
 card('route'); flag('route-on'); card('intro', false); wait(1.8); mark(1); hold(-.4);
 capS(2, 'Not eligible: create a position with job code 99032, Compensated, Pre-Employee.');
 scene('newpos'); card('route', false); wait(.4); cam('#np', 1.2, 0, 40);
-move('#f-job', .7); click(function(){ fset('job'); }); type('job', '99032', .5); flag('dd-job'); wait(.3); press('#o-job', function(){ flag('dd-job', false); val('job', '99032 Compensated, Pre-Employee'); fset(null); }, .5);
+move('#f-job', .7); click(function(){ fset('job'); }); type('job', '99032', .5); flag('dd-job'); wait(.4); press('#o-job', function(){ flag('dd-job', false); val('job', 'Compensated, Pre-Employee'); val('jc', '99032'); fset(null); }, .5);
 fill('#f-pname', 'pname', 'Compensated Pre-Employee, History', 1.0); wait(.3); mark(2, '#np'); hold(-.3);
-capS(3, 'Our Workforce, Quick Actions, Hire an Employee. Enter the hire date and the legal employer.');
-camTo(null, 1, .5); scene('home'); flag('tab-wf'); wait(.4); cam('#qa-wf li:nth-child(7)', 1.4, 160, 60); hl('#qa-wf li:nth-child(7)'); wait(.5); hl(null); press('#qa-wf li:nth-child(7)', null, .7); camTo(null, 1, 0); scene('h1'); wait(.3);
-val('gact', 'Hire'); val('gwhy', 'New Hire'); gcam('#g-when'); fill('#g-date', 'gdate', '6/1/2027', .8); move('#g-le', .6); click(function(){ val('gle', 'The Vanderbilt University'); }); wait(.4); mark(3, '#g-when'); hold(-.3);
+capS(3, 'Our Workforce, Quick Actions, Hire an Employee. Payroll details and Compensation on, Salary off. Then the hire date.');
+camTo(null, 1, .5); scene('home'); flag('tab-wf'); wait(.4); cam('#qa-wf li:nth-child(7)', 1.4, 160, 60); hl('#qa-wf li:nth-child(7)'); wait(.5); hl(null); press('#qa-wf li:nth-child(7)', null, .7); camTo(null, 1, 0); scene('h0'); wait(.3);
+gcam('#g-info'); press('#tg-pay .tgs', function(){ flag('t-pay'); }, .6); press('#tg-comp .tgs', function(){ flag('t-comp'); }, .6); hl('#tg-sal'); wait(.6); hl(null);
+camTo(null, 1, .4); press('#b-h0', null, .6); scene('h1'); val('gact', 'Hire'); val('gwhy', 'Hire - Employment'); wait(.3); gcam('#g-when');
+fill('#g-date', 'gdate', '6/1/2027', .8); move('#g-le', .6); click(function(){ val('gle', 'The Vanderbilt University'); }); wait(.3);
+val('gbu', 'College of Arts and Science'); fill('#g-pos', 'gpos', '300051322', .6); wait(.2); val('gpos', 'Compensated Pre-Employee, History'); mark(3, '#g-when'); hold(-.3);
 capS(4, 'Enter the Social Security number, address, and date of birth.');
-camTo(null, 1, .5); press('#b-h1', null, .6); scene('h2'); val('gln', 'Okafor'); val('gfn', 'Riley'); val('gidt', 'Social Security Number'); wait(.3); gcam('#g-pers');
-fill('#g-dob', 'gdob', '3/14/1988', .7); fill('#g-ssn', 'gssn', '***-**-4821', .7); fill('#g-addr', 'gaddr', '418 Maple St, Nashville, TN', .9); wait(.3); mark(4, '#g-pers'); hold(-.3);
-capS(5, 'Employment: the 99032 position, 0 hours, FTE 0, Temporary, Part Time, Affiliated Individual.');
-camTo(null, 1, .5); scene('h4'); wait(.3); val('gpos', 'Compensated Pre-Employee, History'); val('gcat', 'Affiliated Individual with no employment relationship'); camTo('#g-emp', 1.12, .8, 110, 60); wait(.3);
-val('grt', 'Temporary'); hl('#g-rt'); wait(.4); val('gft', 'Part Time'); hl('#g-ft'); wait(.4); hl(null); fill('#g-hrs', 'ghrs', '0', .3); fill('#g-fte', 'gfte', '0', .3); wait(.4); mark(5, '#g-emp'); hold(-.3);
+camTo(null, 1, .5); press('#b-h1', null, .6); scene('h2'); val('gpn', 'Generated automatically'); val('gln', 'Okafor'); val('gfn', 'Riley'); val('ggen', 'Female'); val('gcit', 'Yes'); wait(.3); gcam('#g-pers');
+fill('#g-dob', 'gdob', '3/14/88', .6); press('#g-nid', function(){ flag('nidf'); val('gidt', 'Social Security Number'); }, .6); fill('#g-ssn', 'gssn', '•••••••••', .6); wait(.2); flag('nidf', false); flag('nid'); wait(.5);
+camTo(null, 1, .4); scene('h3'); flag('addr'); gcam('#g-addr'); wait(.4); mark(4, '#g-addr'); hold(-.3);
+capS(5, 'Assignment: the 99032 position brings 0 hours, Temporary, Part time, Affiliated Individual.');
+camTo(null, 1, .5); scene('h4'); wait(.3); val('gpt', 'Employee'); val('gbu2', 'College of Arts and Science'); val('gpos2', 'Compensated Pre-Employee, History'); val('gjob', 'Compensated, Pre-Employee'); val('gdep', '12460 - History');
+val('gcat', 'Affiliated Individual with no employment relationship'); val('grt', 'Temporary'); val('gft', 'Part time'); val('ghrs', '0'); camTo('#g-emp', 1.12, .8, 150, 60); wait(.3);
+hl('#g-cat'); wait(.5); hl('#g-rt'); wait(.4); hl('#g-ft'); wait(.4); hl('#g-hrs'); wait(.4); hl(null); mark(5, '#g-emp'); hold(-.3);
 capS(6, 'Payroll: Regular Monthly. No salary.');
 camTo(null, 1, .5); scene('h5'); wait(.3); gcam('#g-pay'); pickG('#g-payf', 'dd-pay', '#o-rm', function(){ val('gpay', 'Regular Monthly'); }); hl('#nosal'); wait(.8); mark(6, '#g-pay'); hold(-.3); hl(null);
 capS(7, 'Plan: Add One-Time or Recurring Payment. Option: Lump Sum Payment, Sign on Bonus, or Relocation.');
-camTo(null, 1, .5); scene('h7'); wait(.3); gcam('#g-comp'); pickG('#g-plan', 'dd-plan', '#o-otrp', function(){ val('gplan', 'Add One-Time or Recurring Payment'); }); move('#g-opt', .7); click(function(){ flag('dd-opt'); }); wait(1.4); move('#o-sign', .5); click(function(){ flag('dd-opt', false); val('gopt', 'Sign on Bonus'); val('gpd', '6/1/2027'); }); wait(.3);
-fill('#g-amt', 'gamt', '10,000.00 USD', .7); wait(.3); mark(7, '#g-comp'); hold(-.3);
+camTo(null, 1, .5); scene('h7'); wait(.3); press('#g-add', function(){ flag('drw'); flag('ong', false); }, .6); wait(.3); camTo('#drw', 1.15, .8, 0, 0);
+pickG('#g-plan', 'dd-plan', '#o-otrp', function(){ val('gplan', 'Add One-Time or Recurring Payment'); }); move('#g-opt', .7); click(function(){ flag('dd-opt'); }); wait(1.4); move('#o-sign', .5); click(function(){ flag('dd-opt', false); val('gopt', 'Sign on Bonus'); val('gpd', '6/1/27'); }); wait(.3);
+fill('#g-amt', 'gamt', '10,000.00', .7); wait(.3); press('#b-dsave', function(){ flag('drw', false); flag('cmp1'); val('gpt2', 'Once'); }, .6); camTo(null, 1, .4); gcam('#g-comp'); mark(7, '#g-comp'); hold(-.3);
 capS(8, 'Background check only for more than five days of access. Otherwise, no check and no I-9.');
 camTo(null, 1, .5); press('#b-sub', null, .6); card('checks'); flag('checks-on'); wait(1.8); mark(8); hold(-.4);
 capS(9, 'After approval: costing, direct deposit, then terminate and rehire at the start.');
 card('after'); flag('after-on'); wait(.2); card('checks', false); wait(1.8); mark(9); hold(-.4);
-capS(10, 'Eligible: hire on the first period they are paid. Payroll: Academic Monthly.');
-scene('h1'); card('after', false); val('gdate', ''); wait(.3); gcam('#g-when'); fill('#g-date', 'gdate', '7/1/2027', .8); wait(.3);
+capS(10, 'Eligible: hire on the first period they are paid. Payroll details and Compensation on, Salary off. Payroll: Academic Monthly.');
+scene('h1'); card('after', false); val('gdate', ''); val('gpos', 'Assistant Professor, History'); wait(.3); gcam('#g-when'); fill('#g-date', 'gdate', '7/1/27', .8); wait(.3);
 camTo(null, 1, .5); scene('h5'); val('gpay', ''); wait(.3); gcam('#g-pay'); pickG('#g-payf', 'dd-pay', '#o-am', function(){ val('gpay', 'Academic Monthly'); }); hl('#nosal'); wait(.6); mark(10, '#g-pay'); hold(-.3); hl(null);
-capS(11, 'No salary yet. Individual Compensation: Add One-Time or Recurring Payment, Lump Sum Payment.');
-camTo(null, 1, .5); scene('h7'); val('gplan', ''); val('gopt', ''); val('gamt', ''); val('gpd', ''); wait(.3); gcam('#g-comp');
-pickG('#g-plan', 'dd-plan', '#o-otrp', function(){ val('gplan', 'Add One-Time or Recurring Payment'); }); pickG('#g-opt', 'dd-opt', '#o-lump', function(){ val('gopt', 'Lump Sum Payment'); val('gpd', '7/1/2027'); }); fill('#g-amt', 'gamt', '15,000.00 USD', .7); wait(.3); mark(11, '#g-comp'); hold(-.3);
+capS(11, 'No salary yet. Compensation: Add One-Time or Recurring Payment, Lump Sum Payment. Then the Faculty Appointment Type.');
+camTo(null, 1, .5); scene('h7'); flag('cmp1', false); val('gplan', ''); val('gopt', ''); val('gamt', ''); val('gpd', ''); wait(.3); press('#g-add', function(){ flag('drw'); }, .6); camTo('#drw', 1.15, .8, 0, 0);
+pickG('#g-plan', 'dd-plan', '#o-otrp', function(){ val('gplan', 'Add One-Time or Recurring Payment'); }); pickG('#g-opt', 'dd-opt', '#o-lump', function(){ val('gopt', 'Lump Sum Payment'); val('gpd', '7/1/27'); }); fill('#g-amt', 'gamt', '15,000.00', .7); wait(.3);
+press('#b-dsave', function(){ flag('drw', false); flag('cmp1'); val('gpt2', 'Once'); }, .6); camTo(null, 1, .4); gcam('#g-comp'); mark(11, '#g-comp'); hold(-.3);
 capS(12, 'Below 0.75 FTE but fully eligible: Full Time, the real FTE, Faculty-Full Status Partial Load.');
-camTo(null, 1, .5); scene('h4'); flag('fac'); val('gpos', 'Assistant Professor, History'); val('gcat', 'Faculty full-time'); val('grt', 'Regular'); val('gft', 'Full Time'); val('ghrs', '40'); val('gfte', ''); val('gfat', ''); wait(.3); camTo('#g-emp', 1.12, .8, 110, 60); wait(.3);
-hl('#g-ft'); wait(.5); hl(null); fill('#g-fte', 'gfte', '0.6', .4); pickG('#g-fat', 'dd-fat', '#o-fat', function(){ val('gfat', 'Faculty-Full Status Partial Load'); }); wait(.3); mark(12, '#g-emp'); hold(-.3);
+camTo(null, 1, .5); scene('h4'); val('gpt', 'Faculty'); val('gpos2', 'Assistant Professor, History'); val('gjob', 'Assistant Professor'); val('gcat', 'Faculty'); val('grt', 'Regular'); val('gft', 'Full time'); val('ghrs', ''); val('gfat', 'Non-Faculty Appointment'); wait(.3); camTo('#g-emp', 1.12, .8, 150, 60); wait(.3);
+hl('#g-ft'); wait(.5); hl(null); fill('#g-hrs', 'ghrs', '24', .4); pickG('#g-fat', 'dd-fat', '#o-fat', function(){ val('gfat', 'Faculty-Full Status Partial Load'); }); wait(.3); mark(12, '#g-emp'); hold(-.3);
 capS(13, 'Then Change Salary, effective the first pay period of the academic year.');
 camTo(null, 1, .5); scene('sal'); wait(.3); cam('#salp', 1.1, 60, 20); fill('#f-sdate', 'sdate', '9/1/2027', .7); fill('#f-samt', 'samt', '92,000.00 USD', .8); flag('saln'); wait(.4); mark(13, '#salp'); hold(-.3);
-capS(14, 'Summer eligibility: hire when eligibility begins, and add ABBR with the salary.');
-camTo(null, 1, .5); scene('h7'); val('gplan', ''); val('gopt', ''); val('gamt', ''); val('gpd', ''); wait(.3); gcam('#g-comp');
-pickG('#g-plan', 'dd-plan', '#o-abbr', function(){ val('gplan', 'Annual Base Benefit Rate'); val('gopt', 'Annual Base Benefit Rate'); val('gpd', '7/1/2027'); }); fill('#g-amt', 'gamt', '92,000.00 USD', .7); wait(.3); mark(14, '#g-comp'); hold(-.3);
+capS(14, 'Summer eligibility: hire when eligibility begins, and add the ABBR with the salary, ending the day before the salary starts.');
+camTo(null, 1, .5); scene('h7'); flag('cmp1', false); val('gplan', ''); val('gopt', ''); val('gamt', ''); val('gpd', ''); val('ged', ''); flag('ong'); wait(.3); press('#g-add', function(){ flag('drw'); }, .6); camTo('#drw', 1.15, .8, 0, 0);
+pickG('#g-plan', 'dd-plan', '#o-abbr', function(){ val('gplan', 'Annual Base Benefit Rate'); val('gopt', 'Annual Base Benefit Rate'); val('gpd', '7/1/27'); }); fill('#g-amt', 'gamt', '92,000.00', .7);
+press('#g-ong', function(){ flag('ong', false); }, .5); fill('#g-ed', 'ged', '8/15/27', .6); wait(.3);
+press('#b-dsave', function(){ flag('drw', false); flag('cmp1'); val('gpd', '7/1/27-8/15/27'); val('gpt2', 'Recurring'); }, .6); camTo(null, 1, .4); gcam('#g-comp'); mark(14, '#g-comp'); hold(-.3);
 capS(15, 'Track it in Created by Me. Questions: Employee Records, HRIS-VU@vanderbilt.edu.');
 camTo(null, 1, .5); scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(15, '#r-tx'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
