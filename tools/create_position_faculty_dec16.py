@@ -14,7 +14,8 @@ SLUG = "create-position-faculty"
 SRC = ("HCM recording, Dec 15, 2026: Creating Position Numbers for Faculty Appointments")
 SIM = ("Screens from the HCM Academy training simulation of Vanderbilt's Oracle HCM, matched to an HCM recording of a faculty "
        "position (Dec 2026). Names and numbers are fictional.")
-NOTES = {"hire-faculty": "Step 1 now points to the new course Create a position for a faculty member.",
+NOTES = {"create-position": "A watch-out points faculty positions to Create a position for a faculty member.",
+         "hire-faculty": "Step 1 now points to the new course Create a position for a faculty member.",
          SLUG: ("New course from the HCM recording Creating Position Numbers for Faculty Appointments: the New Position form "
                 "field by field for a faculty position. New narrated video and a picture for every step.")}
 
@@ -70,11 +71,14 @@ STEPS = [
 COURSE = dict(
     title_pre="Create a position for a", title_em="faculty member", name="Create a position for a faculty member",
     time="10 min",
-    intro=["Every faculty hire needs its own position, and its number, the Code, is what you use on the hire. Faculty "
-           "positions are unique to one person: single incumbent, never pooled or shared.",
+    intro=["Part 1 of hiring a faculty member: create the position before you can hire them. Its number, the Code, is what "
+           "you use in Part 2, Hire a faculty member. Faculty positions are unique to one person: single incumbent, never "
+           "pooled or shared.",
+           "It is different from Create a position for staff: there is no pre-search memo, and the signed appointment letter "
+           "drives every field.",
            "Have the signed appointment letter before you start. It sets the title, the department, and the start date, and "
            "it is the attachment the approver looks for."],
-    use_when="You need a position number for a new faculty appointment, before you hire the faculty member.",
+    use_when="Part 1 of a faculty hire: you need a position number for a new faculty appointment, before you hire the faculty member.",
     watch=["Every faculty position is unique: single incumbent, never pooled.",
            "Attach the signed appointment letter, and make sure it is signed.",
            "Leave Manager, Start Time, and End Time blank. Start and end times have stopped hires from processing.",
@@ -128,6 +132,9 @@ def apply(courses, verify):
     h["docs"] = list(by["create-position"].get("docs") or [])
     h["detailed"] = {"title": COURSE["aid"], "source": SIM,
                      "steps": [dict(copy.deepcopy(x), img=f"step-{i:02d}.jpg") for i, x in enumerate(STEPS, 1)]}
+    cp = by["create-position"]["watch"]
+    cp.append("Faculty position? Use Create a position for a faculty member: it is Part 1 of a faculty hire, with no "
+              "pre-search memo.")
     hf = by["hire-faculty"]["steps"][0]
     old = "(see Create a position)"
     assert old in hf["d"], hf["d"]

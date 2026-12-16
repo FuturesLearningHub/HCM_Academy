@@ -1,8 +1,8 @@
 {
  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
- "note": "One read of the whole script (Dec 16, 2026), from the HCM recording Creating Position Numbers for Faculty Appointments, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i starts. Clips 8 to 10 set by hand from a word-level transcript (the job code read as twenty thirty-five threw the automatic match).",
+ "note": "One read of the whole script (Dec 16, 2026), from the HCM recording Creating Position Numbers for Faculty Appointments, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i starts. Clips 8 to 10 set by hand from a word-level transcript (the job code read as twenty thirty-five threw the automatic match). Paragraph 1 re-voiced as a pickup (create-position-faculty-part1.mp3) to say this is Part 1 of a faculty hire (course owner, Dec 16, 2026).",
  "script": [
-  "Create a position for a faculty member. Every faculty hire needs its own position, and its number is what you use on the hire.",
+  "Create a position for a faculty member. This is part one of hiring a faculty member: you create the position before you can hire them, and its number is what you use on the hire. It's different from creating a staff position: there's no pre-search memo, and the signed appointment letter drives every field.",
   "Before you start, have the signed appointment letter. It comes from your faculty affairs team, and in most schools, from the dean's office. Every faculty position is unique to one faculty member: single incumbent, never pooled or shared. Create it about a month ahead, so it's approved by the hire date.",
   "Open Positions. On the Home page, go to Our Workforce, and select Show More. Under Workforce Structures, select Positions.",
   "Click Add Position. The New Position page opens, starting with Basic details.",
@@ -25,7 +25,8 @@
  "clips": [
   [
    0.0,
-   8.43
+   20.27,
+   "create-position-faculty-part1.mp3"
   ],
   [
    8.96,
