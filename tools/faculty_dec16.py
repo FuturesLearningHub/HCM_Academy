@@ -91,6 +91,8 @@ CP = [
      "Faculty position: attach the signed appointment letter, usually from the dean's office or faculty affairs (it varies by "
      "school). In Comments, put the name, department, and start date, for example: Snow White, Econ, new hire as of 1/1/27. "
      "The comment shows in the approval email."),
+    (13, "t", "Overlap allowed: Yes. Then set Regular or Temporary, and Term or Flex.",
+     "Overlap allowed: Yes. Leave Start Time and End Time blank. Set Term or Flex."),
 ]
 CP_WATCH = ("Faculty positions: Assignment Category Faculty, Single incumbent, Term/Flex NA, no Start Time or End Time, and "
             "the signed appointment letter attached.")
@@ -115,6 +117,14 @@ EF = [
      "eligibility begins. Their salary is zero until the academic year, so add the Annual Base Benefit Rate (ABBR): in "
      "Compensation, click Add, select Plan Annual Base Benefit Rate and Option Annual Base Benefit Rate, enter their actual "
      "salary, clear Ongoing, and end it the day before the salary starts (for example, 8/15)."),
+    (9, "t", "After approval: costing, direct deposit, then rehire at the start.",
+     "After approval: costing, direct deposit, then terminate and rehire at the start."),
+    (11, "t", "No salary yet: add Individual Compensation and the appointment type.",
+     "No salary yet: add the payment in Compensation, and the appointment type."),
+    (11, "d", "Leave the salary out of the hire. Add Individual Compensation with Plan",
+     "Leave the salary out of the hire: Salary stays off on Info to include. On the Compensation page, click Add, choose Plan "
+     "Add One-Time or Recurring Payment and the right option, such as Lump Sum Payment, and enter the amount. On the Assignment "
+     "page, select the correct Faculty Appointment Type."),
 ]
 EF_VERIFY_OLD = "the Hire an Employee pages, which were rebuilt from standard Oracle in the Vanderbilt look"
 EF_VERIFY_NEW = "the Position override and Work relationship info pages, which the faculty hire recording doesn't show"
