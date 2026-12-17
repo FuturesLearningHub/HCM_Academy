@@ -24,30 +24,43 @@ PAYROLL_SUB = ("A change is payroll-impacting when it changes salary or hourly r
                "changes the payroll frequency or the salary basis (VU Hourly or VU Annual Salary Basis), or changes the "
                "amount or timing of pay after the fact (retro).")
 
+# The steps mirror the video: a walkthrough of Change Salary in Oracle, after the HCM recording.
 STEPS = [
-    {"t": "Find your transaction in the table.",
-     "d": "The table groups transactions by category, with pay and payroll changes first. Each row lists the document "
-          "its course names and the status of that document today."},
-    None,   # 2 Read the status: unchanged
-    None,   # 3 Get the final, signed copy: unchanged
-    {"t": "Add it in the transaction's Document Records section.",
-     "d": "When the transaction has a Document Records section, as Change Salary does, select Add, choose the document "
-          "type, and drag and drop the file. Letters about pay are Compensation Letters. Name it using the naming "
-          "convention, such as Annual Increase, enter the From Date and the Issued On date, add comments if needed, "
-          "and select Add. The document is now part of the transaction.",
-     "sub": [PAYROLL_SUB,
-             "See Add a document record for the naming convention for each document type.",
+    {"t": "Under Our Workforce, select Show More, then Change Salary.",
+     "d": "Under Our Workforce, select Show More. Under Compensation, select Change Salary. This example uses Change "
+          "Salary because it is a payroll-impacting transaction. Have the final, signed copy ready before you start.",
+     "sub": [PAYROLL_SUB]},
+    {"t": "Search for the person and select them.",
+     "d": "Search by name or person number, and select the person."},
+    {"t": "When and Why: the start date, the action Change Salary, and the reason.",
+     "d": "Enter the date the salary change starts. For the action, choose Change Salary. Then choose the reason, for "
+          "example Pay Increase - Annual Increase, and select Continue."},
+    {"t": "Salary Details: enter the new salary amount, then Continue.",
+     "d": "Enter the new salary amount. Oracle calculates the adjustment and the new annual salary. Select Continue."},
+    {"t": "Document Records: select Add, choose Compensation Letters, and drag and drop the file.",
+     "d": "Select Add and choose the document type. Letters about pay are Compensation Letters. Then drag and drop "
+          "the final, signed letter. Document records hold final, signed copies only.",
+     "sub": ["See Add a document record for the naming convention for each document type.",
              "Leave and accommodation records are stored outside Oracle Document Records."]},
-    {"t": "Attach the same document in Comments and Attachments.",
-     "d": "Attach the same document in Comments and Attachments too, so the people reviewing the approval can see it. "
-          "Once the transaction is approved, and only if it is approved, the document flows into the employee's "
-          "Document Records.",
+    {"t": "Name it, enter the From Date and Issued On, and select Add.",
+     "d": "Name it with the naming convention, for example Annual Increase. Enter the From Date and the Issued On "
+          "date, add comments if needed, and select Add. The document is now part of the transaction."},
+    {"t": "Comments and Attachments: say what is changing and why, and attach the same document.",
+     "d": "Say what is changing and why, and attach the same document, so the people reviewing the approval can see "
+          "it in both places.",
      "sub": [NOTICE[1],
-             "So you don't load it again from Our Workforce > Document Records. After approval, check that it shows "
-             "on the employee's Document Records list."]},
-    None,   # Say what the change is for: unchanged
-    None,   # To confirm: unchanged
+             "So you don't load it again from Our Workforce > Document Records."]},
+    {"t": "Select Submit. The document flows into Document Records once approved.",
+     "d": "Once the transaction is approved, and only if it is approved, the document flows into the employee's "
+          "Document Records. After approval, check that it shows on the employee's Document Records list."},
 ]
+
+# How to read the table: what used to be steps 2 and 7, now beside the table.
+READ_TABLE = ("Find your transaction in the table below. It groups transactions by category, with pay and payroll "
+              "changes first. Status: Required means the course says you need it; Attach means attach or file it; "
+              "If finance asks means your finance approver decides; To confirm means no document is named yet, so ask "
+              "your FUM (financial unit manager) or your PCB consultant before you submit, and tell the course owner "
+              "what you learn.")
 
 WATCH_ADD = ("The document reaches Document Records only when the transaction is approved. If it's sent back, "
              "fix it and resubmit with the document still attached.")
@@ -118,10 +131,11 @@ def regroup(rows):
 
 def apply(COURSES, VERIFY):
     c = next(x for x in COURSES if x["slug"] == SLUG)
-    old = c["steps"]
-    assert len(old) == 6, len(old)
-    keep = {1: old[1], 2: old[2], 5: old[4], 6: old[5]}
-    c["steps"] = [s if s is not None else dict(keep[i]) for i, s in enumerate(STEPS)]
+    assert len(c["steps"]) == 6, len(c["steps"])
+    c["steps"] = [dict(x) for x in STEPS]
+    c["steps_title"] = "Attach the document to a payroll change, step by step"
+    c["intro"] = list(c["intro"]) + [READ_TABLE]
+    c["video"] = dict(c["video"], kind="sim", title="Attach the document to a payroll change")
     c["notice"] = NOTICE
     c["files"] = [PDF]
     c["sources"] = list(c.get("sources", [])) + ['HCM recording, "Example of New Document Attachment Process for Payroll Changes" (Dec 17, 2026)']

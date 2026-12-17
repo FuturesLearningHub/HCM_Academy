@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <title>What to attach explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). A branded process board, not Oracle steps. Every caption and
-     narration line comes from the course "What to attach: documents by transaction". -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A walkthrough of Change Salary in Oracle, after the HCM recording "Example of New Document Attachment Process for Payroll Changes" (Dec 17, 2026) and the look of Vanderbilt's production instance in the HCM recordings. Every page is redrawn; names and numbers are fictional. -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* gold title cards, after the recording */
@@ -18,6 +17,8 @@
 .card.gold ol li{ color:#141414; }
 .card.gold ol li::before{ color:#7A5A1E; }
 .card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
 /* black title and closing cards, with the Vanderbilt logo */
 .card.blk{ background:#000; color:#F5F3EF; }
 .card.blk .vmark{ display:none; }
@@ -32,51 +33,346 @@
 .card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
 .card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
 .card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+/* Terminate Employment search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood guided flow */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
+.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.side li.help{ color:#fff; border-bottom:0; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:140px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
+.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
+.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
+.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
+.gasg svg{ width:18px; height:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+#f-why ~ .gdd > div:first-child{ font-weight:600; font-size:12.5px; color:var(--o-ink2); border-bottom:1px solid #DCD8D3; }
+#f-why ~ .gdd > div:first-child small{ font-weight:600; }
+#f-why ~ .gdd div{ padding:8px 16px; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
+.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
+.gta.focus{ border:2px solid #1F5BA8; }
+.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
+.gatt svg{ width:20px; height:20px; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
 .chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
 .chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.side ul{ top:400px; }
+.side li.dim{ color:rgba(255,255,255,.34); }
+.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.fl .v{ overflow:hidden; text-overflow:ellipsis; }
+.fl:not(.has) .lb{ font-size:13.5px; margin-top:10px; color:#3d3a37; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl:not(.has) .v{ display:none; }
+.fl .suf{ position:absolute; right:14px; top:25px; font-size:15px; color:#312D2A; }
+.req{ position:absolute; right:2px; top:57px; font-size:11px; color:var(--o-ink2); }
+.gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }
+.gban{ display:flex; gap:12px; align-items:center; border:1px solid #CFE0EE; background:#F2F8FC; border-radius:6px; padding:14px 16px; font-size:14.5px; color:#1F5F8B; font-weight:600; margin-bottom:22px; }
+.gban svg{ width:18px; height:18px; }
+/* Info to include tiles */
+.tgrid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.card2{ border:1px solid #DCD8D3; border-radius:8px; background:#fff; padding:16px 18px; font-size:14px; display:flex; gap:12px; align-items:center; }
+.card2.on{ border:2px solid #312D2A; padding:15px 17px; }
+.card2 b{ display:block; font-size:15px; font-weight:600; }
+.card2 .cb{ width:18px; height:18px; border:1.5px solid #8F8A85; border-radius:3px; flex:none; display:flex; align-items:center; justify-content:center; }
+.card2.on .cb{ background:#312D2A; border-color:#312D2A; } .card2 .cb svg{ width:14px; height:14px; color:#fff; opacity:0; } .card2.on .cb svg{ opacity:1; }
+/* Employment Info search, after Vanderbilt's screen */
+.eband{ position:absolute; left:0; top:86px; width:1440px; height:240px; background:#3A3836; }
+.etitle{ position:absolute; left:110px; top:112px; display:flex; gap:16px; align-items:center; color:#fff; font-size:28px; font-weight:600; }
+.etitle svg{ width:22px; height:22px; color:#fff; }
+.esearch{ position:absolute; left:110px; top:168px; width:700px; }
+.esearch .field{ height:44px; }
+.efil{ position:absolute; left:104px; top:226px; display:flex; gap:6px; }
+.efil span{ color:#fff; font-size:12.5px; padding:6px 8px; border-radius:4px; background:rgba(255,255,255,.07); }
+.ewrap{ position:absolute; left:60px; top:282px; width:1320px; min-height:640px; background:#fff; border-radius:6px; padding:26px 40px; }
+.sortby{ display:flex; justify-content:flex-end; margin-bottom:16px; }
+.sortby span{ display:inline-flex; gap:10px; align-items:center; border:1px solid #C9C4BE; border-radius:4px; padding:7px 12px; font-size:13.5px; }
+.sortby svg{ width:16px; height:16px; }
+.etab .r{ display:grid; grid-template-columns:1.25fr 2.2fr .9fr 1.1fr 1.4fr .9fr; gap:14px; align-items:center; min-height:46px; font-size:14px; padding:0 8px; }
+.etab .r.h{ font-weight:600; font-size:14px; min-height:52px; }
+.etab .r b{ color:#1F6AA8; font-weight:600; }
+/* Employment Info detail */
+.eband2{ position:absolute; left:0; top:86px; width:1440px; height:250px; background:#3A3836; }
+.eper{ position:absolute; left:110px; top:160px; display:flex; gap:14px; align-items:center; color:#fff; }
+.eper .bx{ width:52px; height:52px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:19px; }
+.eper b{ display:block; font-size:20px; font-weight:600; } .eper small{ font-size:14px; color:rgba(255,255,255,.75); }
+.ekb{ position:absolute; right:110px; top:166px; width:44px; height:40px; border:1px solid rgba(255,255,255,.6); border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; }
+.ekb svg{ width:22px; height:22px; }
+.ecw{ position:absolute; left:60px; top:262px; width:1320px; background:#fff; border-radius:6px; padding:26px 46px 30px; }
+.ecw h4{ margin:0 0 18px; font-size:19px; font-weight:600; }
+.egrid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px 40px; }
+.egrid > div{ min-height:42px; }
+.egrid small{ display:block; font-size:12px; color:var(--o-ink2); }
+.egrid span{ font-size:15.5px; }
+.egrid a{ color:#1F6AA8; font-size:15.5px; text-decoration:none; }
+.egrid .new{ background:#FBF0D6; border-radius:3px; padding:0 4px; margin-left:-4px; }
+/* Position override */
+.potab .r{ display:grid; grid-template-columns:1.3fr 1.3fr 1.3fr 70px; gap:12px; align-items:center; min-height:48px; border-bottom:1px solid #E6E2DD; font-size:14.5px; padding:0 6px; }
+.potab .r.h{ font-weight:600; font-size:12.5px; color:var(--o-ink2); min-height:36px; }
+.tg{ width:42px; height:24px; border-radius:12px; background:#B7B2AC; position:relative; }
+.tg::after{ content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; }
+.tg.on{ background:#1F6AA8; } .tg.on::after{ left:21px; }
+.gsub{ font-size:16px; font-weight:600; margin:4px 0 14px; }
+/* Change Salary, after Vanderbilt's screen */
+.sbrow{ display:flex; gap:16px; align-items:center; margin-bottom:22px; }
+.calcb{ width:34px; height:34px; border:1px solid #8F8A85; border-radius:4px; display:flex; align-items:center; justify-content:center; background:#fff; }
+.calcb svg{ width:18px; height:18px; }
+.scmp{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:26px; }
+.scmp small{ display:block; font-size:12px; color:var(--o-ink2); }
+.scmp b{ display:block; font-size:18px; font-weight:700; margin:4px 0 2px; }
+.scmp i{ font-style:normal; font-size:13px; }
+/* Created by Me */
+.otab .tr b{ font-weight:600; }
+/* What to attach: no blue accents; focus and links in Oracle's charcoal */
+.fl.focus,.gta.focus{ border-color:#312D2A; }
+.etab .r b{ color:#161513; }
+#f-way ~ .gdd > div:first-child{ font-weight:600; font-size:12.5px; color:var(--o-ink2); border-bottom:1px solid #DCD8D3; }
+#f-way ~ .gdd > div:first-child small{ font-weight:600; }
+#f-way ~ .gdd div{ padding:8px 16px; }
+.gdd div small{ font-family:inherit; }
+/* Document Records section and the New Document Record drawer, after the recording */
+.dadd{ display:inline-flex; gap:8px; align-items:center; border:1px solid #8F8A85; border-radius:6px; padding:7px 14px; font-size:14px; font-weight:600; background:#fff; }
+.dadd svg{ width:16px; height:16px; }
+.dempty{ margin-top:22px; font-size:15px; font-weight:600; }
+.drec{ margin-top:20px; border-top:1px solid #DCD8D3; padding-top:14px; font-size:15px; }
+.drec b{ display:block; font-weight:600; } .drec small{ font-size:13.5px; color:var(--o-ink2); }
+.dtoast{ position:absolute; left:420px; top:830px; display:flex; gap:10px; align-items:center; background:#fff; border-radius:6px; box-shadow:0 6px 20px rgba(0,0,0,.18); padding:12px 16px; font-size:14.5px; }
+.dtoast svg{ width:18px; height:18px; color:#312D2A; }
+.drw{ position:absolute; left:740px; top:0; width:700px; height:914px; background:#FBFAF9; box-shadow:-10px 0 30px rgba(0,0,0,.22); z-index:8; }
+.drw .dh{ position:absolute; left:36px; top:26px; font-size:19px; font-weight:600; }
+.drw .db{ position:absolute; left:36px; top:74px; width:628px; }
+.drw .row3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 18px; margin-bottom:14px; }
+.drw .kv small{ display:block; font-size:11.5px; color:var(--o-ink2); } .drw .kv span{ font-size:14px; }
+.drw .desc{ font-size:13.5px; line-height:1.45; margin:6px 0 14px; }
+.drw .gatt{ padding:14px 16px; }
+.drw .url{ display:flex; gap:10px; margin-top:10px; } .drw .url .fl{ flex:1; height:44px; } .drw .url .fl .lb{ margin-top:5px; }
+.drw .ubtn{ border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:11px 14px; font-size:13.5px; font-weight:600; }
+.drw .icm{ height:70px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:10px 14px; font-size:13.5px; color:var(--o-ink2); }
+.drw .dbtn{ position:absolute; right:36px; bottom:30px; display:flex; gap:10px; }
+.drw .dbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.dtt{ position:absolute; left:-170px; top:58px; width:800px; background:#fff; border:1px solid #DCD8D3; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); z-index:9; font-size:13.5px; }
+.dtt .r{ display:grid; grid-template-columns:2.2fr 1.1fr 1.4fr 1.8fr; gap:10px; padding:8px 14px; }
+.dtt .r.h{ font-weight:600; color:var(--o-ink2); border-bottom:1px solid #DCD8D3; }
+.dtt .r.hov{ background:#EFEDEA; }
+.gurl{ display:flex; gap:10px; margin-top:10px; } .gurl .fl{ flex:1; height:44px; } .gurl .fl .lb{ margin-top:5px; }
+.url > div,.gurl > div{ flex:1; }
+.gurl .ubtn{ border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:11px 14px; font-size:13.5px; font-weight:600; }
 </style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script>
-VIDEO.set({ steps:7 });
 var I = C.I, E = C.esc;
-function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
-  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
-var pages = [];
-pages.push({ pre:'Find your ', em:'transaction', post:'.', lines:['Grouped by category, pay and payroll changes first.', 'Each row: the document its course names, and its status today.'],
-  art:C.doc({ kicker:'Step 1', title:'What to attach, by category', rows:[['Pay and payroll changes', 'Change salary · Required', 'st-1', .6], ['Costing', 'Retro Costing Request Form · Required', 'st-1', .9], ['Separations', 'Resignation letter or email · Attach', 'st-1', 1.2]] }) });
-pages.push({ pre:'Read the ', em:'status', post:'.', lines:['The status is what the course says now.', 'It is not yet one confirmed standard for every area.'],
-  art:C.doc({ kicker:'Step 2', title:'Status today', rows:[['Required', 'The course says you need it', 'st-2', .6], ['Attach', 'Attach or file it', 'st-2', .9], ['If finance asks', 'Your finance approver decides', 'st-2', 1.2], ['To confirm', 'No document is named yet', 'st-2', 1.5]] }) });
-pages.push({ pre:'Get the final, signed ', em:'copy', post:'.', lines:['Document records hold final, signed copies only.', 'A draft or an unsigned letter is not the record.'],
-  art:C.doc({ kicker:'Step 3', title:'Before you start', rows:[['Final', 'Yes', 'st-3', .6], ['Signed', 'Yes', 'st-3', .9], ['Draft or unsigned', 'Not the record', 'st-3', 1.2]] }) });
-pages.push({ pre:'Add it in ', em:'Document Records', post:'.', lines:['In the transaction, as on Change Salary: Add, document type, drag and drop.', 'Name it, enter From Date and Issued On, then Add.'],
-  art:C.doc({ kicker:'Step 4', title:'Document Records section', rows:[['Document type', 'Compensation Letters', 'st-4', .6], ['Name', 'Annual Increase', 'st-4', .9], ['From Date, Issued On', 'Entered', 'st-4', 1.2], ['Add', 'Part of the transaction', 'st-4', 1.5]] }) });
-pages.push({ pre:'Attach the ', em:'same document', post:'.', lines:['Attach it in Comments and Attachments, so approvers see it.', 'Oracle 26D: once approved, it loads into Document Records.'],
-  art:C.doc({ kicker:'Step 5', title:'Comments and Attachments', rows:[['Same document', 'Attached', 'st-5', .6], ['Approvers', 'See it in both places', 'st-5', .9], ['Approved', 'Flows into Document Records', 'st-5', 1.2], ['Sent back', 'Not loaded', 'st-5', 1.5]] }) });
-pages.push({ pre:'Say what it is ', em:'for', post:'.', lines:['A short note on what is changing and why saves a send-back.', 'Oracle needs little in comments, but many departmental finance approvers want more.'],
-  art:C.doc({ kicker:'Step 6', title:'Comments', rows:[['What is changing', 'In a short note', 'st-6', .6], ['Why', 'In the same note', 'st-6', .9]] }) });
-pages.push({ pre:'To confirm? ', em:'Ask first', post:'.', lines:['Ask your FUM (financial unit manager) or your PCB consultant what they expect.', 'Tell the course owner what you learn, so the table can be completed.'],
-  art:C.doc({ kicker:'Step 7', title:'Before you submit', rows:[['Ask', 'Your FUM or PCB consultant', 'st-7', .6], ['Then tell', 'The course owner', 'st-7', .9]] }) });
-VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Know what to <em>attach</em></h1>', 'Approvers send transactions back when the supporting document is missing. One table of what every course says about documents. A draft.'));
-VIDEO.addCard(C.board({ id:'board', steps:['Find it', 'Status', 'Signed copy', 'Document Records', 'Attach too', 'Comments', 'Ask first'], pages:pages }));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Required means the course says so. Owners have not confirmed one standard.</li><li>File final, signed copies only.</li><li>Owners will confirm which documents are required and which are optional.</li></ol><div class="meta" style="position:static;margin-top:40px">Not sure? Ask your FUM or PCB consultant</div>'));
-var CAPS = ['Find your transaction in the table. Pay and payroll changes come first.',
-  'Read the status: Required, Attach, If finance asks, or To confirm.',
-  'Get the final, signed copy before you start. A draft is not the record.',
-  "Add it in the transaction's Document Records section.",
-  'Attach the same document in Comments and Attachments.',
-  'Say what the change is for in the comments. It saves a send-back.',
-  'When the table says To confirm, ask your FUM or PCB consultant before you submit.'];
-seg(); card('intro'); wait(3.5); hold(-.5);
-for (var k = 1; k <= 7; k++){
-  capS(k, CAPS[k - 1]); if (k === 1){ card('board'); wait(.6); card('intro', false); }
-  stepTo(k, 7); wait(3.2); mark(k); hold(-.7);
+var slug = function(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+
+/* Redwood field: label sits in the box until the field has a value (flag h-<bind>) */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  var stat = o.ro || (o.value !== undefined && o.value !== '');
+  return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + (stat ? ' has' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') +
+    (o.bind ? ' data-focus="' + o.bind + '"' + (stat ? '' : ' data-cls="h-' + o.bind + ':has"') : '') + '><div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' +
+    (o.suf ? '<span class="suf">' + E(o.suf) + '</span>' : '') + (o.icon ? I(o.icon) : '') + '</div>' + (o.req ? '<div class="req">Required</div>' : '') + dd + '</div>';
 }
-seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
+function side(list, k){ return '<div class="side"><div class="ct">' + k + '<small> | ' + list.length + '</small></div><ul>' + list.map(function(t, i){ return '<li class="' + (i + 1 === k ? 'on' : i + 1 > k ? 'dim' : '') + '">' + E(t) + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
+function gpage(id, G, k, body, btns, top){
+  return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">' + G.kick + '</div><div class="gh2"><div class="bx" style="background:' + G.P.c + '">' + G.P.ini + '</div><div><h3>' + E(G.list[k - 1]) + '</h3><small>' + E(G.P.name + ', ' + G.P.title) + '</small></div></div>' +
+    '<div class="gbody"' + (top ? ' style="top:' + top + 'px"' : '') + '>' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(G.list, k) + '</div>');
+}
+var B = function(id, sub, skip){ return '<span class="lk">Cancel</span>' + (skip ? '<span class="lk">Skip</span>' : '') + '<span class="sc" id="c-' + id + '">Continue</span><span class="pr' + (sub ? '' : ' off') + '" id="s-' + id + '">Submit</span>'; };
+function tiles(list){ return '<div class="gsub">What info do you want to include?</div><div class="tgrid" id="tiles">' + list.map(function(t){ var s = slug(t); return '<div class="card2" id="k-' + s + '" data-cls="k-' + s + ':on"><span class="cb">' + I('check') + '</span><div><b>' + E(t) + '</b></div></div>'; }).join('') + '</div>'; }
+function comments(file){ return '<p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
+  '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att1">' + I('doc') + E(file) + '</div>'; }
+/* Salary Details, after Vanderbilt's Change Salary screen. Binds: samt aamt apct asal afs cur curd prop propd */
+function salBody(grade){ return '<div class="sbrow"><div style="width:300px">' + fl({ label:'Salary Basis', value:'VU Annual Salary Basis', icon:'down' }) + '</div><span class="calcb">' + I('calc') + '</span></div>' +
+  '<div class="row2" id="g-sal">' + fl({ id:'f-samt', label:'Salary Amount', bind:'samt', suf:'USD Annually' }) + fl({ id:'f-aamt', label:'Adjustment Amount', bind:'aamt', suf:'USD Annually' }) +
+  fl({ id:'f-apct', label:'Adjustment Percentage', bind:'apct', suf:'%' }) + fl({ label:'Annual Salary', bind:'asal', ro:true }) +
+  fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
+  '<div class="scmp" id="g-cmp"><div><small>Current Salary and Range Info</small><b><span data-bind="cur"></span></b><i data-bind="curd"></i></div><div id="g-prop"><small>Proposed Salary and Range Info</small><b><span data-bind="prop"></span></b><i data-bind="propd"></i></div></div>'; }
+
+/* Employment Info search and detail */
+function eiSearch(rows){
+  return C.page('eis', '<div class="eband"></div><div class="etitle">' + I('back') + 'Employment Info</div>' +
+    '<div class="esearch"><div class="field" id="ei-q" data-focus="eiq">' + I('search') + '<span class="grow"><span data-bind="eiq"></span><span class="caret" data-caret="eiq"></span><span class="ph" data-ph="eiq">Search by name, business title, work email, or person number</span></span></div></div>' +
+    '<div class="efil">' + ['Business Title', 'Assignment Status', 'Effective As-of Date', 'Include Terminated Work Relationships', 'Termination Date', 'Worker Type', 'Filters'].map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
+    '<div class="ewrap"><div class="sortby"><span>Sort By Relevance' + I('down') + '</span></div><div class="etab" data-if="eires"><div class="r h"><span>Name</span><span>Business Title</span><span>Person Number</span><span>Assignment Number</span><span>Assignment Status</span><span>Worker Type</span></div>' +
+    rows.map(function(r){ return '<div class="r"' + (r[0] ? ' id="' + r[0] + '"' : '') + '><span><b' + (r[0] ? ' id="' + r[0] + '-n"' : '') + '>' + E(r[1]) + '</b></span><span>' + E(r[2]) + '</span><span>' + r[3] + '</span><span>' + r[4] + '</span><span>' + r[5] + '</span><span>' + r[6] + '</span></div>'; }).join('') + '</div></div>');
+}
+var MENU = ['Individual Compensation', 'Change Salary', 'Add Assignment', 'Create Work Relationship', 'Additional Assignment Info', 'Cancel Work Relationship', 'Change Location', 'Change Manager', 'Change Worker Type', 'Change Working Hours', 'Direct Reports'];
+/* rows: [label, value, newValue, flag]; a newValue shows (highlighted) once its flag is on */
+function eiDetail(id, P, rows, extra){
+  return C.page(id, '<div class="eband2"></div><div class="etitle">' + I('back') + 'Employment Info</div>' +
+    '<div class="eper"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><b>' + E(P.name) + '</b><small>' + E(P.title) + ' · Person Number ' + P.num + '</small></div></div>' +
+    '<span class="ekb" id="' + id + '-kb">' + I('kebab') + '</span>' +
+    '<div class="omenu" id="' + id + '-mb" style="right:110px;top:214px;width:250px" data-if="' + id + '-menu">' + MENU.map(function(t){ return '<div id="' + id + '-m-' + slug(t) + '">' + t + '</div>'; }).join('') + '</div>' +
+    '<div class="ecw" id="' + id + '-card"><h4>Assignment</h4><div class="egrid">' + rows.map(function(r){
+      var v = r[2] !== undefined ? '<span data-if="!' + r[3] + '">' + E(r[1]) + '</span><span class="new" data-if="' + r[3] + '">' + E(r[2]) + '</span>' : (r[4] ? '<a>' + E(r[1]) + '</a>' : '<span>' + E(r[1]) + '</span>');
+      return '<div id="' + id + '-' + slug(r[0]) + '"><small>' + E(r[0]) + '</small>' + v + '</div>'; }).join('') + '</div></div>' + (extra || ''));
+}
+function cbm(tx, other, d){ return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
+    { id:'r-tx', cells:['<b>' + tx + '</b>', d, 'Pending approval', 'Business unit approver'] },
+    { cells:[other[0], other[1], '<span class="muted">Approved</span>', '<span class="muted">Complete</span>'] }] }) + '</div>'); }
+
+/* timeline helpers */
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+var gcam = function(sel, s, dx, dy){ camTo(sel, s || 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
+var setv = function(b, v){ val(b, v); flag('h-' + b, !!v); };
+var fillG = function(sel, b, text, d){ move(sel, .8); click(function(){ fset(b); flag('h-' + b); val(b, ''); }); type(b, text, d); wait(.25); fset(null); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+var next = function(btn, sc){ camTo(null, 1, .6); wait(.1); press(btn, null, .7); scene(sc); wait(.3); };
+function more(id){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+  camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+  camTo(id, 1.3, 1.0, 120, -40); wait(.6); press(id + ' span', null, .8); camTo(null, 1, 0); }
+/* Our Workforce > Employment Info, search, open the row */
+function openEI(q, row, det){ press('#tab-wf', function(){ flag('tab-wf'); }, .9); camTo('#qa-ei', 1.3, .8, 120, -60); wait(.2);
+  press('#qa-ei span', null, .7); camTo(null, 1, 0); scene('eis'); wait(.3);
+  cam('#ei-q', 1.4, 200, 60); fillG('#ei-q', 'eiq', q, .8); flag('eires'); wait(.3); camTo(null, 1, .7); wait(.3); hl(row); wait(.7); }
+function action(det, item){ press('#' + det + '-kb', function(){ flag(det + '-menu'); }, .8); wait(.3); camTo('#' + det + '-mb', 1.35, .8, -160, 40); wait(.3);
+  hl('#' + det + '-m-' + slug(item)); wait(.6); }
+
+
+VIDEO.set({ H:1700, steps:8 });
+var P = { ini:'RB', c:'#7A4A2E', name:'Riley Bennett', title:'Development Officer IC2', num:'3058214' };
+var G = { kick:'Change Salary', P:P, list:['When and Why', 'Salary Details', 'Document Records', 'Comments and Attachments'] };
+var FILE = 'Annual Increase Letter - Riley Bennett (signed).pdf';
+
+/* Change Salary person search, after Vanderbilt's screen */
+function csSearch(rows){
+  return C.page('css', '<div class="eband"></div><div class="etitle">' + I('back') + 'Change Salary</div>' +
+    '<div class="esearch"><div class="field" id="cs-q" data-focus="csq">' + I('search') + '<span class="grow"><span data-bind="csq"></span><span class="caret" data-caret="csq"></span><span class="ph" data-ph="csq">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
+    '<div class="efil">' + ['Business Title', 'Assignment Status', 'Effective As-of Date', 'Include Terminated Work Relationships', 'Termination Date', 'Worker Type', 'Filters'].map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
+    '<div class="ewrap"><div class="sortby"><span>Sort By Relevance' + I('down') + '</span></div><div class="etab" data-if="csres"><div class="r h"><span>Name</span><span>Business Title</span><span>Person Number</span><span>Assignment Number</span><span>Assignment Status</span><span>Worker Type</span></div>' +
+    rows.map(function(r){ return '<div class="r"' + (r[0] ? ' id="' + r[0] + '"' : '') + '><span><b' + (r[0] ? ' id="' + r[0] + '-n"' : '') + '>' + E(r[1]) + '</b></span><span>' + E(r[2]) + '</span><span>' + r[3] + '</span><span>' + r[4] + '</span><span>' + r[5] + '</span><span>' + r[6] + '</span></div>'; }).join('') + '</div></div>');
+}
+var DT = [['1095-C', 'United States', 'Benefits', 'Enrollment/Change/Termination'], ['Achievements - nonperformance based', '', 'Awards and recognitions', ''], ['Adoption', '', 'Legal document', 'Personal'],
+  ['Common law spouse affidavit', '', 'Benefits', ''], ['Compensation Letters', '', 'Compensation', '', 'o-cl'], ['Compensation Notification', '', 'Employment', ''], ['Completion', '', 'Licenses and certificates', 'Training']];
+function drawer(){
+  var row = function(r){ return '<div class="r' + (r[4] ? ' hov" id="' + r[4] : '') + '"><span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span><span>' + E(r[2]) + '</span><span>' + E(r[3]) + '</span></div>'; };
+  return '<div class="drw" data-if="drw"><div class="dh">New Document Record</div><div class="db">' +
+    '<div style="position:relative;width:300px;margin-bottom:16px">' + fl({ id:'f-dt', label:'Document Type', bind:'dt', icon:'down' }) +
+    '<div class="dtt" data-if="dd-dt"><div class="r h"><span>Name</span><span>Country</span><span>Category</span><span>Subcategory</span></div>' + DT.map(row).join('') + '</div></div>' +
+    '<div data-if="dtyp"><div class="row3 kv"><div><small>Country</small><span>All Countries</span></div><div><small>Category</small><span>Compensation</span></div><div><small>Tags</small><span>Employment</span></div></div>' +
+    '<div class="kv"><small>Description</small></div><div class="desc">This document type should be used for any letters that are related to an employee\'s compensation.<br>Please use the following naming convention for the "name" field: Annual increase letter, Bonus letter, Interim pay letter, Salary increase letter</div>' +
+    '<p class="gq" style="margin:0 0 6px">Attachments</p><div class="gatt" id="f-datt">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div>' +
+    '<div class="url">' + fl({ label:'URL' }) + '<span class="ubtn">Add URL</span></div>' +
+    '<div class="gfile" data-in="dfile">' + I('doc') + E(FILE) + '</div>' +
+    '<div class="row3" style="margin-top:16px">' + fl({ id:'f-dn', label:'Name', bind:'dn' }) + fl({ id:'f-dfrom', label:'From Date', bind:'dfrom', icon:'cal' }) + fl({ label:'To Date', icon:'cal' }) +
+    fl({ id:'f-diss', label:'Issued On', bind:'diss', icon:'cal' }) + fl({ label:'Applied Tags' }) + fl({ label:'Context Value', icon:'down' }) + '</div>' +
+    '<p class="gq" style="margin:0 0 6px">Issuing Comments</p><div class="icm">Issuing Comments</div></div></div>' +
+    '<div class="dbtn"><span class="lk">Cancel</span><span class="pr" id="d-add" style="background:#312D2A;color:#fff">Add</span></div></div>';
+}
+
+VIDEO.add(C.home({ toast:'You submitted the salary change for Riley Bennett for approval.' }));
+VIDEO.add(C.more());
+VIDEO.add(csSearch([['r-p', P.name, P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'],
+  ['', 'Riley Bennetton', 'Research Specialist', '3061177', 'E3061177', 'Active - Payroll Eligible', 'Employee'],
+  ['', 'Rileigh Bentley', 'Administrative Assistant', '3049920', 'E3049920', 'Active - Payroll Eligible', 'Employee']]));
+VIDEO.add(gpage('g1', G, 1, '<div class="row2" id="g-when">' +
+  fl({ id:'f-when', label:'When does the salary change start?', bind:'when', icon:'cal', req:true }) +
+  fl({ id:'f-way', label:"What's the action name?", bind:'way', icon:'down', ddIf:'dd-way', dd:[['', 'Action', 'Action Code'], ['', 'ACA Eligibility Change', 'ORA_EMPL_ACA_ELIGIBILITY_CHNG'], ['', 'Add Assignment', 'ADD_ASSIGN'], ['', 'Add Employee Work Relationship', 'HIRE_ADD_WORK_RELATION'],
+    ['', 'Allocate Workforce Compensation', 'ALLOCATE_GRP_CMP'], ['', 'Assignment Change', 'ASG_CHANGE'], ['', 'Change Leave Status', 'CHANGE_LEAVE_STATUS'], ['o-cs', 'Change Salary', 'CHANGE_SALARY'], ['', 'Change Worker Type', 'ORA_CHG_WORKER_TYPE']] }) +
+  fl({ id:'f-why', label:'Why are you changing the salary?', bind:'why', icon:'down', ddIf:'dd-why', dd:[['', 'Action Reason', 'Action Reason Code'], ['', 'Change to FLSA Exempt Salaried', 'CMP_FLSA_EXEMPT'], ['', 'Change to FLSA Non-Exempt Hourly', 'CMP_FLSA_NE'],
+    ['', 'End Assignment', 'CMP_END_ASSIGN'], ['', 'New Hire', 'CMP_NEWH'], ['', 'Pay Decrease - Reclass', 'CMP_RECLASS_REDUCEPAY'], ['o-ai', 'Pay Increase - Annual Increase', 'CMP_ANNUAL_INCREASE'],
+    ['', 'Pay Increase - Collective Bargaining', 'CMP_COLLECTIVE_BARGAIN'], ['', 'Pay Increase - Competencies', 'CMP_COMPETENCIES'], ['', 'Pay Increase - Counteroffer', 'CMP_COUNTEROFFER'], ['', 'Pay Increase - Equity', 'CMP_EQUITY']] }) +
+  '</div>', B('g1')));
+VIDEO.add(gpage('g2', G, 2, salBody(), B('g2', true)));
+VIDEO.add(gpage('g3', G, 3, '<div id="g-doc"><span class="dadd" id="f-dadd">' + I('plus') + 'Add</span><div class="dempty" data-if="!drec">After you add a document record, you can view it here.</div>' +
+  '<div class="drec" id="g-drec" data-if="drec"><b>Compensation Letters</b><small>Annual Increase</small></div></div>' +
+  '<div class="dtoast" data-if="dtoast">' + I('checkc') + 'Document record created</div>', B('g3', true)).replace('<div class="side">', drawer() + '<div class="side">'));
+VIDEO.add(gpage('g4', G, 4, '<p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
+  '<div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div>' +
+  '<div class="gurl">' + fl({ label:'URL' }) + '<span class="ubtn">Add URL</span></div><div class="gfile" data-in="att1">' + I('doc') + E(FILE) + '</div>', B('g4', true)));
+
+/* intro: Our Workforce */
+seg(); scene('home'); flag('tab-wf'); wait(2.5); hold(-.4);
+capS(1, 'Under Our Workforce, select Show More, then Change Salary.');
+press('#tab-wf', function(){ flag('tab-wf'); }, .9); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+camTo('#more-compensation-change-salary', 1.3, 1.0, 120, -40); wait(.4); hl('#more-compensation-change-salary'); wait(.8); mark(1, '#more-compensation-change-salary'); hold(-.3);
+hl(null); press('#more-compensation-change-salary span', null, .6); camTo(null, 1, 0); scene('css'); wait(.3);
+capS(2, 'Search for the person and select them.');
+cam('#cs-q', 1.4, 200, 60); fillG('#cs-q', 'csq', 'Riley Bennett', .8); flag('csres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p'); wait(.8); mark(2, '#r-p'); hold(-.3);
+hl(null); press('#r-p-n', null, .6); scene('g1'); wait(.3);
+capS(3, 'When and Why: the start date, the action Change Salary, and the reason.');
+gcam('#g-when', 1.35, 150, 20); fillG('#f-when', 'when', '12/14/26', .7); wait(.2);
+pickG('#f-way', 'dd-way', '#o-cs', function(){ setv('way', 'Change Salary'); }); wait(.2);
+pickG('#f-why', 'dd-why', '#o-ai', function(){ setv('why', 'Pay Increase - Annual Increase'); }); wait(.4); mark(3, '#g-when'); hold(-.3);
+next('#c-g1', 'g2'); setv('samt', '81,542.63'); setv('aamt', '0.00'); setv('apct', '0.00'); val('asal', '81,542.63 USD (FTE 1)'); val('afs', '81,542.63 USD');
+val('cur', '81,542.63 USD Annually'); val('curd', '+2,757.46 ( +3.50% )'); val('prop', '81,542.63 USD Annually'); val('propd', '+0.00 ( +0.00% )');
+capS(4, 'Salary Details: enter the new salary amount, then Continue.');
+gcam('#g-sal', 1.25, 150, 60); fillG('#f-samt', 'samt', '85,000.00', .8); val('aamt', '3,457.37'); val('apct', '4.24'); val('asal', '85,000.00 USD (FTE 1)'); val('afs', '85,000.00 USD');
+val('prop', '85,000.00 USD Annually'); val('propd', '+3,457.37 ( +4.24% )'); wait(.3); hl('#g-prop'); wait(1.0); hl(null); mark(4, '#g-sal'); hold(-.3);
+next('#c-g2', 'g3');
+capS(5, 'Document Records: select Add, choose Compensation Letters, and drag and drop the file.');
+press('#f-dadd', function(){ flag('drw'); }, .7); wait(.4); camTo(null, 1, .6); wait(.2);
+move('#f-dt', .7); click(function(){ flag('dd-dt'); }); wait(.9); move('#o-cl', .7); click(function(){ flag('dd-dt', false); setv('dt', 'Compensation Letters'); flag('dtyp'); }); wait(.8);
+press('#f-datt', function(){ flag('dfile'); }, .8); wait(.5); mark(5, '#f-dt'); hold(-.3);
+capS(6, 'Name it, enter the From Date and Issued On, and select Add.');
+fillG('#f-dn', 'dn', 'Annual Increase', .8); fillG('#f-dfrom', 'dfrom', '12/14/26', .6); fillG('#f-diss', 'diss', '12/14/26', .6); wait(.3);
+camTo(null, 1, .7); press('#d-add', function(){ flag('drw', false); flag('drec'); flag('dtoast'); }, .7); wait(.3); hl('#g-drec'); wait(1.0); hl(null); mark(6, '#g-drec'); hold(-.3);
+flag('dtoast', false); next('#c-g3', 'g4');
+capS(7, 'Comments and Attachments: say what is changing and why, and attach the same document.');
+gcam('#f-com', 1.3, 150, 80); fillG('#f-com', 'com', 'Annual increase for Riley Bennett, effective 12/14/26. Signed letter attached.', 1.4);
+press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(7); hold(-.3);
+capS(8, 'Select Submit. The document flows into Document Records once approved.');
+camTo('#s-g4', 1.15, .8, -250, -200); wait(.2); move('#s-g4', .7); hl('#s-g4'); wait(.6); mark(8, '#s-g4'); click(function(){ hl(null); }); wait(.3); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); hold(-.3);
+seg(); wait(1.5); hold(-1.2);
+
 VIDEO.run();
 </script>
 </body>
