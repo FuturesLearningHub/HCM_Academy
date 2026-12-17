@@ -55,7 +55,8 @@ oracle, everything, soon = [], [], []
 # Courses added after the Specialization was built in Oracle (Dec 15, 2026) get the next free code in their section,
 # so the codes already in Oracle never change.
 ADDED_LATER = {"student-expense-only": "HCMA-ORA-308", "hire-faculty": "HCMA-ORA-309", "create-position-faculty": "HCMA-ORA-310",
-               "hire-interns": "HCMA-ORA-311", "additional-compensation": "HCMA-ORA-405"}
+               "hire-interns": "HCMA-ORA-311", "additional-compensation": "HCMA-ORA-405",
+               "non-exempt-leave": "HCMA-ORA-604", "leave-status-updates": "HCMA-ORA-605", "absence-records": "HCMA-ORA-606"}
 PINNED = {"off-cycle-payment": "HCMA-ORA-404",   # keeps its code after HCMA-ORA-401 to 403 were retired (Dec 16, 2026)
           # keep their codes after HCMA-ORA-505 and 506 were retired (Dec 16, 2026)
           "voluntary-termination": "HCMA-ORA-507", "involuntary-termination": "HCMA-ORA-508",

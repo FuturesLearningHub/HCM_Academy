@@ -967,6 +967,8 @@ retire_individual_comp_dec16.apply(COURSES)   # the three retired Individual Com
 for _s in retire_individual_comp_dec16.RETIRED: VERIFY.pop(_s, None)
 import promotions_transfers_dec16
 promotions_transfers_dec16.apply(COURSES, VERIFY)   # Promote and Transfers retire: HCMs email PEBC for clearance (Dec 16, 2026)
+import leave_courses_dec17
+leave_courses_dec17.apply(COURSES, VERIFY)   # three leave courses from HCM recordings: non-exempt leave, leave status updates, absence records (Dec 17, 2026)
 import governance as _G   # the Who owns what and What to attach tables read governance: drop retired rows and rebuild them
 for _s in list(retire_individual_comp_dec16.RETIRED) + list(promotions_transfers_dec16.RETIRED): _G.BEFORE.pop(_s, None)
 for _c in COURSES:

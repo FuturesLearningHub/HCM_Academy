@@ -2,9 +2,9 @@
 """Package HCM Academy as SCORM 1.2 and SCORM 2004 (4th Edition) zip files for an LMS.
 
   python3 tools/build_courses.py      # first, so the pages are current
-  python3 tools/build_scorm.py        # writes dist/HCM_Academy_SCORM_1.2.zip and dist/HCM_Academy_SCORM_2004.zip,
-                                      # plus one file per section: dist/sections/HCM_Academy_0N_<Section>_SCORM_<version>.zip
-                                      # and one per assessment: dist/assessments/HCM_Academy_00_Pre-Assessment_SCORM_<version>.zip, ..._08_Post-Assessment_...
+  python3 tools/build_scorm.py        # writes ~/Downloads/HCM_Academy_SCORM/HCM_Academy_SCORM_1.2.zip and ..._2004.zip,
+                                      # plus one file per section: sections/HCM_Academy_0N_<Section>_SCORM_<version>.zip
+                                      # and one per assessment: assessments/HCM_Academy_00_Pre-Assessment_SCORM_<version>.zip, ..._08_Post-Assessment_...
 
 The full package: one SCO holds the whole academy: landing page, courses, pre-assessment, final assessment, Playbook and
 What changed. A section package (tools/modules.py) holds one section: its section page, its module pages, and their
@@ -25,7 +25,8 @@ sys.path.insert(0, HERE)
 import governance as G  # noqa: E402
 
 SRC = os.path.join(HERE, "scorm")
-DIST = os.path.join(ROOT, "dist")
+# Zips go to Downloads, never into the repo under Documents (course owner, Dec 17, 2026). SCORM_OUT overrides.
+DIST = os.environ.get("SCORM_OUT") or os.path.join(os.path.expanduser("~"), "Downloads", "HCM_Academy_SCORM")
 INCLUDE = ["index.html", "assets", "courses", "sections", "modules", "assessment", "changes",
            "playbook/index.html", "playbook/playbook.css", "playbook/HCM_Playbook.pdf"]
 SKIP = re.compile(r"(^|/)(__pycache__|\.DS_Store|Thumbs\.db)(/|$)|\.pyc$")
@@ -228,6 +229,7 @@ def build(version, minutes):
             zi.compress_type = zipfile.ZIP_STORED if f.endswith((".pdf", ".woff2", ".png", ".jpg")) else zipfile.ZIP_DEFLATED
             zi.external_attr = 0o644 << 16
             with open(os.path.join(stage, f), "rb") as fh: z.writestr(zi, fh.read())
+    shutil.rmtree(stage)   # only the zip is kept
     print(f"SCORM {tag}: {out} ({os.path.getsize(out) / 1e6:.1f} MB, {len(files)} files, {len(pages)} pages)")
     return out
 

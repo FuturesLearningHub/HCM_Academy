@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Managing employee absence records explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the course "Managing employee absence records in Oracle". It follows the HCM
+     recording of an employee's absence record: Our Workforce > Absences, the employee's Absences and Entitlements page (Existing Absences), and the New Absence
+     page for PTO, Unpaid Leave (short-term disability), and Parental Leave, in the Vanderbilt Redwood look. The approval email from the leave of absence team
+     in PEBC is a mock-up. Names, numbers, and dates are fictional. Every caption and narration line comes from the course. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle: the approval email */
+.mail{ position:absolute; right:150px; top:230px; width:700px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail .sj{ font-weight:600; font-size:21px; margin-top:16px; }
+.mail p{ margin:14px 0 0; line-height:1.45; font-size:19px; max-width:none; color:#1c1c1c; }
+.mail .kv{ display:grid; grid-template-columns:220px 1fr; gap:10px 14px; margin-top:20px; font-size:19px; padding-top:16px; border-top:1px solid #e5e0d8; }
+.mail .kv span:nth-child(odd){ color:#777; }
+.mail .kv small{ display:block; color:#946E24; font-size:14.5px; }
+.seqx{ position:absolute; left:150px; top:690px; width:900px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.seqx .pp{ background:#fff; border-radius:30px; padding:12px 22px; font:600 21px Inter; box-shadow:0 6px 18px rgba(0,0,0,.1); }
+.seqx .pp small{ display:block; font:500 14px Inter; color:#7A5A1E; }
+.seqx .ar{ font:400 30px Inter; color:#7A5A1E; }
+.seqx .al{ flex-basis:100%; margin-top:8px; font:500 20px Inter; color:rgba(20,20,20,.75); }
+.seqx .al b{ background:#141414; color:#E9D7AE; border-radius:20px; padding:6px 14px; margin-right:8px; font-weight:600; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+/* Absences search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood floating-label fields */
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.bad{ border:2px solid #B3261E; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div.hov{ background:#EFEDEA; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.gta{ height:96px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:8px 14px; font-size:15.5px; line-height:1.45; }
+.gta .lb{ font-size:11.5px; color:var(--o-ink2); margin-bottom:4px; }
+.gta.focus{ border:2px solid #1F5BA8; padding:7px 13px; }
+.gnote{ padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; display:flex; gap:10px; align-items:center; }
+.gnote svg{ width:20px; height:20px; color:#946E24; }
+/* New Absence */
+.nform{ position:absolute; left:150px; top:228px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:22px 28px 24px; }
+.row3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 24px; margin-bottom:16px; }
+.empty{ font-size:15px; color:var(--o-ink2); padding:6px 0 2px; }
+.shd{ font-size:17px; font-weight:600; margin:4px 0 14px; padding-top:16px; border-top:1px solid #E6E2DD; }
+.tg2{ height:54px; display:flex; align-items:center; gap:12px; font-size:15px; }
+.tg2 .sw{ width:40px; height:22px; border-radius:11px; background:#C9C4BE; position:relative; flex:none; }
+.tg2 .sw::after{ content:''; position:absolute; left:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; }
+.warn{ display:flex; gap:10px; align-items:center; padding:12px 16px; background:#FCEEEA; border-left:4px solid #B3261E; border-radius:4px; font-size:14.5px; color:#7A1D16; }
+.warn svg{ width:20px; height:20px; color:#B3261E; }
+.okn{ display:flex; gap:10px; align-items:center; padding:12px 16px; background:#EAF3E6; border-left:4px solid #508223; border-radius:4px; font-size:14.5px; color:#2F5A18; }
+.okn svg{ width:20px; height:20px; color:#508223; }
+/* Absences and Entitlements */
+.ae{ position:absolute; left:150px; top:224px; width:1140px; }
+.ae .ptab{ margin-bottom:16px; }
+.ae .bar{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.ae .bar .field{ width:300px; }
+.ae .bar .clr{ font-size:13.5px; color:#2a6bb1; font-weight:500; margin-left:4px; }
+.ae .bar .sp{ flex:1; }
+.ae .bar .btn svg{ width:16px; height:16px; margin-right:6px; }
+.ae .otab .tr{ font-size:13.5px; min-height:48px; }
+.ae .otab .tr small{ display:block; color:var(--o-ink2); font-size:12px; }
+.st{ display:inline-block; padding:4px 11px; border-radius:14px; font-size:12.5px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
+.st.ip{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
+.pst svg{ width:20px; height:20px; color:#508223; stroke-width:2.2; }
+.del svg{ width:18px; height:18px; color:var(--o-ink2); }
+.fmc{ display:flex; gap:14px; margin-top:14px; margin-right:250px; }
+.fmc div{ flex:1; background:#FBF6EA; border:2px solid var(--gold); border-radius:8px; padding:14px 18px; font-size:16px; }
+.fmc div b{ display:block; font-size:19px; margin-bottom:2px; }
+.fmc div small{ color:#6E5318; font-size:13.5px; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+var I = C.I, E = C.esc;
+/* a Redwood floating-label field: {id, label, bind, value, icon, ro, cls, dd:[[id, text, small, hoverFlag]], ddIf} */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd" data-if="' + o.ddIf + '">' + o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '"' : '') + (x[3] ? ' data-cls="' + x[3] + ':hov"' : x[0] ? ' class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + (o.cls ? ' data-cls="' + o.cls + '"' : '') + '>' +
+    '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
+}
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + id + '-on" data-d="' + (.2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outro(items){ return blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'); }
+function search(id, title, rows){ return C.page(id, '<div class="tbar"><div class="tt">' + I('back') + title + '</div></div>' +
+  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, work email, or person number</span></span></div></div>' +
+  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="tres" data-if="res">' + C.table({ cols:'1.3fr 1.6fr .9fr 1fr 1.3fr .8fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:rows }) + '</div>'); }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.35, .9, dx || 0, dy || 0); wait(.3); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+/* the Absence Type list is opened three times: the hovered option is a flag */
+var pickT = function(opt, hv, after){ move('#f-type', .8); click(function(){ fset(null); flag('dd-type'); }); wait(.4); flag(hv); move(opt, .6); click(function(){ flag('dd-type', false); flag(hv, false); after(); }); wait(.3); };
+/* Our Workforce > Apps > Absences: the home with an id on that tile */
+function homeAbs(h){ var k = h.lastIndexOf('<div class="tile"><svg class="i"><use href="#i-absence"/></svg>Absences'); return h.slice(0, k) + '<div class="tile" id="app-abs">' + h.slice(k + 18); }
+var TRASH = '<svg class="i"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13M10.5 11v5.5M13.5 11v5.5"/></svg>';
+function aRow(id, ifl, st, dates, type, small, dur){ return { id:id, if:ifl, cells:[st, dates, '<b>' + type + '</b>' + (small ? '<small>' + small + '</small>' : ''), dur, 'Vanderbilt University', P.title, '<span class="muted">None</span>', '<span class="pst">' + I('checkc') + '</span>', '<span class="del">' + TRASH + '</span>'] }; }
+var SCH = '<span class="st">Scheduled</span>';
+
+VIDEO.set({ H:1700, steps:9 });
+var P = { ini:'NC', c:'#5A6E8A', name:'Nora Castillo', title:'Program Manager', num:'107254' };
+VIDEO.add(homeAbs(C.home({})));
+VIDEO.add(search('search', 'Absences', [{ id:'r-p', cells:['<b id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] }]));
+VIDEO.add(C.page('ae', C.title('Absences and Entitlements') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="ae" id="ae"><div class="ptab" id="ae-tabs"><span class="on">Existing Absences</span><span>Plans</span><span>Entitlement Agreements</span></div>' +
+  '<div class="bar" id="ae-bar"><div class="field">' + I('search') + '<span class="grow"><span class="ph">Search by type</span></span></div>' +
+  '<span class="chip">Time Period ' + I('down', 'width:14px;height:14px') + '</span><span class="chip">Status ' + I('down', 'width:14px;height:14px') + '</span><span class="chip">Processing Status ' + I('down', 'width:14px;height:14px') + '</span><span class="clr">Clear</span>' +
+  '<span class="sp"></span><span class="btn sec" id="b-add">' + I('plus') + 'Add</span></div>' +
+  '<div id="alist">' + C.table({ cols:'1fr 1.75fr 1.2fr .85fr 1.35fr 1.15fr .95fr .8fr .45fr', head:['Absence Status', 'Dates', 'Absence Type', 'Duration', 'Employer', 'Business Title', 'Certification Action', 'Processing Status', 'Delete'], rows:[
+    aRow('r-pl', 'r-pl', SCH, '3/3/2027 to 4/27/2027', 'Parental Leave', 'Paid parental leave', '320 Hours'),
+    aRow('r-ul', 'r-ul', SCH, '1/19/2027 to 2/26/2027', 'Unpaid Leave', 'STDI approved', '39 Calendar days'),
+    aRow('r-fmla', 'r-fmla', SCH, '1/4/2027 to 3/26/2027', 'FMLA', 'Related transactions', '480 Hours'),
+    aRow('r-pto', 'r-pto', SCH, '1/4/2027 to 1/15/2027', 'PTO', 'Reason: Sick', '80 Hours'),
+    aRow('r-v1', null, '<span class="st ip">In progress</span>', '12/16/2026 to 12/18/2026', 'Vacation', '', '24 Hours'),
+    aRow('r-v2', null, '<span class="st x">Completed</span>', '11/23/2026 to 11/24/2026', 'Vacation', '', '16 Hours')] }) + '</div>' +
+  '<div class="fmc" data-in="fm-note"><div><b>FMLA: 480 hours</b><small>Entered as related transactions, once the leave is approved</small></div><div><b>TMLA isn\'t tracked here</b><small>TMLA isn\'t tracked in the absence record</small></div></div></div>'));
+VIDEO.add(C.page('new', C.title('New Absence') + '<div class="fbtns"><span class="btn sec">Save</span><span class="btn cta" id="b-sub">Submit</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="nform" id="nform"><div class="row3" id="atop">' + fl({ id:'f-type', label:'Absence Type', bind:'atype', icon:'down', ddIf:'dd-type',
+    dd:[['o-pto', 'PTO', '', 'hv-pto'], ['o-ul', 'Unpaid Leave', '', 'hv-ul'], ['o-pl', 'Parental Leave', '', 'hv-pl'], [null, 'Sick'], [null, 'Vacation']] }) + '</div>' +
+  '<p class="empty" data-if="!t-pto !t-ul !t-pl">Select an absence type to enter more details.</p>' +
+  /* PTO */
+  '<div data-if="t-pto" id="pto"><div class="shd">Dates</div><div class="row3">' + fl({ id:'f-pst', label:'Start Date', bind:'pst', icon:'cal' }) + fl({ id:'f-pen', label:'End Date', bind:'pen', icon:'cal' }) + fl({ label:'Duration', bind:'pdur', ro:true }) + '</div>' +
+  '<div class="shd">Details</div><div class="row3">' + fl({ id:'f-prsn', label:'Absence Reason', bind:'prsn', icon:'down', ddIf:'dd-prsn', dd:[['o-sick', 'Sick'], [null, 'Personal'], [null, 'Family care']] }) + '</div></div>' +
+  /* Unpaid Leave, for short-term disability */
+  '<div data-if="t-ul" id="ul"><div class="shd">Dates</div><div class="row3" id="udates">' + fl({ id:'f-ust', label:'Start Date', bind:'ust', icon:'cal' }) + fl({ label:'Start Date Duration', value:'Full day', icon:'down' }) +
+  '<div class="tg2" id="u-oe"><span class="sw"></span>Open ended</div>' + fl({ id:'f-uen', label:'End Date', bind:'uen', icon:'cal' }) + fl({ label:'Duration', bind:'udur', ro:true }) + '</div>' +
+  '<div class="gnote" data-in="unote">' + I('info') + 'So the employee isn\'t paid by both the university and the disability insurer.</div>' +
+  '<div id="udet"><div class="shd" style="margin-top:16px">Details</div><div class="gta" id="f-ucom" data-focus="ucom"><div class="lb">Comments</div><span data-bind="ucom"></span><span class="caret" data-caret="ucom"></span></div></div></div>' +
+  /* Parental Leave */
+  '<div data-if="t-pl" id="pl"><div class="shd">Childbirth</div><div class="row3" id="pl-birth">' + fl({ id:'f-ecd', label:'Expected Childbirth Date', bind:'ecd', icon:'cal' }) + fl({ id:'f-acd', label:'Actual Childbirth Date', bind:'acd', icon:'cal' }) +
+  fl({ label:'Expected Childbirth Week', bind:'ecw', ro:true }) + '<div class="tg2" id="pl-wrt"><span class="sw"></span>Won\'t return to work</div></div>' +
+  '<div class="shd">Dates</div><div id="pl-actual"><div class="row3">' + fl({ id:'f-pps', label:'Planned Start Date', bind:'pps', icon:'cal' }) + fl({ id:'f-ppe', label:'Planned End Date', bind:'ppe', icon:'cal' }) + '<span id="pl-gap"></span>' +
+  fl({ id:'f-aas', label:'Actual Start Date', bind:'aas', icon:'cal' }) + fl({ id:'f-aae', label:'Actual End Date', bind:'aae', icon:'cal', cls:'warn:bad' }) + fl({ id:'f-aad', label:'Actual Duration', bind:'aad', ro:true }) + '</div>' +
+  '<div class="warn" data-if="warn">' + I('info') + 'The duration exceeds the available balance of 320 hours.</div>' +
+  '<div class="okn" data-if="plok">' + I('checkc') + 'Within the available balance of 320 hours.</div></div></div></div>'));
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Manage employee absence <em>records</em></h1>', 'One leave, several types of time: each its own entry in the absence record.'));
+VIDEO.addCard('<div class="card gold" id="mailc"><div class="in" style="top:210px;width:820px"><div class="e">Before you start</div><h2>The approval email, with the dates.</h2>' +
+  '<p>From the leave of absence team in PEBC. Each type of time becomes its own absence entry.</p></div>' +
+  '<div class="seqx" data-in="mail-on" data-d=".9"><span class="pp"><small>Waiting period</small>PTO</span><span class="ar">&rsaquo;</span><span class="pp"><small>Unpaid Leave in Oracle</small>Short-term disability</span><span class="ar">&rsaquo;</span><span class="pp"><small>Parental Leave</small>Paid parental leave</span>' +
+  '<span class="al"><b>FMLA</b>alongside, as related transactions</span></div>' +
+  '<div class="mail" data-in="mail-on" data-d=".3"><div class="hd"><div class="av" style="background:#4E5D7A">LA</div><div><b>Leave of Absence team, PEBC</b><small>To: you</small></div></div>' +
+  '<div class="sj">Leave approved: Nora Castillo</div><p>The leave is approved: FMLA and TMLA, for the birth of a child. Please enter the absences with these dates.</p>' +
+  '<div class="kv"><span>PTO</span><span><b>1/4/2027 to 1/15/2027</b><small>Waiting period</small></span><span>Short-term disability</span><span><b>1/19/2027 to 2/26/2027</b></span><span>Paid parental leave</span><span><b>From 3/3/2027</b></span></div></div></div>');
+VIDEO.addCard(gold('after', 'After the 480 FMLA hours', 'Then PTO or paid parental leave.', [['First', 'FMLA: 480 hours', 'Related transactions, alongside the absences.'],
+  ['Then', 'PTO', 'If the leave is structured that way.'], ['Or', 'Paid parental leave', 'Up to 320 hours, as the leave is set up.']], 'It depends on how the leave is structured.'));
+VIDEO.addCard(outro(['Unpaid Leave during short-term disability, so no one is paid twice.', 'Paid parental leave: 320 hours. Oracle flags anything over.', 'FMLA: 480 hours, as related transactions. TMLA isn\'t tracked here.']));
+
+seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
+capS(1, 'Before you start: the approval email from the leave of absence team, with the dates.');
+card('mailc'); flag('mail-on'); card('intro', false); wait(2.2); mark(1); hold(-.4);
+capS(2, "Open the employee's Absences and Entitlements. On Existing Absences, select Add.");
+card('mailc', false); wait(.5); camTo('#app-abs', 1.3, .8, 0, 0); wait(.3); press('#app-abs', null, .8); camTo(null, 1, 0); scene('search'); wait(.3);
+fill('#t-search', 'ts', P.name, .7); flag('res'); wait(.4); press('#n-p', null, .7); scene('ae'); wait(.5);
+hl('#ae-tabs'); wait(.8); hl(null); move('#ae-bar .clr', .6); hl('#b-add'); wait(.4); mark(2, '#b-add'); hold(.3); move('#b-add', .5); click(function(){ hl(null); }); scene('new'); wait(.6);
+capS(3, 'PTO for the short-term disability waiting period. Reason: Sick. Submit.');
+cam('#nform', 1.1, 0, 60);
+pickT('#o-pto', 'hv-pto', function(){ val('atype', 'PTO'); flag('t-pto'); });
+fill('#f-pst', 'pst', '1/4/2027', .6); fill('#f-pen', 'pen', '1/15/2027', .6); val('pdur', '80 Hours'); wait(.3);
+pickG('#f-prsn', 'dd-prsn', '#o-sick', function(){ val('prsn', 'Sick'); }); wait(.3); mark(3, '#nform'); hold(.4);
+camTo(null, 1, .6); wait(.2); press('#b-sub', null, .7); scene('ae'); flag('t-pto', false); val('atype', ''); flag('r-pto'); wait(.4); hl('#r-pto'); wait(.8); hl(null);
+capS(4, "Short-term disability: add Unpaid Leave for those dates, so the employee isn't paid twice.");
+press('#b-add', null, .8); scene('new'); wait(.4); cam('#nform', 1.1, 0, 60);
+pickT('#o-ul', 'hv-ul', function(){ val('atype', 'Unpaid Leave'); flag('t-ul'); });
+fill('#f-ust', 'ust', '1/19/2027', .6); fill('#f-uen', 'uen', '2/26/2027', .6); val('udur', '39 Calendar days'); flag('unote'); move('#u-oe', .5); wait(.3); mark(4, '#nform'); hold(-.3);
+capS(5, 'Comments: STDI and the approval dates. Optional, but handy later. Submit.');
+fill('#f-ucom', 'ucom', 'STDI approved 1/19/2027 to 2/26/2027', 1.6); wait(.4); hl('#udet'); wait(.6); mark(5, '#udet'); hold(.4); hl(null);
+camTo(null, 1, .6); wait(.2); press('#b-sub', null, .7); scene('ae'); flag('t-ul', false); flag('unote', false); val('atype', ''); flag('r-ul'); wait(.4); hl('#r-ul'); wait(.8); hl(null);
+capS(6, 'Paid parental leave: Add, Parental Leave. Enter the actual date of birth.');
+press('#b-add', null, .8); scene('new'); wait(.4); cam('#nform', 1.1, 0, 60);
+pickT('#o-pl', 'hv-pl', function(){ val('atype', 'Parental Leave'); flag('t-pl'); });
+fill('#f-ecd', 'ecd', '1/4/2027', .6); val('ecw', '1/3/27'); fill('#f-acd', 'acd', '1/4/2027', .6); wait(.3);
+move('#pl-wrt', .5); hl('#pl-birth'); wait(.8); mark(6, '#pl-birth'); hold(-.3); hl(null);
+capS(7, 'Enter the actual start and end dates. Oracle flags anything over the 320 hours. Submit.');
+fill('#f-pps', 'pps', '3/3/2027', .5); fill('#f-ppe', 'ppe', '4/27/2027', .5);
+fill('#f-aas', 'aas', '3/3/2027', .6); fill('#f-aae', 'aae', '5/4/2027', .6); val('aad', '360 Hours'); flag('warn'); wait(1.6);
+fill('#f-aae', 'aae', '4/27/2027', .6); val('aad', '320 Hours'); flag('warn', false); flag('plok'); move('#pl-gap', .5); wait(.2); mark(7, '#pl-actual'); hold(.6);
+camTo(null, 1, .6); wait(.2); press('#b-sub', null, .7); scene('ae'); flag('t-pl', false); flag('plok', false); val('atype', ''); flag('r-pl'); wait(.4); hl('#r-pl'); wait(.8); hl(null);
+capS(8, "Once approved, enter the related FMLA transactions: 480 hours. TMLA isn't tracked here.");
+flag('r-fmla'); wait(.3); hl('#r-fmla'); flag('fm-note'); wait(1.4); mark(8, '#r-fmla'); hold(-.3); hl(null);
+capS(9, 'After the 480 FMLA hours: PTO or paid parental leave, as the leave is set up.');
+card('after'); flag('after-on'); wait(1.8); mark(9); hold(-.4);
+seg(); card('out'); wait(.6); card('after', false); wait(2); hold(-2.2);
+VIDEO.run();
+</script>
+</body>
+</html>
