@@ -1,59 +1,94 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Dec 17, 2026: rebuilt as a walkthrough of Change Salary in Oracle (redrawn pages, fictional names) after the HCM recording \"Example of New Document Attachment Process for Payroll Changes\"; eight steps. FUM and PCB are written as spoken so the voice reads them as letters.",
+  "note": "clips[i] plays when segment i of the scene starts. One read (Dec 17, 2026), after the Payroll-Impacting Documentation Requirements one-pager and the HCM recording \"Example of New Document Attachment Process for Payroll Changes\", cut at its paragraph pauses by tools/video/align.py. FUM and PCB are written as spoken so the voice reads them as letters.",
   "script": [
-    "Here's how to attach the supporting document to a payroll change in Oracle, shown on Change Salary. Have the final, signed copy ready before you start.",
+    "Know what to attach. Supporting documentation is required whenever a transaction changes an employee's pay or payroll schedule. One document goes in two required places. Here is when, what, and where.",
+    "When is a document required? Whenever a transaction changes an employee's pay or payroll schedule. That means compensation, an increase or decrease in salary or hourly rate. Additional pay, one time or recurring. A change to the payroll frequency, such as weekly, biweekly, semi monthly, or monthly. A change to the payroll basis, such as VU Hourly or VU Annual Salary Basis. And other pay impacts, such as retroactive changes or updates to the amount or timing of pay.",
+    "The document must support the approved amount, the effective date, and the transaction details you enter in Oracle. Get the required approvals before you submit. And use the final, signed copy. A draft is not the record.",
+    "One document, two required locations. Attach it to the transaction, in Comments and Attachments. Then load the same document to the employee's Document Records. Both are required. Attaching to the transaction does not replace Document Records.",
+    "Here's how it works in Oracle, shown on Change Salary.",
     "Under Our Workforce, select Show More. Under Compensation, select Change Salary.",
     "Search for the person by name or person number, and select them.",
     "On When and Why, enter the date the salary change starts. For the action, choose Change Salary. Then choose the reason, here Pay Increase, Annual Increase, and select Continue.",
-    "On Salary Details, enter the new salary amount. Oracle calculates the adjustment and the new annual salary. Select Continue.",
+    "On Salary Details, choose the salary basis, here VU Annual Salary Basis. Enter the new salary amount. Oracle calculates the adjustment and the new annual salary. Select Continue.",
     "Now Document Records. Select Add, and choose the document type. Letters about pay are Compensation Letters. Then drag and drop the final, signed letter.",
     "Name it with the naming convention, for example Annual Increase. Enter the From Date and the Issued On date, add comments if needed, and select Add. The document is now part of the transaction.",
     "Continue to Comments and Attachments. Say what is changing and why, and attach the same document, so the people reviewing the approval can see it in both places. Following the Oracle twenty-six D update, the system will now take attachments added to transactions and load them into document records.",
     "Select Submit. Once the transaction is approved, and only if it is approved, the document flows into the employee's Document Records.",
-    "To find what each transaction needs, use the table on this page. When it says To confirm, ask your eff you em or your P C B consultant before you submit."
+    "Then check Document Records. Under Our Workforce, select Show More. Under Document Records, select Document Records, and find the person.",
+    "If the approved document is not there yet, select Add. Choose the document type, upload the same document, name it, enter the dates, and select Add. Both locations are required. Attaching to the transaction does not replace Document Records.",
+    "For every other transaction, use the table. It lists the document each course names, by category, and its status today. When it says To confirm, ask your eff you em, your financial unit manager, or your P C B consultant before you submit.",
+    "Three things to remember. A change to pay or the payroll schedule needs a supporting document. Put it in both places, the transaction and Document Records. And make sure it is final, signed, approved, and matches what you enter in Oracle."
   ],
   "locked": true,
   "clips": [
     [
       0.0,
-      9.98
+      14.97
     ],
     [
-      10.41,
-      17.14
+      15.52,
+      50.48
     ],
     [
-      17.63,
-      21.41
+      50.97,
+      66.25
     ],
     [
-      21.85,
-      33.74
+      66.79,
+      83.66
     ],
     [
-      34.08,
-      43.32
+      84.2,
+      87.58
     ],
     [
-      43.74,
-      53.35
+      88.07,
+      94.68
     ],
     [
-      53.77,
-      67.1
+      95.13,
+      98.78
     ],
     [
-      67.54,
-      89.08
+      99.25,
+      111.39
     ],
     [
-      89.48,
-      98.4
+      111.64,
+      125.66
     ],
     [
-      98.78,
-      109.56
+      126.11,
+      135.76
+    ],
+    [
+      136.16,
+      150.03
+    ],
+    [
+      150.47,
+      172.47
+    ],
+    [
+      172.89,
+      181.86
+    ],
+    [
+      182.06,
+      192.21
+    ],
+    [
+      192.59,
+      209.64
+    ],
+    [
+      210.02,
+      227.25
+    ],
+    [
+      227.72,
+      245.16
     ]
   ]
 }

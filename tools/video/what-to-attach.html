@@ -239,7 +239,7 @@ function tiles(list){ return '<div class="gsub">What info do you want to include
 function comments(file){ return '<p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
   '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att1">' + I('doc') + E(file) + '</div>'; }
 /* Salary Details, after Vanderbilt's Change Salary screen. Binds: samt aamt apct asal afs cur curd prop propd */
-function salBody(grade){ return '<div class="sbrow"><div style="width:300px">' + fl({ label:'Salary Basis', value:'VU Annual Salary Basis', icon:'down' }) + '</div><span class="calcb">' + I('calc') + '</span></div>' +
+function salBody(grade){ return '<div class="sbrow"><div style="width:300px">' + fl({ id:'f-basis', label:'Salary Basis', bind:'basis', icon:'down', ddIf:'dd-basis', dd:[['', 'VU Hourly Salary Basis'], ['o-vab', 'VU Annual Salary Basis']] }) + '</div><span class="calcb">' + I('calc') + '</span></div>' +
   '<div class="row2" id="g-sal">' + fl({ id:'f-samt', label:'Salary Amount', bind:'samt', suf:'USD Annually' }) + fl({ id:'f-aamt', label:'Adjustment Amount', bind:'aamt', suf:'USD Annually' }) +
   fl({ id:'f-apct', label:'Adjustment Percentage', bind:'apct', suf:'%' }) + fl({ label:'Annual Salary', bind:'asal', ro:true }) +
   fl({ label:'Annualized Full-Time Salary', bind:'afs', ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>' +
@@ -287,24 +287,27 @@ function action(det, item){ press('#' + det + '-kb', function(){ flag(det + '-me
   hl('#' + det + '-m-' + slug(item)); wait(.6); }
 
 
-VIDEO.set({ H:1700, steps:8 });
+VIDEO.set({ H:1700, steps:14 });
 var P = { ini:'RB', c:'#7A4A2E', name:'Riley Bennett', title:'Development Officer IC2', num:'3058214' };
 var G = { kick:'Change Salary', P:P, list:['When and Why', 'Salary Details', 'Document Records', 'Comments and Attachments'] };
 var FILE = 'Annual Increase Letter - Riley Bennett (signed).pdf';
 
-/* Change Salary person search, after Vanderbilt's screen */
-function csSearch(rows){
-  return C.page('css', '<div class="eband"></div><div class="etitle">' + I('back') + 'Change Salary</div>' +
-    '<div class="esearch"><div class="field" id="cs-q" data-focus="csq">' + I('search') + '<span class="grow"><span data-bind="csq"></span><span class="caret" data-caret="csq"></span><span class="ph" data-ph="csq">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
+/* person search, after Vanderbilt's screen (Change Salary, Document Records). Ids: <p>-q, bind <p>q, flag <p>res */
+function srch(id, title, p, rows){
+  return C.page(id, '<div class="eband"></div><div class="etitle">' + I('back') + E(title) + '</div>' +
+    '<div class="esearch"><div class="field" id="' + p + '-q" data-focus="' + p + 'q">' + I('search') + '<span class="grow"><span data-bind="' + p + 'q"></span><span class="caret" data-caret="' + p + 'q"></span><span class="ph" data-ph="' + p + 'q">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
     '<div class="efil">' + ['Business Title', 'Assignment Status', 'Effective As-of Date', 'Include Terminated Work Relationships', 'Termination Date', 'Worker Type', 'Filters'].map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
-    '<div class="ewrap"><div class="sortby"><span>Sort By Relevance' + I('down') + '</span></div><div class="etab" data-if="csres"><div class="r h"><span>Name</span><span>Business Title</span><span>Person Number</span><span>Assignment Number</span><span>Assignment Status</span><span>Worker Type</span></div>' +
+    '<div class="ewrap"><div class="sortby"><span>Sort By Relevance' + I('down') + '</span></div><div class="etab" data-if="' + p + 'res"><div class="r h"><span>Name</span><span>Business Title</span><span>Person Number</span><span>Assignment Number</span><span>Assignment Status</span><span>Worker Type</span></div>' +
     rows.map(function(r){ return '<div class="r"' + (r[0] ? ' id="' + r[0] + '"' : '') + '><span><b' + (r[0] ? ' id="' + r[0] + '-n"' : '') + '>' + E(r[1]) + '</b></span><span>' + E(r[2]) + '</span><span>' + r[3] + '</span><span>' + r[4] + '</span><span>' + r[5] + '</span><span>' + r[6] + '</span></div>'; }).join('') + '</div></div>');
 }
+function people(id){ return [[id, P.name, P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'],
+  ['', 'Riley Bennetton', 'Research Specialist', '3061177', 'E3061177', 'Active - Payroll Eligible', 'Employee'],
+  ['', 'Rileigh Bentley', 'Administrative Assistant', '3049920', 'E3049920', 'Active - Payroll Eligible', 'Employee']]; }
 var DT = [['1095-C', 'United States', 'Benefits', 'Enrollment/Change/Termination'], ['Achievements - nonperformance based', '', 'Awards and recognitions', ''], ['Adoption', '', 'Legal document', 'Personal'],
   ['Common law spouse affidavit', '', 'Benefits', ''], ['Compensation Letters', '', 'Compensation', '', 'o-cl'], ['Compensation Notification', '', 'Employment', ''], ['Completion', '', 'Licenses and certificates', 'Training']];
-function drawer(){
+function drawer(sx){
   var row = function(r){ return '<div class="r' + (r[4] ? ' hov" id="' + r[4] : '') + '"><span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span><span>' + E(r[2]) + '</span><span>' + E(r[3]) + '</span></div>'; };
-  return '<div class="drw" data-if="drw"><div class="dh">New Document Record</div><div class="db">' +
+  var h = '<div class="drw" data-if="drw"><div class="dh">New Document Record</div><div class="db">' +
     '<div style="position:relative;width:300px;margin-bottom:16px">' + fl({ id:'f-dt', label:'Document Type', bind:'dt', icon:'down' }) +
     '<div class="dtt" data-if="dd-dt"><div class="r h"><span>Name</span><span>Country</span><span>Category</span><span>Subcategory</span></div>' + DT.map(row).join('') + '</div></div>' +
     '<div data-if="dtyp"><div class="row3 kv"><div><small>Country</small><span>All Countries</span></div><div><small>Category</small><span>Compensation</span></div><div><small>Tags</small><span>Employment</span></div></div>' +
@@ -316,13 +319,20 @@ function drawer(){
     fl({ id:'f-diss', label:'Issued On', bind:'diss', icon:'cal' }) + fl({ label:'Applied Tags' }) + fl({ label:'Context Value', icon:'down' }) + '</div>' +
     '<p class="gq" style="margin:0 0 6px">Issuing Comments</p><div class="icm">Issuing Comments</div></div></div>' +
     '<div class="dbtn"><span class="lk">Cancel</span><span class="pr" id="d-add" style="background:#312D2A;color:#fff">Add</span></div></div>';
+  return sx ? h.replace(/(id|data-if|data-in|data-bind|data-caret|data-focus)="([^"!]+)"/g, function(m, a, b){ return a + '="' + b + sx + '"'; }).replace(/data-cls="h-([a-z]+):has"/g, 'data-cls="h-$1' + sx + ':has"') : h;
 }
 
 VIDEO.add(C.home({ toast:'You submitted the salary change for Riley Bennett for approval.' }));
 VIDEO.add(C.more());
-VIDEO.add(csSearch([['r-p', P.name, P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'],
-  ['', 'Riley Bennetton', 'Research Specialist', '3061177', 'E3061177', 'Active - Payroll Eligible', 'Employee'],
-  ['', 'Rileigh Bentley', 'Administrative Assistant', '3049920', 'E3049920', 'Active - Payroll Eligible', 'Employee']]));
+VIDEO.add(srch('css', 'Change Salary', 'cs', people('r-p')));
+VIDEO.add(srch('drs', 'Document Records', 'dr', people('r-p2')));
+/* the employee's Document Records, after Vanderbilt's screen: Add and Download, then the list */
+VIDEO.add(C.page('drd', '<div class="eband2"></div><div class="etitle">' + I('back') + 'Document Records</div>' +
+  '<div class="eper"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><b>' + E(P.name) + '</b><small>' + E(P.title) + ' · Person Number ' + P.num + '</small></div></div>' +
+  '<div class="ecw" style="min-height:560px"><div style="display:flex;gap:10px"><span class="dadd" id="f-dadd2">' + I('plus') + 'Add</span><span class="dadd">Download' + I('down') + '</span></div>' +
+  '<div class="dempty" data-if="!drec2">After you add a document record, you can view it here.</div>' +
+  '<div class="drec" id="g-drec2" data-if="drec2"><b>Compensation Letters</b><small>Annual Increase · Issued On 12/14/26</small></div></div>' +
+  '<div class="dtoast" data-if="dtoast2">' + I('checkc') + 'Document record created</div>' + drawer('2')));
 VIDEO.add(gpage('g1', G, 1, '<div class="row2" id="g-when">' +
   fl({ id:'f-when', label:'When does the salary change start?', bind:'when', icon:'cal', req:true }) +
   fl({ id:'f-way', label:"What's the action name?", bind:'way', icon:'down', ddIf:'dd-way', dd:[['', 'Action', 'Action Code'], ['', 'ACA Eligibility Change', 'ORA_EMPL_ACA_ELIGIBILITY_CHNG'], ['', 'Add Assignment', 'ADD_ASSIGN'], ['', 'Add Employee Work Relationship', 'HIRE_ADD_WORK_RELATION'],
@@ -339,39 +349,73 @@ VIDEO.add(gpage('g4', G, 4, '<p class="gq">Comments</p><div class="gta" id="f-co
   '<div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div>' +
   '<div class="gurl">' + fl({ label:'URL' }) + '<span class="ubtn">Add URL</span></div><div class="gfile" data-in="att1">' + I('doc') + E(FILE) + '</div>', B('g4', true)));
 
-/* intro: Our Workforce */
-seg(); scene('home'); flag('tab-wf'); wait(2.5); hold(-.4);
-capS(1, 'Under Our Workforce, select Show More, then Change Salary.');
+/* title, table and closing cards: no Oracle in them */
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+var pages = [];
+pages.push({ pre:'When is a document ', em:'required', post:'?', lines:['Whenever a transaction changes an employee\'s pay or payroll schedule.', 'Any of these five kinds of change.'],
+  art:C.doc({ kicker:'Step 1', title:'When documentation is required', rows:[['Compensation', 'Salary or hourly rate up or down', 'st-1', .6], ['Additional pay', 'One-time or recurring', 'st-1', .9], ['Payroll frequency', 'Weekly, biweekly, semi-monthly, monthly', 'st-1', 1.2], ['Payroll basis', 'VU Hourly or VU Annual Salary Basis', 'st-1', 1.5], ['Other pay impacts', 'Retro changes to amount or timing', 'st-1', 1.8]] }) });
+pages.push({ pre:'What it must ', em:'support', post:'.', lines:['The approved amount, effective date, and transaction details you enter in Oracle.', 'Required approvals come first. Final, signed copies only.'],
+  art:C.doc({ kicker:'Step 2', title:'The document supports', rows:[['Approved amount', 'Matches Oracle', 'st-2', .6], ['Effective date', 'Matches Oracle', 'st-2', .9], ['Transaction details', 'Match Oracle', 'st-2', 1.2], ['Approvals', 'Before you submit', 'st-2', 1.5]] }) });
+pages.push({ pre:'One document, two ', em:'locations', post:'.', lines:['Attach it to the transaction, in Comments and Attachments.', 'Load the same document to Document Records. Both are required.'],
+  art:C.doc({ kicker:'Step 3', title:'Where to upload in Oracle', rows:[['1 Transaction', 'Comments and Attachments', 'st-3', .6], ['2 Document Records', 'Our Workforce > Show More > Document Records', 'st-3', .9], ['Both required', 'Attaching does not replace Document Records', 'st-3', 1.2]] }) });
+pages.push({ pre:'Every other transaction: ', em:'the table', post:'.', lines:['The document each course names, by category, and its status today.', 'To confirm? Ask your FUM or PCB consultant before you submit.'],
+  art:C.doc({ kicker:'Step 14', title:'Status today', rows:[['Required', 'The course says you need it', 'st-5', .6], ['Attach', 'Attach or file it', 'st-5', .9], ['If finance asks', 'Your finance approver decides', 'st-5', 1.2], ['To confirm', 'Ask before you submit', 'st-5', 1.5]] }) });
+VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Know what to <em>attach</em></h1>', 'Supporting documentation is required whenever a transaction changes an employee\'s pay or payroll schedule. One document, two required locations.'));
+VIDEO.addCard(C.board({ id:'board', steps:['Required when', 'Must support', 'Two locations', 'In Oracle', 'Other transactions'], pages:[pages[0], pages[1], pages[2], pages[2], pages[3]] }));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>A change to pay or the payroll schedule needs a supporting document.</li><li>Both locations: the transaction and Document Records.</li><li>Final, signed, approved, and matching what you enter in Oracle.</li></ol><div class="meta" style="position:static;margin-top:40px">Not sure? Ask your FUM or PCB consultant</div>'));
+var CAPS = ['A document is required whenever a change affects pay or the payroll schedule.', 'It must support the approved amount, effective date, and details. Approvals first.', 'One document, two locations: the transaction and Document Records.'];
+seg(); scene('home'); flag('tab-wf'); card('intro'); wait(3.5); hold(-.5);
+for (var k = 1; k <= 3; k++){
+  capS(k, CAPS[k - 1]); if (k === 1){ card('board'); wait(.6); card('intro', false); }
+  stepTo(k, 5); wait(3.2); mark(k); hold(-.7);
+}
+/* into Oracle: Our Workforce */
+seg(); cap(0, ''); card('board', false); wait(2.6); hold(-.4);
+capS(4, 'Under Our Workforce, select Show More, then Change Salary.');
 press('#tab-wf', function(){ flag('tab-wf'); }, .9); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-camTo('#more-compensation-change-salary', 1.3, 1.0, 120, -40); wait(.4); hl('#more-compensation-change-salary'); wait(.8); mark(1, '#more-compensation-change-salary'); hold(-.3);
+camTo('#more-compensation-change-salary', 1.3, 1.0, 120, -40); wait(.4); hl('#more-compensation-change-salary'); wait(.8); mark(4, '#more-compensation-change-salary'); hold(-.3);
 hl(null); press('#more-compensation-change-salary span', null, .6); camTo(null, 1, 0); scene('css'); wait(.3);
-capS(2, 'Search for the person and select them.');
-cam('#cs-q', 1.4, 200, 60); fillG('#cs-q', 'csq', 'Riley Bennett', .8); flag('csres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p'); wait(.8); mark(2, '#r-p'); hold(-.3);
+capS(5, 'Search for the person and select them.');
+cam('#cs-q', 1.4, 200, 60); fillG('#cs-q', 'csq', 'Riley Bennett', .8); flag('csres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p'); wait(.8); mark(5, '#r-p'); hold(-.3);
 hl(null); press('#r-p-n', null, .6); scene('g1'); wait(.3);
-capS(3, 'When and Why: the start date, the action Change Salary, and the reason.');
+capS(6, 'When and Why: the start date, the action Change Salary, and the reason.');
 gcam('#g-when', 1.35, 150, 20); fillG('#f-when', 'when', '12/14/26', .7); wait(.2);
 pickG('#f-way', 'dd-way', '#o-cs', function(){ setv('way', 'Change Salary'); }); wait(.2);
-pickG('#f-why', 'dd-why', '#o-ai', function(){ setv('why', 'Pay Increase - Annual Increase'); }); wait(.4); mark(3, '#g-when'); hold(-.3);
+pickG('#f-why', 'dd-why', '#o-ai', function(){ setv('why', 'Pay Increase - Annual Increase'); }); wait(.4); mark(6, '#g-when'); hold(-.3);
 next('#c-g1', 'g2'); setv('samt', '81,542.63'); setv('aamt', '0.00'); setv('apct', '0.00'); val('asal', '81,542.63 USD (FTE 1)'); val('afs', '81,542.63 USD');
 val('cur', '81,542.63 USD Annually'); val('curd', '+2,757.46 ( +3.50% )'); val('prop', '81,542.63 USD Annually'); val('propd', '+0.00 ( +0.00% )');
-capS(4, 'Salary Details: enter the new salary amount, then Continue.');
-gcam('#g-sal', 1.25, 150, 60); fillG('#f-samt', 'samt', '85,000.00', .8); val('aamt', '3,457.37'); val('apct', '4.24'); val('asal', '85,000.00 USD (FTE 1)'); val('afs', '85,000.00 USD');
-val('prop', '85,000.00 USD Annually'); val('propd', '+3,457.37 ( +4.24% )'); wait(.3); hl('#g-prop'); wait(1.0); hl(null); mark(4, '#g-sal'); hold(-.3);
+capS(7, 'Salary Details: choose the salary basis, enter the new salary amount, then Continue.');
+gcam('#g-sal', 1.25, 150, 160); pickG('#f-basis', 'dd-basis', '#o-vab', function(){ setv('basis', 'VU Annual Salary Basis'); }); wait(.2); fillG('#f-samt', 'samt', '85,000.00', .8); val('aamt', '3,457.37'); val('apct', '4.24'); val('asal', '85,000.00 USD (FTE 1)'); val('afs', '85,000.00 USD');
+val('prop', '85,000.00 USD Annually'); val('propd', '+3,457.37 ( +4.24% )'); wait(.3); hl('#g-prop'); wait(1.0); hl(null); mark(7, '#g-sal'); hold(-.3);
 next('#c-g2', 'g3');
-capS(5, 'Document Records: select Add, choose Compensation Letters, and drag and drop the file.');
+capS(8, 'Document Records: select Add, choose Compensation Letters, and drag and drop the file.');
 press('#f-dadd', function(){ flag('drw'); }, .7); wait(.4); camTo(null, 1, .6); wait(.2);
 move('#f-dt', .7); click(function(){ flag('dd-dt'); }); wait(.9); move('#o-cl', .7); click(function(){ flag('dd-dt', false); setv('dt', 'Compensation Letters'); flag('dtyp'); }); wait(.8);
-press('#f-datt', function(){ flag('dfile'); }, .8); wait(.5); mark(5, '#f-dt'); hold(-.3);
-capS(6, 'Name it, enter the From Date and Issued On, and select Add.');
+press('#f-datt', function(){ flag('dfile'); }, .8); wait(.5); mark(8, '#f-dt'); hold(-.3);
+capS(9, 'Name it, enter the From Date and Issued On, and select Add.');
 fillG('#f-dn', 'dn', 'Annual Increase', .8); fillG('#f-dfrom', 'dfrom', '12/14/26', .6); fillG('#f-diss', 'diss', '12/14/26', .6); wait(.3);
-camTo(null, 1, .7); press('#d-add', function(){ flag('drw', false); flag('drec'); flag('dtoast'); }, .7); wait(.3); hl('#g-drec'); wait(1.0); hl(null); mark(6, '#g-drec'); hold(-.3);
+camTo(null, 1, .7); press('#d-add', function(){ flag('drw', false); flag('drec'); flag('dtoast'); }, .7); wait(.3); hl('#g-drec'); wait(1.0); hl(null); mark(9, '#g-drec'); hold(-.3);
 flag('dtoast', false); next('#c-g3', 'g4');
-capS(7, 'Comments and Attachments: say what is changing and why, and attach the same document.');
+capS(10, 'Comments and Attachments: say what is changing and why, and attach the same document.');
 gcam('#f-com', 1.3, 150, 80); fillG('#f-com', 'com', 'Annual increase for Riley Bennett, effective 12/14/26. Signed letter attached.', 1.4);
-press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(7); hold(-.3);
-capS(8, 'Select Submit. The document flows into Document Records once approved.');
-camTo('#s-g4', 1.15, .8, -250, -200); wait(.2); move('#s-g4', .7); hl('#s-g4'); wait(.6); mark(8, '#s-g4'); click(function(){ hl(null); }); wait(.3); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); hold(-.3);
-seg(); wait(1.5); hold(-1.2);
+press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(10); hold(-.3);
+capS(11, 'Select Submit. The document flows into Document Records once approved.');
+camTo('#s-g4', 1.15, .8, -250, -200); wait(.2); move('#s-g4', .7); hl('#s-g4'); wait(.6); mark(11, '#s-g4'); click(function(){ hl(null); }); wait(.3); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); hold(-.3);
+capS(12, 'Then check Document Records: Our Workforce, Show More, Document Records, and find the person.');
+flag('toast', false); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+camTo('#more-document-records-document-records', 1.3, 1.0, 120, -40); wait(.4); hl('#more-document-records-document-records'); wait(.8); hl(null);
+press('#more-document-records-document-records span', null, .6); camTo(null, 1, 0); scene('drs'); wait(.3);
+cam('#dr-q', 1.4, 200, 60); fillG('#dr-q', 'drq', 'Riley Bennett', .8); flag('drres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p2'); wait(.8); mark(12, '#r-p2'); hold(-.3);
+hl(null); press('#r-p2-n', null, .6); scene('drd'); wait(.6);
+capS(13, 'Not there yet? Select Add and upload the same approved document. Both locations are required.');
+press('#f-dadd2', function(){ flag('drw2'); }, .7); wait(.4);
+move('#f-dt2', .7); click(function(){ flag('dd-dt2'); }); wait(.8); move('#o-cl2', .7); click(function(){ flag('dd-dt2', false); setv('dt2', 'Compensation Letters'); flag('dtyp2'); }); wait(.6);
+press('#f-datt2', function(){ flag('dfile2'); }, .8); wait(.3);
+fillG('#f-dn2', 'dn2', 'Annual Increase', .8); fillG('#f-dfrom2', 'dfrom2', '12/14/26', .6); fillG('#f-diss2', 'diss2', '12/14/26', .6); wait(.2);
+press('#d-add2', function(){ flag('drw2', false); flag('drec2'); flag('dtoast2'); }, .7); wait(.3); hl('#g-drec2'); wait(1.0); hl(null); mark(13, '#g-drec2'); hold(-.3);
+capS(14, 'Every other transaction: use the table. To confirm? Ask your FUM or PCB consultant first.'); card('board'); stepTo(5, 5); wait(3.2); mark(14); hold(-.7);
+seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
 
 VIDEO.run();
 </script>
