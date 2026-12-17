@@ -90,6 +90,8 @@ table.ref caption{ text-align:left; font-family:var(--cond); font-weight:700; le
 table.ref th{ background:var(--black); color:#fff; text-align:left; font-weight:600; padding:9px 12px; font-size:.85rem; }
 table.ref td{ border-top:1px solid var(--gray); padding:10px 12px; vertical-align:top; }
 table.ref td:first-child{ font-weight:600; width:32%; }
+table.ref tr.grp th{ background:var(--cream); color:var(--black); font-family:var(--cond); font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:.78rem; padding:10px 12px 8px; border-top:2px solid var(--black); }
+.use.notice{ border-left-color:var(--black); }
 .watch{ margin-top:20px; border:1px solid var(--sand); background:var(--cream); border-radius:6px; padding:16px 18px; }
 .watch h3{ font-family:var(--cond); font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:.85rem; display:flex; align-items:center; gap:8px; }
 .watch h3 svg{ width:18px; height:18px; color:var(--oak); }

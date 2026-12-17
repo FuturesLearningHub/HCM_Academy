@@ -33,7 +33,9 @@ def table(tb):
     """A reference table. Tables with four or more columns stack into labeled rows on small screens (data-th)."""
     if not tb: return ""
     head = "".join(f'<th scope="col">{E(h)}</th>' for h in tb["head"])
-    rows = "".join("<tr>" + "".join(f'<td data-th="{E(h)}">{confirm(c)}</td>' for h, c in zip(tb["head"], r)) + "</tr>" for r in tb["rows"])
+    # a one-cell row is a category heading that spans the table
+    rows = "".join(f'<tr class="grp"><th colspan="{len(tb["head"])}" scope="colgroup">{E(r[0])}</th></tr>' if len(r) == 1 else
+                   "<tr>" + "".join(f'<td data-th="{E(h)}">{confirm(c)}</td>' for h, c in zip(tb["head"], r)) + "</tr>" for r in tb["rows"])
     cls = "ref wide" if len(tb["head"]) >= 4 or tb.get("stack") else "ref tl" if tb.get("tight_last") else "ref"
     return f'<table class="{cls}"><caption>{E(tb["title"])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
@@ -160,6 +162,9 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
     if c.get("docs"):
         items = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(l)}<span class="sr"> (opens in a new tab)</span></a></li>' for l, u in c["docs"])
         docs_box = f'<div class="docs"><h3>{BOOK}Official documentation</h3><p>Vendor documentation describes the standard process. Vanderbilt\'s setup, codes, and rules in this course take priority.</p><ul>{items}</ul></div>'
+    if c.get("files"):   # process documents shipped with the course, in its own folder
+        items = "".join(f'<li><a href="{E(f)}" target="_blank" rel="noopener">{E(l)}<span class="sr"> (opens in a new tab)</span></a></li>' for l, f in c["files"])
+        docs_box = f'<div class="docs"><h3>{BOOK}Process document</h3><p>The step-by-step example this course follows, with screenshots.</p><ul>{items}</ul></div>' + docs_box
     det = c.get("detailed")
     detailed_html = ""
     if det:
@@ -226,7 +231,7 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
       <p class="mono num">1 &middot; Intro</p>
       <h2 id="h1">When to <em>use</em> it.</h2>
       {video}
-      {intro}
+      {f'<p class="use notice"><b>{E(c["notice"][0])}</b>{E(c["notice"][1])}</p>' if c.get("notice") else ""}{intro}
       <p class="use"><b>Use this when</b>{E(c["use_when"])}</p>
     </section>
     <section class="part" id="steps" aria-labelledby="h2">

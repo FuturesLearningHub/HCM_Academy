@@ -35,7 +35,8 @@ def steps_html(steps, start=1):
 def table_html(tb, rows=None, part=""):
     if not tb: return ""
     head = "".join(f"<th>{E(h)}</th>" for h in tb["head"])
-    body = "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in (tb["rows"] if rows is None else rows))
+    body = "".join(f'<tr class="grp"><th colspan="{len(tb["head"])}">{E(r[0])}</th></tr>' if len(r) == 1 else
+                   "<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in (tb["rows"] if rows is None else rows))
     return f'<table class="c{len(tb["head"])}"><caption>{E(tb["title"])}{E(part)}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
 
 def before_html(c):
