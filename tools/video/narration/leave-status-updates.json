@@ -1,0 +1,64 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Leave status updates (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings.",
+  "script": [
+    "Leave status updates. When an employee goes out on an approved leave, you change their leave status in Oracle with Change Assignment. When they come back, you change it back to active.",
+    "The leave of absence team emails you the approval letter, and the leave dates are in it. For F M L A or T M L A for a birth or adoption, some areas also require the parental leave calendar the leave team generates, to track the dates.",
+    "Go to Our Workforce and select Change Assignment. Search by name, business title, work email, or person number, and select the employee.",
+    "Leave every section off and select Continue.",
+    "Enter the date the leave starts. For the way to change the assignment, select Change Leave Status.",
+    "Select the reason that matches the approval. In the example the employee has approved F M L A for their own medical condition, so the reason is Leave, Medical Leave. Continue past Position override.",
+    "The employee will use P T O to cover the absence, so set Assignment Status to Paid Leave, Payroll Eligible.",
+    "Select Continue only if you need to adjust seniority dates. If not, select Submit.",
+    "When the employee returns, open Change Assignment for them again. Enter the return date, select Change Leave Status, and the reason for a return from paid leave. Continue past Info to include and Position override.",
+    "Change the Assignment Status from Paid Leave, Payroll Eligible back to Active, Payroll Eligible. Continue to adjust seniority dates if you need to; if not, Submit.",
+    "Three things to remember. Take the dates from the approval letter. Use Change Leave Status, not Assignment Change. Don't forget the return: back to Active, Payroll Eligible."
+  ],
+  "clips": [
+    [
+      0.0,
+      11.93
+    ],
+    [
+      11.93,
+      27.42
+    ],
+    [
+      27.42,
+      37.9
+    ],
+    [
+      37.9,
+      41.42
+    ],
+    [
+      41.42,
+      48.16
+    ],
+    [
+      48.16,
+      61.85
+    ],
+    [
+      61.85,
+      69.96
+    ],
+    [
+      69.96,
+      76.51
+    ],
+    [
+      76.51,
+      91.54
+    ],
+    [
+      91.54,
+      103.38
+    ],
+    [
+      103.38,
+      116.35
+    ]
+  ],
+  "locked": true
+}

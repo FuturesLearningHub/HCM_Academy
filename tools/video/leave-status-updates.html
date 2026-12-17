@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Leave status updates explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the course "Leave status updates". Follows the HCM training recording: the approval letter from the Leave of Absence team, Our Workforce > Change Assignment (its own search page), and the Change Assignment guided flow (Info to include, When and why with Change Leave Status, Position override, Assignment with Assignment Status, Seniority dates), once when the leave starts and again when the employee returns. Names, numbers, and dates are fictional. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+/* Terminate Employment search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood guided flow */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
+.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.side li.help{ color:#fff; border-bottom:0; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:140px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
+.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
+.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
+.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
+.gasg svg{ width:18px; height:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
+.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
+.gta.focus{ border:2px solid #1F5BA8; }
+.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
+.gatt svg{ width:20px; height:20px; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.side ul{ top:400px; }
+.side li.dim{ color:rgba(255,255,255,.34); }
+.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.fl .v{ overflow:hidden; text-overflow:ellipsis; }
+.fl:not(.has) .lb{ font-size:13.5px; margin-top:10px; color:#3d3a37; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl:not(.has) .v{ display:none; }
+.fl .suf{ position:absolute; right:14px; top:25px; font-size:15px; color:#312D2A; }
+.req{ position:absolute; right:2px; top:57px; font-size:11px; color:var(--o-ink2); }
+.gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }
+.gban{ display:flex; gap:12px; align-items:center; border:1px solid #CFE0EE; background:#F2F8FC; border-radius:6px; padding:14px 16px; font-size:14.5px; color:#1F5F8B; font-weight:600; margin-bottom:22px; }
+.gban svg{ width:18px; height:18px; }
+/* Info to include tiles */
+.tgrid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.card2{ border:1px solid #DCD8D3; border-radius:8px; background:#fff; padding:16px 18px; font-size:14px; display:flex; gap:12px; align-items:center; }
+.card2.on{ border:2px solid #312D2A; padding:15px 17px; }
+.card2 b{ display:block; font-size:15px; font-weight:600; }
+.card2 .cb{ width:18px; height:18px; border:1.5px solid #8F8A85; border-radius:3px; flex:none; display:flex; align-items:center; justify-content:center; }
+.card2.on .cb{ background:#312D2A; border-color:#312D2A; } .card2 .cb svg{ width:14px; height:14px; color:#fff; opacity:0; } .card2.on .cb svg{ opacity:1; }
+/* Employment Info search, after Vanderbilt's screen */
+.eband{ position:absolute; left:0; top:86px; width:1440px; height:240px; background:#3A3836; }
+.etitle{ position:absolute; left:110px; top:112px; display:flex; gap:16px; align-items:center; color:#fff; font-size:28px; font-weight:600; }
+.etitle svg{ width:22px; height:22px; color:#fff; }
+.esearch{ position:absolute; left:110px; top:168px; width:700px; }
+.esearch .field{ height:44px; }
+.efil{ position:absolute; left:104px; top:226px; display:flex; gap:6px; }
+.efil span{ color:#fff; font-size:12.5px; padding:6px 8px; border-radius:4px; background:rgba(255,255,255,.07); }
+.ewrap{ position:absolute; left:60px; top:282px; width:1320px; min-height:640px; background:#fff; border-radius:6px; padding:26px 40px; }
+.sortby{ display:flex; justify-content:flex-end; margin-bottom:16px; }
+.sortby span{ display:inline-flex; gap:10px; align-items:center; border:1px solid #C9C4BE; border-radius:4px; padding:7px 12px; font-size:13.5px; }
+.sortby svg{ width:16px; height:16px; }
+.etab .r{ display:grid; grid-template-columns:1.25fr 2.2fr .9fr 1.1fr 1.4fr .9fr; gap:14px; align-items:center; min-height:46px; font-size:14px; padding:0 8px; }
+.etab .r.h{ font-weight:600; font-size:14px; min-height:52px; }
+.etab .r b{ color:#1F6AA8; font-weight:600; }
+/* Employment Info detail */
+.eband2{ position:absolute; left:0; top:86px; width:1440px; height:250px; background:#3A3836; }
+.eper{ position:absolute; left:110px; top:160px; display:flex; gap:14px; align-items:center; color:#fff; }
+.eper .bx{ width:52px; height:52px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:19px; }
+.eper b{ display:block; font-size:20px; font-weight:600; } .eper small{ font-size:14px; color:rgba(255,255,255,.75); }
+.ekb{ position:absolute; right:110px; top:166px; width:44px; height:40px; border:1px solid rgba(255,255,255,.6); border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; }
+.ekb svg{ width:22px; height:22px; }
+.ecw{ position:absolute; left:60px; top:262px; width:1320px; background:#fff; border-radius:6px; padding:26px 46px 30px; }
+.ecw h4{ margin:0 0 18px; font-size:19px; font-weight:600; }
+.egrid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px 40px; }
+.egrid > div{ min-height:42px; }
+.egrid small{ display:block; font-size:12px; color:var(--o-ink2); }
+.egrid span{ font-size:15.5px; }
+.egrid a{ color:#1F6AA8; font-size:15.5px; text-decoration:none; }
+.egrid .new{ background:#FBF0D6; border-radius:3px; padding:0 4px; margin-left:-4px; }
+/* Position override */
+.potab .r{ display:grid; grid-template-columns:1.3fr 1.3fr 1.3fr 70px; gap:12px; align-items:center; min-height:48px; border-bottom:1px solid #E6E2DD; font-size:14.5px; padding:0 6px; }
+.potab .r.h{ font-weight:600; font-size:12.5px; color:var(--o-ink2); min-height:36px; }
+.tg{ width:42px; height:24px; border-radius:12px; background:#B7B2AC; position:relative; }
+.tg::after{ content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; }
+.tg.on{ background:#1F6AA8; } .tg.on::after{ left:21px; }
+.gsub{ font-size:16px; font-weight:600; margin:4px 0 14px; }
+/* Change Salary, after Vanderbilt's screen */
+.sbrow{ display:flex; gap:16px; align-items:center; margin-bottom:22px; }
+.calcb{ width:34px; height:34px; border:1px solid #8F8A85; border-radius:4px; display:flex; align-items:center; justify-content:center; background:#fff; }
+.calcb svg{ width:18px; height:18px; }
+.scmp{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:26px; }
+.scmp small{ display:block; font-size:12px; color:var(--o-ink2); }
+.scmp b{ display:block; font-size:18px; font-weight:700; margin:4px 0 2px; }
+.scmp i{ font-style:normal; font-size:13px; }
+/* Created by Me */
+.otab .tr b{ font-weight:600; }
+/* step 1, the approval letter */
+.card.gold .mail{ top:200px; width:700px; }
+.card.gold .lnote{ margin-top:34px; max-width:740px; padding:20px 24px; background:rgba(255,255,255,.72); border-left:5px solid #7A5A1E; border-radius:6px; font:400 24px/1.4 Inter; color:#141414; }
+.card.gold .lnote b{ display:block; font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#7A5A1E; margin-bottom:6px; }
+.card .mail p{ font:400 19px/1.45 Inter; color:#1c1c1c; }
+.mail .sbj{ font-weight:600; font-size:20px; margin-top:16px; }
+.mail .kv{ grid-template-columns:190px 1fr; }
+.mail .ok{ display:inline-block; padding:2px 10px; border-radius:12px; background:#E3EFD9; color:#3F6B1C; font-weight:600; font-size:15px; }
+/* Change Assignment search: seven columns */
+.etab.ca .r{ grid-template-columns:1.2fr 1.3fr .9fr 1fr 1.4fr 1.1fr 1fr; }
+/* Info to include, with toggles */
+.card2 .tg{ margin-left:auto; flex:none; }
+.card2 b{ font-size:15.5px; }
+.gbtn.hlb{ outline:none; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+var I = C.I, E = C.esc;
+var slug = function(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function outCard(items, meta){ return '<div class="card blk" id="out"><div class="in" style="top:190px;width:1150px"><div class="e">Watch-outs</div><h2>Three things to remember.</h2><ol>' +
+  items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+
+/* Redwood field: label sits in the box until the field has a value (flag h-<bind>) */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  var stat = o.ro || (o.value !== undefined && o.value !== '');
+  return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + (stat ? ' has' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') +
+    (o.bind ? ' data-focus="' + o.bind + '"' + (stat ? '' : ' data-cls="h-' + o.bind + ':has"') : '') + '><div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' +
+    (o.suf ? '<span class="suf">' + E(o.suf) + '</span>' : '') + (o.icon ? I(o.icon) : '') + '</div>' + (o.req ? '<div class="req">Required</div>' : '') + dd + '</div>';
+}
+function side(list, k){ return '<div class="side"><div class="ct">' + k + '<small> | ' + list.length + '</small></div><ul>' + list.map(function(t, i){ return '<li class="' + (i + 1 === k ? 'on' : i + 1 > k ? 'dim' : '') + '">' + E(t) + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
+function gpage(id, G, k, body, btns, top){
+  return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">' + G.kick + '</div><div class="gh2"><div class="bx" style="background:' + G.P.c + '">' + G.P.ini + '</div><div><h3>' + E(G.list[k - 1]) + '</h3><small>' + E(G.P.name + ', ' + G.P.title) + '</small></div></div>' +
+    '<div class="gbody"' + (top ? ' style="top:' + top + 'px"' : '') + '>' + body + '</div><div class="gbtn" id="b-' + id + '">' + btns + '</div></div>' + side(G.list, k) + '</div>');
+}
+var B = function(id, sub, skip){ return '<span class="lk">Cancel</span>' + (skip ? '<span class="lk">Skip</span>' : '') + '<span class="sc" id="c-' + id + '">Continue</span><span class="pr' + (sub ? '' : ' off') + '" id="s-' + id + '">Submit</span>'; };
+/* Info to include: every section off unless this change needs it */
+function tiles(id, list){ return '<div class="gsub">What info do you want to include?</div><div class="tgrid" id="' + id + '">' + list.map(function(t){ return '<div class="card2" id="' + id + '-' + slug(t) + '"><div><b>' + E(t) + '</b></div><span class="tg"></span></div>'; }).join('') + '</div>'; }
+var INFO = ['Managers', 'Payroll details', 'Salary', 'Compensation', 'Direct reports', 'Comments and attachments'];
+
+/* Change Assignment search, its own page from the quick action */
+function caSearch(id, qb, res, rows){
+  return C.page(id, '<div class="eband"></div><div class="etitle">' + I('back') + 'Change Assignment</div>' +
+    '<div class="esearch"><div class="field" id="' + id + '-q" data-focus="' + qb + '">' + I('search') + '<span class="grow"><span data-bind="' + qb + '"></span><span class="caret" data-caret="' + qb + '"></span><span class="ph" data-ph="' + qb + '">Search by name, business title, work email, or person number</span></span></div></div>' +
+    '<div class="efil">' + ['Assignment Status', 'Effective As-of Date', 'Include Terminated Work Relationships', 'Termination Date', 'Worker Type', 'Job Code', 'User Name', 'Filters'].map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
+    '<div class="ewrap"><div class="sortby"><span>Sort By Relevance' + I('down') + '</span></div><div class="etab ca" data-if="' + res + '"><div class="r h"><span>Name</span><span>Business Title</span><span>Person Number</span><span>Assignment Number</span><span>Assignment Status</span><span>Business Unit</span><span>User Person Type</span></div>' +
+    rows.map(function(r){ return '<div class="r"' + (r[0] ? ' id="' + r[0] + '"' : '') + '><span><b' + (r[0] ? ' id="' + r[0] + '-n"' : '') + '>' + E(r[1]) + '</b></span>' + r.slice(2).map(function(c){ return '<span>' + E(c) + '</span>'; }).join('') + '</div>'; }).join('') + '</div></div>');
+}
+
+/* timeline helpers */
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+var gcam = function(sel, s, dx, dy){ camTo(sel, s || 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
+var setv = function(b, v){ val(b, v); flag('h-' + b, !!v); };
+var fillG = function(sel, b, text, d){ move(sel, .8); click(function(){ fset(b); flag('h-' + b); val(b, ''); }); type(b, text, d); wait(.25); fset(null); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+var next = function(btn, sc){ camTo(null, 1, .6); wait(.1); press(btn, null, .7); scene(sc); wait(.3); };
+/* home > Our Workforce > Change Assignment, search, select the row */
+function openCA(sid, qb, res, q, row, first){
+  if (first) press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+  camTo('#qa-ca', 1.3, .8, 120, 60); wait(.3); press('#qa-ca span', null, .8); camTo(null, 1, 0); scene(sid); wait(.3);
+  cam('#' + sid + '-q', 1.4, 200, 60); fillG('#' + sid + '-q', qb, q, .8); flag(res); wait(.3); camTo(null, 1, .7); wait(.3); hl(row); wait(.7); }
+
+VIDEO.set({ H:1700, steps:9 });
+var PM = { ini:'MH', c:'#4E6A8A', name:'Marcus Hale', title:'Web Developer I', num:'3207415' };
+var PP = { ini:'PD', c:'#8A4B6E', name:'Priya Desai', title:'Brand Strategist', num:'3189024' };
+var GL = ['Info to include', 'When and why', 'Position override', 'Assignment', 'Seniority dates'];
+var GM = { kick:'Change Assignment', P:PM, list:GL }, GP = { kick:'Change Assignment', P:PP, list:GL };
+var WAYS = function(o){ return [['', 'Assignment Change'], ['', 'ACA Eligibility'], [o, 'Change Leave Status'], ['', 'Default Expense Account'], ['', 'Primary Indicator']]; };
+var WHYS = function(o, pick){ return ['Leave - Family Leave', 'Leave - Medical Leave', 'Leave - Parental Leave', 'Return from Paid Leave', 'Return from Unpaid Leave'].map(function(t){ return [t === pick ? o : '', t]; }); };
+var STATUS = function(o, pick){ return ['Active - No Payroll', 'Active - Payroll Eligible', 'Furlough - Payroll Eligible', 'Paid Leave - Payroll Eligible', 'Unpaid Leave - Payroll Eligible'].map(function(t){ return [t === pick ? o : '', t]; }); };
+var po = function(id, f, a, p, on){ return '<div class="r" id="' + id + '"><span>' + f + '</span><span>' + a + '</span><span>' + p + '</span><span class="tg' + (on ? ' on' : '') + '"></span></div>'; };
+function flowPages(sfx, G, o){
+  VIDEO.add(gpage('g1' + sfx, G, 1, tiles('tiles' + sfx, INFO), B('g1' + sfx)));
+  VIDEO.add(gpage('g2' + sfx, G, 2, '<div class="row2" id="g-when' + sfx + '">' +
+    fl({ id:'f-when' + sfx, label:'When does the assignment change start?', bind:'when' + sfx, icon:'cal', req:true }) +
+    fl({ id:'f-way' + sfx, label:"What's the way to change the assignment?", bind:'way' + sfx, icon:'down', ddIf:'dd-way' + sfx, dd:WAYS('o-way' + sfx) }) +
+    fl({ id:'f-why' + sfx, label:'Why are you changing the assignment?', bind:'why' + sfx, icon:'down', ddIf:'dd-why' + sfx, dd:WHYS('o-why' + sfx, o.why) }) +
+    fl({ label:'Business Unit', value:o.bu }) + fl({ label:'Position', value:o.pos, ro:true }) + '</div>', B('g2' + sfx)));
+  VIDEO.add(gpage('g3' + sfx, G, 3, '<div class="gsub">Synchronize from position</div><div class="potab" id="po' + sfx + '"><div class="r h"><span>Field</span><span>On the assignment</span><span>On the position</span><span>Sync</span></div>' +
+    po('', 'Job', G.P.title, G.P.title, 1) + po('', 'Work Unit', o.wu, o.wu, 1) + po('', 'Full Time or Part Time', 'Full time', 'Full time', 1) +
+    po('', 'Location', 'Nashville', 'Nashville', 0) + po('', 'Working Hours', '40 Weekly', '40 Weekly', 0) + po('', 'Manager Name', o.mgr, o.mgr, 0) + '</div>', B('g3' + sfx)));
+  VIDEO.add(gpage('g4' + sfx, G, 4, '<div class="row2" id="g-asg' + sfx + '">' +
+    fl({ id:'f-ast' + sfx, label:'Assignment Status', bind:'ast' + sfx, icon:'down', ddIf:'dd-ast' + sfx, dd:STATUS('o-ast' + sfx, o.ast) }) +
+    fl({ id:'f-rep' + sfx, label:'Reporting Establishment', value:'The Vanderbilt University', ro:true }) +
+    fl({ label:'Position', value:o.pos, ro:true }) + fl({ label:'Business Title', value:G.P.title, ro:true }) +
+    fl({ label:'Assignment Category', value:'Professional (Exempt)', icon:'down' }) + fl({ label:'Working Hours', value:'40' }) + '</div>', B('g4' + sfx, true)));
+}
+
+var home = C.home({ toast:'You submitted the leave status change for Marcus Hale.' });
+VIDEO.add(home.replace(/<\/section>$/, '<div class="toast" data-if="toast2">' + I('checkc') + '<span>You submitted the leave status change for Priya Desai.</span></div></section>'));
+VIDEO.add(caSearch('s1', 'q1', 'res1', [['r-m', PM.name, PM.title, PM.num, 'E' + PM.num, 'Active - Payroll Eligible', 'Arts and Science', 'Employee'],
+  ['', 'Marcus Halloran', 'Research Analyst I', '3150662', 'E3150662', 'Active - Payroll Eligible', 'Medical Center Admin', 'Employee']]));
+VIDEO.add(caSearch('s2', 'q2', 'res2', [['r-p', PP.name, PP.title, PP.num, 'E' + PP.num, 'Paid Leave - Payroll Eligible', 'University Central', 'Employee'],
+  ['', 'Priya Deshmukh', 'Lab Coordinator', '3176318', 'E3176318', 'Active - Payroll Eligible', 'Arts and Science', 'Employee']]));
+flowPages('m', GM, { why:'Leave - Medical Leave', ast:'Paid Leave - Payroll Eligible', bu:'Arts and Science', pos:'Web Developer I, Digital Strategy', wu:'Digital Strategy', mgr:'Dana Whitfield' });
+flowPages('p', GP, { why:'Return from Paid Leave', ast:'Active - Payroll Eligible', bu:'University Central', pos:'Brand Strategist, Communications', wu:'Communications', mgr:'Lee Carter' });
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Leave status <em>updates</em></h1>', 'Change a leave status in Oracle when a leave starts, and again when it ends.'));
+VIDEO.addCard('<div class="card gold" id="letter"><div class="in" style="top:200px;width:800px"><div class="e">Before you start</div><h2>The approval letter has your dates.</h2>' +
+  '<p>The leave team emails it to you when the leave is approved.</p>' +
+  '<div class="lnote" data-in="note-on" data-d=".1"><b>Birth or adoption</b>Some areas also require the parental leave calendar the leave team generates.</div></div>' +
+  '<div class="mail" data-in="letter-on" data-d=".3"><div class="hd"><div class="av" style="background:#5E4614">LA</div><div><b>Leave of Absence team</b><small>To: you, HCM for Arts and Science</small></div></div>' +
+  '<div class="sbj">Leave approved: Marcus Hale</div><p>The leave below is approved. Please update the leave status in Oracle.</p>' +
+  '<div class="kv"><span>Employee</span><span>Marcus Hale, 3207415</span><span>Leave</span><span>FMLA <span class="ok">Approved</span></span><span>Reason</span><span>Employee\'s own medical condition</span>' +
+  '<span>Start date</span><span><b>1/4/2027</b></span><span>Expected return</span><span><b>3/1/2027</b></span><span>Pay</span><span>Using PTO</span></div>' +
+  '<div class="clip">' + I('clip') + 'Leave approval letter, Marcus Hale.pdf</div></div></div>');
+VIDEO.addCard(outCard(['Take the dates from the approval letter.', 'Use Change Leave Status, not Assignment Change.', "Don't forget the return: back to Active - Payroll Eligible."]));
+
+seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+capS(1, 'The dates come from the approval letter the leave team emails you.');
+card('letter'); flag('letter-on'); wait(.3); card('intro', false); wait(1.4); flag('note-on'); wait(1.2); mark(1); hold(-.4);
+capS(2, 'Our Workforce, Change Assignment. Search for the employee and select them.');
+camTo(null, 1, 0); scene('home'); card('letter', false); wait(.5); openCA('s1', 'q1', 'res1', 'Marcus Hale', '#r-m', true); mark(2, '#r-m'); hold(-.3);
+hl(null); press('#r-m-n', null, .7); scene('g1m'); wait(.3);
+capS(3, 'Info to include: nothing extra. Continue.');
+gcam('#tilesm', 1.3, 150, 40); wait(1.2); mark(3, '#tilesm'); hold(-.3);
+next('#c-g1m', 'g2m');
+capS(4, 'When and why: the date the leave starts. The way: Change Leave Status.');
+gcam('#g-whenm', 1.35, 150, 20); fillG('#f-whenm', 'whenm', '1/4/2027', .8); wait(.3);
+pickG('#f-waym', 'dd-waym', '#o-waym', function(){ setv('waym', 'Change Leave Status'); }); wait(.4); mark(4, '#g-whenm'); hold(-.3);
+capS(5, "Why: the type of leave. Approved FMLA for the employee's own condition: Leave - Medical Leave.");
+pickG('#f-whym', 'dd-whym', '#o-whym', function(){ setv('whym', 'Leave - Medical Leave'); }); wait(.4); mark(5, '#g-whenm');
+next('#c-g2m', 'g3m'); gcam('#pom', 1.2, 150, -20); wait(1.2); hold(-.3);
+next('#c-g3m', 'g4m');
+capS(6, 'Using PTO or paid leave to cover it? Assignment Status: Paid Leave - Payroll Eligible.');
+gcam('#g-asgm', 1.3, 150, 10); pickG('#f-astm', 'dd-astm', '#o-astm', function(){ setv('astm', 'Paid Leave - Payroll Eligible'); }); wait(.3);
+hl('#f-repm'); wait(.8); hl(null); mark(6, '#g-asgm'); hold(-.3);
+capS(7, 'Seniority dates to adjust? Continue. If not, Submit.');
+camTo('#b-g4m', 1.25, .8, -130, -370); wait(.3); hl('#c-g4m'); wait(.9); hl('#s-g4m'); wait(.9); hl('#b-g4m'); wait(.5); mark(7, '#b-g4m'); hl(null); wait(.2);
+camTo(null, 1, .6); move('#s-g4m', .7); hl('#s-g4m'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('toast'); wait(1.4); hold(-.3);
+capS(8, 'Back from leave: Change Assignment again. Change Leave Status, and the return reason.');
+flag('toast', false); wait(.3); openCA('s2', 'q2', 'res2', 'Priya Desai', '#r-p'); hl(null); press('#r-p-n', null, .7); scene('g1p'); wait(.4);
+next('#c-g1p', 'g2p');
+gcam('#g-whenp', 1.35, 150, 20); fillG('#f-whenp', 'whenp', '3/1/2027', .8); wait(.2);
+pickG('#f-wayp', 'dd-wayp', '#o-wayp', function(){ setv('wayp', 'Change Leave Status'); });
+pickG('#f-whyp', 'dd-whyp', '#o-whyp', function(){ setv('whyp', 'Return from Paid Leave'); }); wait(.4); mark(8, '#g-whenp'); hold(-.3);
+next('#c-g2p', 'g3p'); wait(.4); setv('astp', 'Paid Leave - Payroll Eligible'); next('#c-g3p', 'g4p');
+capS(9, 'Set Assignment Status back to Active - Payroll Eligible. Submit.');
+gcam('#g-asgp', 1.3, 150, 10); hl('#f-astp'); wait(.8); hl(null);
+pickG('#f-astp', 'dd-astp', '#o-astp', function(){ setv('astp', 'Active - Payroll Eligible'); }); wait(.4); mark(9, '#g-asgp');
+camTo(null, 1, .6); move('#s-g4p', .7); hl('#s-g4p'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('toast2'); wait(1.4); hold(-.3);
+seg(); camTo(null, 1, .5); flag('toast2', false); card('out'); wait(2); hold(-2.2);
+
+VIDEO.run();
+</script>
+</body>
+</html>
