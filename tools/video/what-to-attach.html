@@ -42,36 +42,39 @@
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script>
-VIDEO.set({ steps:6 });
+VIDEO.set({ steps:7 });
 var I = C.I, E = C.esc;
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 var pages = [];
-pages.push({ pre:'Find your ', em:'transaction', post:'.', lines:['The table lists each pay-impacting transaction, the document its course names, and its status today.'],
-  art:C.doc({ kicker:'Step 1', title:'What to attach (draft)', rows:[['Change salary', 'Attached and in Document Records · Required', 'st-1', .6], ['Voluntary termination', 'Resignation letter or email · Attach', 'st-1', .9], ['Add an assignment', 'None named yet · To confirm', 'st-1', 1.2]] }) });
+pages.push({ pre:'Find your ', em:'transaction', post:'.', lines:['Grouped by category, pay and payroll changes first.', 'Each row: the document its course names, and its status today.'],
+  art:C.doc({ kicker:'Step 1', title:'What to attach, by category', rows:[['Pay and payroll changes', 'Change salary · Required', 'st-1', .6], ['Costing', 'Retro Costing Request Form · Required', 'st-1', .9], ['Separations', 'Resignation letter or email · Attach', 'st-1', 1.2]] }) });
 pages.push({ pre:'Read the ', em:'status', post:'.', lines:['The status is what the course says now.', 'It is not yet one confirmed standard for every area.'],
   art:C.doc({ kicker:'Step 2', title:'Status today', rows:[['Required', 'The course says you need it', 'st-2', .6], ['Attach', 'Attach or file it', 'st-2', .9], ['If finance asks', 'Your finance approver decides', 'st-2', 1.2], ['To confirm', 'No document is named yet', 'st-2', 1.5]] }) });
 pages.push({ pre:'Get the final, signed ', em:'copy', post:'.', lines:['Document records hold final, signed copies only.', 'A draft or an unsigned letter is not the record.'],
   art:C.doc({ kicker:'Step 3', title:'Before you start', rows:[['Final', 'Yes', 'st-3', .6], ['Signed', 'Yes', 'st-3', .9], ['Draft or unsigned', 'Not the record', 'st-3', 1.2]] }) });
-pages.push({ pre:'Attach it. Pay change? ', em:'Load it too', post:'.', lines:['Attach it to the transaction. If the change affects pay, load it to Document Records too.', 'Attaching it does not replace Document Records.'],
-  art:C.doc({ kicker:'Step 4', title:'Where it goes', rows:[['Every transaction', 'Attached to the transaction', 'st-4', .6], ['Pay or payroll schedule', 'Also in Document Records', 'st-4', .9], ['Letters about pay', 'Compensation Letters record', 'st-4', 1.2], ['Leave and accommodation', 'Outside Oracle Document Records', 'st-4', 1.5]], foot:C.I('book', 'width:22px;height:22px;vertical-align:-4px;margin-right:8px;color:#946E24') + 'See: Add a document record' }) });
+pages.push({ pre:'Add it in ', em:'Document Records', post:'.', lines:['In the transaction, as on Change Salary: Add, document type, drag and drop.', 'Name it, enter From Date and Issued On, then Add.'],
+  art:C.doc({ kicker:'Step 4', title:'Document Records section', rows:[['Document type', 'Compensation Letters', 'st-4', .6], ['Name', 'Annual Increase', 'st-4', .9], ['From Date, Issued On', 'Entered', 'st-4', 1.2], ['Add', 'Part of the transaction', 'st-4', 1.5]] }) });
+pages.push({ pre:'Attach the ', em:'same document', post:'.', lines:['Attach it in Comments and Attachments, so approvers see it.', 'Oracle 26D: once approved, it loads into Document Records.'],
+  art:C.doc({ kicker:'Step 5', title:'Comments and Attachments', rows:[['Same document', 'Attached', 'st-5', .6], ['Approvers', 'See it in both places', 'st-5', .9], ['Approved', 'Flows into Document Records', 'st-5', 1.2], ['Sent back', 'Not loaded', 'st-5', 1.5]] }) });
 pages.push({ pre:'Say what it is ', em:'for', post:'.', lines:['A short note on what is changing and why saves a send-back.', 'Oracle needs little in comments, but many departmental finance approvers want more.'],
-  art:C.doc({ kicker:'Step 5', title:'Comments', rows:[['What is changing', 'In a short note', 'st-5', .6], ['Why', 'In the same note', 'st-5', .9]] }) });
+  art:C.doc({ kicker:'Step 6', title:'Comments', rows:[['What is changing', 'In a short note', 'st-6', .6], ['Why', 'In the same note', 'st-6', .9]] }) });
 pages.push({ pre:'To confirm? ', em:'Ask first', post:'.', lines:['Ask your FUM (financial unit manager) or your PCB consultant what they expect.', 'Tell the course owner what you learn, so the table can be completed.'],
-  art:C.doc({ kicker:'Step 6', title:'Before you submit', rows:[['Ask', 'Your FUM or PCB consultant', 'st-6', .6], ['Then tell', 'The course owner', 'st-6', .9]] }) });
+  art:C.doc({ kicker:'Step 7', title:'Before you submit', rows:[['Ask', 'Your FUM or PCB consultant', 'st-7', .6], ['Then tell', 'The course owner', 'st-7', .9]] }) });
 VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Know what to <em>attach</em></h1>', 'Approvers send transactions back when the supporting document is missing. One table of what every course says about documents. A draft.'));
-VIDEO.addCard(C.board({ id:'board', steps:['Find it', 'Status', 'Signed copy', 'Attach and load', 'Comments', 'Ask first'], pages:pages }));
+VIDEO.addCard(C.board({ id:'board', steps:['Find it', 'Status', 'Signed copy', 'Document Records', 'Attach too', 'Comments', 'Ask first'], pages:pages }));
 VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Required means the course says so. Owners have not confirmed one standard.</li><li>File final, signed copies only.</li><li>Owners will confirm which documents are required and which are optional.</li></ol><div class="meta" style="position:static;margin-top:40px">Not sure? Ask your FUM or PCB consultant</div>'));
-var CAPS = ['Find your transaction in the table: the document its course names, and its status today.',
+var CAPS = ['Find your transaction in the table. Pay and payroll changes come first.',
   'Read the status: Required, Attach, If finance asks, or To confirm.',
   'Get the final, signed copy before you start. A draft is not the record.',
-  'Attach it to the transaction. If the change affects pay, load it to Document Records too.',
+  "Add it in the transaction's Document Records section.",
+  'Attach the same document in Comments and Attachments.',
   'Say what the change is for in the comments. It saves a send-back.',
   'When the table says To confirm, ask your FUM or PCB consultant before you submit.'];
 seg(); card('intro'); wait(3.5); hold(-.5);
-for (var k = 1; k <= 6; k++){
+for (var k = 1; k <= 7; k++){
   capS(k, CAPS[k - 1]); if (k === 1){ card('board'); wait(.6); card('intro', false); }
-  stepTo(k, 6); wait(3.2); mark(k); hold(-.7);
+  stepTo(k, 7); wait(3.2); mark(k); hold(-.7);
 }
 seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
 VIDEO.run();

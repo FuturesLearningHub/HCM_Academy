@@ -969,11 +969,14 @@ import promotions_transfers_dec16
 promotions_transfers_dec16.apply(COURSES, VERIFY)   # Promote and Transfers retire: HCMs email PEBC for clearance (Dec 16, 2026)
 import leave_courses_dec17
 leave_courses_dec17.apply(COURSES, VERIFY)   # three leave courses from HCM recordings: non-exempt leave, leave status updates, absence records (Dec 17, 2026)
+import what_to_attach_dec17
+what_to_attach_dec17.apply(COURSES, VERIFY)   # What to attach: new document attachment process for payroll changes, 26D note, table by category (Dec 17, 2026)
 import governance as _G   # the Who owns what and What to attach tables read governance: drop retired rows and rebuild them
 for _s in list(retire_individual_comp_dec16.RETIRED) + list(promotions_transfers_dec16.RETIRED): _G.BEFORE.pop(_s, None)
 for _c in COURSES:
     _t = _c.get("table") or {}
     if _t.get("title", "").startswith("Who owns what"): _t["rows"] = _G.who_rows()
     if _t.get("title", "").startswith("What to attach"): _t["rows"] = _G.docs_rows()
+what_to_attach_dec17.regroup_table(COURSES)   # pay and payroll documents first, by category (Dec 17, 2026)
 import modules
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)

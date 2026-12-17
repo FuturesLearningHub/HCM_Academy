@@ -105,6 +105,7 @@ table{ width:100%; border-collapse:collapse; margin-top:.14in; font-size:7.5pt; 
 caption{ text-align:left; font:700 7pt var(--cond); letter-spacing:.12em; text-transform:uppercase; color:var(--oak); padding-bottom:4px; }
 th{ text-align:left; background:var(--black); color:#fff; font-weight:600; padding:4px 6px; }
 td{ padding:4px 6px; border-bottom:.6pt solid var(--rule); vertical-align:top; }
+tr.grp th{ background:none; color:var(--oak); font:700 6.8pt var(--cond); letter-spacing:.12em; text-transform:uppercase; padding:7px 6px 3px; border-bottom:.8pt solid var(--black); }
 .before{ margin-top:.14in; border:.6pt solid var(--rule); border-left:3pt solid var(--black); padding:.08in .16in; }
 .before .wh{ font:700 7pt var(--cond); letter-spacing:.12em; text-transform:uppercase; color:var(--black); }
 .before ul{ list-style:none; margin-top:3px; font-size:7.6pt; }
