@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page may not send anything anywhere: no upload, no form posts. The only request it may make is to read its own
+     encrypted report (report.enc.json) from this same site. Files you open are read in this tab only. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Completion report | HCM Academy | Vanderbilt</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/img/favicon-96.png">
+<!--
+  HCM ACADEMY · COMPLETION REPORT
+  Two ways in:
+  - Admin (completion/admin/, which opens this page with #admin): open the Oracle Learning export (CSV or .xlsx).
+    It is read in this tab and never uploaded. Publish makes report.enc.json, encrypted with a passcode; committing
+    that file to the repository is what publishes it.
+  - Leaders (completion/): enter the passcode to open the last published report, read only.
+  No AI: every number is a plain calculation. No em or en dashes in this file.
+-->
+<style>
+  @font-face{ font-family:'Libre Caslon Display'; font-weight:400; font-display:swap; src:url('../assets/fonts/libre-caslon-display-latin-400-normal.woff2') format('woff2'); }
+  @font-face{ font-family:'Libre Caslon Text'; font-style:italic; font-weight:400; font-display:swap; src:url('../assets/fonts/libre-caslon-text-latin-400-italic.woff2') format('woff2'); }
+  @font-face{ font-family:'Inter'; font-weight:400; font-display:swap; src:url('../assets/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face{ font-family:'Inter'; font-weight:500; font-display:swap; src:url('../assets/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+  @font-face{ font-family:'Inter'; font-weight:600; font-display:swap; src:url('../assets/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+  @font-face{ font-family:'Antonio'; font-weight:700; font-display:swap; src:url('../assets/fonts/antonio-latin-700-normal.woff2') format('woff2'); }
+  :root{
+    --black:#1C1C1C; --white:#FFFFFF; --gold:#CFAE70; --oak:#946E24; --highlight:#ECB748; --gray:#6b6b6b; --sage:#8BA18E; --stone:#D8D2C4;
+    --ink2:#4a4a4a; --rule:rgba(28,28,28,.12); --rule2:rgba(28,28,28,.05); --err:#A94438; --cream:#F7F3EA;
+    --serif:'Libre Caslon Display','Times New Roman',serif; --serif-i:'Libre Caslon Text','Times New Roman',serif; --sans:'Inter',Arial,sans-serif; --cond:'Antonio',Impact,sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--white); color:var(--black); font-family:var(--sans); font-size:1rem; line-height:1.5; font-variant-numeric:tabular-nums; }
+  .skip{ position:absolute; left:-999px; top:8px; background:var(--gold); color:var(--black); padding:8px 12px; }
+  .skip:focus{ left:8px; z-index:20; }
+  .top{ background:var(--black); color:var(--white); border-bottom:3px solid var(--gold); }
+  .top .in{ max-width:1240px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .top img{ display:block; width:190px; height:auto; }
+  .top .where{ font-family:var(--cond); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.78rem; color:var(--gold); }
+  .top .where span{ color:#bdbdbd; }
+  .top .acts{ display:flex; gap:8px; flex-wrap:wrap; }
+  .top button{ font:inherit; font-size:.82rem; color:var(--white); background:transparent; border:1px solid rgba(255,255,255,.3); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  .top button:hover{ border-color:var(--gold); color:var(--gold); }
+  .top button.pub{ background:var(--gold); color:var(--black); border-color:var(--gold); font-weight:600; }
+  .top button.pub:hover{ background:var(--highlight); color:var(--black); }
+  .top button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  main{ max-width:1240px; margin:0 auto; padding:30px 20px 64px; }
+  .eyebrow{ font-family:var(--cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.78rem; color:var(--oak); margin:0 0 6px; }
+  h1{ font-family:var(--serif); font-weight:400; font-size:clamp(2rem,3.6vw,3.1rem); line-height:1.05; margin:0 0 12px; text-wrap:balance; }
+  h1 em, h2 em{ font-family:var(--serif-i); font-style:italic; color:var(--oak); }
+  h2{ font-family:var(--serif); font-weight:400; font-size:1.5rem; line-height:1.15; margin:0; }
+  h3{ font-size:.95rem; font-weight:600; margin:0; }
+  .lead{ font-size:1.06rem; color:var(--ink2); max-width:70ch; margin:0; }
+  .note{ font-size:.85rem; color:var(--gray); margin:0; line-height:1.45; }
+  code{ font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; background:var(--cream); padding:0 4px; border-radius:3px; }
+  section{ margin-top:38px; }
+  .sec-h{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--black); padding-bottom:8px; margin-bottom:16px; }
+  .sec-h .kick{ font-family:var(--cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.74rem; color:var(--oak); }
+
+  /* the drop zone and the lock */
+  .start{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:28px; align-items:start; }
+  .drop{ position:relative; border:2px dashed var(--gold); border-radius:14px; background:var(--cream); padding:36px 28px; text-align:center; transition:background .15s, border-color .15s; }
+  .drop.over{ background:#efe4c9; border-color:var(--oak); }
+  .drop .big{ font-family:var(--serif); font-size:1.7rem; margin:6px 0 6px; }
+  .drop p{ margin:0 0 14px; color:var(--ink2); }
+  .drop input{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .drop .or{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .promise{ border-left:4px solid var(--sage); background:#fff; padding:14px 18px; border-radius:0 10px 10px 0; box-shadow:0 1px 0 var(--rule); }
+  .promise h2{ font-family:var(--cond); font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:.78rem; color:#4e6652; margin-bottom:6px; line-height:1.4; }
+  .promise ul{ margin:0; padding-left:18px; font-size:.9rem; color:var(--ink2); }
+  .promise li{ margin:3px 0; }
+  .lock{ display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; margin-top:18px; }
+  .lock label{ display:grid; gap:4px; font-size:.86rem; font-weight:600; flex:1 1 280px; max-width:420px; }
+  .lock input, .pdlg input[type=password], .pdlg input[type=text]{ font:inherit; font-size:1rem; padding:10px 12px; border:1px solid rgba(28,28,28,.35); border-radius:8px; background:#fff; width:100%; }
+  .lock-msg{ min-height:1.4em; margin-top:10px; }
+  .lock-msg.bad{ color:var(--err); font-weight:600; }
+  .pub-line{ display:flex; gap:8px; align-items:center; }
+  .pub-line input{ flex:1; font-family:ui-monospace, SFMono-Regular, Menlo, monospace !important; }
+  .steps{ margin:0; padding-left:20px; display:grid; gap:6px; font-size:.92rem; }
+  .published{ font-size:.92rem; color:var(--ink2); margin:0; }
+  .howto{ margin-top:16px; font-size:.9rem; color:var(--ink2); }
+  .howto ul{ margin:6px 0 0; padding-left:18px; }
+  .btn{ font:inherit; font-weight:600; background:var(--gold); color:var(--black); border:0; border-radius:6px; padding:9px 16px; cursor:pointer; }
+  .btn:hover{ background:var(--highlight); }
+  .btn.ghost{ background:#fff; border:1px solid rgba(28,28,28,.3); font-weight:500; }
+  .btn.ghost:hover{ border-color:var(--oak); color:var(--oak); }
+  .btn.sm{ padding:6px 12px; font-size:.84rem; }
+  .btn:disabled{ opacity:.55; cursor:default; }
+  .btn:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible{ outline:2px solid var(--black); outline-offset:2px; }
+
+  /* files and columns */
+  .files{ display:grid; gap:12px; }
+  .file{ border:1px solid var(--rule); border-radius:10px; padding:14px 16px; background:#fff; }
+  .file-h{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .file-h b{ font-weight:600; }
+  .file-h .meta{ font-size:.84rem; color:var(--gray); }
+  .maps{ display:grid; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); gap:8px 14px; margin-top:12px; }
+  .maps label{ display:grid; gap:3px; font-size:.78rem; color:var(--gray); font-family:var(--cond); letter-spacing:.08em; text-transform:uppercase; }
+  .maps select, .filters select, .filters input{ font:inherit; font-size:.88rem; padding:6px 8px; border:1px solid rgba(28,28,28,.3); border-radius:6px; background:#fff; color:var(--black); text-transform:none; letter-spacing:0; font-family:var(--sans); }
+  .maps .miss select{ border-color:var(--highlight); background:#fffaf0; }
+  details.cols summary{ cursor:pointer; font-size:.86rem; color:var(--oak); margin-top:8px; }
+  .warn{ font-size:.86rem; color:#6d4a10; background:rgba(236,183,72,.14); border:1px solid rgba(236,183,72,.5); border-radius:8px; padding:8px 12px; margin:8px 0 0; }
+
+  /* filters */
+  .filters{ position:sticky; top:0; z-index:6; background:rgba(255,255,255,.97); backdrop-filter:blur(6px); border-bottom:1px solid var(--rule); margin:26px -20px 0; padding:10px 20px; display:flex; gap:10px 16px; align-items:end; flex-wrap:wrap; }
+  .filters label{ display:grid; gap:2px; font-family:var(--cond); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.68rem; color:var(--gray); }
+  .filters .count{ margin-left:auto; font-size:.84rem; color:var(--gray); }
+  .filters .count b{ color:var(--black); }
+  .snap{ margin-top:10px; font-size:.84rem; color:var(--gray); }
+
+  /* tiles */
+  .tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr)); gap:14px; }
+  @media (min-width:640px){ .tiles{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (min-width:1000px){ .tiles{ grid-template-columns:repeat(6,minmax(0,1fr)); } .tile .big{ font-size:2.2rem; } }
+  .tile{ border:1px solid var(--rule); border-top:4px solid var(--gold); border-radius:10px; padding:14px 16px 16px; background:#fff; min-width:0; }
+  .tile.dark{ background:var(--black); color:#fff; border-color:var(--black); border-top-color:var(--gold); }
+  .tile.dark .lab, .tile.dark .sub{ color:#d6d6d6; }
+  .tile.dark .sub b{ color:#fff; }
+  .tile .lab{ font-family:var(--cond); font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:.72rem; color:var(--gray); }
+  .tile .big{ font-family:var(--serif); font-size:2.5rem; line-height:1.05; margin:4px 0 2px; }
+  .tile .big small{ font-family:var(--sans); font-size:.8rem; color:var(--gray); margin-left:.3rem; }
+  .tile.dark .big small{ color:#c9c9c9; }
+  .tile .sub{ font-size:.84rem; color:var(--ink2); }
+  .tile .sub b{ font-weight:600; color:var(--black); }
+  .meter{ height:6px; border-radius:3px; background:var(--rule2); margin-top:8px; overflow:hidden; }
+  .tile.dark .meter{ background:rgba(255,255,255,.14); }
+  .meter i{ display:block; height:100%; background:var(--gold); border-radius:3px; }
+  .up{ color:#3f5a44; } .down{ color:var(--err); }
+
+  /* insights */
+  .ins{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:14px; }
+  .in-card{ border:1px solid var(--rule); border-left:4px solid var(--gold); border-radius:10px; padding:14px 16px; background:#fff; min-width:0; }
+  .in-card.good{ border-left-color:var(--sage); } .in-card.act{ border-left-color:var(--highlight); } .in-card.risk{ border-left-color:var(--err); } .in-card.info{ border-left-color:var(--stone); }
+  .in-card .lab{ font-family:var(--cond); font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:.7rem; color:var(--gray); margin:0 0 4px; }
+  .in-card .say{ font-family:var(--serif); font-size:1.18rem; line-height:1.25; margin:0 0 6px; }
+  .in-card .why{ font-size:.86rem; color:var(--ink2); margin:0; }
+  .in-card .why b{ color:var(--black); font-weight:600; }
+
+  /* charts */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr)); gap:16px; }
+  .card{ border:1px solid var(--rule); border-radius:10px; background:#fff; padding:16px 18px 18px; min-width:0; display:grid; gap:10px; align-content:start; }
+  .card .card-h{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .chart svg{ display:block; width:100%; height:auto; overflow:visible; }
+  .chart text{ font-family:var(--sans); font-size:12px; fill:var(--black); }
+  .chart text.m{ fill:var(--gray); }
+  .chart text.b{ font-weight:600; }
+  .chart .gl{ stroke:var(--rule); }
+  .key{ display:flex; gap:16px; flex-wrap:wrap; font-size:.8rem; color:var(--gray); }
+  .key i{ display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:5px; }
+  .empty{ font-size:.9rem; color:var(--gray); padding:16px; border:1px dashed var(--rule); border-radius:8px; text-align:center; margin:0; }
+  .chart g.cell{ cursor:pointer; }
+  .chart g.cell:hover rect.c, .chart g.cell:focus rect.c{ stroke:var(--black); stroke-width:1.5; }
+  .chart g.cell:focus{ outline:none; }
+  .chart g.cell:focus rect.bg{ fill:rgba(207,174,112,.18); }
+
+  /* action lists */
+  .lists{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:16px; }
+  .list{ border:1px solid var(--rule); border-radius:10px; background:#fff; min-width:0; }
+  .list-h{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+  .list ul{ list-style:none; margin:0; padding:0; max-height:18rem; overflow:auto; }
+  .list li{ display:flex; justify-content:space-between; gap:10px; padding:8px 14px; border-bottom:1px solid var(--rule2); font-size:.9rem; }
+  .list li span{ color:var(--gray); font-size:.82rem; text-align:right; }
+  .list li a{ color:var(--black); text-underline-offset:3px; text-decoration-color:var(--gold); }
+
+  /* tables */
+  .tools{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+  .tools input[type=search]{ font:inherit; padding:8px 12px; border:1px solid rgba(28,28,28,.3); border-radius:6px; min-width:min(100%,20rem); }
+  .scroll{ max-height:34rem; overflow:auto; border:1px solid var(--rule); border-radius:10px; }
+  table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+  caption{ text-align:left; }
+  th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--rule); vertical-align:middle; }
+  th{ font-family:var(--cond); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.7rem; color:var(--gray); background:#fff; position:sticky; top:0; z-index:1; }
+  th button{ all:unset; cursor:pointer; }
+  th button:focus-visible{ outline:2px solid var(--black); outline-offset:2px; }
+  th[aria-sort=ascending] button::after{ content:' \25B2'; font-size:.6rem; }
+  th[aria-sort=descending] button::after{ content:' \25BC'; font-size:.6rem; }
+  td.num, th.num{ text-align:right; }
+  td.nw, td.num{ white-space:nowrap; }
+  tbody tr:hover{ background:var(--rule2); }
+  .pill{ display:inline-block; padding:1px 9px; border-radius:999px; font-size:.76rem; border:1px solid var(--rule); white-space:nowrap; }
+  .pill.ok{ border-color:var(--sage); color:#3f5a44; background:rgba(139,161,142,.16); }
+  .pill.go{ border-color:var(--gold); color:#6d5216; background:rgba(207,174,112,.18); }
+  .pill.no{ border-color:var(--rule); color:var(--gray); }
+  .pill.due{ border-color:var(--err); color:var(--err); background:rgba(169,68,56,.07); }
+  .bar{ display:inline-block; width:56px; height:8px; position:relative; vertical-align:middle; margin-left:6px; background:var(--rule2); border-radius:4px; overflow:hidden; }
+  .bar i{ position:absolute; left:0; top:0; height:8px; background:var(--gold); }
+  .toast{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--black); color:#fff; padding:10px 16px; border-radius:8px; font-size:.9rem; z-index:30; }
+
+  .crumbs{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:16px; font-size:.9rem; }
+  .crumbs button{ all:unset; cursor:pointer; color:var(--oak); text-decoration:underline; text-underline-offset:3px; }
+  .crumbs button:focus-visible{ outline:2px solid var(--black); outline-offset:2px; }
+  .crumbs b{ font-weight:600; }
+  .crumbs .sep{ color:var(--gray); }
+  tr.go{ cursor:pointer; }
+  tr.go td:first-child{ font-weight:600; }
+  tr.go td:first-child::after{ content:' \203A'; color:var(--oak); }
+  .band{ display:inline-block; padding:1px 8px; border-radius:4px; font-size:.76rem; white-space:nowrap; }
+  .b0{ background:#efe9df; color:#5e4f35; } .b1{ background:#f2dfb4; color:#5e4612; } .b2{ background:var(--gold); color:#2a2112; } .b3{ background:var(--oak); color:#fff; }
+  dialog#person{ border:0; border-radius:14px; padding:0; width:min(820px,94vw); max-height:90vh; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  dialog#person::backdrop, dialog#pubDlg::backdrop, dialog#printDlg::backdrop{ background:rgba(28,28,28,.55); }
+  .pd{ padding:22px 24px 24px; display:grid; gap:14px; }
+  .pd .x{ justify-self:end; }
+  .pd .facts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr)); gap:10px; }
+  .pd .facts div{ border:1px solid var(--rule); border-radius:8px; padding:8px 10px; }
+  .pd .facts b{ display:block; font-family:var(--serif); font-size:1.5rem; font-weight:400; }
+  .pd .facts span{ font-family:var(--cond); letter-spacing:.08em; text-transform:uppercase; font-size:.68rem; color:var(--gray); }
+  .pd .secs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:10px 18px; }
+  .pd .secs h3{ font-family:var(--cond); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.74rem; color:var(--oak); margin:0 0 4px; }
+  .pd .secs ul{ list-style:none; margin:0; padding:0; font-size:.84rem; }
+  .pd .secs li{ display:flex; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px solid var(--rule2); }
+  .pd .secs li span{ color:var(--gray); white-space:nowrap; }
+  .pd .secs li span.ok{ color:#3f5a44; font-weight:600; }
+  [hidden]{ display:none !important; }
+  footer{ border-top:1px solid var(--rule); margin-top:44px; padding:18px 20px; font-size:.8rem; color:var(--gray); text-align:center; }
+  @media (max-width:820px){ .start{ grid-template-columns:1fr; } .filters{ position:static; } }
+  @media (prefers-reduced-motion:no-preference){ .tile,.card,.in-card{ animation:rise .45s ease-out both; } @keyframes rise{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } } }
+  .print-head{ display:none; }
+  dialog#printDlg, dialog#pubDlg{ border:0; border-radius:14px; padding:0; width:min(580px,94vw); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .pdlg{ padding:22px 24px; display:grid; gap:14px; }
+  .pdlg h2{ margin:0; font-size:1.5rem; }
+  .pdlg fieldset{ border:1px solid var(--rule); border-radius:10px; padding:10px 14px 12px; margin:0; display:grid; gap:6px; }
+  .pdlg legend{ font-family:var(--cond); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.74rem; color:var(--oak); padding:0 4px; }
+  .pdlg label{ display:flex; gap:8px; align-items:flex-start; font-size:.92rem; cursor:pointer; }
+  .pdlg label small{ display:block; color:var(--gray); font-size:.8rem; }
+  .pdlg .row{ display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  .pdlg .field{ display:grid; gap:4px; font-size:.86rem; font-weight:600; cursor:auto; }
+  /* While printing, the page is laid out at the paper's width so every chart is drawn for the page, not the screen. */
+  body.printing main{ max-width:none; width:var(--paper-w, 980px); padding:0; margin:0; }
+  @media print{
+    html, body{ background:#fff; }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .skip, .top .acts, .filters, .crumbs, .tools, .snap, #startSec, #lockSec, #files, .list-h button, .no-print, .toast, dialog, footer{ display:none !important; }
+    .top .in{ max-width:none; padding:10px 0; }
+    .top img{ width:150px; }
+    main{ padding:0 !important; }
+    .print-head{ display:block; margin:14px 0 6px; }
+    .print-head h1{ font-size:1.9rem; margin:0 0 4px; }
+    .print-head .meta{ display:flex; flex-wrap:wrap; gap:6px 22px; font-size:.86rem; color:var(--gray); }
+    .print-head .meta b{ color:var(--black); font-weight:600; }
+    .print-head .conf{ margin-top:8px; font-size:.8rem; color:var(--oak); font-weight:600; }
+    section{ margin-top:22px !important; break-inside:auto; }
+    .sec-h{ break-after:avoid; page-break-after:avoid; }
+    .card, .tile, .in-card, .list, svg, tr{ break-inside:avoid; page-break-inside:avoid; }
+    .scroll, .list ul{ max-height:none !important; overflow:visible !important; border:0; }
+    thead{ display:table-header-group; }
+    th{ position:static; }
+    tr.go td:first-child::after{ content:''; }
+    a{ color:inherit; text-decoration:none; }
+    body.p-summary .p-names{ display:none !important; }
+    .tiles{ grid-template-columns:repeat(6,minmax(0,1fr)) !important; gap:8px; }
+    body.p-portrait .tiles{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+    .tile{ padding:10px 10px 12px; animation:none !important; }
+    .tile .big{ font-size:1.9rem; }
+    .card, .in-card{ animation:none !important; }
+    body.p-break-sections section.p-new{ break-before:page; page-break-before:always; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a href="../" aria-label="HCM Academy home"><img src="../assets/img/vu-lockup-white.png" alt="Vanderbilt University" width="190" height="49"></a>
+    <div class="where">HCM Academy <span>&middot; Completion report</span></div>
+    <div class="acts"><button type="button" id="publishBtn" class="pub" hidden>Publish for leaders</button><button type="button" id="printBtn" hidden>Print or save PDF</button><button type="button" id="clearBtn" hidden>Clear data</button></div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="lockSec" style="margin-top:0" hidden>
+    <p class="eyebrow">HCM Academy &middot; Leader view</p>
+    <h1>Who finished, and who <em>grew</em>.</h1>
+    <p class="lead">Completion of HCM Academy and growth from the pre-assessment to the post-assessment, by business unit, department, manager and person.</p>
+    <div class="start" style="margin-top:22px">
+      <div>
+        <p class="published" id="pubWhen" role="status">Looking for the latest report&hellip;</p>
+        <form class="lock" id="lockForm" autocomplete="off">
+          <label>Passcode<input type="password" id="lockPw" autocomplete="current-password" required spellcheck="false"></label>
+          <button type="submit" class="btn" id="lockGo">Open the report</button>
+        </form>
+        <p class="lock-msg note" id="lockMsg" role="status" aria-live="polite"></p>
+      </div>
+      <aside class="promise" aria-labelledby="protH">
+        <h2 id="protH">Confidential: this report names employees</h2>
+        <ul>
+          <li>The report is stored encrypted. Only the passcode opens it.</li>
+          <li>It opens inside this browser tab. The passcode is not saved or sent anywhere.</li>
+          <li>Choose <b>Lock</b>, or close the tab, and it is gone from this screen.</li>
+          <li>Do not forward the passcode. Treat anything you print or download as confidential.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="startSec" style="margin-top:0" hidden>
+    <p class="eyebrow">HCM Academy &middot; Oracle Learning &middot; Admin</p>
+    <h1>Who finished, and who <em>grew</em>.</h1>
+    <p class="lead">Open the HCM Academy Results export from Oracle Learning. This page reads it in this tab and shows completion, pre and post scores and growth by business unit, department and manager, which courses lag, and the follow-ups to send. When it looks right, publish it for leaders.</p>
+    <div class="start" style="margin-top:22px">
+      <div>
+        <div class="drop" id="drop">
+          <input type="file" id="fileIn" accept=".csv,.txt,.tsv,.xlsx" multiple tabindex="-1" aria-hidden="true">
+          <p class="eyebrow" style="margin:0">Drop files here</p>
+          <p class="big">Open your completion export</p>
+          <p>CSV or Excel (.xlsx). The detail view (one row per learner per course) works best.</p>
+          <div class="or"><button type="button" class="btn" id="pickBtn">Choose files</button><button type="button" class="btn ghost" id="sampleBtn">Try it with sample data</button></div>
+        </div>
+        <div class="howto">
+          <b>The report it reads</b>: <i>HCM Academy Results</i> from the completion report job aid (OTBI, Learning Enrollment and Completion), detail view:
+          <p class="note" style="margin:4px 0 0">Learner Name, Person Number, Business Unit, Department, Line Manager, Keywords (the course code: HCMA-ORA-PRE, 101 to 706, POST), Learning Item Title, Enrollment Status, Enrollment Date, Completion Date, Score.</p>
+          <details class="cols"><summary>Other layouts it reads</summary>
+            <ul class="note">
+              <li>The summary pivot (one row per learner, a column for each HCMA-ORA code, and Final %). It has no dates or pre-assessment score, so pace and growth stay empty.</li>
+              <li>Several files at once, for example one per business unit. People are matched by Person Number.</li>
+              <li>Line Manager and Enrollment Date are optional, but without them there is no manager drill-down, and no days to finish.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <aside class="promise" aria-labelledby="dataH">
+        <h2 id="dataH">Your file stays on this computer</h2>
+        <ul>
+          <li>The file is read inside this browser tab. It is <b>never uploaded</b>, saved or sent anywhere.</li>
+          <li>The page is locked so it can only read files from this site. It cannot send data anywhere, even by mistake.</li>
+          <li>Close the tab, or choose <b>Clear data</b>, and it is gone.</li>
+          <li><b>Publish for leaders</b> saves an encrypted copy to your Downloads. Leaders see it only after you commit that file.</li>
+          <li>No AI. Every number and insight is a plain calculation you can check.</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="files" id="files" style="margin-top:22px"></div>
+  </section>
+
+  <div id="dash" hidden>
+    <div class="print-head" id="printHead"></div>
+    <div class="filters" role="search" aria-label="Filter the report">
+      <label>Business unit<select id="fBu"></select></label>
+      <label>Department<select id="fDept"></select></label>
+      <label>Manager<select id="fMgr"></select></label>
+      <label>Status<select id="fStatus">
+        <option value="">Everyone</option><option value="done">Completed HCM Academy</option><option value="prog">In progress</option><option value="none">Not started</option>
+        <option value="fail">Did not pass the post-assessment</option><option value="stall">Stalled (no progress in 30 days)</option></select></label>
+      <label>As of<input type="date" id="fAsOf"></label>
+      <button type="button" class="btn ghost sm" id="fReset">Reset</button>
+      <div class="count" id="fCount" aria-live="polite"></div>
+    </div>
+    <p class="snap" id="snapLine" hidden></p>
+    <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+
+    <section>
+      <div class="sec-h"><h2 id="pictureH">The picture</h2><span class="kick" id="asofLab"></span></div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section>
+      <div class="sec-h"><h2>Where people are <em>excelling</em></h2><span class="kick">Calculated from the file, not guessed</span></div>
+      <div class="ins" id="insights"></div>
+    </section>
+
+    <section class="p-new">
+      <div class="sec-h"><h2>Against the Standard</h2><span class="kick">The Standard: 80% on the post-assessment (28 of 35)</span></div>
+      <div class="grid">
+        <div class="card"><div class="card-h"><h3 id="stdH">Pre and post averages</h3><span class="key"><span><i style="background:#9a9a9a"></i>Pre</span><span><i style="background:var(--oak)"></i>Post</span><span><i style="background:var(--black);width:2px"></i>80%</span></span></div><div class="chart" id="cStd"></div></div>
+        <div class="card"><div class="card-h"><h3 id="meetH">Who meets the Standard</h3><span class="note">Share of people who scored 80% or more</span></div><div class="chart" id="cMeet"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-h"><h2 id="explH">By business unit</h2><span class="kick no-print">Select a row to go a level deeper</span></div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="explH"><table id="expl"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="p-new">
+      <div class="sec-h"><h2>Growth</h2><span class="kick">Pre-assessment against post-assessment, in %</span></div>
+      <p class="note" style="margin:-6px 0 14px">The pre-assessment (21 questions) and the post-assessment (35 questions) cover the same seven sections. Growth compares each person with their own pre score; only people with both scores count toward it. The post score is the best passing score once passed, otherwise the latest attempt.</p>
+      <div class="grid">
+        <div class="card"><div class="card-h"><h3>Where people started, and where they finished</h3><span class="key"><span><i style="background:#cfcfcf"></i>Pre</span><span><i style="background:var(--gold)"></i>Post</span></span></div><div class="chart" id="cHist"></div></div>
+        <div class="card"><div class="card-h"><h3 id="dumbH">Growth by business unit</h3><span class="key"><span><i style="background:#9a9a9a"></i>Pre average</span><span><i style="background:var(--oak)"></i>Post average</span></span></div><div class="chart" id="cDumb"></div></div>
+      </div>
+    </section>
+
+    <section class="p-new">
+      <div class="sec-h"><h2>Where the courses <em>lag</em></h2><span class="kick">Share of the courses finished</span></div>
+      <div class="card"><div class="card-h"><h3 id="heatH">Sections by business unit</h3><span class="key" id="heatKey"></span></div><div class="chart" id="cHeat"></div><p class="note no-print">Select a row to drill in.</p></div>
+      <div class="grid" style="margin-top:16px">
+        <div class="card"><div class="card-h"><h3>Courses, least finished first</h3><span class="note" id="lagNote"></span></div><div class="chart" id="cLag"></div></div>
+        <div class="card"><div class="card-h"><h3>Time to finish</h3><span class="note">Days from enrollment to completing HCM Academy</span></div><div class="chart" id="cPace"></div></div>
+      </div>
+    </section>
+
+    <section class="p-new">
+      <div class="sec-h"><h2>Completion</h2><span class="kick" id="compKick">Pre-assessment, the courses, post-assessment</span></div>
+      <div class="grid">
+        <div class="card"><div class="card-h"><h3>From enrolled to complete</h3><span class="note">People at each step</span></div><div class="chart" id="cFunnel"></div></div>
+        <div class="card"><div class="card-h"><h3>Completions by week</h3><span class="key"><span><i style="background:var(--gold)"></i>That week</span><span><i style="background:var(--black)"></i>Running total</span></span></div><div class="chart" id="cWeeks"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="card-h"><h3 id="compH">Completion by business unit</h3><span class="key"><span><i style="background:var(--gold)"></i>Completed</span><span><i style="background:#D8D2C4"></i>In progress</span><span><i style="background:#f3f1ec;outline:1px solid rgba(28,28,28,.15)"></i>Not started</span></span></div><div class="chart" id="cDept"></div></div>
+    </section>
+
+    <section class="p-names p-new">
+      <div class="sec-h"><h2>Follow-ups</h2><span class="kick">Copy a list, paste it into Outlook</span></div>
+      <div class="lists" id="lists"></div>
+    </section>
+
+    <section class="p-names p-new">
+      <div class="sec-h"><h2 id="peopleH">Everyone</h2><span class="kick" id="peopleKick"></span></div>
+      <div class="tools"><input type="search" id="q" placeholder="Search name, person number, department, manager" aria-label="Search people"><button type="button" class="btn ghost sm" id="dlBtn">Download this table (CSV)</button></div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="peopleH"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+
+  <dialog id="pubDlg" aria-labelledby="pubTitle">
+    <div class="pdlg">
+      <div><p class="eyebrow">Leader view</p><h2 id="pubTitle">Publish for leaders</h2></div>
+      <div id="pubStep1" class="pdlg" style="padding:0">
+        <p class="note" style="margin:0">This makes an encrypted copy of <b>everyone loaded now (<span id="pubCount">0</span> people)</b>, whatever the filters show, including names and scores. Leaders open it at the leader link with the passcode. Anyone without the passcode sees nothing.</p>
+        <label class="field">Passcode (at least 16 characters)
+          <span class="pub-line"><input type="text" id="pubPw" autocomplete="new-password" spellcheck="false" minlength="16"><button type="button" class="btn ghost sm" id="pubGen">Make one</button></span></label>
+        <label class="field">Type it again
+          <input type="password" id="pubPw2" autocomplete="new-password" spellcheck="false"></label>
+        <p class="note" style="margin:0">Use the same passcode each time so leaders need only one, or a new one to cut off old access. It cannot be recovered: keep it in a password manager.</p>
+        <p class="lock-msg note" id="pubMsg" role="status" aria-live="polite"></p>
+        <div class="row"><button type="button" class="btn ghost" id="pubCancel">Cancel</button><button type="button" class="btn" id="pubGo">Encrypt and save the file</button></div>
+      </div>
+      <div id="pubStep2" hidden>
+        <p style="margin:0 0 10px"><b>Saved <code>report.enc.json</code> to your Downloads.</b> To put it live:</p>
+        <ol class="steps">
+          <li>Put the file in the <code>completion</code> folder of the HCM Academy repository, replacing the old one, and push it. Or ask Claude to publish it for you. Only people who can push to the repository can publish, so only they can change what leaders see.</li>
+          <li>Vercel puts it live in about a minute.</li>
+          <li>Send leaders the link <b id="pubLink"></b>, and send the passcode separately: by phone, Teams chat or in person, never in the same email as the link.</li>
+        </ol>
+        <div class="row" style="margin-top:14px"><button type="button" class="btn" id="pubDone">Done</button></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="printDlg" aria-labelledby="pdTitle">
+    <form class="pdlg" method="dialog">
+      <div><p class="eyebrow">The view on screen, as a report</p><h2 id="pdTitle">Print or save as PDF</h2></div>
+      <p class="note" style="margin:0">The report shows exactly what is filtered now: <b id="pdScope">Everyone</b>. In the print window, set <b>Destination</b> to <b>Save as PDF</b> to make a file.</p>
+      <fieldset><legend>What to include</legend>
+        <label><input type="radio" name="pdWhat" value="summary" checked><span>Summary report<small>The picture, insights, the Standard, drill-down, growth, where courses lag and completion. No lists of names, so it is easier to share.</small></span></label>
+        <label><input type="radio" name="pdWhat" value="full"><span>Full report<small>Adds the follow-up lists and the table of everyone. It names people: keep it confidential.</small></span></label>
+      </fieldset>
+      <fieldset><legend>Page</legend>
+        <label><input type="radio" name="pdPage" value="landscape" checked><span>Landscape, letter<small>Best for the charts: two side by side.</small></span></label>
+        <label><input type="radio" name="pdPage" value="portrait"><span>Portrait, letter<small>One chart per row.</small></span></label>
+        <label><input type="checkbox" id="pdBreaks" checked><span>Start each part on a new page</span></label>
+      </fieldset>
+      <div class="row"><button type="submit" class="btn ghost" value="cancel">Cancel</button><button type="submit" class="btn" value="go" id="pdGo">Open the print window</button></div>
+    </form>
+  </dialog>
+  <dialog id="person" aria-labelledby="pName"><div class="pd" id="pBody"></div></dialog>
+</main>
+<footer>HCM Academy &middot; Vanderbilt University &middot; Files you open here never leave your browser. The leader report is stored only in encrypted form.</footer>
+<script src="catalog.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
