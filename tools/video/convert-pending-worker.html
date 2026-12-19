@@ -16,7 +16,7 @@
 <script>
 VIDEO.set({ H:2000, steps:16 });
 var person = { name:'Casey Rivera', wtype:'Employee', start:'12/7/2026', pos:'BIO-PC-01 Program Coordinator',
-  ban:{ ini:'CR', c:'#4A6FA5', name:'Casey Rivera', sub:'Pending worker · Program Coordinator · Proposed start 12/7/2026' } };
+  ban:{ ini:'CR', c:'#6F6A65', name:'Casey Rivera', sub:'Pending worker · Program Coordinator · Proposed start 12/7/2026' } };
 var X = function(k){ var s = convertSection(k, { pos:person.pos, hours:'30', ptype:'Staff exempt', whySum:'Hire · Employment',
   asgSum:'Staff exempt · Nashville Main Campus · Working at Home: No · Minors: No · Active - Payroll Eligible', mgrSum:'Manager Morgan Ellis · Include in the new hire report' });
   var F = C.field;
@@ -50,7 +50,7 @@ VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitt
     { id:'r-tx', cells:['<b>Hire: Casey Rivera</b>', '12/1/2026', 'Pending approval', 'Business unit approver'] },
     { cells:['Change Working Hours: Sam Patel', '11/24/2026', 'Approved', 'Complete'] }] }) +
   '<p class="hint" style="margin-top:18px">Approval: business unit approver, then PEBC, then central HR.</p></div>'));
-VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:'CR', c:'#4A6FA5', name:'Casey Rivera', sub:'Employee · Program Coordinator · Person Number 3104417' }, { style:'top:150px' }) +
+VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:'CR', c:'#6F6A65', name:'Casey Rivera', sub:'Employee · Program Coordinator · Person Number 3104417' }, { style:'top:150px' }) +
   '<div class="einfo" style="top:262px"><div class="ecard" id="mg" style="width:620px"><h4>Assignment</h4><dl><dt>Position</dt><dd>BIO-PC-01 Program Coordinator</dd><dt>Person Type</dt><dd>Staff exempt</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd><dt>Manager</dt><dd>Morgan Ellis</dd><dt>Salary</dt><dd>$58,000 annual, 0.75 FTE</dd><dt>Effective</dt><dd>12/7/2026</dd></dl></div></div>'));
 
 VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Convert a pending ', em:'worker', post:'.', rule:true,

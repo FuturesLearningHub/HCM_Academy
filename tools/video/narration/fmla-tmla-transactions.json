@@ -1,54 +1,65 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Entering and managing FMLA/TMLA absences (continuous vs. intermittent). Cuts set from the ElevenLabs word timings. Paragraphs 2, 7 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
-  "script": [
-    "Entering F M L A and T M L A leave correctly in Oracle. F M L A gives eligible employees up to twelve workweeks of job-protected leave in a twelve-month period for qualifying reasons. T M L A, the Tennessee Maternity Leave Act, now the Tennessee Parental Leave Act, gives eligible employees up to four months for adoption, pregnancy, childbirth, and nursing an infant. How you enter the leave depends on whether it's continuous or intermittent, so get that right first.",
-    "First, read the approval letter, and confirm how the leave will be taken. Continuous means one block of time off. Intermittent means separate blocks of time for one qualifying reason. Reduced schedule means fewer hours per day or week.",
-    "Open Add Absence for the employee: go to Our Workforce, then Apps, then Absences, and select Add Absence. Pick the absence type that matches the approval. After you pick the type, Oracle shows the person's balance for the plans in that type. Choose the F M L A or state leave type named in the approval, and the absence reason if the type asks for one.",
-    "For continuous leave, enter one absence with the approved start and end dates: the first day off, and the expected last day. If the dates change later, edit this absence, rather than adding a second overlapping one.",
-    "For intermittent or reduced schedule leave, enter each occurrence on its date, with the actual hours or days, as it happens. Under F M L A, only the time actually taken counts against the entitlement. Don't book the whole approval period as one block.",
-    "Some absence types require supporting documents. Attach what the type asks for before you submit.",
-    "Submit, and track the approval in Created by Me. An absence you submit starts in a Submitted or Awaiting approval status. Watch it until it's approved.",
-    "Store the approval letter where Vanderbilt keeps leave records. Leave and accommodation records, including New York Unpaid Sick Leave, Prenatal Leave, and Paid Family Leave documentation, are stored outside Oracle Document Records. Never upload medical or protected health information to Oracle.",
-    "Three things to remember. Intermittent leave entered as one long block overstates the time used. Enter only the time actually taken. And never upload medical or protected health information to Oracle."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Entering and managing FMLA/TMLA absences (continuous vs. intermittent). Cuts set from the ElevenLabs word timings. Paragraphs 2, 7 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. TMLA is no longer covered: those paragraphs are re-read in no-tmla.mp3 (Dec 17, 2026). Dec 18, 2026: paragraphs [1, 4, 5, 6] re-voiced (fmla-tmla-transactions-dec18.mp3) for the section audit answers.",
+ "script": [
+  "Entering F M L A leave correctly in Oracle. F M L A gives eligible employees up to twelve workweeks of job-protected leave in a twelve-month period for qualifying reasons. How you enter the leave depends on whether it's continuous or intermittent, so get that right first.",
+  "First, know the approval chain. The employee and manager submit the leave request to the Leave team. The Leave team approves it, then sends you the details, for reporting and the leave status update. Read their document, and confirm how the leave will be taken. Continuous means one block of time off. Intermittent means separate blocks of time for one qualifying reason. Reduced schedule means fewer hours per day or week. An approved leave can often be a combination of both continuous leave and intermittent leave.",
+  "Open Add Absence for the employee: go to Our Workforce, then Apps, then Absences, and select Add Absence. Pick the absence type that matches the approval. After you pick the type, Oracle shows the person's balance for the plans in that type. Choose the F M L A or state leave type named in the approval, and the absence reason if the type asks for one.",
+  "For continuous leave, enter one absence with the approved start and end dates: the first day off, and the expected last day. If the dates change later, edit this absence, rather than adding a second overlapping one.",
+  "For intermittent or reduced schedule leave, you enter each occurrence on its date, from the Leave team's documentation, with the actual hours taken. F M L A is tracked in hours. Only the time actually taken counts against the entitlement. Don't book the whole approval period as one block.",
+  "Attach the supporting document: the Leave team's formal document, naming the leave type and the timeframe.",
+  "Submit, and track it in Created by Me. Then update the leave status: every absence also needs a leave status change on the assignment.",
+  "Store the approval letter where Vanderbilt keeps leave records. Leave and accommodation records, including New York Unpaid Sick Leave, Prenatal Leave, and Paid Family Leave documentation, are stored outside Oracle Document Records. Never upload medical or protected health information to Oracle.",
+  "To find a person's F M L A balance, go to Person Management, and search for the individual. Click Actions, then Absences, then Absence Records. This pulls up the balances for the F M L A leave: here, four hundred eighty hours in total, with four hundred seventy-six left.",
+  "Three things to remember. Intermittent leave entered as one long block overstates the time used. Enter only the time actually taken. And never upload medical or protected health information to Oracle."
+ ],
+ "clips": [
+  [
+   41.35,
+   64.14,
+   "no-tmla.mp3"
   ],
-  "clips": [
-    [
-      0.0,
-      33.68
-    ],
-    [
-      33.68,
-      50.34
-    ],
-    [
-      50.34,
-      76.64
-    ],
-    [
-      76.64,
-      91.12
-    ],
-    [
-      91.12,
-      108.54
-    ],
-    [
-      108.54,
-      115.2
-    ],
-    [
-      115.2,
-      125.78
-    ],
-    [
-      125.78,
-      145.72
-    ],
-    [
-      145.72,
-      160.7
-    ]
+  [
+   121.92,
+   161.58,
+   "r2-dec18-1.mp3"
   ],
-  "locked": true
+  [
+   50.34,
+   76.64
+  ],
+  [
+   76.64,
+   91.12
+  ],
+  [
+   29.33,
+   48.78,
+   "fmla-tmla-transactions-dec18.mp3"
+  ],
+  [
+   49.27,
+   55.59,
+   "fmla-tmla-transactions-dec18.mp3"
+  ],
+  [
+   56.01,
+   65.6,
+   "fmla-tmla-transactions-dec18.mp3"
+  ],
+  [
+   125.78,
+   145.72
+  ],
+  [
+   162.23,
+   176.05,
+   "r2-dec18-1.mp3"
+  ],
+  [
+   145.72,
+   160.7
+  ]
+ ],
+ "locked": true
 }

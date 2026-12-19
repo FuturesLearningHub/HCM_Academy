@@ -60,10 +60,11 @@ STEPS = [
       "the person into their actual position.",
       ["Costing for the payment, after full approval", "Direct deposit form: payroll@vanderbilt.edu",
        "At the start: terminate the affiliate record, rehire into the real position"]),
-    s("Eligible: hire on the first period they are paid.",
-      "Submit a Hire an Employee transaction. The hire date is the first period in which the faculty member gets paid. Use the "
+    s("Eligible: the hire date on the appointment letter. Payroll details and Compensation on, Salary off. Payroll: Academic Monthly.",
+      "Submit a Hire an Employee transaction. The hire date matches the date on the faculty member's appointment letter "
+      "(also called the contract or offer letter). Use the "
       "payroll relationship for the academic year, such as Academic Monthly.",
-      ["Hire date: the first paid period", "Payroll: the academic year relationship (for example, Academic Monthly)"]),
+      ["Hire date: the date on the appointment letter", "Payroll: the academic year relationship (for example, Academic Monthly)"]),
     s("No salary yet: add Individual Compensation and the appointment type.",
       "Leave the salary out of the hire. Add Individual Compensation with the right plan and option, such as Lump Sum Payment, and "
       "select the correct Faculty Appointment Type."),
@@ -74,8 +75,8 @@ STEPS = [
       "Submit a separate salary transaction (Manage Salary; Change Salary in Quick Actions) effective the first pay period of the "
       "academic year."),
     s("Summer eligibility: hire when eligibility starts, and add ABBR.",
-      "If the faculty member becomes benefits eligible in the summer before the contract starts, the hire date is the period "
-      "eligibility begins. Add Individual Compensation for the Annual Base Benefit Rate (ABBR) plan and option, with their salary "
+      "If the faculty member becomes benefits eligible in the summer before the contract starts, use the hire date on the "
+      "appointment letter, when eligibility begins. Add Individual Compensation for the Annual Base Benefit Rate (ABBR) plan and option, with their salary "
       "amount."),
     s("Track the approval in Created by Me.",
       "Open Created by Me on the Oracle home screen to see where each transaction is. Questions go to Employee Records at "
@@ -99,8 +100,10 @@ COURSE = dict(
                o=["9960", "99032 Compensated, Pre-Employee", "The real faculty job"], a=1,
                why="The not-eligible route uses a 99032 Compensated, Pre-Employee position."),
           dict(q="For a benefits eligible new faculty member, what hire date do you use?",
-               o=["The contract start date", "The first period they get paid", "The offer date"], a=1,
-               why="Hire on the first period in which they receive compensation."),
+               o=["The date on their appointment letter, contract, or offer letter", "The first period they get paid",
+                  "The date they accepted the offer"], a=0,
+               why="The hire date matches the date on the appointment letter. Contract, offer letter, and appointment letter "
+                   "mean the same thing here."),
           dict(q="When does a benefits eligible early hire get a salary?",
                o=["On the hire", "Through a separate salary change effective the first pay period of the academic year", "Never"], a=1,
                why="Leave salary off the hire and submit a separate salary change for the academic year."),

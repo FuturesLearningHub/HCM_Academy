@@ -960,6 +960,10 @@ import interns_dec16
 interns_dec16.apply(COURSES, VERIFY)   # Interns (Paid and Unpaid) rebuilt as an Oracle walkthrough from an HCM recording (Dec 16, 2026)
 import video_edits_dec16
 video_edits_dec16.apply(COURSES)   # What is an HCM confidentiality reminder; F U M read as letters (Dec 16, 2026)
+import ukg_time_cards_dec18
+ukg_time_cards_dec18.apply(COURSES, VERIFY)   # UKG time cards: payroll edits, exceptions, holiday pay, correcting time cards (Dec 18, 2026)
+import feedback_dec18b
+feedback_dec18b.apply_video_steps(COURSES, VERIFY, skip={"what-is-an-hcm"})   # reworked videos' steps, so the caption check sees them (Dec 18, 2026)
 import steps_follow_videos_dec16
 steps_follow_videos_dec16.apply(COURSES)   # the video is the source of truth: step titles are its captions (Dec 16, 2026)
 import retire_individual_comp_dec16
@@ -971,6 +975,10 @@ import leave_courses_dec17
 leave_courses_dec17.apply(COURSES, VERIFY)   # three leave courses from HCM recordings: non-exempt leave, leave status updates, absence records (Dec 17, 2026)
 import what_to_attach_dec17
 what_to_attach_dec17.apply(COURSES, VERIFY)   # What to attach: new document attachment process for payroll changes, 26D note, table by category (Dec 17, 2026)
+import service_free_stipend_dec18
+service_free_stipend_dec18.apply(COURSES, VERIFY)   # Service Free Stipend from the HCM guide and recording (Dec 18, 2026)
+import union_employees_dec18
+union_employees_dec18.apply(COURSES, VERIFY)   # Union Employees from the HCM guide and recording (Dec 18, 2026)
 import governance as _G   # the Who owns what and What to attach tables read governance: drop retired rows and rebuild them
 for _s in list(retire_individual_comp_dec16.RETIRED) + list(promotions_transfers_dec16.RETIRED): _G.BEFORE.pop(_s, None)
 for _c in COURSES:
@@ -980,3 +988,22 @@ for _c in COURSES:
 what_to_attach_dec17.regroup_table(COURSES)   # pay and payroll documents first, by category (Dec 17, 2026)
 import modules
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)
+
+import faculty_feedback_dec17
+faculty_feedback_dec17.apply(COURSES, VERIFY)   # faculty reviewers' edits: FERDC, Emeritus, assignments, costing (Dec 17, 2026)
+import no_tmla_dec17
+no_tmla_dec17.apply(COURSES, VERIFY)   # no TMLA anywhere: the Leave team asked not to cover it (Dec 17, 2026)
+import section_audit_dec18
+section_audit_dec18.apply(COURSES, VERIFY)   # Section audit answers: foundations and leave (Dec 18, 2026)
+import workbook_answers_dec18
+workbook_answers_dec18.apply(COURSES, VERIFY)   # Section audit answers: everyone sees Our Workforce; Option lists covered in one-time payments (Dec 18, 2026)
+import qa_fixes_dec18
+qa_fixes_dec18.apply(COURSES, VERIFY)   # independent QA fixes (Dec 18, 2026)
+import feedback_dec18b
+feedback_dec18b.apply(COURSES, VERIFY)   # course owner's Dec 18 notes, round 2 (Dec 18, 2026)
+import payroll_90days_dec18
+payroll_90days_dec18.apply(COURSES, VERIFY)   # payroll comment: run Employee Assignments not paid in 90 days monthly (Dec 18, 2026)
+import videos_truth_dec18
+videos_truth_dec18.apply(COURSES, VERIFY)   # last: step titles are the video captions, job aid rows repeat their steps (Dec 18, 2026)
+import qa_round3_dec18
+qa_round3_dec18.apply(COURSES, VERIFY)   # final QA: toggle wording without colors, payroll Error: steps, step 1 wording (Dec 18, 2026)

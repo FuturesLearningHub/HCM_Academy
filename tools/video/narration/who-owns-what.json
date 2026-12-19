@@ -1,13 +1,13 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs. Segment 5 was re-recorded to say FUM (who-owns-what-r1.mp3, third element names the file). Locked. clips[i] plays when segment i of the scene starts. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>).",
+  "note": "One read of the whole script, cut at the pauses between paragraphs. Segment 5 was re-recorded to say FUM (who-owns-what-r1.mp3, third element names the file). Locked. clips[i] plays when segment i of the scene starts. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>). FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 18, 2026: paragraph 3 re-voiced (who-owns-what-dec18.mp3): Compensation and the People Advisors create requisitions (section audit notes).",
   "script": [
     "Who owns what. Many pay problems are handoff problems: each person assumed someone else had it. Here's your part as the HCM, who else acts, and what happens next.",
     "You own the record. You enter hires, changes, and terminations for your area, and you check time cards every week. Payroll can only pay what the record says.",
     "Compensation owns the job behind the pay. They pick the job code and level, and issue the pre-search and reclass memos. Don't decide exempt or non-exempt status yourself.",
-    "Recruiting and central HR own moves that come from a requisition. They close the loop on the requisition and the internal application, so don't submit the transfer or promotion yourself. Your part comes after it's final: review the assignment. Exceptions happen only at the direction of H R I S.",
+    "Compensation and the People Advisors create requisitions. They work to create the requisition, then pass it to you, the H C M, to create the position and the transactions that follow.",
     "Employees and managers own the hours. The employee submits their time card, the manager approves it, and payroll locks it to process pay. You don't do these tasks, but you make sure employees and managers are held accountable for them.",
-    "Eff you ems, financial unit managers, own the funding. Get the costing string from your eff you em. In many areas, the eff you em also enters costing, so confirm who owns it in your department.",
+    "Fuums, financial unit managers, own the funding. Get the costing string from your Fuum. In many areas, the Fuum also enters costing, so confirm who owns it in your department.",
     "Payroll owns the payroll run, and every correction. Never try to correct pay yourself by editing the assignment, a salary or pay rate, or individual compensation. Send payroll a request with what happened, the outcome you need, and the details, so payroll can decide the corrective action.",
     "Track your transaction until it's approved. Open Created by Me on the Oracle home screen to see where each transaction you submitted is in approval. Check it before the cutoff: a transaction that's still pending doesn't pay.",
     "Three things to remember. Never try to correct payroll by editing the assignment or adding individual compensation: send payroll a request with the details. Never create a direct hire for someone already in a recruiting process, unless H R I S directs you to. And on most Oracle transactions, your business unit entity approver acts next, then H R I S."
@@ -26,9 +26,9 @@
       33.58
     ],
     [
-      0,
-      20.4,
-      "who-owns-what-g1.mp3"
+      0.0,
+      12.0,
+      "who-owns-what-dec18.mp3"
     ],
     [
       20.4,
@@ -36,9 +36,9 @@
       "who-owns-what-g1.mp3"
     ],
     [
-      0.0,
-      14.11,
-      "who-owns-what-fum5.mp3"
+      187.68,
+      200.44,
+      "fuum.mp3"
     ],
     [
       36.16,

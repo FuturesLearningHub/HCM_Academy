@@ -142,8 +142,9 @@ STEPS = [
     s("Open Hire an Employee.",
       "On the Home page, go to Our Workforce. Under Quick Actions, select Hire an Employee.",
       ["Our Workforce > Quick Actions > Hire an Employee"]),
-    s("Info to include: turn on Payroll details, Salary, and Compensation.",
-      "These three add their pages to the hire. Leave Direct reports off unless the person is coming in as a chair or "
+    s("Info to include: turn on Payroll details and Salary. Compensation only when it's needed.",
+      "These add their pages to the hire. Turn on Compensation only if the faculty member gets a supplement, or, for a "
+      "semester hire, an ABBR. Leave Direct reports off unless the person is coming in as a chair or "
       "director, which is rare. Click Continue.",
       ["Semester hire: Salary and Compensation on. The ABBR goes in Compensation.",
        "Early hire paid only a relocation or moving amount before the salary starts: Salary off, Compensation on (see Early "
@@ -168,7 +169,11 @@ STEPS = [
       "Mobile Phone, the area code and number only. Move on when each one shows read-only."),
     s("Addresses: the home address.",
       "Click Address and enter the home address, not a mailing address. Select the match Oracle suggests and Save; it shows "
-      "as Primary. On Position override, leave the boxes as they are and click Continue."),
+      "as Primary. Click Continue. Next is Position override. It lists what the assignment takes from the position: Job, Grade, Department, Location, Assignment "
+      "Category, Regular or Temporary, Full Time or Part Time, Working Hours, and Manager Name, with the position's value "
+      "beside each. Leave the switches as they are and click Continue. You can change these on the assignment later.",
+      ["The banner: a switch is disabled while Synchronize from Position is on. Off keeps the assignment value; on takes it "
+       "from the position."]),
     s("Assignment: Active - Payroll Eligible, and Person Type Faculty.",
       "Assignment Status: Active - Payroll Eligible. Active - No Payroll means the person isn't paid. Person Type: Faculty. "
       "Business Unit, Position, Job, Department, and Assignment Category come from the position and are read-only; leave "
@@ -184,17 +189,16 @@ STEPS = [
     s("Managers: add the line manager.",
       "Click Add, select the manager, set Manager Type to Line manager, and Save. Click Continue."),
     s("Work relationship info: include them in the new hire report.",
-      "Select Include in the new hire report for every hire who needs an I-9, which is every faculty employee. Payroll uses "
-      "the report to report new hires to the State of Tennessee. Select Exclude only for someone who is not an employee, such "
+      "Select Include in the new hire report for every faculty employee. Payroll uses the report to report new hires to the State of Tennessee. Select Exclude only for someone who is not an employee, such "
       "as Student Expense Only or a service free stipend."),
-    s("Payroll details: Regular Monthly, or Academic Monthly for 9 over 12.",
-      "Payroll: Regular Monthly for a semester or other appointment paid as it is worked, Academic Monthly for 9 over 12. "
+    s("Payroll details: Academic Monthly for 9 over 12, otherwise Regular Monthly.",
+      "Payroll: Academic Monthly for a 9 over 12 appointment. Otherwise, such as a one-semester appointment, Regular Monthly. "
       "Monthly payrolls need no time card, so leave the time card setting blank unless the person is biweekly. Save, then "
       "Continue."),
-    s("Salary: the annual amount.",
-      "Salary Basis: VU Annual Salary Basis. Salary Amount is annual. 9 over 12: the salary on the appointment letter. "
-      "Semester appointment: an annual amount that pays the letter's amount over the semester. Work it out with your school's "
-      "semester salary spreadsheet, and keep the sheet to attach."),
+    s("Salary: pick the salary basis, then the annual amount.",
+      "Salary Basis: VU 9 over 12 Salary Basis for a 9 over 12 appointment, with the salary on the appointment letter. "
+      "Otherwise VU Annual Salary Basis. Salary Amount is annual: for a faculty member teaching just one semester, use a "
+      "salary calculator to get the annualized salary, enter that amount, and keep the calculation to attach."),
     s("Compensation: the ABBR for a semester hire.",
       "Click Add. Plan: Annual Base Benefit Rate; Option: Annual Base Benefit Rate. Enter the actual salary from the "
       "appointment letter, clear Ongoing, and set the end date from the letter (spring: 1/1 to 5/15). Never leave it ongoing. "
@@ -236,7 +240,7 @@ COURSE = dict(
                why="9 over 12 hires get no ABBR unless they start early with no salary."),
           dict(q="What do you select for the new hire report on a faculty hire?",
                o=["Include in the new hire report", "Exclude", "Leave it blank"], a=0,
-               why="Every hire who needs an I-9, which is every faculty employee, is included."),
+               why="Every faculty employee is included. Payroll uses the report to report new hires to the State of Tennessee."),
           dict(q="You set up an ABBR for a spring hire. What about Ongoing?",
                o=["Leave it on", "Clear it and set the end date from the appointment letter", "It doesn't matter"], a=1,
                why="Never leave an ABBR ongoing. End it on the appointment letter's date, for spring 5/15."),
@@ -247,12 +251,13 @@ COURSE = dict(
     video={"src": "video/hire-faculty.mp4", "poster": "video/hire-faculty.jpg",
            "title": "Hire a faculty member in Oracle HCM", "narrated": True, "kind": "sim"},
     aid="Hire a faculty member, step by step",
-    verify=["the Position override and Work relationship info pages, which the recording doesn't show",
+    verify=["whether Compensation is turned on for a semester hire's ABBR, or only for a supplement (faculty reviewers: only for a supplement)",
+            "the Work relationship info page, which the recording doesn't show",
             "the phone and address entry forms, and the ABBR's Ongoing and end date fields, which the recording doesn't show",
             "the National ID Type for a Social Security number (the recording used a placeholder)",
-            "where the semester salary spreadsheet is kept, and who owns it"],
+            "where the faculty salary calculator is kept, and who owns it"],
     before=dict(tx="Hire a faculty member", docs=[("Signed appointment letter", "Required"),
-                                                  ("Semester salary spreadsheet, if used", "Attach")],
+                                                  ("Salary calculation, if used", "Attach")],
                 cutoff="monthly", submits="You",
                 checks=["The faculty position exists, and you have its number.",
                         "The new employee form, with the preferred email and home address.",

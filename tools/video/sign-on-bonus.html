@@ -35,7 +35,7 @@
 /* Redwood fields */
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
@@ -44,7 +44,7 @@
 .gdd div small{ color:var(--o-ink2); font-size:12.5px; }
 .gdd div.hov{ background:#EFEDEA; }
 .gta{ height:110px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
@@ -73,7 +73,7 @@
 .icb{ position:absolute; left:46px; top:200px; width:900px; }
 .addb{ display:inline-flex; gap:8px; align-items:center; border:1px solid #8F8A85; border-radius:6px; padding:10px 16px; font-size:15px; font-weight:600; background:#fff; }
 .addb svg{ width:18px; height:18px; }
-.prior{ margin-top:120px; color:#2a6bb1; font-size:15px; }
+.prior{ margin-top:120px; color:#312D2A; font-size:15px; }
 .plist{ margin-top:30px; border-top:1px solid #DCD8D3; padding-top:18px; width:860px; }
 .plist .pd{ font-size:14px; font-weight:600; display:flex; gap:10px; align-items:center; }
 .plist .pd i{ width:8px; height:8px; border-radius:50%; background:#2E7D4F; }
@@ -95,7 +95,7 @@
 .drw{ position:absolute; left:530px; top:0; width:910px; height:1000px; background:#fff; z-index:8; box-shadow:-10px 0 30px rgba(0,0,0,.25); }
 .drw .dh{ position:absolute; left:36px; top:34px; font-size:21px; font-weight:600; }
 .drw .dg{ position:absolute; left:36px; top:110px; width:838px; display:grid; grid-template-columns:repeat(3, 266px); gap:16px 20px; }
-.drw .plink{ position:absolute; left:36px; top:640px; color:#2a6bb1; font-size:15px; }
+.drw .plink{ position:absolute; left:36px; top:640px; color:#312D2A; font-size:15px; }
 .dbtn{ position:absolute; right:40px; bottom:60px; display:flex; gap:10px; }
 .tgl{ display:flex; gap:10px; align-items:center; height:54px; font-size:15px; }
 .tgl .sw{ width:44px; height:24px; border-radius:12px; background:#B9B4AE; position:relative; }
@@ -107,7 +107,7 @@
 .pitem{ margin-top:30px; border-bottom:1px solid #DCD8D3; padding-bottom:22px; width:880px; position:relative; }
 .pitem .pt{ font-size:15px; font-weight:700; }
 .pitem .po{ font-size:13.5px; margin-top:6px; display:flex; gap:8px; align-items:center; }
-.pitem .po i{ width:7px; height:7px; border-radius:50%; background:#2a6bb1; }
+.pitem .po i{ width:7px; height:7px; border-radius:50%; background:#312D2A; }
 .pitem .pdt{ font-size:13.5px; color:var(--o-ink2); margin-top:4px; }
 .pitem .pg{ display:grid; grid-template-columns:330px 330px; gap:16px; margin-top:16px; font-size:15.5px; }
 .pitem .pg small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-bottom:3px; }
@@ -137,8 +137,8 @@ function icSearch(P){ return C.page('ics', '<div class="ich">' + I('back') + 'In
   '<div class="icsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by Name, Business Title, Work Email, or Person Number</span></span></div></div>' +
   '<div class="icchips"><span>Business Title</span><span>Assignment Status</span><span id="chip-asof" data-cls="asof:on">Effective As-of Date<span data-if="asofset">: <span data-bind="asof"></span></span></span><span>Include Terminated Work Relationships</span><span>Termination Date</span><span>Worker Type</span><span>Filters</span></div>' +
   '<div class="icres"><span class="sort">Sort By Relevance</span><div data-if="res">' + C.table({ cols:'1.2fr 1.9fr .9fr 1fr 1.3fr .8fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:[
-    { id:'r-asg', cells:['<b style="color:#2a6bb1" id="n-asg">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] },
-    { cells:['<span style="color:#2a6bb1">' + P.name + '</span>', P.old, P.num, 'E' + P.num + '-2', 'End - Payroll Eligible', 'Employee'] }] }) + '</div></div>' +
+    { id:'r-asg', cells:['<b style="color:#312D2A" id="n-asg">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] },
+    { cells:['<span style="color:#312D2A">' + P.name + '</span>', P.old, P.num, 'E' + P.num + '-2', 'End - Payroll Eligible', 'Employee'] }] }) + '</div></div>' +
   '<div class="asofp" data-if="asof">' + fl({ id:'f-asof', label:'Effective As-of Date', bind:'asof', icon:'cal' }) + '</div>', true); }
 /* the employee's Additional Compensation flow (s2-5930) with the drawer (s2-5730). o: {plans, opts, endCtl:'show'|'ongoing', proc} */
 function icFlow(P, o){
@@ -178,7 +178,7 @@ function submitFlow(com, after){ camTo(null, 1, .6); press('#b-cont', function()
 
 
 VIDEO.set({ H:1700, steps:9 });
-var P = { ini:'JL', c:'#5A6E8A', name:'Jamie Lin', title:'Research Analyst', old:'Research Assistant', num:'315264' };
+var P = { ini:'JL', c:'#6F6A65', name:'Jamie Lin', title:'Research Analyst', old:'Research Assistant', num:'315264' };
 VIDEO.add(C.home({ toast:'You submitted the individual compensation for approval.' }));
 VIDEO.add(icSearch(P));
 VIDEO.add(icFlow(P, { plans:[['o-plan', 'Add One-Time or Recurring Payment'], ['', 'Add Staff Supplement'], ['', 'Annual Base Benefit Rate'], ['', 'Record Taxable Item']], opts:[['', 'Bonus'], ['', 'Lump Sum Payment'], ['o-opt', 'Sign on Bonus']], endCtl:'show', proc:'Once', file:'Bonus approval - Jamie Lin.pdf' }));

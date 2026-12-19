@@ -14,7 +14,7 @@
 .rwb .btn2.sx{ right:110px; background:#fff; color:#1c1c1c; }
 .rwchips{ position:absolute; left:110px; top:212px; display:flex; gap:8px; }
 .rwchips span{ border:1px solid #8F8A85; border-radius:4px; padding:5px 10px; font-size:12.5px; background:#fff; color:#312D2A; }
-.rwchips span.on{ background:#E8EEF6; border-color:#1F5BA8; color:#1F5BA8; font-weight:600; }
+.rwchips span.on{ background:#F1EFED; border-color:#312D2A; color:#312D2A; font-weight:600; }
 .rwcard{ position:absolute; left:110px; top:252px; width:1220px; background:#fff; border:1px solid #E2DED9; border-radius:6px; padding:34px 40px; }
 .rwcard .empty b{ display:block; font-size:19px; margin-bottom:16px; }
 .rwcard .ob{ display:inline-flex; height:34px; align-items:center; padding:0 16px; border:1px solid #8F8A85; border-radius:4px; font:600 14px Inter; background:#fff; }
@@ -33,7 +33,7 @@
 .grow2{ display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid #E2DED9; padding:10px 0; font-size:14.5px; }
 .grow2 small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .rwta{ min-height:88px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:10px 14px; font-size:15px; line-height:1.45; }
-.rwta.focus{ border:2px solid #1F5BA8; }
+.rwta.focus{ border:2px solid #312D2A; }
 .rwhelp{ font-size:11.5px; color:var(--o-ink2); margin-top:4px; }
 .rwdrop{ margin-top:16px; border:1px dashed #8F8A85; border-radius:6px; padding:16px; text-align:center; font-size:13px; color:var(--o-ink2); }
 .rwdrop b{ display:block; color:#312D2A; font-size:14px; }
@@ -59,7 +59,7 @@
 .gbody{ position:absolute; left:48px; top:136px; width:704px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F1EFED; border-color:#F1EFED; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .fl .v{ font-size:15.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
@@ -69,7 +69,7 @@
 .gdd div{ padding:10px 16px; font-size:14px; display:grid; gap:24px; white-space:nowrap; }
 .gdd div.hd{ font-weight:600; font-size:12px; color:var(--o-ink2); border-bottom:1px solid #E2DED9; }
 .gdd div.hov{ background:#EFEDEA; }
-.gdd .more{ color:#1F5BA8; font-size:13px; }
+.gdd .more{ color:#312D2A; font-size:13px; text-decoration:underline; }
 .gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
 .gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
 .gbtn .lk{ color:#312D2A; }
@@ -86,7 +86,7 @@
 .tgc b{ font-size:16px; } .tgc p{ margin:8px 0 0; font-size:13.5px; color:var(--o-ink2); line-height:1.4; }
 .tgs{ position:absolute; left:20px; bottom:16px; width:40px; height:22px; border-radius:11px; background:#C9C4BE; }
 .tgs::after{ content:''; position:absolute; left:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .2s; }
-.tgs.on{ background:#1E7B8A; } .tgs.on::after{ left:21px; }
+.tgs.on{ background:#312D2A; } .tgs.on::after{ left:21px; }
 /* saved rows (national ID, email, address, manager, compensation) */
 .svd{ display:flex; gap:28px; align-items:flex-start; border-bottom:1px solid #E2DED9; padding:12px 0; font-size:14px; position:relative; }
 .svd small{ display:block; color:var(--o-ink2); font-size:11.5px; }
@@ -116,5 +116,5 @@
 .rwchk i.on{ background:#312D2A; border-color:#312D2A; }
 .rwchk i.on::after{ content:''; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); margin-top:-2px; }
 /* Individual Compensation person search */
-.icres .tr span:first-child{ color:#1F5BA8; font-weight:600; }
+.icres .tr span:first-child{ color:#312D2A; font-weight:600; }
 .chips2 .x{ margin-left:6px; }

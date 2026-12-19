@@ -69,15 +69,17 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
+.gq{ font-size:15px; font-weight:600; margin:6px 0 14px; } .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:18px; } .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; } .grad.off i{ border:1.5px solid #8A847E; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; } .gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -99,7 +101,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -136,7 +138,7 @@
 .tgr small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-top:2px; }
 .sw{ width:46px; height:26px; border-radius:13px; background:#A9A39C; position:relative; flex:none; }
 .sw::after{ content:''; position:absolute; left:4px; top:4px; width:18px; height:18px; border-radius:50%; background:#fff; }
-.sw.on{ background:#2F6FB5; } .sw.on::after{ left:24px; }
+.sw.on{ background:#6F6A65; } .sw.on::after{ left:24px; }
 .alist{ position:absolute; left:150px; width:1140px; }
 .arow{ position:relative; display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:16px 20px; margin-bottom:12px; font-size:14.5px; }
 .arow b{ font-size:16px; font-weight:600; } .arow small{ display:block; color:var(--o-ink2); font-size:13px; margin-top:3px; }
@@ -144,7 +146,7 @@
 .arow.new{ border:2px solid #B08A3E; padding:15px 19px; }
 .egrid{ position:absolute; left:150px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:22px 28px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px 30px; }
 .egrid > div{ font-size:15px; } .egrid small{ display:block; font-size:12px; color:var(--o-ink2); margin-bottom:2px; }
-.egrid .acct{ color:#2a6bb1; }
+.egrid .acct{ color:#312D2A; }
 .lvl{ display:inline-block; padding:0 4px; border-radius:3px; background:#F1E6CC; }
 .nest{ border:2px dashed rgba(148,110,36,.55); border-radius:12px; padding:16px 20px; font:600 24px/1.3 Inter; color:var(--oak); margin-top:12px; }
 .nest small{ display:block; font:400 20px/1.35 Inter; color:rgba(28,28,28,.7); margin-top:4px; }
@@ -223,10 +225,10 @@ function bstep(k){ if (k === 1){ card('board'); wait(.6); card('intro', false); 
 function boardEnd(){ seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2); }
 
 VIDEO.set({ H:1700, steps:6 });
-var P = { ini:'TN', c:'#5A6E8A', name:'Taylor Nguyen', title:'Graduate Student Research Assistant', num:'3207719' };
+var P = { ini:'TN', c:'#6F6A65', name:'Taylor Nguyen', title:'Graduate Student Research Assistant', num:'3207719' };
 VIDEO.add(C.home({ toast:'You submitted the change to Taylor Nguyen for approval.' }));
 VIDEO.add(C.more());
-var nm = function(id){ return '<b' + (id ? ' id="' + id + '"' : '') + ' style="color:#2a6bb1">' + P.name + '</b>'; };
+var nm = function(id){ return '<b' + (id ? ' id="' + id + '"' : '') + ' style="color:#312D2A">' + P.name + '</b>'; };
 VIDEO.add(eiSearch(P.name, [
   { cells:[nm(), 'Graduate Teaching Assistant', P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] },
   { id:'r-a2', cells:[nm('n-a2'), 'Graduate Student Research Assistant', P.num, 'E' + P.num + '-2', 'Active - Payroll Eligible', 'Employee'] },
@@ -237,11 +239,15 @@ VIDEO.add(C.page('rec', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, 
   '<div class="arow"><div class="grow"><b>Graduate Teaching Assistant</b><small>E' + P.num + ' · Active - Payroll Eligible · Arts and Science</small></div><span class="kebab">' + I('kebab') + '</span></div></div>'));
 var G = flow('Change Assignment', ['Info to include', 'When and why', 'Position override', 'Assignment', 'Salary', 'Seniority dates', 'Comments and attachments'], P);
 VIDEO.add(G('ca', 2, '<div class="row2" id="g-when">' + fl({ id:'g-date', label:'When does the assignment change start?', bind:'gdate', icon:'cal' }) +
-  fl({ id:'g-way', label:"What's the way to change the assignment?", bind:'gway', icon:'down', ddIf:'dd-way', dd:[['', 'Change Assignment'], ['o-end', 'End Assignment']] }) +
-  fl({ label:'Why are you changing the assignment?', bind:'gwhy', icon:'down' }) + fl({ label:'Business Unit', value:'Arts and Science', ro:true }) +
-  fl({ id:'g-ast', label:'Assignment Status', bind:'gast', icon:'down', wrap:'endst' }) + '</div>' +
-  '<div class="ginfo" data-if="endst" id="g-endinfo"><b>End Assignment</b>One or more assignments end, and the person keeps working on another. All assignments end and the person leaves? That is a termination.</div>',
+  fl({ id:'g-way', label:"What's the way to change the assignment?", bind:'gway', icon:'down' }) +
+  fl({ id:'g-why', label:'Why are you changing the assignment?', bind:'gwhy', icon:'down', ddIf:'dd-why', dd:[['o-pcw', 'Position Change Within a Business Unit'], ['', 'Assignment Change'], ['', 'Change Hours']] }) + fl({ label:'Business Unit', value:'Arts and Science', ro:true }) +
+  fl({ id:'g-pos', label:'Position', bind:'gpos', icon:'search' }) + '</div>',
   '<span class="lk">Cancel</span><span class="sc">Continue</span><span class="pr" id="b-sub">Submit</span>'));
+var T = flow('Terminate Employment', ['When and why', 'Work relationship termination info', 'Seniority dates', 'Comments and attachments'], P);
+VIDEO.add(T('term', 1, '<div class="row2" id="t-dates">' + fl({ label:'Termination Notification Date', bind:'tnd', icon:'cal' }) + fl({ id:'t-td', label:'Termination Date', bind:'ttd', icon:'cal' }) + '</div>' +
+  '<div id="t-what"><p class="gq">What are you terminating?</p><div class="grad" id="t-wr" data-cls="tasg:off"><i></i>Work relationship</div><div class="grad off" id="t-asg" data-cls="!tasg:off"><i></i>Assignment</div>' +
+  '<p class="gle">The Vanderbilt University</p><div class="gasg" id="t-which">E' + P.num + '-2 · Graduate Student Research Assistant<span style="font-weight:400;color:#6B6560;margin-left:auto">Primary Assignment: No</span></div></div>',
+  '<span class="lk">Cancel</span><span class="sc">Continue</span><span class="pr" id="b-tsub">Submit</span>'));
 var cell = function(k, v, rv){ return '<div' + (rv ? ' data-cls="rv:rv"' : '') + '><small>' + k + '</small>' + v + '</div>'; };
 VIDEO.add(C.page('grid', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · ' + P.title + ' · Person Number ' + P.num }, { style:'top:150px' }) +
   '<div class="egrid" id="eg" style="top:262px">' + cell('Person Number', P.num) + cell('Business Title', P.title) + cell('Assignment Number', 'E' + P.num + '-2') +
@@ -255,8 +261,8 @@ VIDEO.add(C.page('done', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c,
   '<div class="ecard"><h4>Graduate Teaching Assistant</h4><dl><dt>Assignment Number</dt><dd>E' + P.num + '</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd></dl></div></div>'));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Faculty &amp; Academic Appointments', '<h1>Change student and faculty <em>assignments</em></h1>', 'Use the narrowest action that fits, and end assignments on time so people are not paid after their work stops.'));
-VIDEO.addCard(gold('move', 'Moving to another position', 'Same business unit, or another?', [['Same business unit', 'Change Assignment', 'Reason: Position Change Within a Business Unit.'], ['Another business unit', 'Transfer', 'Without a requisition, the HCM in the current business unit submits it.'], ['On a requisition', 'Staff transfer', 'Internal Talent Acquisition processes it, not you.']]));
-VIDEO.addCard(outCard(['An assignment left open past term end keeps the person active and payable.', 'Another position in the same BU: Change Assignment, reason Position Change Within a Business Unit. Another BU: Transfer.', 'A staff transfer from a requisition is processed by Internal Talent Acquisition.']));
+VIDEO.addCard(gold('move', 'Moving to another position', 'Same business unit, or another?', [['Student, same business unit', 'Change Assignment', 'Position Change Within a Business Unit, and the new position number.'], ['Faculty, same business unit', 'Update the position', 'Change the position name in Workforce Structures.'], ['Another business unit', 'Transfer', 'Only outside your business unit.'], ['Staff promotion or new position', 'PCB', 'PCB processes the transfer, not you.']]));
+VIDEO.addCard(outCard(['An assignment left open past term end keeps the person active and payable.', 'End an assignment through Terminate Employment: the one that is not primary, then Assignment.', 'Transfer only outside your business unit. PCB processes staff promotions and new positions.']));
 
 var gcam = function(sel, dx, dy){ camTo(sel, 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
@@ -265,14 +271,16 @@ card('intro', false); wait(.4); toEI(P.name); hl('#r-a2'); wait(1.0); mark(1, '#
 press('#n-a2', null, .7); scene('rec'); wait(.4);
 capS(2, 'One field? Use a direct action. Several fields? Use Change Assignment.');
 cam('#a2', 1.1, 150, 100); press('#k2', function(){ flag('m2'); }, .8); wait(.4); move('#mi-loc', .6); wait(.4); hl('#menu'); wait(.8); mark(2, '#menu'); hold(-.3); hl(null);
-move('#mi-ca', .6); click(function(){ flag('m2', false); }); camTo(null, 1, .5); scene('ca'); wait(.4);
-capS(3, 'End at term end: Change Assignment, End Assignment, with the last day of the term.');
-gcam('#g-when'); fill('#g-date', 'gdate', '5/15/2027', .7);
-pickG('#g-way', 'dd-way', '#o-end', function(){ val('gway', 'End Assignment'); flag('endst'); val('gast', 'End - Payroll Eligible'); }); wait(.3);
-hl('#g-ast'); wait(.8); hl(null); mark(3, '#g-when'); hold(-.3);
-camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
-capS(4, 'Same business unit: Change Assignment, reason Position Change Within a Business Unit. Another BU: Transfer.');
-card('move'); flag('move-on'); wait(2.2); mark(4); hold(-.4);
+click(function(){ flag('m2', false); }); camTo(null, 1, .5); wait(.3);
+capS(3, 'End an assignment: Terminate Employment. Pick the one that is not primary, then Assignment, with the last day of the term.');
+scene('home'); flag('tab-wf'); wait(.3); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+camTo('#more-employment-terminate-employment', 1.4, .9, 0, -40); wait(.3); press('#more-employment-terminate-employment span', null, .8); camTo(null, 1, 0); scene('term'); wait(.4);
+gcam('#t-dates'); val('tnd', '5/1/2027'); fill('#t-td', 'ttd', '5/15/2027', .7); wait(.2); gcam('#t-what', 150, 0); hl('#t-which'); wait(.9); hl(null); press('#t-asg', function(){ flag('tasg'); }, .6); wait(.4); mark(3, '#t-what'); hold(-.3);
+camTo(null, 1, .6); press('#b-tsub', null, .7); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
+capS(4, 'Student, same BU: Change Assignment, the new position number. Faculty: update the position name. Another BU only: Transfer.');
+scene('rec'); wait(.3); cam('#a2', 1.1, 150, 100); press('#k2', function(){ flag('m2'); }, .7); move('#mi-ca', .5); click(function(){ flag('m2', false); }); camTo(null, 1, .5); scene('ca'); wait(.4);
+gcam('#g-when'); val('gdate', '1/11/2027'); val('gway', 'Change Assignment'); pickG('#g-why', 'dd-why', '#o-pcw', function(){ val('gwhy', 'Position Change Within a Business Unit'); }); fill('#g-pos', 'gpos', '300052216', .7); wait(.3); mark(4, '#g-when'); hold(-.3);
+camTo(null, 1, .5); card('move'); flag('move-on'); wait(2.4); hold(-.4);
 capS(5, 'Review costing, and the fields that do not flow from the position.');
 camTo(null, 1, 0); scene('grid'); card('move', false); wait(.4); cam('#eg', 1.12, 0, 60); flag('rv'); wait(1.0); flag('cost-on'); wait(.8); mark(5, '#eg'); hold(-.3);
 capS(6, 'Submit before payroll cutoff. Track it in Created by Me, then confirm in Employment Info.');

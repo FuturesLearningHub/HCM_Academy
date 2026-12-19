@@ -117,7 +117,8 @@ CATEGORIES = [
         "Create a position for a faculty member"]),
     ("Hiring", [
         "Convert a pending worker (hire)", "Hire a faculty member", "Create Work Relationship for an intern",
-        "Create a Student Expense Only work relationship"]),
+        "Create a Student Expense Only work relationship",
+        "Add a service free stipend assignment"]),
     ("Assignments, moves, and faculty status", [
         "Add an assignment (second job)", "Student and faculty assignment changes", "Transfer or promotion",
         "Set up FERDC", "Move from FERDC to Emeritus"]),

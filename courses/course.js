@@ -8,11 +8,16 @@
     get: function(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
     set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
   };
-  /* courses stay locked until the pre-assessment has been taken once */
-  if (!store.get('hcm-pre', false)){
-    document.querySelectorAll('main .part, main .draft, nav.parts').forEach(function(el){ el.hidden = true; });
-    document.getElementById('locked').hidden = false;
-    return;
+  /* reviewer notes (draft and screen-check boxes) show only in review mode: add ?review to the address */
+  if (!/[?&]review\b/.test(location.search)){
+    document.querySelectorAll('main .draft').forEach(function(el){ el.hidden = true; });
+  }
+  /* the video, steps and job aid are always open; the knowledge check (and credit) unlocks after the pre-assessment */
+  var pre = store.get('hcm-pre', false);
+  if (!pre){
+    var chk = document.getElementById('check'), lock = document.getElementById('locked');
+    chk.hidden = true; chk.parentNode.insertBefore(lock, chk); lock.hidden = false;
+    var cl = document.querySelector('nav.parts a[href="#check"]'); if (cl) cl.setAttribute('href', '#locked');
   }
   var live = document.getElementById('live');
   function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 30); }
@@ -24,7 +29,33 @@
     sc.textContent = n + ' of ' + boxes.length + ' steps checked off.';
     document.querySelector('a[href="#steps"]').classList.toggle('ok', n === boxes.length);
   }
-  boxes.forEach(function(b){ b.addEventListener('change', steps); }); steps();
+  /* checked-off steps are kept in this browser, per course */
+  var sk = 'hcm-steps-' + slug, saved = store.get(sk, []);
+  boxes.forEach(function(b, i){ if (saved.indexOf(i) > -1) b.checked = true; });
+  boxes.forEach(function(b){ b.addEventListener('change', function(){
+    var on = []; boxes.forEach(function(x, i){ if (x.checked) on.push(i); }); store.set(sk, on); steps();
+  }); }); steps();
+
+  /* Watch this step: jump the course video to where the step starts */
+  var frame = document.querySelector('#intro figure.video iframe'), vid = document.querySelector('#intro figure.video video');
+  function vimeo(m, v){ frame.contentWindow.postMessage(JSON.stringify(v === undefined ? { method:m } : { method:m, value:v }), 'https://player.vimeo.com'); }
+  document.querySelectorAll('button.wst').forEach(function(b){ b.addEventListener('click', function(){
+    var t = parseFloat(b.getAttribute('data-t')) || 0;
+    var fig = document.querySelector('#intro figure.video'); if (fig) fig.scrollIntoView({ behavior:'smooth', block:'center' });
+    if (vid){ vid.currentTime = t; vid.play(); }
+    else if (frame && /player\.vimeo\.com/.test(frame.src)){ vimeo('setCurrentTime', t); vimeo('play'); }
+    say('Video moved to step ' + (Array.prototype.indexOf.call(b.closest('ol').children, b.closest('li')) + 1) + '.');
+  }); });
+
+  /* show only the steps that differ from a standard transaction */
+  var dt = document.querySelector('.dtog button');
+  if (dt){ var dlabel = dt.textContent; dt.addEventListener('click', function(){
+    var on = dt.getAttribute('aria-pressed') !== 'true';
+    dt.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.querySelector('ol.steps').classList.toggle('only-diff', on);
+    dt.textContent = on ? 'Show all steps' : dlabel;
+    say(on ? 'Showing only the ' + dt.getAttribute('data-n') + ' steps that are different.' : 'Showing all steps.');
+  }); }
 
   /* knowledge check: instant feedback, every answer right marks the course complete */
   var sets = document.querySelectorAll('.quiz fieldset'), score = document.getElementById('score');
@@ -61,7 +92,7 @@
       });
     });
   });
-  if (store.get('hcm-done', []).indexOf(id) > -1){ document.querySelector('a[href="#check"]').classList.add('ok'); }
+  if (store.get('hcm-done', []).indexOf(id) > -1){ var ca = document.querySelector('nav.parts a[href="#check"]'); if (ca) ca.classList.add('ok'); }
 
   /* print the job aid */
   document.querySelectorAll('[data-print]').forEach(function(b){ b.addEventListener('click', function(){
@@ -73,6 +104,17 @@
   var ja = document.querySelector('details.ja-preview'), jaWas = false;
   window.addEventListener('beforeprint', function(){ if (ja){ jaWas = ja.open; ja.open = true; } });
   window.addEventListener('afterprint', function(){ document.documentElement.classList.remove('print-quick'); if (ja) ja.open = jaWas; });
+
+  /* links like #check: land on the section once the page (and the video frame) has laid out */
+  if (location.hash === '#check' && !pre && history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#locked');
+  function toHash(){
+    var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (h && !h.hidden) window.scrollTo({ top: h.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'instant' });
+  }
+  if (location.hash){
+    var go = function(){ toHash(); setTimeout(toHash, 400); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }
 
   /* highlight the part in view */
   var links = document.querySelectorAll('nav.parts a');

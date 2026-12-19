@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "clips[i] plays when segment i of the scene starts. One read (Dec 17, 2026), after the Payroll-Impacting Documentation Requirements one-pager and the HCM recording \"Example of New Document Attachment Process for Payroll Changes\", cut at its paragraph pauses by tools/video/align.py. FUM and PCB are written as spoken so the voice reads them as letters.",
+  "note": "clips[i] plays when segment i of the scene starts. One read (Dec 17, 2026), after the Payroll-Impacting Documentation Requirements one-pager and the HCM recording \"Example of New Document Attachment Process for Payroll Changes\", cut at its paragraph pauses by tools/video/align.py. FUM and PCB are written as spoken so the voice reads them as letters. FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 18, 2026: paragraph 10 re-voiced (qa-dec18.mp3) after independent QA.",
   "script": [
     "Know what to attach. Supporting documentation is required whenever a transaction changes an employee's pay or payroll schedule. One document goes in two required places. Here is when, what, and where.",
     "When is a document required? Whenever a transaction changes an employee's pay or payroll schedule. That means compensation, an increase or decrease in salary or hourly rate. Additional pay, one time or recurring. A change to the payroll frequency, such as weekly, biweekly, semi monthly, or monthly. A change to the payroll basis, such as VU Hourly or VU Annual Salary Basis. And other pay impacts, such as retroactive changes or updates to the amount or timing of pay.",
@@ -12,12 +12,12 @@
     "On When and Why, enter the date the salary change starts. For the action, choose Change Salary. Then choose the reason, here Pay Increase, Annual Increase, and select Continue.",
     "On Salary Details, choose the salary basis, here VU Annual Salary Basis. Enter the new salary amount. Oracle calculates the adjustment and the new annual salary. Select Continue.",
     "Now Document Records. Select Add, and choose the document type. Letters about pay are Compensation Letters. Then drag and drop the final, signed letter.",
-    "Name it with the naming convention, for example Annual Increase. Enter the From Date and the Issued On date, add comments if needed, and select Add. The document is now part of the transaction.",
+    "Name it with the naming convention, for example Annual Increase Letter. Enter the From Date and the Issued On date, add comments if needed, and select Add. The document is now part of the transaction.",
     "Continue to Comments and Attachments. Say what is changing and why, and attach the same document, so the people reviewing the approval can see it in both places. Following the Oracle twenty-six D update, the system will now take attachments added to transactions and load them into document records.",
     "Select Submit. Once the transaction is approved, and only if it is approved, the document flows into the employee's Document Records.",
     "Then check Document Records. Under Our Workforce, select Show More. Under Document Records, select Document Records, and find the person.",
     "If the approved document is not there yet, select Add. Choose the document type, upload the same document, name it, enter the dates, and select Add. Both locations are required. Attaching to the transaction does not replace Document Records.",
-    "For every other transaction, use the table. It lists the document each course names, by category, and its status today. When it says To confirm, ask your eff you em, your financial unit manager, or your P C B consultant before you submit.",
+    "For every other transaction, use the table. It lists the document each course names, by category, and its status today. When it says To confirm, ask your Fuum, your financial unit manager, or your P C B consultant before you submit.",
     "Three things to remember. A change to pay or the payroll schedule needs a supporting document. Put it in both places, the transaction and Document Records. And make sure it is final, signed, approved, and matches what you enter in Oracle."
   ],
   "locked": true,
@@ -63,8 +63,9 @@
       135.76
     ],
     [
-      136.16,
-      150.03
+      193.51,
+      207.76,
+      "qa-dec18.mp3"
     ],
     [
       150.47,
@@ -83,8 +84,9 @@
       209.64
     ],
     [
-      210.02,
-      227.25
+      172.44,
+      187.27,
+      "fuum.mp3"
     ],
     [
       227.72,

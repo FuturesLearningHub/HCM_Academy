@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change Assignment. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change Assignment. Cuts set from the ElevenLabs word timings. Dec 18: paragraph 6 re-voiced without toggle colors (Oracle toggles are charcoal).",
   "script": [
     "Changing an assignment in Oracle HCM. Change Assignment is the transaction for broader changes to an employee's current assignment, or for several changes in one transaction. For a single change, use the direct action when one is available.",
     "Start in Our Workforce, Employment Info, and search for the employee. Review the current assignment, job, position, location, F T E, headcount, and default expense account before you change anything.",
@@ -8,7 +8,7 @@
     "Select only the sections this transaction needs, then Continue. Use Comments and Attachments when H R I S needs supporting documentation or an explanation to review or approve the change.",
     "Enter the effective date. That's the date the change takes effect on the assignment. The payroll cutoff is a separate date: it decides which payroll can process the change. If Oracle warns about a future-dated change, look at the future-dated entries in the employee's Employment Info history. It may be another H C M's transaction.",
     "Choose the type of change, then the action reason. Change Assignment is the whole transaction. Assignment Change is one type of change inside it. After Assignment Change, pick the action reason, such as Position Change Within a Business Unit. Leave Status is its own type of change, with its own action reasons.",
-    "Check the Position Override toggles. They decide where a field's value comes from. On, in blue, the assignment synchronizes with the position. Off, in gray, the assignment keeps the value it has now. Location, Working Hours, and Manager Name don't sync by default.",
+    "Check the Position Override toggles. They decide where a field's value comes from. When a toggle is on, the assignment synchronizes with the position. When it's off, the assignment keeps the value it has now. Location, Working Hours, and Manager Name don't sync by default.",
     "Verify the manager before the position overrides it. The manager on the position may not be the employee's actual manager. Check who the employee really reports to before you let the position's Manager Name replace the value on the assignment.",
     "Update only the fields that are changing, the ones that aren't grayed out. Don't change the Business Title. Oracle sets it to the job title of the job on the position.",
     "Fill in the required assignment information, and keep it current: Working at Home, manager status, working with minors, and driving for the university.",
@@ -43,8 +43,9 @@
       105.08
     ],
     [
-      105.08,
-      124.2
+      0.0,
+      18.51,
+      "change-assignment-toggle.mp3"
     ],
     [
       124.2,

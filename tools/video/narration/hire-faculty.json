@@ -1,24 +1,24 @@
 {
   "voice": "Nhs7eitvQWFTQBsf0yiT",
-  "note": "One read of the whole script, Dec 16, 2026, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Hire a faculty member, built from the HCM recordings of a faculty hire and the ABBR. Dec 16, 2026: Compliance Request Form added for the background check (-crf).",
+  "note": "One read of the whole script, Dec 16, 2026, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Hire a faculty member, built from the HCM recordings of a faculty hire and the ABBR. Dec 16, 2026: Compliance Request Form added for the background check (-crf). Faculty reviewer fixes (Dec 17, 2026): paragraphs 3, 9, 14, 15, 16 re-read in hire-faculty-fix.mp3 (Position override, Compensation, no I-9, salary basis).",
   "script": [
     "Hire a faculty member in Oracle HCM. Faculty are hired with Hire an Employee, into a position you created for that faculty member. The signed appointment letter drives the dates, the salary, and the appointment type.",
     "Before you start, have four things. The position, created for this faculty member, and its number. The new employee form, with the person's details and preferred email. The signed appointment letter. And a background check. Faculty hires don't go through a requisition, so request the check from PEBC, the Pre-Employment Background Check team, on the Compliance Request Form.",
     "On the Home page, go to Our Workforce. Under Quick Actions, select Hire an Employee.",
-    "On Info to include, turn on Payroll details, Salary, and Compensation. Leave Direct reports off, unless the person is coming in as a chair or director. Click Continue.",
+    "On Info to include, turn on Payroll details and Salary. Turn on Compensation only if the faculty member gets a supplement, or, for a semester hire, an A B B R. Leave Direct reports off, unless the person is coming in as a chair or director. Click Continue.",
     "On When and why, enter the hire date from the letter, such as January first. The legal employer is The Vanderbilt University. The way to hire is Hire, and the reason is Hire - Employment.",
     "Type the business unit slowly, and select it. Then paste the position number into Position, and select the position. The list shows each position's name, code, job, and department.",
     "On Personal details, enter the last and first name as on the appointment letter. Use Preferred First Name for a professional name the person goes by. Then gender, date of birth, and citizenship.",
     "Click National identifiers. Enter the Social Security number, and check it before you save. A wrong number is very hard to fix. Leave the issue and expiration dates blank.",
     "On Communication info, click Email details, select Home Email, and enter the preferred email from the new employee form. A phone is optional.",
-    "On Addresses, enter the home address, not a mailing address, and select the match Oracle suggests. It shows as Primary. On Position override, leave the boxes as they are, and continue.",
+    "On Addresses, enter the home address, not a mailing address, and select the match Oracle suggests. It shows as Primary. Next is Position override. It lists what the assignment takes from the position: the job, grade, department, location, working hours, and manager. Leave the switches as they are, and click Continue. You can change these on the assignment later.",
     "On Assignment, set Assignment Status to Active - Payroll Eligible. Active - No Payroll means the person isn't paid. Set Person Type to Faculty. The business unit, position, job, department, and category come from the position.",
     "Select the location where they will work. All faculty are salaried. Enter the weekly working hours, such as ten for one course.",
     "Faculty Appointment Type defaults to Non-Faculty Appointment. Change it, for example to Faculty - Independent Appointment for someone hired only to teach. Working with Minors is required. Then the department's default expense account.",
     "On Managers, click Add, select the manager, set Manager Type to Line manager, and save.",
-    "On Work relationship info, select Include in the new hire report. Every faculty employee needs an I-9, and Payroll uses the report to report new hires to the State of Tennessee. Exclude is only for people who aren't employees.",
-    "On Payroll details, use Regular Monthly for a semester appointment, and Academic Monthly for nine over twelve. Monthly payrolls need no time card.",
-    "On Salary, the basis is V U Annual Salary Basis, and the amount is annual. For nine over twelve, use the salary on the letter. For a semester appointment, use an annual amount that pays the letter's amount over the semester.",
+    "On Work relationship info, select Include in the new hire report. Payroll uses the report to report new hires to the State of Tennessee. Exclude is only for people who aren't employees.",
+    "On Payroll details, select Academic Monthly for a nine over twelve appointment. Otherwise, such as a one-semester appointment, select Regular Monthly. Monthly payrolls need no time card.",
+    "On Salary, pick the salary basis. For a nine over twelve appointment, select V U 9 over 12 Salary Basis, and enter the salary on the appointment letter. Otherwise, select V U Annual Salary Basis. For a faculty member teaching just one semester, use a salary calculator to get the annualized salary, and enter that amount.",
     "On Compensation, add the Annual Base Benefit Rate, A B B R, for a semester hire. Enter the actual salary from the letter, clear Ongoing, and set the end date, such as May fifteenth. Never leave it ongoing.",
     "A relocation goes on the same hire. Add One-Time or Recurring Payment, with the option Relocation, and the amount. Nine over twelve hires get no A B B R, unless they start early with no salary.",
     "On Comments and attachments, attach the signed appointment letter, and the salary spreadsheet if you used one. Add a comment that says what the hire is and who pays for it. Then submit.",
@@ -40,8 +40,9 @@
       36.87
     ],
     [
-      37.33,
-      49.93
+      0.0,
+      18.83,
+      "hire-faculty-fix.mp3"
     ],
     [
       50.42,
@@ -64,8 +65,9 @@
       113.74
     ],
     [
-      114.28,
-      127.07
+      19.41,
+      44.71,
+      "hire-faculty-fix.mp3"
     ],
     [
       127.51,
@@ -84,16 +86,19 @@
       176.83
     ],
     [
-      177.28,
-      193.32
+      45.2,
+      57.72,
+      "hire-faculty-fix.mp3"
     ],
     [
-      193.75,
-      204.2
+      58.23,
+      72.15,
+      "hire-faculty-fix.mp3"
     ],
     [
-      204.63,
-      219.99
+      72.4,
+      94.35,
+      "hire-faculty-fix.mp3"
     ],
     [
       220.44,
@@ -116,5 +121,5 @@
       278.44
     ]
   ],
-  "locked": false
+  "locked": true
 }

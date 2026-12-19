@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Emeritus explainer</title>
+<title>Emeritus update explainer</title>
 <!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the HCM process document "HCM Processing: Faculty Early
      Retirement (FERDC)". There is no recording for this process: the Oracle pages are rebuilt from Vanderbilt's screens seen in other
      HCM recordings and from standard Oracle pages, with the values from the process document. Names, numbers, and dates are fictional.
@@ -72,15 +72,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -102,7 +102,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -124,7 +124,6 @@
 .crow .k{ color:rgba(22,21,19,.68); font-size:13.5px; }
 .kv{ display:grid; grid-template-columns:200px 1fr; row-gap:12px; font-size:15px; }
 .kv dt{ color:rgba(22,21,19,.68); } .kv dd{ margin:0; font-weight:500; }
-.tag{ display:inline-block; background:#F1E6CC; color:#6E5318; border-radius:14px; padding:3px 12px; font-size:13px; margin-left:10px; }
 .xn{ text-decoration:line-through; opacity:.7; }
 </style>
 </head>
@@ -134,7 +133,7 @@
 <script>
 
 var I = C.I, E = C.esc, F = C.field;
-var P = { ini:'CM', c:'#5A6E8A', name:'Casey Morgan', sub:'Faculty · Professor, History · Person Number 208714' };
+var P = { ini:'CM', c:'#6F6A65', name:'Casey Morgan', sub:'Faculty · Professor, History · Person Number 208714' };
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
@@ -143,7 +142,7 @@ function positions(rowName, rowJob){ return C.page('positions', C.title('Positio
   '<div class="lp" style="top:160px"><div class="bar"><div class="field" id="p-search" data-focus="ps">' + I('search') + '<span class="grow"><span data-bind="ps"></span><span class="caret" data-caret="ps"></span><span class="ph" data-ph="ps">Search by name or code</span></span></div>' +
   '<span class="chip">Business Unit: Arts and Science</span><span class="chip on">Status: Active</span><span class="btn sec">Search</span></div>' +
   C.table({ cols:'1.6fr .9fr 1.7fr 1.2fr .7fr .7fr', head:['Name', 'Code', 'Job', 'Work Unit', 'Status', 'Incumbents'], rows:[
-    { id:'r-pos', cells:['<b style="color:#2a6bb1" id="n-pos">' + rowName + '</b>', 'HIS-FAC-07', rowJob, 'History', 'Active', '1'] },
+    { id:'r-pos', cells:['<b style="color:#312D2A" id="n-pos">' + rowName + '</b>', 'HIS-FAC-07', rowJob, 'History', 'Active', '1'] },
     { cells:['Associate Professor, History', 'HIS-FAC-11', 'Associate Professor', 'History', 'Active', '1'], if:'!pfilter' },
     { cells:['Lecturer, History', 'HIS-FAC-14', 'Lecturer', 'History', 'Active', '2'], if:'!pfilter' } ] }) + '</div>'); }
 function posEdit(id, title, view, fields, sum, reasonDate){ return C.page(id, C.title(title) +
@@ -157,7 +156,7 @@ function posEdit(id, title, view, fields, sum, reasonDate){ return C.page(id, C.
     '<p class="flabel">Comments</p><div class="ta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' + C.cont('c2') }) + '</div>' +
   '<div class="scrim" data-if="dlg"></div><div class="modal" data-if="dlg" id="dlg"><h3>Update Position</h3><div class="fld2" style="grid-template-columns:260px 260px">' +
     F({ id:'f-date', label:'Effective Start Date', bind:'date', ph:'m/d/yyyy', icon:'cal' }) +
-    F({ id:'f-reason', label:'Action Reason', bind:'reason', ph:'Select a value', icon:'down', ddIf:'dd-reason', dd:[{ id:'o-acat', t:'Assignment Category' }, { t:'Reclassification to a higher range' }, { t:'Work unit change' }, { t:'Location change' }] }) +
+    F({ id:'f-reason', label:'Action Reason', bind:'reason', ph:'Select a value', icon:'down', ddIf:'dd-reason', dd:[{ id:'o-acat', t:'Assignment Category' }, { id:'o-cpn', t:'Change Position Name' }, { t:'Retirement' }, { t:'Reclassification to a higher range' }, { t:'Work unit change' }] }) +
     '</div><div style="margin-top:22px;text-align:right"><span class="btn sec" style="margin-right:8px">Cancel</span><span class="btn cta" id="b-ok">OK</span></div></div>'); }
 function cbm(tx, other, d){ d = d || '7/20/2027'; return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
   C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
@@ -172,7 +171,7 @@ function openPositions(q){
 function updateDlg(date){
   press('#b-edit', function(){ flag('m-edit'); }); wait(.2); press('#m-upd', function(){ flag('m-edit', false); flag('dlg'); }, .6); wait(.3);
   cam('#dlg', 1.35); fill('#f-date', 'date', date, .8);
-  pick('#f-reason', 'dd-reason', '#o-acat', 'reason', 'Assignment Category'); wait(.5); }
+  move('#f-reason', .7); click(function(){ flag('dd-reason'); }); wait(.4); hl('#o-acat'); wait(.7); hl('#o-cpn'); wait(.7); hl(null); move('#o-acat', .5); click(function(){ flag('dd-reason', false); val('reason', 'Assignment Category'); }); wait(.5); }
 var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
 
 VIDEO.set({ H:1700, steps:10 });
@@ -200,22 +199,22 @@ VIDEO.add(cbm('Update Position: Professor Emeritus', 'Change Assignment: Casey M
 VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban(P, { style:'top:150px' }) +
   '<div class="einfo" style="top:262px"><div class="ecard" id="mg" style="width:560px"><h4>Assignment</h4><dl><dt>Position</dt><dd>Professor Emeritus</dd><dt>Assignment Category</dt><dd>Emeritus</dd><dt>Assignment Status</dt><dd>Active - No Payroll</dd><dt>Working Hours</dt><dd>0 (Part-Time)</dd><dt>Effective</dt><dd>8/16/2030</dd></dl></div></div>'));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Special Populations', '<h1>From FERDC to <em>Emeritus</em></h1>', "When a faculty member's FERDC period ends and their Emeritus appointment is approved."));
-VIDEO.addCard(gold('when', 'Before you start', 'FERDC ends. Emeritus is approved.', [['1', 'FERDC period ends', 'Say, on August 15.'], ['2', 'Emeritus approved', 'The appointment is in hand.'], ['3', 'Effective date', 'The day after FERDC ends: August 16.']]));
+VIDEO.addCard(blk('intro', 'HCM Academy · Special Populations', '<h1>Emeritus <em>update</em></h1>', "When a faculty member retires to Emeritus, from FERDC or straight from their appointment."));
+VIDEO.addCard(gold('when', 'Before you start', 'Retirement. Emeritus is approved.', [['1', 'FERDC or the appointment ends', 'Say, on August 15.'], ['2', 'Emeritus approved', 'The appointment is in hand.'], ['3', 'Effective date', 'The day after: August 16.']]));
 VIDEO.addCard(gold('exc', 'The one exception · May 2024', 'A second ongoing assignment?', [['If yes', 'Terminate both', 'The FERDC and the ongoing assignment.'], ['Then', 'Rehire', 'Into the Other (ongoing) assignment only.']], "Then you're done. Skip the steps that follow."));
-VIDEO.addCard(gold('never', 'Do not', 'Never a termination and rehire.', [['Not', '<span class="xn">Terminate, then rehire</span>', 'Not for Emeritus.'], ['Not', '<span class="xn">End one, add another</span>', 'Not for Emeritus.'], ['Instead', 'Update and Change Assignment', 'Same record, same assignment.']]));
-VIDEO.addCard(gold('appr', 'After you submit', 'Approval, then <em>Emeritus</em>.', [['1 · You', 'Submit', 'Both changes.'], ['2 · BU-E approver', 'Approves', 'Your business unit entity approver.'], ['3 · HRIS', 'Approves', 'Emeritus from the day after FERDC ends.']]));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Use the day after FERDC ends.</li><li>Position update and Change Assignment. Never terminate and rehire.</li><li>Second ongoing assignment: terminate both, rehire into Other.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: pcb@vanderbilt.edu</div>'));
+VIDEO.addCard(gold('never', 'In order', 'Wait for the position change.', [['1', 'Position change', 'Submit it.'], ['2', 'Workflow completes', 'Fully approved.'], ['3', 'Change Assignment', 'Same effective date.']]));
+VIDEO.addCard(gold('appr', 'After you submit', 'Approval, then <em>Emeritus</em>.', [['1 · You', 'Submit', 'Both changes.'], ['2 · BU-E approver', 'Approves', 'Your business unit entity approver.'], ['3 · HRIS', 'Approves', 'Emeritus from the effective date.']]));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Use the day after FERDC or the appointment ends.</li><li>Wait for the position change to complete before Change Assignment.</li><li>Second ongoing assignment: terminate both, rehire into Other.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: pcb@vanderbilt.edu</div>'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-capS(1, 'FERDC is ending, and the Emeritus appointment is approved.');
+capS(1, 'FERDC or the appointment is ending, and the Emeritus appointment is approved.');
 card('when'); flag('when-on'); card('intro', false); wait(1.6); mark(1); hold(-.4);
 capS(2, 'A second ongoing assignment? Terminate both, then rehire into the Other assignment.');
 card('exc'); flag('exc-on'); wait(.2); card('when', false); wait(1.6); mark(2); hold(-.4);
-capS(3, 'Our Workforce, Show More, Positions. Open the FERDC position.');
+capS(3, 'Our Workforce, Show More, Positions. Open the faculty member\'s position.');
 card('exc', false); wait(.4); openPositions('Fclty Early Rtment'); mark(3, '#r-pos'); hold(-.3); hl(null);
 press('#n-pos', null, .7); scene('pos'); wait(.4);
-capS(4, 'Edit, Update. The day after FERDC ends. Reason: Assignment Category.');
+capS(4, 'Edit, Update. The day after FERDC or the appointment ends. Reason: Assignment Category or Change Position Name.');
 updateDlg('8/16/2030'); mark(4, '#dlg'); hold(-.2);
 press('#b-ok', function(){ flag('dlg', false); flag('editing'); val('job', '9960 Faculty Early Retirement Participant'); val('name', 'Fclty Early Rtment Defrd, Univ'); val('cat', 'Faculty FERDC Program'); }); camTo(null, 1, .6); wait(.2);
 capS(5, 'Change the position to Professor Emeritus, and Submit.');
@@ -225,11 +224,11 @@ move('#f-name', .6); click(function(){ fset('name'); val('name', ''); }); type('
 press('#c1', function(){ flag('s1-done'); }); cam('#s2', 1.15, 55, 150); fill('#f-com', 'com', 'FERDC ends 8/15/2030. Emeritus from 8/16/2030.', .9);
 press('#c2', function(){ flag('s2-done'); flag('can-submit'); }); camTo(null, 1, .7); wait(.3); press('#b-submit', null, .7);
 scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); flag('toast', false);
-capS(6, 'Change Assignment, same date: Emeritus, Active - No Payroll, part-time, 0 hours.');
-scene('ca1'); wait(.3); val('gdate', '8/16/2030'); val('gact', 'Change Assignment'); val('gwhy', 'Assignment Category'); hl('#g-date'); wait(.9); hl(null); press('#b-ca1', null, .7); scene('ca2'); wait(.3);
+capS(6, 'Once the position change completes its workflow, Change Assignment: Emeritus, Active - No Payroll, part-time, 0 hours.');
+camTo(null, 1, 0); scene('cbm'); wait(.4); hl('#r-tx'); wait(1.0); hl(null); scene('ca1'); wait(.3); val('gdate', '8/16/2030'); val('gact', 'Change Assignment'); val('gwhy', 'Assignment Category'); hl('#g-date'); wait(.9); hl(null); press('#b-ca1', null, .7); scene('ca2'); wait(.3);
 cam('#g-asg', 1.3, 160, 40); pickG('#g-cat', 'dd-gcat', '#o-gcat', function(){ val('gcat', 'Emeritus'); }); pickG('#g-st', 'dd-gst', '#o-gst', function(){ val('gst', 'Active - No Payroll'); });
 val('gpt', 'Part-Time'); fill('#g-hrs', 'ghrs', '0', .4); wait(.4); mark(6, '#g-asg'); hold(-.2); camTo(null, 1, .6); press('#b-sub', null, .7);
-capS(7, 'Never a termination and rehire, or end and add.');
+capS(7, 'In order: the position change completes its workflow, then Change Assignment.');
 card('never'); flag('never-on'); wait(1.8); mark(7); hold(-.4);
 capS(8, 'Approval goes to your BU-E approver, then HRIS.');
 card('appr'); flag('appr-on'); wait(.2); card('never', false); wait(1.6); mark(8); hold(-.4);

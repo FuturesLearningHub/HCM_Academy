@@ -1,64 +1,67 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing employee absence records in Oracle (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings.",
-  "script": [
-    "Managing employee absence records in Oracle. A long leave is often covered by several types of time in a row: P T O, short-term disability, then paid parental leave, with F M L A alongside. Each one is its own entry in the absence record.",
-    "The approval dates come from the leave of absence team in P E B C, in an email to you. In the example, the employee is out on F M L A and T M L A, covered by P T O, short-term disability, and paid parental leave.",
-    "Go to Our Workforce, Absences, and open the employee. Their Absences and Entitlements page lists Existing Absences. Select Add.",
-    "In the example the employee uses two weeks of P T O to cover the waiting period before short-term disability starts. Add a P T O absence from the first day of the leave, select the reason Sick, since it is for a leave of absence, and Submit.",
-    "While short-term disability pays the employee, add an Unpaid Leave absence for those dates, so they aren't paid by both the university and the disability insurer. In the example it starts on day 15 and runs six weeks.",
-    "You can put S T D I and the approval dates in Comments. It isn't required, but it helps later. Then Submit.",
-    "For the rest of the leave, add a Parental Leave absence. Enter the expected and the actual childbirth dates: confirm the actual date of birth.",
-    "Enter the date paid parental leave starts and when it ends. There are 320 hours available; if the dates go over, Oracle flags it. Then Submit.",
-    "Once everything is approved, enter the related transactions for the F M L A hours while the employee is out: 480 hours. See Enter F M L A and T M L A leave correctly. You don't track T M L A in the absence record.",
-    "Once the employee uses their 480 F M L A hours, the time out is P T O or paid parental leave, depending on how their leave is structured.",
-    "Three things to remember. Unpaid Leave during short-term disability, so no one is paid twice. Paid parental leave: 320 hours. Oracle flags anything over. F M L A: 480 hours, as related transactions. T M L A isn't tracked here."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing employee absence records in Oracle (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings. TMLA is no longer covered: those paragraphs are re-read in no-tmla.mp3 (Dec 17, 2026). Dec 18 (QA): paragraph 2 re-voiced with \"the Leave team\" (absence-records-dec18.mp3).",
+ "script": [
+  "Managing employee absence records in Oracle. A long leave is often covered by several types of time in a row: P T O, short-term disability, then paid parental leave, with F M L A alongside. Each one is its own entry in the absence record.",
+  "The approval dates come from the Leave team in P E B C, in an email to you. In the example, the employee is out on F M L A, covered by P T O, short-term disability, and paid parental leave.",
+  "Go to Our Workforce, Absences, and open the employee. Their Absences and Entitlements page lists Existing Absences. Select Add.",
+  "In the example the employee uses two weeks of P T O to cover the waiting period before short-term disability starts. Add a P T O absence from the first day of the leave, select the reason Sick, since it is for a leave of absence, and Submit.",
+  "While short-term disability pays the employee, add an Unpaid Leave absence for those dates, so they aren't paid by both the university and the disability insurer. In the example it starts on day 15 and runs six weeks.",
+  "You can put S T D I and the approval dates in Comments. It isn't required, but it helps later. Then Submit.",
+  "For the rest of the leave, add a Parental Leave absence. Enter the expected and the actual childbirth dates: confirm the actual date of birth.",
+  "Enter the date paid parental leave starts and when it ends. There are 320 hours available; if the dates go over, Oracle flags it. Then Submit.",
+  "Once everything is approved, enter the related transactions for the F M L A hours while the employee is out: 480 hours. See Enter F M L A leave correctly.",
+  "Once the employee uses their 480 F M L A hours, the time out is P T O or paid parental leave, depending on how their leave is structured.",
+  "Three things to remember. Unpaid Leave during short-term disability, so no one is paid twice. Paid parental leave: 320 hours. Oracle flags anything over. F M L A: 480 hours, as related transactions, once approved."
+ ],
+ "clips": [
+  [
+   0.0,
+   18.22
   ],
-  "clips": [
-    [
-      0.0,
-      18.22
-    ],
-    [
-      18.22,
-      34.35
-    ],
-    [
-      34.35,
-      45.74
-    ],
-    [
-      45.74,
-      62.88
-    ],
-    [
-      62.88,
-      77.92
-    ],
-    [
-      77.92,
-      86.38
-    ],
-    [
-      86.38,
-      96.25
-    ],
-    [
-      96.25,
-      107.65
-    ],
-    [
-      107.65,
-      124.31
-    ],
-    [
-      124.31,
-      134.63
-    ],
-    [
-      134.63,
-      155.48
-    ]
+  [
+   0.0,
+   13.92,
+   "absence-records-dec18.mp3"
   ],
-  "locked": true
+  [
+   34.35,
+   45.74
+  ],
+  [
+   45.74,
+   62.88
+  ],
+  [
+   62.88,
+   77.92
+  ],
+  [
+   77.92,
+   86.38
+  ],
+  [
+   86.38,
+   96.25
+  ],
+  [
+   96.25,
+   107.65
+  ],
+  [
+   12.64,
+   26.52,
+   "no-tmla.mp3"
+  ],
+  [
+   124.31,
+   134.63
+  ],
+  [
+   27.09,
+   41.07,
+   "no-tmla.mp3"
+  ]
+ ],
+ "locked": true
 }

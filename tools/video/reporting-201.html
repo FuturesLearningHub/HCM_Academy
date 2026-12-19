@@ -43,7 +43,7 @@
 .chainx.arrows .nd + .nd::before{ content:'\2192'; position:absolute; left:-21px; top:50%; transform:translate(-50%,-50%); font:700 30px Inter; color:#7A5A1E; }
 /* Redwood floating-label field */
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; color:var(--o-ink); }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
@@ -68,19 +68,19 @@
 .rat .field{ width:420px; }
 .rat .sp{ flex:1; }
 .rbc{ position:absolute; left:150px; top:210px; font-size:14px; color:var(--o-ink2); }
-.rbc b{ color:#2a6bb1; font-weight:500; }
+.rbc b{ color:#312D2A; font-weight:500; }
 .rleft{ position:absolute; left:150px; top:244px; width:300px; height:640px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 0; }
 .rleft h4{ margin:0 18px 8px; font-size:14px; font-weight:600; }
 .rleft .fo{ display:flex; gap:8px; align-items:center; padding:8px 18px; font-size:14.5px; }
 .rleft .fo.l1{ padding-left:42px; } .rleft .fo.l2{ padding-left:66px; }
 .rleft .fo svg{ width:18px; height:18px; color:#946E24; }
-.rleft .rec{ padding:7px 18px; font-size:13.5px; color:#2a6bb1; }
+.rleft .rec{ padding:7px 18px; font-size:13.5px; color:#312D2A; }
 .rmain{ position:absolute; left:470px; top:244px; width:820px; height:640px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:8px 0; }
 .ritem{ display:grid; grid-template-columns:44px 1fr 150px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--o-line); font-size:15px; }
 .ritem svg{ width:24px; height:24px; color:#946E24; }
-.ritem b{ font-weight:600; color:#2a6bb1; display:block; }
+.ritem b{ font-weight:600; color:#312D2A; display:block; }
 .ritem small{ font-size:12.5px; color:var(--o-ink2); }
-.ritem .acts{ font-size:13.5px; color:#2a6bb1; text-align:right; }
+.ritem .acts{ font-size:13.5px; color:#312D2A; text-align:right; }
 /* an analysis */
 .prm{ position:absolute; left:150px; top:186px; width:1140px; background:#fff; border:1px solid var(--o-line); border-radius:6px; padding:16px 20px; display:flex; gap:16px; align-items:flex-end; }
 .prm > div{ width:230px; position:relative; }
@@ -182,7 +182,7 @@ VIDEO.add(navDrawer());
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Filter, schedule, and export your <em>reports</em></h1>', 'Narrow reports to your area, export them, and have them delivered on a schedule. Save changes as your own copy.'));
 VIDEO.addCard(gold('safe', 'Exported data', 'Handle it securely.', [['Exports', 'Contain personal data', 'Every file you export.'], ['Store', 'Only as policy allows', 'Vanderbilt policy.'], ['Share', 'Only as policy allows', 'Vanderbilt policy.']]));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Agent delivery in Excel or CSV is limited to 25,000 rows.</li><li>A copy in My Folders does not get updates to the shared original.</li><li>Confirm Vanderbilt rules for storing and emailing exported data.</li></ol><div class="meta" style="position:static;margin-top:40px">Save As, never over the original</div>'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Two things to remember.</h2>', '', '<ol><li>Agent delivery in Excel or CSV is limited to 25,000 rows.</li><li>A copy in My Folders does not get updates to the shared original.</li></ol><div class="meta" style="position:static;margin-top:40px">Save As, never over the original</div>'));
 
 /* 0 intro */
 seg(); card('intro'); scene('an'); val('bu', 'Arts and Science'); val('dep', 'History'); val('asof', '1/1/2027'); flag('res'); wait(3.5); hold(-.5);

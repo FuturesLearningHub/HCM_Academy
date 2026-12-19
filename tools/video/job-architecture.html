@@ -69,15 +69,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -99,7 +99,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -136,7 +136,7 @@
 .tgr small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-top:2px; }
 .sw{ width:46px; height:26px; border-radius:13px; background:#A9A39C; position:relative; flex:none; }
 .sw::after{ content:''; position:absolute; left:4px; top:4px; width:18px; height:18px; border-radius:50%; background:#fff; }
-.sw.on{ background:#2F6FB5; } .sw.on::after{ left:24px; }
+.sw.on{ background:#6F6A65; } .sw.on::after{ left:24px; }
 .alist{ position:absolute; left:150px; width:1140px; }
 .arow{ position:relative; display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:16px 20px; margin-bottom:12px; font-size:14.5px; }
 .arow b{ font-size:16px; font-weight:600; } .arow small{ display:block; color:var(--o-ink2); font-size:13px; margin-top:3px; }
@@ -144,7 +144,7 @@
 .arow.new{ border:2px solid #B08A3E; padding:15px 19px; }
 .egrid{ position:absolute; left:150px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:22px 28px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px 30px; }
 .egrid > div{ font-size:15px; } .egrid small{ display:block; font-size:12px; color:var(--o-ink2); margin-bottom:2px; }
-.egrid .acct{ color:#2a6bb1; }
+.egrid .acct{ color:#312D2A; }
 .lvl{ display:inline-block; padding:0 4px; border-radius:3px; background:#F1E6CC; }
 .nest{ border:2px dashed rgba(148,110,36,.55); border-radius:12px; padding:16px 20px; font:600 24px/1.3 Inter; color:var(--oak); margin-top:12px; }
 .nest small{ display:block; font:400 20px/1.35 Inter; color:rgba(28,28,28,.7); margin-top:4px; }
@@ -165,6 +165,13 @@
 .egrid .pk{ background:#FBF6EA; outline:2px solid #B08A3E; outline-offset:5px; border-radius:2px; }
 .skl{ display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; margin-bottom:10px; font-size:15px; }
 .skl small{ color:var(--o-ink2); font-size:13px; }
+.art .dk + .gs{ margin-top:16px; }
+.gs{ display:flex; gap:18px; align-items:flex-start; padding:13px 0; border-top:1px solid rgba(28,28,28,.12); }
+.gs .lv{ flex:none; width:58px; text-align:center; font:700 22px/38px Antonio; letter-spacing:.04em; }
+.gs b{ display:block; font:600 22px/1.25 Inter; margin:0 0 3px; }
+.gs small{ display:block; font:400 18px/1.35 Inter; color:rgba(28,28,28,.72); }
+.fam{ display:grid; grid-template-columns:1fr 1fr; gap:0 26px; }
+.fam span{ font:500 19px/1.25 Inter; padding:9px 0; border-top:1px solid rgba(28,28,28,.12); }
 </style>
 </head>
 <body>
@@ -227,27 +234,29 @@ VIDEO.addCard(blk('intro', 'HCM Academy · Hiring &amp; Position Management', '<
 VIDEO.addCard(C.board({ id:'board', steps:['Job architecture', 'Family and sub-family', 'Growth stream', 'Job level', 'Compensation matches', 'Review your positions'], pages:[
   { pre:'Job ', em:'architecture', post:'.', lines:['The framework that organizes every job by the kind of work and the level of the work.'],
     art:BD.lines(1, 'Vanderbilt', 'What it covers', [[1, 'Staff jobs'], [1, 'Temporary (VTS) roles, as Compensation moves them in'], [0, 'Faculty, union, and student roles are outside it']]) },
-  { pre:'Job family and ', em:'sub-family', post:'.', lines:['A job family groups jobs that do a similar kind of work.', 'A sub-family is a narrower group inside a family.'],
-    art:'<div class="art"><div class="dk">Grouped by the kind of work</div><div class="nest" data-in="st-2" data-d=".5">Job family<small>Jobs that do a similar kind of work</small>' +
-      '<div class="nest" data-in="st-2" data-d="1.0">Sub-family<small>A narrower group inside the family</small></div></div></div>' },
-  { pre:'Growth ', em:'stream', post:'.', lines:['The career track a job sits in.', 'Jobs in the same growth stream grow in scope as their level goes up.'],
-    art:'<div class="art"><div class="dk">One growth stream</div><b>Scope grows with the level</b><div class="stairs">' + [28, 50, 74, 100].map(function(h, i){ return '<i style="height:' + h + '%" data-in="st-3" data-d="' + (.5 + i * .3) + '"></i>'; }).join('') +
-      '</div><div class="stl"><span>Level</span><span>Level goes up</span></div></div>' },
-  { pre:'Job ', em:'level', post:'.', lines:["A job's level within its growth stream, set by the scope of its duties.", 'The job name ends with it.'],
-    art:'<div class="art"><div class="dk">Job name</div><b style="font-size:40px">Accountant Support <span class="lv">SS2</span></b>' +
-      '<div class="ln" data-in="st-4" data-d=".8">' + I('checkc') + '<span>The name ends with the level.</span></div>' +
-      '<div class="ln" data-in="st-4" data-d="1.2">' + I('checkc') + '<span>The level is set by the scope of the duties.</span></div></div>' },
+  { pre:'Job family and ', em:'sub-family', post:'.', lines:['A job family groups jobs that do a similar kind of work.', 'A sub-family is a narrower group inside a family.', 'Vanderbilt has 18 job families and 92 sub-families.'],
+    art:'<div class="art"><div class="dk">Vanderbilt\'s job families</div><b>18 families, 92 sub-families</b><div class="fam">' + ['Academic Affairs', 'Athletics & Recreation', 'Data Analytics', 'Development & Alumni Relations', 'Facilities', 'Financial Operations', 'Health Services', 'Information Technology', 'Internal & External Relations', 'Legal, Risk & Compliance', 'Library & Museum Services', 'Marketing & Communications', 'People Operations', 'Public Safety', 'Research', 'Student Services', 'University Administration', 'University Operations'].map(function(f, i){ return '<span data-in="st-2" data-d="' + (.4 + i * .06).toFixed(2) + '">' + E(f) + '</span>'; }).join('') + '</div></div>' },
+  { pre:'Growth ', em:'stream', post:'.', lines:['The career track a job sits in. Every job is aligned to one of five growth streams.', 'Jobs in the same growth stream grow in scope as their level goes up.'],
+    art:'<div class="art"><div class="dk">Five growth streams</div>' + [['SS', 'Service and Support', 'Institutional support or administrative services for daily operations.'],
+      ['IC', 'Individual Contributor', 'Professional or technical expertise in a discipline. May manage up to two staff members.'],
+      ['PM', 'Project/Program Management', 'Manages projects, programs, or initiatives across teams or functions.'],
+      ['M', 'Management', 'Manages teams and day-to-day operations. Typically supervises over three direct reports.'],
+      ['E', 'Executive', 'Sets strategic vision and direction, often over a large function or area.']].map(function(r, i){
+        return '<div class="gs" data-in="st-3" data-d="' + (.5 + i * .3).toFixed(2) + '"><span class="lv">' + r[0] + '</span><div><b>' + E(r[1]) + '</b><small>' + E(r[2]) + '</small></div></div>'; }).join('') + '</div>' },
+  { pre:'Job ', em:'level', post:'.', lines:["The job's position within its growth stream: its scope, complexity, and impact.", 'Levels run 1 to 11. Each role is assigned a growth stream and a level.', 'The job name ends with it.'],
+    art:BD.table(4, 'Growth levels', 'Levels 1 to 11', '2.1fr .9fr .7fr', ['Growth stream', 'Codes', 'Levels'], [['Service and Support', 'SS1 to SS4', '1 to 4'], ['Individual Contributor', 'IC1 to IC5', '3 to 7'], ['Project/Program Management', 'PM1 to PM5', '3 to 7'], ['Management', 'M1 to M5', '4 to 8'], ['Executive', 'E1 to E3', '9 to 11']]) +
+      '<div class="art"><div class="dk">Job name</div><b style="font-size:34px;margin-bottom:0">Accountant Support <span class="lv">SS2</span></b></div>' },
   { pre:'Compensation matches the role to a ', em:'job', post:'.', lines:["Compensation compares the role's duties to the job architecture.", 'It gives you the job on the pre-search memo.'],
     art:BD.doc(5, 'Pre-search memo', 'From Compensation', [["The role's duties", 'Compared to the job architecture'], ['Job', 'On the memo']]) },
   { pre:'Review the positions in your ', em:'area', post:'.', lines:['See how they fit in the job architecture.', "An employee roster report or workforce position report shows each person's job code, job name, and position name."],
-    art:BD.doc(6, 'Employee roster report', 'Each person shows', [['Job code', '214507'], ['Job name', 'Accountant Support SS2'], ['Position name', 'Accountant, Finance Office']]) }
+    art:BD.doc(6, 'Employee roster report', 'Each person shows', [['Job code', '130412'], ['Job name', 'Accountant Support SS2'], ['Position name', 'Accountant, Finance Office']]) }
 ] }));
 VIDEO.addCard(outCard(['Review the positions in your area before you build or post anything.', 'Ask Compensation or your engagement consultant for the families, growth streams, and levels.', 'Faculty, union, and student roles are outside the job architecture.']));
 boardStart(6);
 capS(1, 'Job architecture organizes every job by the kind of work and the level of the work.'); bstep(1); mark(1); hold(-.7);
-capS(2, 'A job family groups similar work. A sub-family is a narrower group inside a family.'); bstep(2); mark(2); hold(-.7);
-capS(3, 'A growth stream is the career track. Jobs grow in scope as their level goes up.'); bstep(3); mark(3); hold(-.7);
-capS(4, 'Level is set by the scope of duties. The job name ends with it: Accountant Support SS2.'); bstep(4); mark(4); hold(-.7);
+capS(2, 'Vanderbilt has 18 job families and 92 sub-families. A sub-family is a narrower group.'); bstep(2); mark(2); hold(-.7);
+capS(3, 'Every job is aligned to one of five growth streams: SS, IC, PM, M, and E.'); bstep(3); mark(3); hold(-.7);
+capS(4, 'Levels run 1 to 11 across the streams. The job name ends with it: Accountant Support SS2.'); bstep(4); mark(4); hold(-.7);
 capS(5, "Compensation matches the role's duties to a job and gives it to you on the pre-search memo."); bstep(5); mark(5); hold(-.7);
 capS(6, 'Review the positions in your area. Roster reports show job code, job name, and position.'); bstep(6); mark(6); hold(-.7);
 boardEnd();

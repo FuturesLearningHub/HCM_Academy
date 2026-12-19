@@ -85,7 +85,17 @@
   function pack(){
     var out = { p: S.p, f: S.f, d: S.d, t: S.t, b: S.b, a: S.a, n: S.n };
     var withO = JSON.stringify(Object.keys(S.o).length ? Object.assign({ o: S.o }, out) : out);
-    return lms && lms.v === '1.2' && withO.length > 4096 ? JSON.stringify(out) : withO;
+    if (!(lms && lms.v === '1.2' && withO.length > 4096)) return withO;
+    /* SCORM 1.2 caps suspend_data at 4096: drop saved step checkmarks one course at a time
+       before giving up on the other saved keys */
+    var o = Object.assign({}, S.o), steps = Object.keys(o).filter(function(k){ return k.indexOf('hcm-steps-') === 0; });
+    while (steps.length){
+      delete o[steps.shift()];
+      var s = JSON.stringify(Object.assign({ o: o }, out));
+      if (s.length <= 4096) return s;
+    }
+    var rest = JSON.stringify(Object.assign({ o: o }, out));
+    return rest.length <= 4096 ? rest : JSON.stringify(out);
   }
 
   /* objectives: one per course, plus the two assessments */
