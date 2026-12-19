@@ -144,7 +144,7 @@ Do this before you share the report in production.
 
 ## Part 5: Export and schedule
 - **Export:** with the results open, select **Export > Data > Excel** (or CSV for a large list).
-- **Schedule:** in the catalog, select **More > Schedule** on the saved report. Run it monthly (or weekly during a launch), delivered to the Learning Administrator and the HCM Academy owner.
+- **Schedule:** in the catalog, select **More > Schedule** on the saved report. Run it monthly (or weekly during a launch), delivered to the Learning Administrator and the HCM Academy owner. For a daily email at 9 AM that Power Automate saves to the HCM SharePoint site, use docs/HCM_Academy_Engagement_Report_Delivery.md.
 - **Handle exports securely.** They contain names and emails. Store and share them only as Vanderbilt policy allows.
 
 ## Part 6: Manager notification on a second failure

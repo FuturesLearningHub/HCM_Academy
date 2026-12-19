@@ -148,6 +148,7 @@ Use three test learner accounts (A, B and C).
 - **The section in the code:** the two digits after HCMA-ORA- are the section (HCMA-ORA-03-xx is Section 3).
 - **Scores and growth:** HCMA-ORA-PRE and HCMA-ORA-POST hold each learner's scores. The post-assessment's record also carries the pre score.
 - **Leader dashboard:** export the report and open it on the HCM Academy completion dashboard (/completion/admin/).
+- **Daily delivery:** docs/HCM_Academy_Engagement_Report_Delivery.md sets up a 9 AM email of the report, which Power Automate saves to the HCM SharePoint site.
 - **More detail:** the answers, session time and attempts are stored in Oracle's SCORM tracking data. Whether OTBI can report them is still an open item. If it can't, HRIS can build a BI Publisher report.
 
 ---
