@@ -141,6 +141,19 @@
 .u .bsm .cl{ position:absolute; right:22px; bottom:14px; height:26px; padding:0 18px; border-radius:13px; background:#f1f1f1; font-size:12px; display:flex; align-items:center; }
 .u .gr.pr{ height:40px; } .u .gr .sch{ top:23px; left:20px; font-size:10px; color:#1d5ea8; }
 .u .gr.exc{ background:#FDE8E6; } .u .gr .miss{ color:#C62828; font-weight:700; }
+.u .gr.xr{ height:52px; } .u .gr.xr > span.pp{ top:26px; } .u .gr .sch2{ top:30px; left:20px; font-size:10px; color:#1d5ea8; }
+.u .xchips{ position:absolute; left:205px; top:5px; display:flex; gap:6px; align-items:center; }
+.u .xb{ height:16px; padding:0 4px; border-radius:2px; background:#FFE45C; color:#1f1f1f; font-size:9.5px; font-weight:700; display:flex; align-items:center; }
+.u .xb.o{ background:#F4A259; } .u .tr2{ width:13px; height:13px; color:#555; }
+.u .rd{ display:inline-block; width:9px; height:9px; border-radius:50%; background:#D63B2F; margin-right:5px; }
+.u .apv{ color:#2E7D32; font-weight:600; }
+.u .cdlg{ position:absolute; left:470px; top:330px; width:500px; height:330px; background:#fff; border-top:5px solid #5B6FD6; box-shadow:0 10px 40px rgba(0,0,0,.3); z-index:6; }
+.u .cdlg h3{ position:absolute; left:28px; top:20px; margin:0; font-size:19px; font-weight:600; }
+.u .cdlg .q{ position:absolute; left:28px; top:56px; font-size:13px; color:#333; }
+.u .cdlg .lb{ position:absolute; left:28px; top:88px; font-size:12px; color:#555; }
+.u .cdlg .ta{ position:absolute; left:28px; top:108px; width:300px; height:120px; border:1px solid #bbb; border-radius:3px; font-size:12.5px; padding:8px; box-sizing:border-box; }
+.u .cdlg .cn{ position:absolute; left:150px; top:272px; width:90px; height:30px; border:1.3px solid #333; border-radius:15px; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.u .cdlg .ok{ position:absolute; left:256px; top:272px; width:90px; height:30px; border-radius:15px; background:#111; color:#fff; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; }
 .u .scrim2{ position:absolute; inset:0; background:rgba(0,0,0,.35); z-index:5; }
 </style>
 </head>
@@ -148,7 +161,7 @@
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script>
-VIDEO.set({ H:1200, steps:14 });
+VIDEO.set({ H:1200, steps:16 });
 var I = C.I;
 /* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
@@ -218,7 +231,7 @@ var ts = U('ts', '<span class="bc">Time &nbsp;&rsaquo;&nbsp; Timesheets</span><d
   '<div data-if="flt !pp2">' + comm('Approved (PayPrep Ready)').map(function(r){ return row(r, null, true); }).join('') + '<div class="tr" style="font-weight:600"><span style="left:14px">Page Total</span></div></div>' +
   '<div data-if="flt pp2">' + comm('Open').map(function(r, i){ return row(r, i ? 'u-r2' : 'u-r1', true); }).join('') + '</div>' +
   '<div class="tr ft" style="height:70px;border:0"><span class="hs" style="top:8px"><i></i></span>' +
-  '<span class="pg" style="left:985px;top:36px"><span data-if="!flt">1&ndash;50 of 2505</span><span data-if="flt">1&ndash;2 of 2</span><span class="bx">50 per page &#9662;</span>Page <span class="bx">1</span> <span data-if="!flt">of 51</span><span data-if="flt">of 1</span> &nbsp;&#8676; &nbsp;&lsaquo; &nbsp;&rsaquo; &nbsp;&#8677;</span></div></div>');
+  '<span class="pg" style="left:985px;top:36px"><span data-if="!flt">1-50 of 2505</span><span data-if="flt">1-2 of 2</span><span class="bx">50 per page &#9662;</span>Page <span class="bx">1</span> <span data-if="!flt">of 51</span><span data-if="flt">of 1</span> &nbsp;&#8676; &nbsp;&lsaquo; &nbsp;&rsaquo; &nbsp;&#8677;</span></div></div>');
 VIDEO.add(ts);
 
 /* Timesheet Edit */
@@ -245,7 +258,7 @@ var timeOff = ['Bereavement', 'FMLA', 'FMLA - Military Caregiver', 'Holiday', 'H
 var bsm = '<div class="scrim2" data-if="bsm"></div><div class="bsm" data-if="bsm" id="u-bsm"><h3>Browse and Select</h3><span class="x">&times;</span>' +
   '<span class="pgr">&lsaquo; <b style="color:#1d5ea8;font-weight:600">Page</b> <span class="bx">1</span> of 1 &rsaquo; &nbsp;1 - 18 of 18 Rows</span><span class="srch">Search</span>' +
   '<div class="bl"><div class="bh"><span class="n">Name</span><span>Full Path</span></div><div class="bw"><div id="u-blist" data-cls="bscroll:sc">' +
-  timeOff.map(function(n){ var v = n === 'PTO-Vacation'; return '<div class="bi"' + (v ? ' id="u-ptov" data-cls="ptohl:hi"' : '') + '><span class="r"' + (v ? ' data-cls="ptosel:on"' : '') + '></span><span class="n">' + n + '</span><span>' + n + '</span></div>'; }).join('') +
+  timeOff.map(function(n){ var v = n === 'PTO-Vacation', hid = n === 'Holiday' ? 'u-hol' : n === 'Holiday Alternative' ? 'u-hola' : ''; return '<div class="bi"' + (v ? ' id="u-ptov" data-cls="ptohl:hi"' : '') + (hid ? ' id="' + hid + '" data-cls="holhl:hi"' : '') + '><span class="r"' + (v ? ' data-cls="ptosel:on"' : '') + '></span><span class="n">' + n + '</span><span>' + n + '</span></div>'; }).join('') +
   '</div></div></div><span class="cl">Close</span></div>';
 VIDEO.add(U('edit', '<span class="bc" style="top:64px">Time</span><div class="ttl" style="top:92px">' + I('back') + 'Timesheet Edit</div>' +
   '<span class="ti" style="left:1137px;top:99px;width:18px;height:18px">' + I('info') + '</span><span class="ti" style="left:1176px;top:99px;width:18px;height:18px">' + I('clip') + '</span>' +
@@ -256,6 +269,46 @@ VIDEO.add(U('edit', '<span class="bc" style="top:64px">Time</span><div class="tt
   '<div class="tot" style="left:368px"><b><span data-if="!vto">0.00</span><span data-if="vto">4.00</span><small>hrs</small></b><div>Raw</div></div><div class="tot" style="left:470px"><b>0.00<small>hrs</small></b><div>Calc</div></div>' +
   grid + bsm));
 VIDEO.add('<style>#u-blist.sc{ transform:translateY(-87px); }</style>');
+/* Exceptions: Avery Dunn's time card with a schedule; standard punch exceptions in yellow, a union attendance exception in orange (after the UKG Exceptions quick guide) */
+var TRASH = '<svg class="tr2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+var xdays = [['SUN Oct 11'], ['MON Oct 12', '07:52 am', '04:30 pm', '8.63', [['EI', '']]], ['TUE Oct 13', '08:14 am', '04:30 pm', '8.27', [['LI', '']], 'u-xli'],
+  ['WED Oct 14', '', '', '', [['AB1', 'o']], 'u-xab'], ['THU Oct 15', '08:00 am', '03:10 pm', '7.17', [['EO', '']], 'u-xeo'], ['FRI Oct 16', '08:00 am', '04:30 pm', '8.50'], ['SAT Oct 17']];
+var xgrid = '<div class="grid"><div class="gr hd"><span style="left:4px">&rsaquo;&nbsp; Date</span><span style="left:' + (GX.pa - 14 + 10) + 'px">Person Assignments</span><span style="left:' + (GX.from - 14 + 9) + 'px">From</span>' +
+  '<span style="left:' + (GX.to - 14 + 9) + 'px">To</span><span style="left:' + (GX.raw - 14 + 9) + 'px">Raw Total</span><span style="left:' + (GX.calc - 14 + 9) + 'px">Calc. Total</span>' +
+  '<span style="left:' + (GX.ind - 14 + 9) + 'px">In Date</span><span style="left:' + (GX.toff - 14 + 9) + 'px">Time Off</span><span style="left:' + (GX.act - 14 + 6) + 'px">Ac</span></div>' +
+  xdays.map(function(d){
+    var wk = !/SUN|SAT/.test(d[0]);
+    if (!wk) return '<div class="gr pr"><span style="left:4px">&rsaquo;&nbsp; ' + d[0] + '</span>' + z() + '</div>';
+    var chips = d[4] ? '<span class="xchips"' + (d[5] ? ' id="' + d[5] + '"' : '') + '>' + d[4].map(function(c){ return '<span class="xb ' + c[1] + '">' + c[0] + '</span>'; }).join('') + TRASH + '</span>' : '';
+    return '<div class="gr pr xr"><span style="left:4px">' + (d[4] ? '<span class="rd"></span>' : '&rsaquo;&nbsp; ') + d[0] + '</span><span class="sch2">8:00a - 4:30p</span>' + chips +
+      (d[1] ? '<span class="pp" style="left:' + (GX.pa - 14 + 10) + 'px">Facilities/52100 - Facilities Operations: Grounds/E3084412</span><span class="pp" style="left:' + (GX.from - 14 + 9) + 'px">' + d[1] + '</span><span class="pp" style="left:' + (GX.to - 14 + 9) + 'px">' + d[2] + '</span>' +
+        '<span class="pp" style="left:' + (GX.raw - 14 + 9) + 'px">' + d[3] + ' hrs</span><span class="pp" style="left:' + (GX.calc - 14 + 9) + 'px">' + d[3] + ' hrs</span>' : '<span class="pp z" style="left:' + (GX.raw - 14 + 9) + 'px">0.00 hrs</span>') + '</div>'; }).join('') + '</div>';
+VIDEO.add(U('exc', '<span class="bc" style="top:64px">Time &nbsp;&rsaquo;&nbsp; Timesheets</span><div class="ttl" style="top:92px">' + I('back') + 'Timesheet Edit</div>' +
+  '<span class="abt on" style="left:1136px;top:93px">Save</span><span class="abt on" style="left:1226px;top:93px">Submit</span><span class="abt on" style="left:1317px;top:93px">Approve</span><span class="dots" style="left:1405px;top:92px">&middot;&middot;&middot;</span>' +
+  '<div class="pl"><span class="pa">AD</span><b>Avery Dunn</b><small>(3084412)</small>' + I('person', 'width:14px;height:14px;color:#777') + '<span class="vr"></span>' + I('cal', 'width:16px;height:16px;color:#555') +
+  '<span style="margin-left:12px">&#9666; &nbsp;October 11, 2026 - October 24, 2026&nbsp; &#9656;</span><span style="margin-left:14px;color:#555">Open &#128275;</span></div>' +
+  '<div class="etabs"><span class="on" style="left:15px">Time Entry</span><i></i><span id="u-xtab" style="left:115px">Exceptions</span><span style="left:209px">Calc Detail</span><span style="left:302px">Calc Summary</span><span style="left:416px">Counters</span><span style="left:500px">Summary By Day</span></div>' +
+  '<div class="tot" style="left:368px"><b>32.57<small>hrs</small></b><div>Raw</div></div><div class="tot" style="left:470px"><b>32.57<small>hrs</small></b><div>Calc</div></div>' + xgrid));
+/* Correcting a paid timesheet: Morgan Lin's last pay period, Approved, with Correct at the top right, then the Correct Timesheet dialog (after the Correcting Timesheets quick guide) */
+var cdays = ['SUN Sep 27', 'MON Sep 28', 'TUE Sep 29', 'WED Sep 30', 'THU Oct 1', 'FRI Oct 2', 'SAT Oct 3', 'SUN Oct 4', 'MON Oct 5', 'TUE Oct 6', 'WED Oct 7', 'THU Oct 8', 'FRI Oct 9', 'SAT Oct 10'];
+var cgrid = '<div class="grid"><div class="gr hd"><span style="left:4px">&rsaquo;&nbsp; Date</span><span style="left:' + (GX.pa - 14 + 10) + 'px">Person Assignments</span><span style="left:' + (GX.from - 14 + 9) + 'px">From</span>' +
+  '<span style="left:' + (GX.to - 14 + 9) + 'px">To</span><span style="left:' + (GX.raw - 14 + 9) + 'px">Raw Total</span><span style="left:' + (GX.calc - 14 + 9) + 'px">Calc. Total</span>' +
+  '<span style="left:' + (GX.ind - 14 + 9) + 'px">In Date</span><span style="left:' + (GX.toff - 14 + 9) + 'px">Time Off</span><span style="left:' + (GX.act - 14 + 6) + 'px">Ac</span></div>' +
+  cdays.map(function(d){
+    var wk = !/SUN|SAT/.test(d);
+    return '<div class="gr pr"><span style="left:4px">&rsaquo;&nbsp; ' + d + '</span>' + (wk ? '<span class="sch">8:00a - 4:30p</span><span style="left:' + (GX.pa - 14 + 10) + 'px">Communications/41000 - Communications and Marketing: General/E3071184</span>' +
+      '<span style="left:' + (GX.from - 14 + 9) + 'px">08:00 am</span><span style="left:' + (GX.to - 14 + 9) + 'px">04:30 pm</span><span style="left:' + (GX.raw - 14 + 9) + 'px">8.00 hrs</span><span style="left:' + (GX.calc - 14 + 9) + 'px">8.00 hrs</span>' : z()) + '</div>'; }).join('') + '</div>';
+VIDEO.add(U('corr', '<span class="bc" style="top:64px">Time &nbsp;&rsaquo;&nbsp; Timesheets</span><div class="ttl" style="top:92px">' + I('back') + 'Timesheet Edit</div>' +
+  '<span class="ti" style="left:1137px;top:99px;width:18px;height:18px">' + I('info') + '</span><span class="ti" style="left:1176px;top:99px;width:18px;height:18px">' + I('clip') + '</span>' +
+  '<span data-if="!corrd"><span class="abt on" id="u-corr" style="left:1317px;top:93px;background:#111">Correct</span></span>' +
+  '<span data-if="corrd"><span class="abt on" id="u-csub" style="left:1226px;top:93px">Submit</span><span class="abt on" id="u-capp" style="left:1317px;top:93px">Approve</span></span><span class="dots" style="left:1405px;top:92px">&middot;&middot;&middot;</span>' +
+  '<div class="pl"><span class="pa">ML</span><b>Morgan Lin</b><small>(3071184)</small>' + I('person', 'width:14px;height:14px;color:#777') + '<span class="vr"></span>' + I('cal', 'width:16px;height:16px;color:#555') +
+  '<span style="margin-left:12px">&#9666; &nbsp;September 27, 2026 - October 10, 2026&nbsp; &#9656;</span><span id="u-cst" style="margin-left:14px"><span data-if="!corrd" class="apv">&#10004; Approved</span><span data-if="corrd" style="color:#555">Open &#128275;</span></span></div>' +
+  '<div class="etabs"><span class="on" style="left:15px">Time Entry</span><i></i><span style="left:115px">Exceptions</span><span style="left:209px">Calc Detail</span><span style="left:302px">Calc Summary</span><span style="left:416px">Counters</span><span style="left:500px">Summary By Day</span></div>' +
+  '<div class="tot" style="left:368px"><b>80.00<small>hrs</small></b><div>Raw</div></div><div class="tot" style="left:470px"><b>80.00<small>hrs</small></b><div>Calc</div></div>' + cgrid +
+  '<div class="scrim2" data-if="cdlg"></div><div class="cdlg" id="u-cdlg" data-if="cdlg"><h3>Correct Timesheet</h3><div class="q">Are you sure you want to make a timesheet correction?</div><div class="lb">Comment</div>' +
+  '<div class="ta"><span data-bind="cmt"></span><span class="caret" data-caret="cmt"></span></div><span class="cn">Cancel</span><span class="ok" id="u-cok">Correct</span></div>'));
+
 /* Morgan Lin's time card with punches, a schedule, and one missing Out punch (an exception) */
 var pgrid = '<div class="grid"><div class="gr hd"><span style="left:4px">&rsaquo;&nbsp; Date</span><span style="left:' + (GX.pa - 14 + 10) + 'px">Person Assignments</span><span style="left:' + (GX.from - 14 + 9) + 'px">In</span>' +
   '<span style="left:' + (GX.to - 14 + 9) + 'px">Out</span><span style="left:' + (GX.raw - 14 + 9) + 'px">Raw Total</span><span style="left:' + (GX.calc - 14 + 9) + 'px">Calc. Total</span>' +
@@ -275,14 +328,13 @@ VIDEO.add(U('punch', '<span class="bc" style="top:64px">Time</span><div class="t
   '<div class="tot" style="left:368px"><b>56.00<small>hrs</small></b><div>Raw</div></div><div class="tot" style="left:470px"><b>56.00<small>hrs</small></b><div>Calc</div></div>' + pgrid));
 
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Payroll &amp; Timecards', '<h1>Check, fix, and add time off on UKG <em>time cards</em></h1>', "Your part as the HCM is to check, follow up, and step in when an employee can't enter their own time. Entering time is the employee's job. Approving is the line manager's."));
-VIDEO.addCard(gold('mgr', 'Missing or late time card', 'Contact the line manager.', [['Tell them', 'Who and when', "The employee's name and the pay period."], ['And', "What's missing", 'For example, no punches Tuesday.'], ['Deadline', 'Time Card Due', 'On the HR/Payroll Calendar. Holiday weeks move it.']], 'Follow up every week, or every pay period for biweekly employees, until every time card shows Approved.', 180));
+VIDEO.addCard(blk('intro', 'HCM Academy · Payroll &amp; Timecards', '<h1>Check, fix, and add time off on UKG <em>time cards</em></h1>', "Check your non-exempt employees' time cards every week. Entering time is the employee's job. The line manager approves first; if they're unavailable, you fix and approve it before the Monday noon deadline."));
+VIDEO.addCard(gold('mgr', 'Missing or late time card', 'Contact the line manager first.', [['First', 'The line manager', "The employee's name, the pay period, and what's missing."], ['Manager unavailable?', 'You fix and approve', 'For any reason, the HCM steps in.'], ['Deadline', 'Monday, noon', 'Check the HR/Payroll Calendar: holiday weeks move it.']], 'Follow up every week, or every pay period for biweekly employees, until every time card shows Approved.', 180));
 VIDEO.addCard(gold('pay', "An error you can't resolve", 'Contact payroll.', [['Send', 'Name and ID', 'The employee, and the pay period.'], ['Explain', 'Shows vs. expected', 'What the time card shows, and what you expected.'], ['Payroll', 'Decides', 'A correction, or an off-cycle payment.']]));
-VIDEO.addCard(gold('chain', 'Know the approval chain', 'The manager signs off.', [['1 · Employee', 'Submits', 'Their own time card.'], ['2 · Line manager', 'Approves', "The manager's approval is the sign-off."], ['3 · Payroll', 'Locks the time cards', 'To pull the time into Oracle. Only payroll can unlock.']]));
-VIDEO.addCard(gold('req', 'Time off requests', "Check what's pending.", [['Employee', 'Requests time off', 'In UKG.'], ['Line manager', 'Approves or refuses', 'In Control Center, under employee requests.'], ['Time card', 'Approved time off only', 'Look for requests still pending.']]));
-VIDEO.addCard(outCard('Three things to remember.', ["In an open pay period, Save. Don't Submit. Submitting means you must edit, update, and resubmit later.",
-  'One person does not both submit and approve the same time card. If you submit for an employee, the line manager approves it.',
-  "Exempt employees' time off is managed in Oracle, not UKG."], 'Questions: pcb@vanderbilt.edu'));
+VIDEO.addCard(gold('chain', 'Know the approval chain', 'The line manager approves first.', [['1 · Employee', 'Submits', 'Their own time card.'], ['2 · Line manager', 'Approves', 'Or the HCM, if the manager is unavailable.'], ['3 · Payroll', 'Locks the time cards', 'To pull the time into Oracle. Only payroll can unlock.']]));
+VIDEO.addCard(outCard('Three things to remember.', ["The line manager approves first. If they're unavailable, you fix and approve the time card before Monday noon.",
+  "In an open pay period, Save. Don't Submit. Submitting means you must edit, update, and resubmit later.",
+  "Exempt employees' time off is managed in Oracle, not UKG."], 'More payroll and UKG help: hr.vanderbilt.edu/payroll-information/timesheet-faqs'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 card('intro', false);
@@ -293,33 +345,39 @@ wait(.4); camTo('#u-links', 1.15, 1.4, 0, 120); wait(1.2); move('#u-bpp', .8); h
 capS(3, 'Filter to your employees: type the business unit under Business Unit, then select Refresh.');
 wait(.6); move('#u-fbu', .9); click(function(){ flag('fbu'); fset('bu'); }); type('bu', 'Communications', .9); wait(.2); fset(null); flag('fbu', false);
 press('#u-ref', function(){ flag('flt'); }, .8); wait(.6); mark(3); hold(-.3);
-capS(4, 'Use the arrows beside Pay Period to move to the current period. You are checking an open period, not approving.');
+capS(4, 'Use the arrows beside Pay Period to move between periods. Check the current, open period.');
 move('#u-next', .9); hl('#u-pp'); wait(.4); click(function(){ flag('pp2'); }); wait(.9); mark(4, '#u-pp'); hold(-.3); hl(null);
-capS(5, 'Check the Approval State, then open the time card. A missing punch shows as an exception, in color.');
+capS(5, 'Check the Approval State, then open the time card. Look for missing punches and unusual days.');
 hl('#u-r1'); wait(.8); hl('#u-r2'); wait(.8); hl(null); scene('punch'); wait(.6); hl('#u-exc'); wait(1.0); mark(5, '#u-exc'); hold(-.3); hl(null);
-capS(6, 'Missing or late? Contact the line manager with the name, the pay period, and what is missing.');
-card('mgr'); flag('mgr-on'); wait(1.8); mark(6); hold(-.4);
-capS(7, "An error you can't resolve? Contact payroll. Payroll decides: a correction or an off-cycle payment.");
-card('pay'); flag('pay-on'); card('mgr', false); wait(1.8); mark(7); hold(-.4);
-capS(8, 'The employee submits. The line manager approves. Payroll locks the time cards.');
-card('chain'); flag('chain-on'); card('pay', false); wait(1.8); mark(8); hold(-.4);
-capS(9, 'Employee couldn\'t submit? Check the box, then Submit. The line manager approves it, not you.');
-scene('ts'); card('chain', false); wait(.5); press('#u-r1-cb', function(){ flag('u-r1-sel'); flag('acts'); }, .9); wait(.4); hl('#u-b1'); wait(.9); mark(9, '#u-r1'); wait(.3); hl('#u-b3'); wait(.8); hl(null); hold(-.3);
-capS(10, 'To enter PTO, select View. Find the day and click + to add a row.');
+capS(6, 'Exceptions: yellow for early or late punches, orange for union attendance. Clear one with a comment.');
+scene('exc'); wait(.8); hl('#u-xli'); wait(1.2); hl('#u-xeo'); wait(1.2); hl('#u-xab'); wait(1.0); mark(6, '#u-xli'); wait(.6); hl('#u-xtab'); wait(1.0); hl(null); hold(-.3);
+capS(7, 'Missing or late? Contact the line manager first. If they are unavailable, you fix and approve it by Monday noon.');
+card('mgr'); flag('mgr-on'); wait(1.8); mark(7); hold(-.4);
+capS(8, "An error you can't resolve? Contact payroll. Payroll decides: a correction or an off-cycle payment.");
+card('pay'); flag('pay-on'); card('mgr', false); wait(1.8); mark(8); hold(-.4);
+capS(9, 'The employee submits. The line manager approves, or the HCM if the manager is unavailable. Payroll locks the time cards.');
+card('chain'); flag('chain-on'); card('pay', false); wait(1.8); mark(9); hold(-.4);
+capS(10, "Employee couldn't submit? Check the box, then Submit. The line manager approves it, or you do if they're unavailable.");
+scene('ts'); card('chain', false); wait(.5); press('#u-r1-cb', function(){ flag('u-r1-sel'); flag('acts'); }, .9); wait(.4); hl('#u-b1'); wait(.9); mark(10, '#u-r1'); wait(.3); hl('#u-b2'); wait(.9); hl('#u-b3'); wait(.8); hl(null); hold(-.3);
+capS(11, 'To enter PTO, select View. Find the day and click + to add a row.');
 move('#u-b0', .8); hl('#u-b0'); wait(.4); click(function(){ hl(null); }); scene('edit'); wait(.8);
-camTo('#u-plus', 1, 1.0, 0, 40); wait(.8); press('#u-plus', function(){ flag('row'); }, .9); wait(.8); mark(10, '#u-prow'); hold(-.3);
-capS(11, 'Enter From and To, in the increment your PTO policy allows. Then Time Off, Browse, PTO-Vacation.');
+camTo('#u-plus', 1, 1.0, 0, 40); wait(.8); press('#u-plus', function(){ flag('row'); }, .9); wait(.8); mark(11, '#u-prow'); hold(-.3);
+capS(12, 'Enter From and To. Then Time Off, Browse, PTO-Vacation.');
 press('#u-from', function(){ flag('ffrom'); }, .9); wait(.4); flag('vfrom'); flag('ffrom', false); wait(.3); press('#u-to', function(){ flag('fto'); }, .8); wait(.4); flag('vto'); flag('fto', false); wait(.6);
 press('#u-toff', function(){ flag('ftoff'); flag('ddoff'); }, .9); wait(.6); move('#u-browse', .5); click(function(){ flag('ddoff', false); flag('bsm'); }); wait(.6);
-flag('bscroll'); wait(.6); move('#u-ptov', .8); hl('#u-ptov'); wait(.4); click(function(){ hl(null); flag('ptosel'); flag('ptohl'); }); wait(.6); mark(11, '#u-bsm'); hold(-1.2);
+flag('bscroll'); wait(.6); move('#u-ptov', .8); hl('#u-ptov'); wait(.4); click(function(){ hl(null); flag('ptosel'); flag('ptohl'); }); wait(.6); mark(12, '#u-bsm'); hold(-1.2);
 flag('bsm', false); flag('pto'); flag('ftoff', false); wait(.4); hold(-.3);
-capS(12, 'Scroll up and click Save. In an open pay period, leave it saved. Don\'t Submit.');
-camTo(null, 1, 1.0); wait(.8); move('#u-save', .9); hl('#u-save'); wait(.6); mark(12, '#u-save'); hold(-.4); click(function(){ hl(null); });
-capS(13, 'Close the time card and open it again. The row should show the pay code and the hours.');
-scene('ts'); wait(.9); scene('edit'); wait(.6); camTo('#u-prow', 1.2, .9, 0, 40); hl('#u-prow'); wait(1.0); mark(13, '#u-prow'); hold(-.3); hl(null); camTo(null, 1, .4);
-capS(14, 'Time off requests: the line manager approves or refuses them in Control Center. Look for pending ones.');
-card('req'); flag('req-on'); wait(1.8); mark(14); hold(-.4);
-seg(); card('out'); wait(.6); card('req', false); wait(2); hold(-2.2);
+capS(13, 'Holiday pay: use Holiday on the holiday itself, Holiday Alternative for a supplemental day.');
+flag('bscroll', false); flag('ptohl', false); flag('bsm'); wait(.8); flag('holhl'); move('#u-hol', .8); hl('#u-hol'); wait(1.4); move('#u-hola', .5); hl('#u-hola'); wait(1.2); hl(null); mark(13, '#u-bsm'); hold(-.6); flag('holhl', false); flag('bsm', false); wait(.3);
+capS(14, 'Scroll up and click Save. In an open pay period, leave it saved. Don\'t Submit.');
+camTo(null, 1, 1.0); wait(.8); move('#u-save', .9); hl('#u-save'); wait(.6); mark(14, '#u-save'); hold(-.4); click(function(){ hl(null); });
+capS(15, 'Close the time card and open it again. The row should show the pay code and the hours.');
+scene('ts'); wait(.9); scene('edit'); wait(.6); camTo('#u-prow', 1.2, .9, 0, 40); hl('#u-prow'); wait(1.0); mark(15, '#u-prow'); hold(-.3); hl(null); camTo(null, 1, .4);
+capS(16, 'To correct a paid time card, click Correct, add a comment, then update the time, Submit, and Approve.');
+scene('corr'); wait(1.0); hl('#u-cst'); wait(1.6); hl(null); move('#u-corr', 1.0); hl('#u-corr'); wait(.6); click(function(){ hl(null); flag('cdlg'); }); wait(.8);
+move('.cdlg .ta', .7); click(function(){ fset('cmt'); }); type('cmt', 'Missed punch on Oct 6 per manager', 1.6); wait(.3); fset(null); mark(16, '#u-cdlg');
+move('#u-cok', .7); hl('#u-cok'); wait(.5); click(function(){ hl(null); flag('cdlg', false); flag('corrd'); }); wait(.8); hl('#u-csub'); wait(1.0); hl('#u-capp'); wait(1.0); hl(null); hold(-.4);
+seg(); card('out'); wait(2.6); hold(-2.2);
 VIDEO.run();
 </script>
 </body>

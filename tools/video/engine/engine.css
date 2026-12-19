@@ -54,7 +54,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7
 .toast svg{ color:#508223; width:22px; height:22px; stroke-width:2.2; }
 .notif{ position:absolute; left:1110px; top:76px; width:330px; background:#fff; color:var(--o-ink); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.45); padding:14px 0 6px; }
 .notif h4{ margin:0 18px 10px; font-size:16px; font-weight:600; display:flex; justify-content:space-between; }
-.notif h4 span{ font-size:13px; font-weight:500; color:#2a6bb1; }
+.notif h4 span{ font-size:13px; font-weight:500; color:#312D2A; }
 .notif .it{ display:flex; gap:12px; padding:12px 18px; border-top:1px solid var(--o-line); font-size:13.5px; line-height:1.4; }
 .notif .it.new{ background:#F5F1E8; }
 .notif .it b{ font-weight:600; display:block; }
@@ -96,7 +96,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7
 /* flow */
 .fbtns{ position:absolute; right:150px; top:104px; display:flex; gap:10px; }
 .pban{ position:absolute; left:150px; top:154px; display:flex; align-items:center; gap:14px; }
-.pban .av{ width:50px; height:50px; font-size:17px; background:#2F7D7A; }
+.pban .av{ width:50px; height:50px; font-size:17px; background:#6F6A65; }
 .pban b{ font-size:18px; font-weight:600; display:block; }
 .pban small{ font-size:13.5px; color:var(--o-ink2); }
 .secs{ position:absolute; left:150px; top:228px; width:1000px; border-top:1px solid var(--o-line); }
@@ -107,7 +107,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7
 .sh .n.ok svg{ width:15px; height:15px; stroke-width:3; color:#fff; }
 .sh h3{ margin:0; font-size:19px; font-weight:600; flex:1; }
 .sh .sum{ font-size:14px; color:var(--o-ink2); flex:3; }
-.sh .edit{ font-size:14px; color:#2a6bb1; font-weight:500; }
+.sh .edit{ font-size:14px; color:#312D2A; font-weight:500; }
 .sec.later .sh{ color:rgba(22,21,19,.45); }
 .sec.later .sh .n{ border-color:rgba(22,21,19,.35); }
 .sb{ padding:14px 0 6px 40px; }
@@ -124,7 +124,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7
 .ta.focus{ border-color:var(--o-ink); box-shadow:0 0 0 1px var(--o-ink); }
 .drop{ width:690px; height:62px; border:1px dashed #A9A39D; border-radius:6px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; color:var(--o-ink2); margin-top:14px; }
 .drop svg{ width:20px; height:20px; }
-.drop u{ color:#2a6bb1; text-decoration:none; font-weight:500; }
+.drop u{ color:#312D2A; text-decoration:none; font-weight:500; }
 
 
 .amenu{ position:absolute; right:150px; top:146px; width:230px; background:#fff; border:1px solid var(--o-line); border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,.18); padding:4px 0; z-index:6; }

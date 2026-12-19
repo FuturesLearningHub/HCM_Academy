@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Reporting 201. Cuts set from the ElevenLabs word timings.",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Reporting 201. Cuts set from the ElevenLabs word timings. Dec 18, 2026: paragraph 7 re-voiced (qa-dec18.mp3) after independent QA.",
   "script": [
     "Filter, schedule, and export your reports. Once you can run reports, you can make them work for you: narrow them to your area, export them, and have them delivered on a schedule. Save your changes as your own copy, so shared reports stay intact.",
     "Narrow results with prompts and filters. Prompts ask for values when you run the report. Filters are saved conditions on a column, such as assignment status equals active. Filters combine with AND or OR; check which before you trust the results.",
@@ -9,7 +9,7 @@
     "To schedule delivery, click More on the analysis in the catalog, and choose Schedule. O T B I creates an agent that runs the analysis on your schedule and delivers it to you.",
     "In the agent, set how often it runs, and when it starts and ends. On Condition, choose to always deliver, or to deliver only when the results meet a condition.",
     "Handle exported data securely. Exports contain personal data. Store and share them only as Vanderbilt policy allows.",
-    "Three things to remember. Agent delivery in Excel or C S V is limited to twenty-five thousand rows. A copy in My Folders does not get updates made to the shared original. And confirm Vanderbilt's rules for storing and emailing exported H R data."
+    "Two things to remember. Agent delivery in Excel or C S V is limited to twenty-five thousand rows. And a copy in My Folders does not get updates made to the shared original."
   ],
   "clips": [
     [
@@ -41,8 +41,9 @@
       103.48
     ],
     [
-      103.48,
-      122.54
+      81.03,
+      92.93,
+      "qa-dec18.mp3"
     ]
   ],
   "locked": true

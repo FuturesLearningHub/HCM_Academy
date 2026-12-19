@@ -1,54 +1,59 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Exempt Time Off in Oracle. Cuts set from the ElevenLabs word timings. Paragraphs 0 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
-  "script": [
-    "Managing exempt time off in Oracle. Exempt, monthly, employees' time off is managed in Oracle, not U K G. You review it, approve it or follow up on its approval, and enter it on someone's behalf when needed. Oracle gives you three absence actions for this, in the Our Workforce Absences app: Add Absence, Existing Absences, and Absence Balance.",
-    "Go to Our Workforce, and under Apps, select Absences. Find the absence actions: Add Absence, Existing Absences, and Absence Balance. Search for the employee when prompted.",
-    "Check the balance with Absence Balance before you approve or enter time. It shows what the person has available in each plan. Add Absence also shows the balance once you pick an absence type.",
-    "Review what's already recorded in Existing Absences. It lists the person's absences with their status, so you can spot duplicates, overlaps, or requests still awaiting approval.",
-    "Approve requests from the notifications bell. Open the bell at the top of Oracle, open the absence request, and check the type, dates, and hours. Then approve, reject, or push it back with a comment.",
-    "When needed, enter time off for someone with Add Absence. Pick the absence type, and enter the start and end dates, and partial days if needed. Add a reason or attachment if the type requires it, and submit.",
-    "Correct mistakes in Existing Absences. Edit or withdraw, but don't double-enter. Open the absence and edit the dates, or withdraw it if it should not exist. Then confirm the status in Existing Absences.",
-    "Finish before the exempt payroll cutoff. Check the H R Payroll Calendar for the cutoff. It's the source of truth.",
-    "Three things to remember. Exempt time off belongs in Oracle. Non-exempt time off belongs in U K G. And check exempt status before you enter anything."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Exempt Time Off in Oracle. Cuts set from the ElevenLabs word timings. Paragraphs 0 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Dec 18, 2026: paragraphs [0, 2, 4, 5] re-voiced (exempt-time-off-dec18.mp3) for the section audit answers. Dec 18, 2026 (reviewer note): navigation reworked to search the employee by name and use Absences and Entitlements instead of the Add Absence quick action; paragraphs [0, 1, 2, 5] rewritten, clips pending.",
+ "script": [
+  "Managing exempt time off in Oracle. Exempt, monthly, employees' time off is managed in Oracle, not U K G. Only managers approve it. You review it, follow up on its approval, and enter it on someone's behalf when needed. To do it, search for the employee by name, and work in their Absences and Entitlements.",
+  "Search for the employee by name. In Our Workforce, select Absences, enter the employee's name, and select them. Their Absences and Entitlements page opens, with the Existing Absences and Plans tabs.",
+  "Check the balance on the Plans tab before you enter time. It shows what the person has available in each plan. Exempt employees are eligible for regular P T O, sick and vacation, F M L A, Parental Leave, and short and long term disability.",
+  "Review what's already recorded in Existing Absences. It lists the person's absences with their status, so you can spot duplicates, overlaps, or requests still awaiting approval.",
+  "Only managers approve exempt time off, from their notifications. You don't approve it. If a request is still awaiting approval as the cutoff nears, follow up with the manager.",
+  "When needed, enter time off for someone. On Existing Absences, select Add. Pick the absence type, and enter the start and end dates. Exempt time off is entered only in full days, eight hours, or half days, four hours. Add a reason or attachment if the type requires it, and submit.",
+  "Correct mistakes in Existing Absences. Edit or withdraw, but don't double-enter. Open the absence and edit the dates, or withdraw it if it should not exist. Then confirm the status in Existing Absences.",
+  "Finish before the exempt payroll cutoff. Check the H R Payroll Calendar for the cutoff. It's the source of truth.",
+  "Three things to remember. Exempt time off belongs in Oracle. Non-exempt time off belongs in U K G. And check exempt status before you enter anything."
+ ],
+ "clips": [
+  [
+   48.84,
+   71.41,
+   "r2-dec18-1.mp3"
   ],
-  "clips": [
-    [
-      0.0,
-      27.34
-    ],
-    [
-      27.34,
-      41.56
-    ],
-    [
-      41.56,
-      54.12
-    ],
-    [
-      54.12,
-      65.9
-    ],
-    [
-      65.9,
-      79.9
-    ],
-    [
-      79.9,
-      93.72
-    ],
-    [
-      93.72,
-      108.7
-    ],
-    [
-      108.7,
-      116.58
-    ],
-    [
-      116.58,
-      129.22
-    ]
+  [
+   72.2,
+   86.82,
+   "r2-dec18-1.mp3"
   ],
-  "locked": true
+  [
+   87.27,
+   101.76,
+   "r2-dec18-1.mp3"
+  ],
+  [
+   54.12,
+   65.9
+  ],
+  [
+   50.26,
+   61.63,
+   "exempt-time-off-dec18.mp3"
+  ],
+  [
+   102.12,
+   121.49,
+   "r2-dec18-1.mp3"
+  ],
+  [
+   93.72,
+   108.7
+  ],
+  [
+   108.7,
+   116.58
+  ],
+  [
+   116.58,
+   129.22
+  ]
+ ],
+ "locked": true
 }

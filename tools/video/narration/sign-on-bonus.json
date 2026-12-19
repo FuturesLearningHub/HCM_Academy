@@ -1,11 +1,11 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a one-time payment (such as a sign-on bonus). Cuts set from the ElevenLabs word timings. Paragraph 7 re-voiced Dec 15, 2026 for the payroll documentation rule, in sign-on-bonus-pd.mp3 (same voice and model; whole file is the paragraph, cut from its word timings). Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>).",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Add a one-time payment (such as a sign-on bonus). Cuts set from the ElevenLabs word timings. Paragraph 7 re-voiced Dec 15, 2026 for the payroll documentation rule, in sign-on-bonus-pd.mp3 (same voice and model; whole file is the paragraph, cut from its word timings). Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>). FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element.",
   "script": [
     "Add a one-time payment in Oracle HCM. Use this for any taxable one-time individual compensation entered at its gross amount, such as a retention bonus. A sign-on bonus usually goes on the offer and the pending worker transaction. Use this page when one was left off the offer. For a payment that repeats each payroll, use Add a staff supplement. For an exact take-home amount, use Process grossed-up individual compensation.",
     "Go to Our Workforce, then Quick Actions, then Individual Compensation. Set the effective as-of date, search the employee, and pick their assignment. The payment needs an open assignment. Compensation that is not a salary or hourly rate is entered here, because it is not part of the base pay on the assignment.",
     "Click Add, at the top of the payments list. The Additional compensation panel opens. Under Plan, select Add One-Time or Recurring Payment. A sign-on bonus is a one-time payment.",
-    "Open the Option list and pick the option that matches the payment, such as Sign on Bonus. The plan and option tie the payment to its pay element. In the award compensation guide, the sign-on bonus element is S G N, and a general bonus is B O N. Not sure which option? Ask your eff you em, your financial unit manager.",
+    "Open the Option list and pick the option that matches the payment, such as Sign on Bonus. The plan and option tie the payment to its pay element. In the award compensation guide, the sign-on bonus element is S G N, and a general bonus is B O N. Not sure which option? Ask your Fuum, your financial unit manager.",
     "For the start date, enter the first day of the month you're paying in, for example, November first. A one-time payment also needs an end date: select the option to show the end date field, then enter it. The bonus pays in the payroll covering these dates, if it is entered before the cutoff.",
     "Enter the amount in the Amount field, not Net. Amount is gross: the employee pays the taxes. Leave Net empty. Entering a value in both Net and Amount causes an error during payroll processing.",
     "Leave Process separately set to Yes, then click Save. The bonus is calculated on its own for tax purposes and paid with the regular paycheck. After Save, check the plan, date, and amount in the list.",
@@ -29,9 +29,9 @@
       63.32
     ],
     [
-      0.0,
-      23.17,
-      "sign-on-bonus-fum3.mp3"
+      104.94,
+      126.69,
+      "fuum.mp3"
     ],
     [
       85.8,

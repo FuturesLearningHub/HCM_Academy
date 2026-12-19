@@ -45,7 +45,7 @@
 .chainx.arrows .nd + .nd::before{ content:'\2192'; position:absolute; left:-21px; top:50%; transform:translate(-50%,-50%); font:700 30px Inter; color:#7A5A1E; }
 /* Redwood floating-label field */
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; color:var(--o-ink); }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
@@ -54,7 +54,7 @@
 .tbar .tt{ position:absolute; left:110px; top:22px; font-size:26px; font-weight:600; display:flex; gap:12px; align-items:center; }
 .tbar .tt svg{ width:20px; height:20px; }
 .tsearch{ position:absolute; left:110px; top:152px; width:640px; }
-.adv{ position:absolute; left:110px; top:200px; font-size:13.5px; color:#A9CBF2; text-decoration:underline; }
+.adv{ position:absolute; left:110px; top:200px; font-size:13.5px; color:#E2DED9; text-decoration:underline; }
 .tfil{ position:absolute; left:110px; top:236px; display:flex; gap:10px; font-size:12.5px; color:#eee; }
 .tfil span{ border:1px solid #7a7a7a; border-radius:4px; padding:5px 10px; }
 .tfil span.on{ background:#fff; color:#312D2A; border-color:#fff; }
@@ -142,8 +142,8 @@ VIDEO.add(C.page('csearch', '<div class="tbar"><div class="tt">' + I('back') + '
   '<div class="tfil" data-if="adv"><span>Business Title</span><span>Assignment Status</span><span id="c-asof" data-cls="asofset:on">Effective As-of Date<b data-bind="asofv"></b></span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
   '<div class="apop" id="pop" data-if="pop">' + fl({ id:'f-asof', label:'Effective As-of Date', bind:'asof', icon:'cal' }) + '<div class="ok"><span class="btn cta" id="b-ok">OK</span></div></div>' +
   '<div class="tres" data-if="res">' + C.table({ cols:'1.3fr 1.6fr 1fr 1fr 1.3fr .9fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:[
-    { id:'r-p', cells:['<b id="n-p" style="color:#2a6bb1">Riley Chen</b>', 'Research Coordinator', '108421', 'E108421', 'Active - Payroll Eligible', 'Employee'], if:'!hire' },
-    { id:'r-h', cells:['<b style="color:#2a6bb1">Morgan Hale</b>', 'Lab Technician', '109377', 'E109377', 'Active - Payroll Eligible', 'Employee'], if:'hire' }] }) + '</div>' +
+    { id:'r-p', cells:['<b id="n-p" style="color:#312D2A">Riley Chen</b>', 'Research Coordinator', '108421', 'E108421', 'Active - Payroll Eligible', 'Employee'], if:'!hire' },
+    { id:'r-h', cells:['<b style="color:#312D2A">Morgan Hale</b>', 'Lab Technician', '109377', 'E109377', 'Active - Payroll Eligible', 'Employee'], if:'hire' }] }) + '</div>' +
   '<div class="nodr" data-if="nodr">No data returned.</div>'));
 
 var TREE = '<div class="tree" id="tree"><div class="tb"><span class="btn sec" id="b-act">Actions' + I('down', 'width:16px;height:16px;margin-left:6px') + '</span></div>' +
@@ -158,16 +158,16 @@ VIDEO.add(C.page('cover', C.title('Costing for a Person Overview') +
   '<div class="cacc" id="cacc"><h4>Cost Accounts</h4>' +
   '<div data-if="!selA !selB !selN" class="hint">Select an assignment or element on the left to see its costing.</div>' +
   '<div data-if="selA"><div class="esd">Effective Start Date <b>1/1/2027</b></div>' +
-    line('ln1', '60%', 'COA string', ['450', '05', '46100', '5120', '000', '000', '000', 'VUI', '0']) +
+    line('ln1', '60%', 'COA string', ['450', '05', '46100', '', '000', '000', '000', 'VUI', '0']) +
     line('ln2', '40%', 'POET string', CLR, ['4100217', '46100', 'SalStaff', '1']) +
     '<div class="ctot" id="tot">Total <b>100%</b></div></div>' +
   '<div data-if="selB"><div class="esd">Effective Start Date <b>1/1/2027</b></div>' +
     line('lnb', '100%', 'COA string, element only', ['450', '05', '46200', '5120', '000', '000', '000', 'VUI', '0']) +
     '<div class="dflt" style="margin-top:28px">Only this payment charges here. The salary stays on the assignment costing.</div></div>' +
   '<div data-if="selN"><div class="nodata" id="nodata">No data to display</div>' +
-    '<div class="dflt" id="dflt">No specific costing. Salary charges to the work unit default: work unit <b>46100</b>, program <b>000</b>.</div></div></div>' +
+    '<div class="dflt" id="dflt">No costing on this assignment. Every assignment needs costing: blank costing is an <b>error</b>. Enter it.</div></div></div>' +
   '<div class="hist" id="hist" data-if="hist"><h4>History: E108421</h4>' + C.table({ cols:'1fr 1fr 2.2fr', head:['Effective Start Date', 'Effective End Date', 'Costing'], rows:[
-    { cells:['7/1/2026', '12/31/2026', '100% 450.05.46100.5120 COA'] },
+    { cells:['7/1/2026', '12/31/2026', '100% 450.05.46100 COA'] },
     { cells:['1/1/2027', '6/30/2027', '60% COA, 40% POET 4100217'], id:'h-cur' },
     { cells:['7/1/2027<span class="pill2">Future</span>', '', '100% POET 4100217'] }] }) + '</div>'));
 
@@ -179,21 +179,21 @@ VIDEO.add(C.page('rep', C.title('HCM Cost Allocation Verification Plan', { sub:'
   '<div class="rprm"><span class="chip">Business Unit: Arts and Science</span><span class="chip">Pay Period: 1/1/2027</span><span class="btn cta">Apply</span></div>' +
   '<div class="lp" style="top:250px">' + C.table({ cols:'1.1fr .9fr 2fr 1.6fr', head:['Person', 'Assignment', 'Costing String', 'Issue'], rows:[
     { id:'rp1', cells:['<b>Jordan Lee</b>', 'E107210', '450.05.46100.<span class="flag">____</span>.000.000.000.VUI.0', '<span class="flag">Blank segment</span>'] },
-    { cells:['<b>Sam Ortiz</b>', 'E106884', '60% 450.05.46100.5120, 30% POET 4100217', '<span class="flag">Total 90%</span>'] },
-    { cells:['<b>Riley Chen</b>', 'E108421', '60% 450.05.46100.5120, 40% POET 4100217', 'None'] }] }) + '</div>'));
+    { cells:['<b>Sam Ortiz</b>', 'E106884', '60% 450.05.46100, 30% POET 4100217', '<span class="flag">Total 90%</span>'] },
+    { cells:['<b>Riley Chen</b>', 'E108421', '60% 450.05.46100, 40% POET 4100217', 'None'] }] }) + '</div>'));
 
 /* cards */
 VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Costing <em>essentials</em></h1>', "What payroll costing is, why it matters, and when to update it, in Vanderbilt's Oracle HCM."));
-VIDEO.addCard(gold('lv', 'Three levels', 'The most specific costing wins.', [['1 · Element', 'A type of pay', 'Such as a lump sum, charged to its own string.'], ['2 · Assignment', "The person's job", 'All pay on the job follows it.'], ['3 · Work unit default', 'No specific costing', "The work unit's entity and financial unit, funds 05, program and activity 000."]]));
+VIDEO.addCard(gold('lv', 'Two levels', 'Every assignment needs costing.', [['Assignment', 'Required', 'Where the job\'s pay is charged. Leave Account blank.'], ['Element', 'One type of pay', 'Such as a lump sum, allocated to its own funding source.'], ['Blank costing', 'An error', 'There is no default. Enter costing.']]));
 VIDEO.addCard(gold('when', 'Costing for Persons', 'When to review it.', [['Hire or transfer', 'A person moves', 'Review it when someone is hired or transfers.'], ['Funding changes', 'Including new projects', 'Or effort allocation or task numbers change.'], ['Costing was wrong', 'Fix it', 'Review and update it.']]));
-VIDEO.addCard(gold('ord', 'The order', 'Element, assignment, default.', [['Element', 'Overrides the assignment', 'Costing on an element wins.'], ['Assignment', 'Overrides the default', 'All pay on the job follows it.'], ['Work unit default', 'When costing is blank', 'That is not an error.']], '', true));
+VIDEO.addCard(gold('ord', 'Element costing', 'It does not override the assignment.', [['Assignment costing', 'Stays as it is', 'Where the assignment is charged.'], ['Element costing', 'Allocates one element', 'Such as a bonus, to its own funding source.'], ['Blank costing', 'An error', 'Every assignment needs costing.']], '', true));
 VIDEO.addCard(gold('gl', 'After payroll calculates', 'From payroll to the ledger.', [['1 · Payroll', 'Costing results', 'Created when payroll calculates.'], ['2 · Transfer', 'Subledger Accounting', 'Transfer to Subledger Accounting, then Create Accounting.'], ['3 · General Ledger', 'Posted', 'What department and grant reports show.']], '', true));
-VIDEO.addCard(gold('pre', 'Before payroll runs', 'Get it right first.', [['Everything POET', 'Not only grants', 'All costing to a POET string.'], ['Before the run', 'Dollars move to the ledger', 'Costing must be right before payroll starts.'], ['Total 100%', 'Oracle checks', "You can't leave the costing screen with less."]]));
+VIDEO.addCard(gold('pre', 'Before payroll runs', 'Get it right first.', [['Every assignment', 'Costed', 'Blank costing is an error.'], ['Before the run', 'Dollars move to the ledger', 'Costing must be right before payroll starts.'], ['Total 100%', 'Oracle checks', "You can't leave the costing screen with less."]]));
 VIDEO.addCard(gold('bu', 'Business unit transfer', 'Costing follows the person.', [['Old costing', 'Follows the employee', 'It moves to the new business unit.'], ['New HCM', 'Updates it', 'Charged correctly from the transfer date.'], ['Both HCMs', 'Confirm', 'In both areas, that it was updated.']], '', true));
-VIDEO.addCard(gold('rct', 'After payroll runs', 'A retro cost transfer.', [['When', 'Pay already processed', 'Costing has to change: start an RCT.'], ['Need 1', 'Costing updated in Oracle', 'RCTs must meet certain criteria.'], ['Need 2', 'The RCT form', 'It moves the actual dollars.']]));
+VIDEO.addCard(gold('rct', 'After payroll runs', 'A retro cost transfer.', [['When', 'Salary already charged', 'To the wrong funding source, after payroll has run.'], ['Need 1', 'Costing updated in Oracle', 'RCTs must meet certain criteria.'], ['Need 2', 'The RCT form', 'It moves the actual dollars.']]));
 VIDEO.addCard(gold('xfer', 'Transfer to another work unit or business unit', 'The new area updates costing.', [['Existing costing', 'Follows the employee', "It doesn't reset."], ['HCM in the new area', 'Updates the string', 'With Update and End Date.'], ['Search date', 'First day of the pay period', 'That the transfer takes effect.']]));
 VIDEO.addCard(gold('award', 'Cross-unit award', 'Another business unit funds it.', [['Funding business unit', 'Emails a request', 'To the HCM who owns the employee.'], ['Owning HCM', 'Enters it', 'The award compensation and its costing.'], ['Keep', 'Get it in writing', 'The request, by email.']], '', true));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Some costing changes can\'t be corrected. Validate with your FUM.</li><li>After a business unit transfer, costing does not reset. Review it every time.</li><li>Blank costing is not wrong by itself. Confirm the default is right.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: ask your FUM</div>'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Some costing changes can\'t be corrected. Validate with your FUM.</li><li>After a business unit transfer, costing does not reset. Review it every time.</li><li>Every assignment needs costing. Blank costing is an error.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: ask your FUM</div>'));
 
 var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
 var GC = function(id){ card(id); flag(id + '-on'); };
@@ -201,7 +201,7 @@ var GC = function(id){ card(id); flag(id + '-on'); };
 /* 0 intro */
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 /* 1 three levels */
-capS(1, 'Oracle uses the most specific costing: element, then assignment, then the work unit default.');
+capS(1, 'Every assignment needs costing. Element costing sends one type of pay to its own funding source.');
 GC('lv'); card('intro', false); wait(2.4); mark(1); hold(-.4);
 /* 2 open Costing for Persons */
 capS(2, 'Our Workforce, Quick Actions, Costing for Persons. A person search page opens.');
@@ -219,13 +219,13 @@ capS(4, 'Select the person, then an assignment or element. A green check means i
 camTo(null, 1, .6); wait(.2); press('#n-p', null, .7); scene('cover'); wait(.4);
 camTo('#tree', 1.1, .9, 390, 60); wait(.3); hl('#t-a1'); wait(.6); press('#t-a1', function(){ hl(null); flag('selA'); }, .6); wait(.4); hl('#cacc'); wait(.8); mark(4, '#t-a1'); hold(-.3); hl(null);
 /* 5 read what you see */
-capS(5, '"No data to display" means no specific costing: the work unit default applies. Not an error.');
+capS(5, '"No data to display" means the assignment has no costing. That is an error: enter costing.');
 press('#t-a2', function(){ flag('selA', false); flag('selN'); }, .7); wait(.3); cam('#cacc', 1.3, 0, -100); hl('#nodata'); wait(.8); hl('#dflt'); wait(.8); mark(5, '#dflt'); hold(-.3); hl(null);
 /* 6 program and activity */
-capS(6, 'Ask your FUM whether your area uses program and activity codes. If not, they default to 000.');
+capS(6, 'Ask your FUM about program and activity codes. Segments don\'t default: enter zeros, and 0000 for no project.');
 camTo(null, 1, .6); wait(.2); press('#t-a1', function(){ flag('selN', false); flag('selA'); }, .7); cam('#ln1', 1.5, 60, 10); hl('#ln1-pa'); wait(1.2); mark(6, '#ln1-pa'); hold(-.3); hl(null);
 /* 7 POET */
-capS(7, 'Ask your FUM or grants manager whether effort must be costed to a POET string.');
+capS(7, 'Effort on a POET? Ask your FUM or grants manager. Use the payroll clearing COA 380.05.38600.5140.000.000.000.VUI.0.');
 cam('#ln2', 1.35, 60, 20); hl('#ln2'); wait(1.4); mark(7, '#ln2'); hold(-.3); hl(null);
 /* 8 Done */
 capS(8, 'Click Done to return to the Home page. Viewing changes nothing.');
@@ -234,7 +234,7 @@ camTo(null, 1, .6); wait(.2); move('#b-done', .8); hl('#b-done'); wait(.5); mark
 capS(9, 'Review costing at a hire or transfer, a funding, effort, or task change, or when it was wrong.');
 GC('when'); wait(2.4); mark(9); hold(-.4);
 /* 10 order */
-capS(10, 'Element overrides assignment, and assignment overrides the work unit default.');
+capS(10, 'Element costing allocates that element. It does not change where the assignment is charged.');
 GC('ord'); card('when', false); wait(2.4); mark(10); hold(-.4);
 /* 11 ledger */
 capS(11, 'Payroll creates costing results, then they transfer to the General Ledger.');
@@ -246,7 +246,7 @@ GC('pre'); card('gl', false); wait(2.4); mark(12); hold(-.4);
 capS(13, 'After a business unit transfer, the old costing follows. The new HCM updates it.');
 GC('bu'); card('pre', false); wait(2.4); mark(13); hold(-.4);
 /* 14 RCT */
-capS(14, 'After payroll runs, a retro cost transfer (RCT) needs updated costing and the RCT form.');
+capS(14, 'Salary already charged to the wrong source after payroll? A retro cost transfer (RCT): updated costing and the RCT form.');
 GC('rct'); card('bu', false); wait(2.4); mark(14); hold(-.4);
 /* 15 playbook reports */
 capS(15, 'Check your area with the Departmental Playbook cost allocation reports.');

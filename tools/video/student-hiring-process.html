@@ -69,15 +69,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -99,7 +99,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -136,7 +136,7 @@
 .tgr small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-top:2px; }
 .sw{ width:46px; height:26px; border-radius:13px; background:#A9A39C; position:relative; flex:none; }
 .sw::after{ content:''; position:absolute; left:4px; top:4px; width:18px; height:18px; border-radius:50%; background:#fff; }
-.sw.on{ background:#2F6FB5; } .sw.on::after{ left:24px; }
+.sw.on{ background:#6F6A65; } .sw.on::after{ left:24px; }
 .alist{ position:absolute; left:150px; width:1140px; }
 .arow{ position:relative; display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:16px 20px; margin-bottom:12px; font-size:14.5px; }
 .arow b{ font-size:16px; font-weight:600; } .arow small{ display:block; color:var(--o-ink2); font-size:13px; margin-top:3px; }
@@ -144,7 +144,7 @@
 .arow.new{ border:2px solid #B08A3E; padding:15px 19px; }
 .egrid{ position:absolute; left:150px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:22px 28px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px 30px; }
 .egrid > div{ font-size:15px; } .egrid small{ display:block; font-size:12px; color:var(--o-ink2); margin-bottom:2px; }
-.egrid .acct{ color:#2a6bb1; }
+.egrid .acct{ color:#312D2A; }
 .lvl{ display:inline-block; padding:0 4px; border-radius:3px; background:#F1E6CC; }
 .nest{ border:2px dashed rgba(148,110,36,.55); border-radius:12px; padding:16px 20px; font:600 24px/1.3 Inter; color:var(--oak); margin-top:12px; }
 .nest small{ display:block; font:400 20px/1.35 Inter; color:rgba(28,28,28,.7); margin-top:4px; }
@@ -224,28 +224,34 @@ function boardEnd(){ seg(); card('out'); wait(.6); card('board', false); wait(2)
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Student Employment', '<h1>The student hiring <em>process</em></h1>',
   'Students come to you in different setups: paid student workers, stipend recipients, and expense-only records. Pick the setup first.'));
-VIDEO.addCard(C.board({ id:'board', steps:['Pick the setup', 'Check the record', 'Relationship or assignment', 'Compliance', 'Hire reason and status', 'Track and confirm'], pages:[
+VIDEO.addCard(C.board({ id:'board', steps:['Pick the setup', 'Check the record', 'Relationship or assignment', 'The position', 'Compliance', 'Hire details', 'Primary flag', 'Track and confirm'], pages:[
   { pre:'Decide the ', em:'setup', post:'.', lines:['A student who performs work for pay is a student worker.', 'A stipend with no services is a service free stipend. Reimbursement only is student expense only.'],
     art:BD.doc(1, 'Which setup?', 'Then take that course', [['Paid work', 'Student Workers'], ['Stipend, no services', 'Service Free Stipend'], ['Reimbursement only', 'Student Expense Only']]) },
-  { pre:'Check the existing ', em:'record', post:'.', lines:['Our Workforce, then Employment Info. Search the person.', 'Oracle keeps one person record and adds work relationships to it. Never create a second person.'],
-    art:BD.doc(2, 'Employment Info', 'Note what the student has', [['Enrolled student record', 'N'], ['Employee assignment', 'E']]) },
+  { pre:'Check the existing ', em:'record', post:'.', lines:['Our Workforce, then Employment Info. Search the person, and include terminated work relationships.', 'An I-9 is good for 3 years, so this tells you whether you need a new I-9.'],
+    art:BD.doc(2, 'Employment Info', 'Note what the student has', [['Filter', 'Include Terminated Work Relationships'], ['Enrolled student record', 'N'], ['Employee assignment', 'E']], 'Oracle keeps one person record. Never create a second person.') },
   { pre:'Relationship or ', em:'assignment', post:'?', lines:['This is the Vanderbilt rule for student workers.', 'See the course Add Assignment, or add a work relationship?'],
     art:BD.doc(3, 'Pick the action', 'The student has', [['Only an N record', 'Add the employment Work Relationship'], ['An E assignment', 'Add an assignment']]) },
+  { pre:'Use one pooled ', em:'position', post:'.', lines:['Confirm the position is active. An inactive position will not appear in the search.', 'Use one pooled position, and add each student to it.'],
+    art:BD.lines(4, 'The position', 'Before you add the student', [[1, 'Confirm the position is active'], [0, 'Inactive positions do not appear in the search'], [1, 'Use one pooled position for the job'], [1, 'Add each student to it. Do not start a new position each time']]) },
   { pre:'Complete the ', em:'compliance', post:' step.', lines:['Student workers: I-9 only, no background check.', 'Section 2 of Form I-9 is due within three business days of the first day of work for pay.'],
-    art:BD.table(4, 'Requirements by student setup', 'Match the setup', '1.5fr .5fr 1fr', ['Setup', 'I-9', 'Background check'], [['Student worker (paid)', 'Yes', 'No'], ['Service Free Stipend', 'No', 'No'], ['Student Expense Only', 'No', 'No']]) },
-  { pre:'Hire reason and ', em:'status', post:'.', lines:['Use them when you convert or hire.', 'Service free appointment is only for students receiving a stipend.'],
-    art:BD.doc(5, 'Paid student worker', 'Get these right', [['Hire reason', 'Hire employment'], ['Assignment status', 'Active payroll eligible'], ['Home address', 'In the US'], ['No SSN', 'Placeholder from ito@vanderbilt.edu']]) },
+    art:BD.table(5, 'Requirements by student setup', 'Match the setup', '1.5fr .5fr 1fr', ['Setup', 'I-9', 'Background check'], [['Student worker (paid)', 'Yes', 'No'], ['Service Free Stipend', 'No', 'No'], ['Student Expense Only', 'No', 'No']]) },
+  { pre:'Start date, reason, and ', em:'status', post:'.', lines:['Enter the start date and set it to Permanent. Positions default to Temporary.', 'Service free appointment is only for students receiving a stipend.'],
+    art:BD.doc(6, 'Paid student worker', 'Get these right', [['Start date', 'Enter it'], ['Permanent or Temporary', 'Permanent (default is Temporary)'], ['Hire reason', 'Hire employment'], ['Assignment status', 'Active payroll eligible'], ['Home address', 'In the US'], ['No SSN', 'Placeholder from ito@vanderbilt.edu']]) },
+  { pre:'Know the ', em:'primary', post:' flag.', lines:['Some students are on both the monthly and the biweekly payroll.', 'For them, the biweekly assignment should be primary, so the department is in charge of time cards.'],
+    art:BD.doc(7, 'Student on both payrolls', 'Set the primary flag', [['Biweekly assignment', 'Primary'], ['Monthly assignment', 'Not primary']], 'With more than one job, a student will not show up in a UKG search otherwise. This helps line managers find them and approve time cards.') },
   { pre:'Track it and ', em:'confirm', post:'.', lines:['Created by Me shows where each transaction is in approval.', 'After approval, confirm the record in Employment Info before payroll cutoff.'],
-    art:BD.lines(6, 'After approval', 'In Employment Info, confirm', [[1, 'The assignment'], [1, 'The end date'], [1, 'The costing'], [1, 'Non-exempt students are paid from approved UKG time cards']]) }
+    art:BD.lines(8, 'After approval', 'In Employment Info, confirm', [[1, 'The assignment'], [1, 'The end date'], [1, 'The costing'], [1, 'Non-exempt students are paid from approved UKG time cards']]) }
 ] }));
 VIDEO.addCard(outCard(["Don't use a stipend or expense-only setup to pay a student for work.", 'If the student performs services for pay, they are a student worker.', 'Pick the setup first. Most student errors start with the wrong setup.']));
-boardStart(6);
+boardStart(8);
 capS(1, 'Decide the setup: paid student worker, service free stipend, or student expense only.'); bstep(1); mark(1); hold(-.7);
-capS(2, 'Check the record in Employment Info first. Oracle keeps one person record.'); bstep(2); mark(2); hold(-.7);
+capS(2, 'Check the record in Employment Info first. Include terminated work relationships in the search.'); bstep(2); mark(2); hold(-.7);
 capS(3, 'Student (N) record only: add a Work Relationship. Already an employee (E): add an assignment.'); bstep(3); mark(3); hold(-.7);
-capS(4, 'Student workers: I-9 only, no background check. Stipend and expense only: neither.'); bstep(4); mark(4); hold(-.7);
-capS(5, 'Paid student workers: hire reason Hire employment, status Active payroll eligible.'); bstep(5); mark(5); hold(-.7);
-capS(6, 'Track approval in Created by Me. Confirm the record before payroll cutoff.'); bstep(6); mark(6); hold(-.7);
+capS(4, 'Confirm the position is active. Use one pooled position and add each student to it.'); bstep(4); mark(4); hold(-.7);
+capS(5, 'Student workers: I-9 only, no background check. Stipend and expense only: neither.'); bstep(5); mark(5); hold(-.7);
+capS(6, 'Enter the start date and set it to Permanent. Hire reason Hire employment, status Active payroll eligible.'); bstep(6); mark(6); hold(-.7);
+capS(7, 'On both payrolls? Make the biweekly assignment primary so the department manages time cards.'); bstep(7); mark(7); hold(-.7);
+capS(8, 'Track approval in Created by Me. Confirm the record before payroll cutoff.'); bstep(8); mark(8); hold(-.7);
 boardEnd();
 
 

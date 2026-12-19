@@ -1,75 +1,83 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course End an assignment or terminate employment, including multiple assignments. Cuts set from the ElevenLabs word timings. Paragraphs 6, 9, 10 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Dec 16, 2026: paragraph 1 adds that staff hold only one assignment (-staff1).",
-  "script": [
-    "Ending one job, or ending employment, in Oracle HCM. Oracle has two ways to end work. End Assignment stops one job. Terminate Employment ends the whole work relationship and every assignment in it, including jobs in other areas. Picking the wrong one either leaves a job running that should have stopped, or stops a job the person is keeping.",
-    "First, count the person's assignments. Go to Our Workforce, then Employment Info. Search the person, and list their active assignments, and which one is primary. Staff can hold only one assignment, so for staff, ending the job is a termination. More than one assignment applies to students and faculty.",
-    "Leaving everything? Use Terminate Employment. Terminating the work relationship ends all of its assignments. Only termination ends the work relationship. Ending an assignment never does.",
-    "Keeping at least one job? End only the job that stops. Use End Assignment on the job that is ending. The work relationship and the other assignments keep going.",
-    "Ending the only assignment? You must terminate. Oracle does not let you end the only assignment in a work relationship. You end the work relationship instead.",
-    "Ending the primary assignment? Make another one primary first. Oracle does not let you end the primary assignment directly. Set the job the person keeps as primary, then end the old one.",
-    "Now the steps. In Employment Info, note each assignment's business unit and manager, so you know which H C M owns each job.",
-    "Ask: is the person leaving all jobs, or only yours? If they keep any job, you end only your assignment, with End Assignment. If they are leaving all jobs, Terminate Employment ends them all.",
-    "Coordinate with the H C M who owns the other assignment. Tell them the date, and what you plan to submit. Agree on who submits a full termination, and on the date, so both jobs end correctly.",
-    "If your job is primary and they keep another, change primary first. Use Change Assignment on the job they keep, and set Primary Assignment to Yes, effective on or before the end date. Oracle will not end a primary assignment otherwise.",
-    "Submit End Assignment or Terminate Employment with the right dates. For End Assignment, confirm with H R I S which entry point to use. For a termination, enter the notification date and the termination date, revoke access After termination, which is standard, and leave payroll eligibility as defaulted.",
-    "After approval, confirm the result in Employment Info. Check that only the intended assignments are inactive, and the remaining one is primary, and still active payroll eligible.",
-    "Three things to remember. Terminating someone who keeps another job stops pay for that job too, so check assignments before you terminate. Move any direct reports on the ending assignment to a new manager before it ends. And make the job they keep primary before you end the old one."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course End an assignment or terminate employment, including multiple assignments. Cuts set from the ElevenLabs word timings. Paragraphs 6, 9, 10 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Dec 16, 2026: paragraph 1 adds that staff hold only one assignment (-staff1). Dec 17: faculty and costing reviewers' edits re-voiced from fb-*.mp3. Dec 18, 2026 (owner note): paragraph [10] added (non-exempt: confirm all hours are in UKG before ending the assignment; scene step 10); clips pending.",
+ "script": [
+  "Ending one job, or ending employment, in Oracle HCM. Oracle has two ways to end work. End Assignment stops one job. Terminate Employment ends the whole work relationship and every assignment in it, including jobs in other areas. Picking the wrong one either leaves a job running that should have stopped, or stops a job the person is keeping.",
+  "First, count the person's assignments. Go to Our Workforce, then Employment Info. Search the person, and list their active assignments, and which one is primary. Staff can hold only one assignment, so for staff, ending the job is a termination. More than one assignment applies to students and faculty.",
+  "Leaving everything? Use Terminate Employment. Terminating the work relationship ends all of its assignments. Only termination ends the work relationship. Ending an assignment never does.",
+  "Keeping at least one job? End only the job that stops. In Terminate Employment, select that assignment, and choose to end only the assignment. The work relationship and the other assignments keep going.",
+  "Ending the only assignment? You must terminate. Oracle does not let you end the only assignment in a work relationship. You end the work relationship instead.",
+  "Ending the primary assignment? Make another one primary first. Oracle does not let you end the primary assignment directly. Set the job the person keeps as primary, then end the old one.",
+  "Now the steps. In Employment Info, note each assignment's business unit and manager, so you know which H C M owns each job.",
+  "Ask: is the person leaving all jobs, or only yours? If they keep any job, you end only your assignment, with End Assignment. If they are leaving all jobs, Terminate Employment ends them all.",
+  "Coordinate with the H C M who owns the other assignment. Tell them the date, and what you plan to submit. Agree on who submits a full termination, and on the date, so both jobs end correctly.",
+  "If your job is primary and they keep another, change primary first. Use Change Assignment on the job they keep, and set Primary Assignment to Yes, effective on or before the end date. Oracle will not end a primary assignment otherwise.",
+  "Non-exempt employee? Before you end the assignment, confirm the employee has entered all of their hours in U K G. When the assignment is ended, it disappears from the U K G dropdown. If they still need to log or submit hours, you would have to work with V U I T to re-add the assignment for the time card.",
+  "Then submit it, in Terminate Employment. Select the person, and on When and why, choose what you're terminating. To end one job, choose Assignment, for the assignment that isn't primary. To end everything, choose Work relationship. Enter the notification date and the termination date. On the next page, revoke access After termination, which is standard, and leave payroll eligibility as defaulted.",
+  "After approval, confirm the result in Employment Info. Check that only the intended assignments are inactive, and the remaining one is primary, and still active payroll eligible.",
+  "Three things to remember. Terminating someone who keeps another job stops pay for that job too, so check assignments before you terminate. Move any direct reports on the ending assignment to a new manager before it ends. And make the job they keep primary before you end the old one."
+ ],
+ "clips": [
+  [
+   0.0,
+   25.16
   ],
-  "clips": [
-    [
-      0.0,
-      25.16
-    ],
-    [
-      0.0,
-      21.79,
-      "end-assignment-vs-terminate-staff1.mp3"
-    ],
-    [
-      37.14,
-      49.94
-    ],
-    [
-      49.94,
-      60.8
-    ],
-    [
-      60.8,
-      71.86
-    ],
-    [
-      71.86,
-      84.96
-    ],
-    [
-      84.96,
-      95.14
-    ],
-    [
-      95.14,
-      108.86
-    ],
-    [
-      108.86,
-      121.9
-    ],
-    [
-      121.9,
-      139.6
-    ],
-    [
-      139.6,
-      160.9
-    ],
-    [
-      160.9,
-      172.74
-    ],
-    [
-      172.74,
-      191.46
-    ]
+  [
+   0.0,
+   21.79,
+   "end-assignment-vs-terminate-staff1.mp3"
   ],
-  "locked": true
+  [
+   37.14,
+   49.94
+  ],
+  [
+   75.87,
+   88.81,
+   "fb-assign.mp3"
+  ],
+  [
+   60.8,
+   71.86
+  ],
+  [
+   71.86,
+   84.96
+  ],
+  [
+   84.96,
+   95.14
+  ],
+  [
+   95.14,
+   108.86
+  ],
+  [
+   108.86,
+   121.9
+  ],
+  [
+   121.9,
+   139.6
+  ],
+  [
+   92.03,
+   111.5,
+   "r3-dec18-a.mp3"
+  ],
+  [
+   89.23,
+   116.92,
+   "fb-assign.mp3"
+  ],
+  [
+   160.9,
+   172.74
+  ],
+  [
+   172.74,
+   191.46
+  ]
+ ],
+ "locked": true
 }

@@ -102,7 +102,7 @@ NE_COURSE = dict(
 LS = "leave-status-updates"
 LS_STEPS = [
     s("The dates come from the approval letter the leave team emails you.",
-      "The leave of absence team emails you the approval letter, and the leave dates are in it. For FMLA or TMLA for a birth "
+      "The Leave team emails you the approval letter, and the leave dates are in it. For FMLA or TMLA for a birth "
       "or adoption, some areas also require the parental leave calendar the leave team generates, to track the dates."),
     s("Our Workforce, Change Assignment. Search for the employee and select them.",
       "Go to Our Workforce and select Change Assignment. Search by name, business title, work email, or person number, and "
@@ -133,14 +133,14 @@ LS_COURSE = dict(
     use_when="An employee is starting an approved leave, or returning from one, and their assignment needs the leave status.",
     intro=["When an employee goes out on an approved leave, you change their leave status in Oracle with Change Assignment. "
            "When they come back, you change it again, back to active.",
-           "The dates come from the approval letter the leave of absence team emails you. The status you pick depends on "
+           "The dates come from the approval letter the Leave team emails you. The status you pick depends on "
            "how the leave is paid: covered by PTO or paid leave, the employee stays payroll eligible."],
     watch=["Take the dates from the approval letter, not from the employee or the manager.",
            "Use the way Change Leave Status, not Assignment Change.",
            "Don't forget the return: change the status back to Active - Payroll Eligible when the employee comes back.",
            "Never upload medical information to Oracle."],
     quiz=[dict(q="Where do the leave dates come from?",
-               o=["The employee's manager", "The approval letter the leave of absence team emails you", "UKG"], a=1,
+               o=["The employee's manager", "The approval letter the Leave team emails you", "UKG"], a=1,
                why="The leave team emails the approval letter, and the dates are in it."),
           dict(q="Which way to change the assignment do you select?",
                o=["Assignment Change", "Change Leave Status", "Primary Indicator"], a=1,
@@ -165,8 +165,8 @@ LS_COURSE = dict(
 # ---------------------------------------------------------------------------------------------------- absence-records
 AR = "absence-records"
 AR_STEPS = [
-    s("Before you start: the approval email from the leave of absence team, with the dates.",
-      "The approval dates come from the leave of absence team in PEBC, in an email to you. In the example, the employee is "
+    s("Before you start: the approval email from the Leave team, with the dates.",
+      "The approval dates come from the Leave team in PEBC, in an email to you. In the example, the employee is "
       "out on FMLA and TMLA, covered by PTO, short-term disability, and paid parental leave."),
     s("Open the employee's Absences and Entitlements. On Existing Absences, select Add.",
       "Go to Our Workforce, Absences, and open the employee. Their Absences and Entitlements page lists Existing Absences. "
@@ -203,7 +203,7 @@ AR_COURSE = dict(
     intro=["A long leave is often covered by several types of time in a row: PTO for the waiting period, short-term "
            "disability, then paid parental leave, with FMLA running alongside. Each one is its own entry in the employee's "
            "absence record in Oracle.",
-           "Enter them from the approval email the leave of absence team sends you, in order, so the employee is paid "
+           "Enter them from the approval email the Leave team sends you, in order, so the employee is paid "
            "correctly and never twice."],
     watch=["While short-term disability pays the employee, record Unpaid Leave for those dates, so they aren't paid twice.",
            "Paid parental leave has 320 hours. Oracle flags dates that go over.",
@@ -220,9 +220,11 @@ AR_COURSE = dict(
           dict(q="How many hours of paid parental leave are available?",
                o=["320", "480", "160"], a=0,
                why="320 hours. Oracle flags dates that go over."),
-          dict(q="What does the absence record not track?",
-               o=["FMLA", "TMLA", "PTO"], a=1,
-               why="FMLA hours are entered as related transactions; TMLA isn't tracked in the absence record.")],
+          dict(q="How are the FMLA hours for the leave entered, and when?",
+               o=["480 hours, as related transactions, once everything is approved",
+                  "320 hours, on the absence record, when the leave starts",
+                  "480 hours, on the timesheet, after the employee returns"], a=0,
+               why="FMLA is 480 hours, entered as related transactions once everything is approved.")],
     video={"src": f"video/{AR}.mp4", "poster": f"video/{AR}.jpg", "title": "Managing employee absence records in Oracle",
            "narrated": True, "kind": "sim"},
     aid="Managing employee absence records, step by step",

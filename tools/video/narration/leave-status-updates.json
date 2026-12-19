@@ -1,64 +1,94 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Leave status updates (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings.",
-  "script": [
-    "Leave status updates. When an employee goes out on an approved leave, you change their leave status in Oracle with Change Assignment. When they come back, you change it back to active.",
-    "The leave of absence team emails you the approval letter, and the leave dates are in it. For F M L A or T M L A for a birth or adoption, some areas also require the parental leave calendar the leave team generates, to track the dates.",
-    "Go to Our Workforce and select Change Assignment. Search by name, business title, work email, or person number, and select the employee.",
-    "Leave every section off and select Continue.",
-    "Enter the date the leave starts. For the way to change the assignment, select Change Leave Status.",
-    "Select the reason that matches the approval. In the example the employee has approved F M L A for their own medical condition, so the reason is Leave, Medical Leave. Continue past Position override.",
-    "The employee will use P T O to cover the absence, so set Assignment Status to Paid Leave, Payroll Eligible.",
-    "Select Continue only if you need to adjust seniority dates. If not, select Submit.",
-    "When the employee returns, open Change Assignment for them again. Enter the return date, select Change Leave Status, and the reason for a return from paid leave. Continue past Info to include and Position override.",
-    "Change the Assignment Status from Paid Leave, Payroll Eligible back to Active, Payroll Eligible. Continue to adjust seniority dates if you need to; if not, Submit.",
-    "Three things to remember. Take the dates from the approval letter. Use Change Leave Status, not Assignment Change. Don't forget the return: back to Active, Payroll Eligible."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Leave status updates (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings. TMLA is no longer covered: those paragraphs are re-read in no-tmla.mp3 (Dec 17, 2026).",
+ "script": [
+  "Leave status updates. When the Leave team approves a leave, you change the employee's leave status in Oracle with Change Assignment: when the leave starts, when the S T D waiting period ends, and again when they come back.",
+  "The Leave team decides whether the F M L A is approved or denied, then notifies the employee, the supervisor, and you. The approval letter has the leave dates. For F M L A for a birth or adoption, some areas also require the parental leave calendar the Leave team generates, to track the dates.",
+  "Go to Our Workforce and select Change Assignment. Search by name, business title, work email, or person number, and select the employee.",
+  "Leave every section off and select Continue.",
+  "Enter the date the leave starts. For the way to change the assignment, select Change Leave Status.",
+  "Select the reason that matches the approval. In the example the employee has approved F M L A for their own medical condition, so the reason is Leave, Medical Leave. Continue past Position override.",
+  "The employee is approved for continuous leave and is using S T D. From the day the leave starts, set Assignment Status to Paid Leave, Payroll Eligible. That covers the two week S T D waiting period, and it tells the Benefits team the employee is on paid leave.",
+  "Select Continue only if you need to adjust seniority dates. If not, select Submit.",
+  "After the two week S T D waiting period, change the assignment again. Open Change Assignment for the employee, enter the day after the waiting period ends, select Change Leave Status, and the same leave reason. Continue past Info to include and Position override.",
+  "Set Assignment Status to Unpaid Leave, Payroll Eligible, for the rest of the F M L A period, and Submit. This sends a notification to Benefits to change how the payment is set up.",
+  "When the employee returns, open Change Assignment for them again. Enter the return date, select Change Leave Status, and the reason for a return from unpaid leave. Continue past Info to include and Position override.",
+  "Change the Assignment Status from Unpaid Leave, Payroll Eligible back to Active, Payroll Eligible. Continue to adjust seniority dates if you need to; if not, Submit.",
+  "While the employee is out, you also track their F M L A hours, and the P T O used during the S T D waiting period. For a non-exempt employee, enter the time in U K G as two entries: one for P T O and one for F M L A. U K G sends them to Oracle, which keeps the F M L A bank of time. For an exempt employee, enter it on the absence record in Oracle, with matching F M L A and P T O entries. After the waiting period, enter the unpaid time as a separate entry. That is the only way Payroll knows not to pay.",
+  "Two cases go differently. An employee caring for a family member can't use S T D, only F M L A. They use their P T O, then switch to Unpaid Leave, Payroll Eligible. For childbirth, the mother uses S T D: Paid Leave, Payroll Eligible for the two week hold, then Unpaid Leave, Payroll Eligible while she is on S T D.",
+  "Four things to remember. Take the dates from the approval letter, and use Change Leave Status, not Assignment Change. On S T D, it's Paid Leave for the two week waiting period, then Unpaid Leave. Don't forget the return: back to Active, Payroll Eligible. And if you leave or change jobs during someone's leave, tell the Leave team who will replace you, so they can manage the leave."
+ ],
+ "clips": [
+  [
+   0.0,
+   15.06,
+   "r2-dec18-0.mp3"
   ],
-  "clips": [
-    [
-      0.0,
-      11.93
-    ],
-    [
-      11.93,
-      27.42
-    ],
-    [
-      27.42,
-      37.9
-    ],
-    [
-      37.9,
-      41.42
-    ],
-    [
-      41.42,
-      48.16
-    ],
-    [
-      48.16,
-      61.85
-    ],
-    [
-      61.85,
-      69.96
-    ],
-    [
-      69.96,
-      76.51
-    ],
-    [
-      76.51,
-      91.54
-    ],
-    [
-      91.54,
-      103.38
-    ],
-    [
-      103.38,
-      116.35
-    ]
+  [
+   15.64,
+   35.38,
+   "r2-dec18-0.mp3"
   ],
-  "locked": true
+  [
+   27.42,
+   37.9
+  ],
+  [
+   37.9,
+   41.42
+  ],
+  [
+   41.42,
+   48.16
+  ],
+  [
+   48.16,
+   61.85
+  ],
+  [
+   35.94,
+   56.94,
+   "r2-dec18-0.mp3"
+  ],
+  [
+   69.96,
+   76.51
+  ],
+  [
+   57.18,
+   72.71,
+   "r2-dec18-0.mp3"
+  ],
+  [
+   73.2,
+   85.12,
+   "r2-dec18-0.mp3"
+  ],
+  [
+   85.71,
+   100.58,
+   "r2-dec18-0.mp3"
+  ],
+  [
+   101.04,
+   112.68,
+   "r2-dec18-0.mp3"
+  ],
+  [
+   113.29,
+   150.28,
+   "r2-dec18-0.mp3"
+  ],
+  [
+   150.94,
+   175.11,
+   "r2-dec18-0.mp3"
+  ],
+  [
+   175.87,
+   201.52,
+   "r2-dec18-0.mp3"
+  ]
+ ],
+ "locked": true
 }

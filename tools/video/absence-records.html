@@ -5,7 +5,7 @@
 <title>Managing employee absence records explainer</title>
 <!-- Explainer video source (HCM Academy kit, tools/video/engine). Built from the course "Managing employee absence records in Oracle". It follows the HCM
      recording of an employee's absence record: Our Workforce > Absences, the employee's Absences and Entitlements page (Existing Absences), and the New Absence
-     page for PTO, Unpaid Leave (short-term disability), and Parental Leave, in the Vanderbilt Redwood look. The approval email from the leave of absence team
+     page for PTO, Unpaid Leave (short-term disability), and Parental Leave, in the Vanderbilt Redwood look. The approval email from the Leave team
      in PEBC is a mock-up. Names, numbers, and dates are fictional. Every caption and narration line comes from the course. -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
@@ -65,7 +65,7 @@
 /* Redwood floating-label fields */
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl.bad{ border:2px solid #B3261E; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -77,7 +77,7 @@
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .gta{ height:96px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:8px 14px; font-size:15.5px; line-height:1.45; }
 .gta .lb{ font-size:11.5px; color:var(--o-ink2); margin-bottom:4px; }
-.gta.focus{ border:2px solid #1F5BA8; padding:7px 13px; }
+.gta.focus{ border:2px solid #312D2A; padding:7px 13px; }
 .gnote{ padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; display:flex; gap:10px; align-items:center; }
 .gnote svg{ width:20px; height:20px; color:#946E24; }
 /* New Absence */
@@ -97,12 +97,12 @@
 .ae .ptab{ margin-bottom:16px; }
 .ae .bar{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
 .ae .bar .field{ width:300px; }
-.ae .bar .clr{ font-size:13.5px; color:#2a6bb1; font-weight:500; margin-left:4px; }
+.ae .bar .clr{ font-size:13.5px; color:#312D2A; font-weight:500; margin-left:4px; }
 .ae .bar .sp{ flex:1; }
 .ae .bar .btn svg{ width:16px; height:16px; margin-right:6px; }
 .ae .otab .tr{ font-size:13.5px; min-height:48px; }
 .ae .otab .tr small{ display:block; color:var(--o-ink2); font-size:12px; }
-.st{ display:inline-block; padding:4px 11px; border-radius:14px; font-size:12.5px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
+.st{ display:inline-block; padding:4px 11px; border-radius:14px; font-size:12.5px; font-weight:600; background:#F1EFED; color:#312D2A; white-space:nowrap; }
 .st.ip{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
 .pst svg{ width:20px; height:20px; color:#508223; stroke-width:2.2; }
 .del svg{ width:18px; height:18px; color:var(--o-ink2); }
@@ -144,7 +144,7 @@ function aRow(id, ifl, st, dates, type, small, dur){ return { id:id, if:ifl, cel
 var SCH = '<span class="st">Scheduled</span>';
 
 VIDEO.set({ H:1700, steps:9 });
-var P = { ini:'NC', c:'#5A6E8A', name:'Nora Castillo', title:'Program Manager', num:'107254' };
+var P = { ini:'NC', c:'#6F6A65', name:'Nora Castillo', title:'Program Manager', num:'107254' };
 VIDEO.add(homeAbs(C.home({})));
 VIDEO.add(search('search', 'Absences', [{ id:'r-p', cells:['<b id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] }]));
 VIDEO.add(C.page('ae', C.title('Absences and Entitlements') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
@@ -153,13 +153,13 @@ VIDEO.add(C.page('ae', C.title('Absences and Entitlements') + C.pban({ ini:P.ini
   '<span class="chip">Time Period ' + I('down', 'width:14px;height:14px') + '</span><span class="chip">Status ' + I('down', 'width:14px;height:14px') + '</span><span class="chip">Processing Status ' + I('down', 'width:14px;height:14px') + '</span><span class="clr">Clear</span>' +
   '<span class="sp"></span><span class="btn sec" id="b-add">' + I('plus') + 'Add</span></div>' +
   '<div id="alist">' + C.table({ cols:'1fr 1.75fr 1.2fr .85fr 1.35fr 1.15fr .95fr .8fr .45fr', head:['Absence Status', 'Dates', 'Absence Type', 'Duration', 'Employer', 'Business Title', 'Certification Action', 'Processing Status', 'Delete'], rows:[
-    aRow('r-pl', 'r-pl', SCH, '3/3/2027 to 4/27/2027', 'Parental Leave', 'Paid parental leave', '320 Hours'),
-    aRow('r-ul', 'r-ul', SCH, '1/19/2027 to 2/26/2027', 'Unpaid Leave', 'STDI approved', '39 Calendar days'),
+    aRow('r-pl', 'r-pl', SCH, '3/1/2027 to 4/23/2027', 'Parental Leave', 'Paid parental leave', '320 Hours'),
+    aRow('r-ul', 'r-ul', SCH, '1/18/2027 to 2/28/2027', 'Unpaid Leave', 'STDI approved', '42 Calendar days'),
     aRow('r-fmla', 'r-fmla', SCH, '1/4/2027 to 3/26/2027', 'FMLA', 'Related transactions', '480 Hours'),
     aRow('r-pto', 'r-pto', SCH, '1/4/2027 to 1/15/2027', 'PTO', 'Reason: Sick', '80 Hours'),
     aRow('r-v1', null, '<span class="st ip">In progress</span>', '12/16/2026 to 12/18/2026', 'Vacation', '', '24 Hours'),
     aRow('r-v2', null, '<span class="st x">Completed</span>', '11/23/2026 to 11/24/2026', 'Vacation', '', '16 Hours')] }) + '</div>' +
-  '<div class="fmc" data-in="fm-note"><div><b>FMLA: 480 hours</b><small>Entered as related transactions, once the leave is approved</small></div><div><b>TMLA isn\'t tracked here</b><small>TMLA isn\'t tracked in the absence record</small></div></div></div>'));
+  '<div class="fmc" data-in="fm-note"><div><b>FMLA: 480 hours</b><small>Entered as related transactions, once the leave is approved</small></div></div></div>'));
 VIDEO.add(C.page('new', C.title('New Absence') + '<div class="fbtns"><span class="btn sec">Save</span><span class="btn cta" id="b-sub">Submit</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
   '<div class="nform" id="nform"><div class="row3" id="atop">' + fl({ id:'f-type', label:'Absence Type', bind:'atype', icon:'down', ddIf:'dd-type',
     dd:[['o-pto', 'PTO', '', 'hv-pto'], ['o-ul', 'Unpaid Leave', '', 'hv-ul'], ['o-pl', 'Parental Leave', '', 'hv-pl'], [null, 'Sick'], [null, 'Vacation']] }) + '</div>' +
@@ -182,18 +182,18 @@ VIDEO.add(C.page('new', C.title('New Absence') + '<div class="fbtns"><span class
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Manage employee absence <em>records</em></h1>', 'One leave, several types of time: each its own entry in the absence record.'));
 VIDEO.addCard('<div class="card gold" id="mailc"><div class="in" style="top:210px;width:820px"><div class="e">Before you start</div><h2>The approval email, with the dates.</h2>' +
-  '<p>From the leave of absence team in PEBC. Each type of time becomes its own absence entry.</p></div>' +
+  '<p>From the Leave team in PEBC. Each type of time becomes its own absence entry.</p></div>' +
   '<div class="seqx" data-in="mail-on" data-d=".9"><span class="pp"><small>Waiting period</small>PTO</span><span class="ar">&rsaquo;</span><span class="pp"><small>Unpaid Leave in Oracle</small>Short-term disability</span><span class="ar">&rsaquo;</span><span class="pp"><small>Parental Leave</small>Paid parental leave</span>' +
   '<span class="al"><b>FMLA</b>alongside, as related transactions</span></div>' +
-  '<div class="mail" data-in="mail-on" data-d=".3"><div class="hd"><div class="av" style="background:#4E5D7A">LA</div><div><b>Leave of Absence team, PEBC</b><small>To: you</small></div></div>' +
-  '<div class="sj">Leave approved: Nora Castillo</div><p>The leave is approved: FMLA and TMLA, for the birth of a child. Please enter the absences with these dates.</p>' +
-  '<div class="kv"><span>PTO</span><span><b>1/4/2027 to 1/15/2027</b><small>Waiting period</small></span><span>Short-term disability</span><span><b>1/19/2027 to 2/26/2027</b></span><span>Paid parental leave</span><span><b>From 3/3/2027</b></span></div></div></div>');
+  '<div class="mail" data-in="mail-on" data-d=".3"><div class="hd"><div class="av" style="background:#6F6A65">LT</div><div><b>Leave team, PEBC</b><small>To: you</small></div></div>' +
+  '<div class="sj">Leave approved: Nora Castillo</div><p>The leave is approved: FMLA, for the birth of a child. Please enter the absences with these dates.</p>' +
+  '<div class="kv"><span>PTO</span><span><b>1/4/2027 to 1/15/2027</b><small>Waiting period</small></span><span>Short-term disability</span><span><b>1/18/2027 to 2/28/2027</b></span><span>Paid parental leave</span><span><b>From 3/1/2027</b></span></div></div></div>');
 VIDEO.addCard(gold('after', 'After the 480 FMLA hours', 'Then PTO or paid parental leave.', [['First', 'FMLA: 480 hours', 'Related transactions, alongside the absences.'],
   ['Then', 'PTO', 'If the leave is structured that way.'], ['Or', 'Paid parental leave', 'Up to 320 hours, as the leave is set up.']], 'It depends on how the leave is structured.'));
-VIDEO.addCard(outro(['Unpaid Leave during short-term disability, so no one is paid twice.', 'Paid parental leave: 320 hours. Oracle flags anything over.', 'FMLA: 480 hours, as related transactions. TMLA isn\'t tracked here.']));
+VIDEO.addCard(outro(['Unpaid Leave during short-term disability, so no one is paid twice.', 'Paid parental leave: 320 hours. Oracle flags anything over.', 'FMLA: 480 hours, as related transactions, once approved.']));
 
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
-capS(1, 'Before you start: the approval email from the leave of absence team, with the dates.');
+capS(1, 'Before you start: the approval email from the Leave team, with the dates.');
 card('mailc'); flag('mail-on'); card('intro', false); wait(2.2); mark(1); hold(-.4);
 capS(2, "Open the employee's Absences and Entitlements. On Existing Absences, select Add.");
 card('mailc', false); wait(.5); camTo('#app-abs', 1.3, .8, 0, 0); wait(.3); press('#app-abs', null, .8); camTo(null, 1, 0); scene('search'); wait(.3);
@@ -208,9 +208,9 @@ camTo(null, 1, .6); wait(.2); press('#b-sub', null, .7); scene('ae'); flag('t-pt
 capS(4, "Short-term disability: add Unpaid Leave for those dates, so the employee isn't paid twice.");
 press('#b-add', null, .8); scene('new'); wait(.4); cam('#nform', 1.1, 0, 60);
 pickT('#o-ul', 'hv-ul', function(){ val('atype', 'Unpaid Leave'); flag('t-ul'); });
-fill('#f-ust', 'ust', '1/19/2027', .6); fill('#f-uen', 'uen', '2/26/2027', .6); val('udur', '39 Calendar days'); flag('unote'); move('#u-oe', .5); wait(.3); mark(4, '#nform'); hold(-.3);
+fill('#f-ust', 'ust', '1/18/2027', .6); fill('#f-uen', 'uen', '2/28/2027', .6); val('udur', '42 Calendar days'); flag('unote'); move('#u-oe', .5); wait(.3); mark(4, '#nform'); hold(-.3);
 capS(5, 'Comments: STDI and the approval dates. Optional, but handy later. Submit.');
-fill('#f-ucom', 'ucom', 'STDI approved 1/19/2027 to 2/26/2027', 1.6); wait(.4); hl('#udet'); wait(.6); mark(5, '#udet'); hold(.4); hl(null);
+fill('#f-ucom', 'ucom', 'STDI approved 1/18/2027 to 2/28/2027', 1.6); wait(.4); hl('#udet'); wait(.6); mark(5, '#udet'); hold(.4); hl(null);
 camTo(null, 1, .6); wait(.2); press('#b-sub', null, .7); scene('ae'); flag('t-ul', false); flag('unote', false); val('atype', ''); flag('r-ul'); wait(.4); hl('#r-ul'); wait(.8); hl(null);
 capS(6, 'Paid parental leave: Add, Parental Leave. Enter the actual date of birth.');
 press('#b-add', null, .8); scene('new'); wait(.4); cam('#nform', 1.1, 0, 60);
@@ -218,11 +218,11 @@ pickT('#o-pl', 'hv-pl', function(){ val('atype', 'Parental Leave'); flag('t-pl')
 fill('#f-ecd', 'ecd', '1/4/2027', .6); val('ecw', '1/3/27'); fill('#f-acd', 'acd', '1/4/2027', .6); wait(.3);
 move('#pl-wrt', .5); hl('#pl-birth'); wait(.8); mark(6, '#pl-birth'); hold(-.3); hl(null);
 capS(7, 'Enter the actual start and end dates. Oracle flags anything over the 320 hours. Submit.');
-fill('#f-pps', 'pps', '3/3/2027', .5); fill('#f-ppe', 'ppe', '4/27/2027', .5);
-fill('#f-aas', 'aas', '3/3/2027', .6); fill('#f-aae', 'aae', '5/4/2027', .6); val('aad', '360 Hours'); flag('warn'); wait(1.6);
-fill('#f-aae', 'aae', '4/27/2027', .6); val('aad', '320 Hours'); flag('warn', false); flag('plok'); move('#pl-gap', .5); wait(.2); mark(7, '#pl-actual'); hold(.6);
+fill('#f-pps', 'pps', '3/1/2027', .5); fill('#f-ppe', 'ppe', '4/23/2027', .5);
+fill('#f-aas', 'aas', '3/1/2027', .6); fill('#f-aae', 'aae', '4/30/2027', .6); val('aad', '360 Hours'); flag('warn'); wait(1.6);
+fill('#f-aae', 'aae', '4/23/2027', .6); val('aad', '320 Hours'); flag('warn', false); flag('plok'); move('#pl-gap', .5); wait(.2); mark(7, '#pl-actual'); hold(.6);
 camTo(null, 1, .6); wait(.2); press('#b-sub', null, .7); scene('ae'); flag('t-pl', false); flag('plok', false); val('atype', ''); flag('r-pl'); wait(.4); hl('#r-pl'); wait(.8); hl(null);
-capS(8, "Once approved, enter the related FMLA transactions: 480 hours. TMLA isn't tracked here.");
+capS(8, "Once approved, enter the related FMLA transactions: 480 hours.");
 flag('r-fmla'); wait(.3); hl('#r-fmla'); flag('fm-note'); wait(1.4); mark(8, '#r-fmla'); hold(-.3); hl(null);
 capS(9, 'After the 480 FMLA hours: PTO or paid parental leave, as the leave is set up.');
 card('after'); flag('after-on'); wait(1.8); mark(9); hold(-.4);

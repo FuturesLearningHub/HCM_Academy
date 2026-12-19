@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <title>Managing exempt time off explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). Oracle Absence pages (Absence Balance, Existing Absences, Add Absence, the approval
-     notification) are standard Oracle Redwood in the Vanderbilt look. The absence actions are reached from Our Workforce > Apps > Absences (rebuilt Dec 14, 2026); what that app shows, and the plan names, are placeholders until confirmed on screen.
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Dec 18, 2026: the HCM searches the employee by name (Our Workforce > Absences,
+     as in the absence-records recording) and works in that person's Absences and Entitlements page (Plans, Existing Absences, Add), not the Add Absence
+     quick action. The Absences and Entitlements and New Absence pages follow absence-records.html; the plan names and the row actions menu are placeholders.
      Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Managing Exempt Time Off in Oracle". -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
@@ -71,15 +72,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -101,7 +102,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -111,12 +112,18 @@
 .chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
 .chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
 .chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
-/* Our Workforce > Absences app (what the app shows is not confirmed: the three absence actions) */
-.aapp{ position:absolute; left:150px; top:220px; width:1140px; }
-.aapp .lbl2{ font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--o-ink2); margin-bottom:12px; }
-.aapp .row{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-.aapp .ai{ background:#fff; border:1px solid var(--o-line); border-radius:8px; padding:22px 24px; display:flex; gap:14px; align-items:center; font-size:16px; font-weight:600; }
-.aapp .ai svg{ width:26px; height:26px; color:#312D2A; }
+/* Absences and Entitlements (as in absence-records.html) */
+.ae{ position:absolute; left:150px; top:224px; width:1140px; }
+.ae .ptab{ margin-bottom:16px; }
+.ae .bar{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.ae .bar .field{ width:300px; }
+.ae .bar .clr{ font-size:13.5px; color:#312D2A; font-weight:500; margin-left:4px; }
+.ae .bar .sp{ flex:1; }
+.ae .bar .btn svg{ width:16px; height:16px; margin-right:6px; }
+.ae .otab{ overflow:visible; }
+.ae .otab .tr{ position:relative; font-size:13.5px; min-height:48px; }
+.ae .otab .tr small{ display:block; color:var(--o-ink2); font-size:12px; }
+.ae .otab .omenu{ right:10px; top:44px; }
 </style>
 
 <style>
@@ -138,7 +145,7 @@
 .arow{ position:relative; display:grid; grid-template-columns:1.3fr 1.5fr .8fr 1.5fr 36px; align-items:center; gap:14px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:15px 20px; margin-bottom:12px; font-size:15px; }
 .arow small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
 .arow b{ font-weight:600; }
-.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
+.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#F1EFED; color:#312D2A; white-space:nowrap; }
 .st.ok{ background:#E3EFE0; color:#2F6127; } .st.wait{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
 .arow .omenu{ right:10px; top:54px; }
 .kv2{ display:grid; grid-template-columns:200px 1fr; row-gap:14px; font-size:15px; margin:0; }
@@ -174,7 +181,7 @@ function gflow(id, flow, P, L, k, body, btns){ return C.page(id, '<div class="gf
   '<div class="gbody">' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k, L) + '</div>'); }
 function search(id, title, rows, cols, head){ return C.page(id, '<div class="tbar"><div class="tt">' + I('back') + title + '</div></div>' +
   '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, work email, or person number</span></span></div></div>' +
-  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Termination Date</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
   '<div class="tres" data-if="res">' + C.table({ cols:cols || '1.3fr 1.6fr .9fr 1fr 1.3fr .8fr', head:head || ['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:rows }) + '</div>'); }
 function cbm(rows){ return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
   C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:rows }) + '</div>'); }
@@ -208,15 +215,20 @@ function empPage(P, wr, asg){ return C.page('emp', C.title('Employment Info') + 
   '<div class="ecard"><h4>Assignment</h4><dl>' + asg.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div></div>'); }
 /* home page with a hit area over the header bell (svg has no offsetParent) */
 function homeB(o){ return C.home(o).replace(/<\/section>$/, '<div id="bellhit" style="position:absolute;left:1346px;top:25px;width:36px;height:36px;border-radius:4px"></div></section>'); }
-/* Our Workforce > Apps > Absences: the home with an id on that tile, and the app page with the absence actions */
+/* Our Workforce > Absences: the home with an id on that tile (it opens a person search, then the person's Absences and Entitlements) */
 function homeAbs(h){ var k = h.lastIndexOf('<div class="tile"><svg class="i"><use href="#i-absence"/></svg>Absences'); return h.slice(0, k) + '<div class="tile" id="app-abs">' + h.slice(k + 18); }
-function absApp(){ return C.page('absapp', C.title('Absences', { sub:'Our Workforce' }) + '<div class="aapp"><div class="lbl2">Actions</div><div class="row" id="abs-acts">' +
-  [['abs-add', 'cal', 'Add Absence'], ['abs-exist', 'calclock', 'Existing Absences'], ['abs-bal', 'calc', 'Absence Balance']].map(function(x){ return '<div class="ai" id="' + x[0] + '">' + I(x[1]) + '<span>' + x[2] + '</span></div>'; }).join('') + '</div></div>'); }
-function wfAbs(id){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
-  camTo('#app-abs', 1.3, .8, 0, 0); wait(.3); press('#app-abs', null, .8); camTo(null, 1, 0); scene('absapp'); wait(.3);
-  if (id){ camTo('#abs-acts', 1.1, .8, 0, 0); wait(.3); press(id + ' span', null, .8); camTo(null, 1, 0); } }
+/* the person's Absences and Entitlements: Existing Absences and Plans tabs, Add on Existing Absences */
+function aeRow(r){ return { id:r.id, if:r.if, cells:[r.st, r.dates, '<b>' + r.type + '</b>' + (r.small ? '<small>' + r.small + '</small>' : ''), r.dur, 'Vanderbilt University', P.title,
+  r.kb ? '<span class="kebab" id="' + r.id + '-kb">' + I('kebab') + '</span><div class="omenu" data-if="' + r.id + '-m"><div id="' + r.id + '-edit">Edit</div><div id="' + r.id + '-wd" class="hov">Withdraw</div></div>' : ''] }; }
+function absAE(P, rows, plans){ return C.page('ae', C.title('Absences and Entitlements') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="ae" id="ae"><div class="ptab" id="ae-tabs"><span id="tab-exist" data-cls="!plans:on">Existing Absences</span><span id="tab-plans" data-cls="plans:on">Plans</span><span>Entitlement Agreements</span></div>' +
+  '<div data-if="!plans"><div class="bar" id="ae-bar"><div class="field">' + I('search') + '<span class="grow"><span class="ph">Search by type</span></span></div>' +
+  '<span class="chip">Time Period ' + I('down', 'width:14px;height:14px') + '</span><span class="chip">Status ' + I('down', 'width:14px;height:14px') + '</span><span class="clr">Clear</span>' +
+  '<span class="sp"></span><span class="btn sec" id="b-add">' + I('plus') + 'Add</span></div>' +
+  '<div id="alist">' + C.table({ cols:'1.5fr 1.7fr 1.1fr .8fr 1.3fr 1.2fr .4fr', head:['Absence Status', 'Dates', 'Absence Type', 'Duration', 'Employer', 'Business Title', ''], rows:rows.map(aeRow) }) + '</div></div>' +
+  '<div data-if="plans" id="baltab">' + C.table({ cols:'1.6fr 1fr 1fr 1fr', head:['Plan', 'Balance', 'Used This Year', 'As-of Date'], rows:plans }) + '</div></div>'); }
 /* Oracle Absence pages */
-function absAdd(P, o){ return C.page('add', C.title('Add Absence') + '<div class="fbtns"><span class="btn sec">Cancel</span><span class="btn cta" id="b-asub">Submit</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+function absAdd(P, o){ return C.page('add', C.title(o.title || 'Add Absence') + '<div class="fbtns"><span class="btn sec">Cancel</span><span class="btn cta" id="b-asub">Submit</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
   '<div class="abs"><div class="aform" id="aform"><div class="row2" id="atop">' +
   fl({ id:'f-type', label:'Absence Type', bind:'atype', icon:'down', ddIf:'dd-type', dd:o.types }) + fl({ id:'f-arsn', label:'Absence Reason', bind:'arsn', icon:'down' }) + '</div>' +
   '<div class="row2" id="adates">' + fl({ id:'f-start', label:'Start Date', bind:'astart', icon:'cal' }) + fl({ id:'f-end', label:'End Date', bind:'aend', icon:'cal' }) +
@@ -233,40 +245,35 @@ function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.n
 VIDEO.set({ H:1700, steps:7 });
 var P = { ini:'QH', c:'#7A5C2E', name:'Quinn Harper', title:'Senior Accountant', num:'106517' };
 VIDEO.add(homeAbs(homeB({ notif:'Absence request: Quinn Harper' })));
-VIDEO.add(absApp());
-VIDEO.add(search('search', 'Absence Balance', [{ id:'r-p', cells:['<b id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] }]));
-VIDEO.add(C.page('balp', C.title('Absence Balance') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
-  '<div class="lp" style="top:236px" id="baltab">' + C.table({ cols:'1.6fr 1fr 1fr 1fr', head:['Plan', 'Balance', 'Used This Year', 'As-of Date'], rows:[
-    { id:'b-vac', cells:['<b>Vacation</b>', '<b>12 Days</b>', '6 Days', '12/14/2026'] }, { cells:['<b>Sick</b>', '<b>8 Days</b>', '2 Days', '12/14/2026'] }] }) + '</div>'));
-VIDEO.add(absExist(P, [
+VIDEO.add(search('search', 'Absences', [{ id:'r-p', cells:['<b id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] }]));
+VIDEO.add(absAE(P, [
   { id:'e0', if:'new', type:'Vacation', small:'Submitted today', dates:'12/23/2026 to 12/24/2026', dur:'1.5 Days', st:'<span class="st wait">Awaiting approval</span>' },
   { id:'e1', type:'Vacation', small:'Submitted', dates:'12/21/2026 to 12/22/2026', dur:'2 Days', st:'<span class="st wait" data-if="!apd">Awaiting approval</span><span class="st ok" data-if="apd">Scheduled</span>' },
   { id:'e2', type:'Vacation', small:'Approved', dates:'12/28/2026 to 12/30/2026', dur:'3 Days', kb:true,
     st:'<span class="st ok" data-if="!wd">Scheduled</span><span class="st wait" data-if="wd">Awaiting withdrawal approval</span>' },
-  { id:'e3', type:'Sick', small:'Approved', dates:'11/9/2026', dur:'1 Day', st:'<span class="st ok">Completed</span>' }]));
+  { id:'e3', type:'Sick', small:'Approved', dates:'11/9/2026', dur:'1 Day', st:'<span class="st ok">Completed</span>' }],
+  [{ id:'b-vac', cells:['<b>Vacation</b>', '<b>12 Days</b>', '6 Days', '12/14/2026'] }, { cells:['<b>Sick</b>', '<b>8 Days</b>', '2 Days', '12/14/2026'] }]));
 VIDEO.add(absAppr(P, [['Absence Type', 'Vacation'], ['Start Date', '12/21/2026'], ['End Date', '12/22/2026'], ['Duration', '2 Days (16 Hours)'], ['Submitted By', P.name], ['Status', 'Awaiting approval']]));
-VIDEO.add(absAdd(P, { types:[['o-vac', 'Vacation'], [null, 'Sick']], bal:[['Vacation', '12 Days']] }));
+VIDEO.add(absAdd(P, { title:'New Absence', types:[['o-vac', 'Vacation'], [null, 'Sick']], bal:[['Vacation', '12 Days']] }));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Manage exempt time <em>off</em></h1>', 'Exempt (monthly) employees\' time off is managed in Oracle, not UKG. Three absence actions: Add Absence, Existing Absences, and Absence Balance.'));
-VIDEO.addCard(gold('cut', 'Before payroll', 'Finish before the exempt payroll cutoff.', [['Source of truth', 'HR/Payroll Calendar', 'Check it for the cutoff.'], ['Before the cutoff', 'Approve and enter', 'Exempt time off in Oracle.']]));
+VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Manage exempt time <em>off</em></h1>', 'Exempt (monthly) employees\' time off is managed in Oracle, not UKG. Only managers approve it. Search for the employee by name and work in their Absences and Entitlements.'));
+VIDEO.addCard(gold('cut', 'Before payroll', 'Finish before the exempt payroll cutoff.', [['Source of truth', 'HR/Payroll Calendar', 'Check it for the cutoff.'], ['Before the cutoff', 'Enter and follow up', 'Exempt time off in Oracle.']]));
 VIDEO.addCard(outro(['Exempt time off belongs in Oracle.', 'Non-exempt time off belongs in UKG.', 'Check exempt status before you enter anything.']));
 
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
-capS(1, 'Our Workforce, Apps, Absences: find Add Absence, Existing Absences, and Absence Balance.');
-card('intro', false); wait(.5); wfAbs(null);
-camTo('#abs-acts', 1.1, .9, 0, 0); wait(.3); hl('#abs-acts'); wait(1); mark(1, '#abs-acts'); hold(-.3); hl(null);
-capS(2, 'Check the balance with Absence Balance before you approve or enter time.');
-press('#abs-bal span', null, .8); camTo(null, 1, 0); scene('search'); wait(.3);
-fill('#t-search', 'ts', P.name, .7); flag('res'); wait(.4); press('#n-p', null, .7); scene('balp'); wait(.4); hl('#baltab'); wait(1); mark(2, '#baltab'); hold(-.3); hl(null);
+capS(1, 'Search for the employee by name, then open their Absences and Entitlements.');
+card('intro', false); wait(.5); camTo('#app-abs', 1.3, .8, 0, 0); wait(.3); press('#app-abs', null, .8); camTo(null, 1, 0); scene('search'); wait(.3);
+fill('#t-search', 'ts', P.name, .7); flag('res'); wait(.4); press('#n-p', null, .7); scene('ae'); wait(.5); hl('#ae-tabs'); wait(.8); mark(1, '#ae'); hold(-.3); hl(null);
+capS(2, 'Check the balance on the Plans tab before you enter time.');
+press('#tab-plans', function(){ flag('plans'); }, .7); wait(.4); hl('#baltab'); wait(1); mark(2, '#baltab'); hold(-.3); hl(null);
 capS(3, 'Review what is already recorded in Existing Absences.');
-scene('exist'); wait(.5); hl('#alist'); wait(1); mark(3, '#alist'); hold(-.3); hl(null);
-capS(4, 'Approve requests from the notifications bell: approve, reject, or push back.');
-scene('home'); flag('tab-wf'); wait(.4); press('#bellhit', function(){ flag('notif'); }, .9); wait(.5); press('#n-item', function(){ flag('notif', false); }, .7); scene('appr'); wait(.4);
-hl('#apanel'); wait(.8); hl(null); move('#b-appr', .7); hl('#appr-btns'); wait(.5); mark(4, '#appr-btns'); hold(.4); click(function(){ hl(null); flag('apd'); }); wait(.3);
-capS(5, 'Enter time off for someone with Add Absence when needed.');
-scene('add'); wait(.4); cam('.abs', 1.15, 0, -50); pickG('#f-type', 'dd-type', '#o-vac', function(){ val('atype', 'Vacation'); flag('bal'); });
-fill('#f-start', 'astart', '12/23/2026', .6); fill('#f-end', 'aend', '12/24/2026', .6); fill('#f-dur', 'adur', '1.5 Days', .5); wait(.4); mark(5, '.abs'); hold(.6);
-camTo(null, 1, .6); wait(.2); press('#b-asub', null, .7); scene('exist'); flag('new'); wait(.4);
+press('#tab-exist', function(){ flag('plans', false); }, .7); wait(.4); hl('#alist'); wait(1); mark(3, '#alist'); hold(-.3); hl(null);
+capS(4, 'Only managers approve exempt time off. Still awaiting approval near the cutoff? Follow up with the manager.');
+wait(.3); cam('#e1', 1.2, 0, 60); hl('#e1'); wait(1.2); mark(4, '#e1'); hold(.4); hl(null); camTo(null, 1, .4); wait(.3);
+capS(5, 'Enter time off: on Existing Absences, select Add. Full days (8 hours) or half days (4 hours) only.');
+cam('#ae-bar', 1.2, 200, 0); press('#b-add', null, .8); camTo(null, 1, 0); scene('add'); wait(.4); cam('.abs', 1.15, 0, -50); pickG('#f-type', 'dd-type', '#o-vac', function(){ val('atype', 'Vacation'); });
+fill('#f-start', 'astart', '12/23/2026', .6); fill('#f-end', 'aend', '12/24/2026', .6); fill('#f-dur', 'adur', '1.5 Days', .5); wait(.4); mark(5, '#aform'); hold(.6);
+camTo(null, 1, .6); wait(.2); press('#b-asub', null, .7); scene('ae'); flag('new'); wait(.4);
 capS(6, "Correct mistakes in Existing Absences: edit or withdraw, don't double-enter.");
 cam('#e2', 1.2, 0, 60); press('#e2-kb', function(){ flag('e2-m'); }, .8); wait(.5); move('#e2-wd', .5); mark(6, '#e2'); hold(.4);
 click(function(){ flag('e2-m', false); flag('wd'); }); wait(.8); hold(-.3);

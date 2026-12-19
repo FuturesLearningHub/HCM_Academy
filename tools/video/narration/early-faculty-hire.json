@@ -1,95 +1,97 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, re-voiced Dec 16, 2026 after the Hire an Employee pages were matched to an HCM recording of a faculty hire, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Early faculty hire. Dec 16, 2026: Compliance Request Form added for the background check (-crf).",
-  "script": [
-    "Early faculty hire in Oracle HCM. Sometimes you pay a new hire before their official start date, such as a relocation amount or a signing bonus that's reported on a W-2.",
-    "First, pick the route. Should the person be benefits eligible before they start? If not, you hire them into an affiliate position. If so, and that's most new faculty, you hire them early, with no salary until the academic year. Summer eligibility is a third case.",
-    "Not eligible? Create a position for your department with job code nine nine zero three two, Compensated, Pre-Employee.",
-    "Then open Our Workforce, and under Quick Actions, select Hire an Employee. On Info to include, turn on Payroll details and Compensation, and leave Salary off. Enter the hire date. The legal employer is The Vanderbilt University.",
-    "Enter the person's date of birth, Social Security number, and home address. Oracle needs them, even though the affiliate position needs no I-9.",
-    "On When and why, select the nine nine zero three two position. On the Assignment page, check what it brings: zero hours, Temporary, Part time, and the assignment category Affiliated Individual with no employment relationship. They come from the position, so set them there.",
-    "Set the payroll to Regular Monthly, and leave the salary blank.",
-    "Then add the payment in Compensation. Under Plan, choose Add One-Time or Recurring Payment. The option choices are Lump Sum Payment, Sign on Bonus, and Relocation. Then enter the amount.",
-    "A background check is needed only if the person needs access to people, buildings, or systems for more than five days. Then request it from PEBC, the Pre-Employment Background Check team, on the Compliance Request Form. Otherwise, the affiliate position needs no background check, and no I-9.",
-    "After the hire is fully approved, set up costing for the payment. If the person can't get into Oracle for direct deposit, send a form to Payroll. And when employment begins, terminate the affiliate record, and rehire them into their actual position.",
-    "Now the second route. If the faculty member should be benefits eligible, hire them on the first period they get paid. Turn on Payroll details and Compensation, and leave Salary off. Use the payroll for the academic year, such as Academic Monthly.",
-    "Leave the salary off the hire. Instead, in Compensation, add the plan Add One-Time or Recurring Payment, and the right option, such as Lump Sum Payment.",
-    "Select the correct Faculty Appointment Type. If the faculty member should be fully benefits eligible but works less than point seven five F T E, enter them as full-time, enter the real F T E, and select Faculty-Full Status Partial Load.",
-    "Then submit a separate salary change, effective the first pay period of the academic year.",
-    "If the faculty member becomes benefits eligible in the summer before the contract starts, the hire date is when eligibility begins. Their salary is zero until the academic year, so add the Annual Base Benefit Rate, A B B R, with their actual salary. Clear Ongoing, and end it the day before the salary starts, such as August fifteenth.",
-    "Track each transaction in Created by Me. Questions go to Employee Records.",
-    "Three things to remember. Pick the route by benefits eligibility before the start date. Never put a salary on an early hire. And for an affiliate, terminate and rehire when they start."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, re-voiced Dec 16, 2026 after the Hire an Employee pages were matched to an HCM recording of a faculty hire, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Early faculty hire. Dec 16, 2026: Compliance Request Form added for the background check (-crf). Dec 17: faculty and costing reviewers' edits re-voiced from fb-*.mp3.",
+ "script": [
+  "Early faculty hire in Oracle HCM. Sometimes you pay a new hire before their official start date, such as a relocation amount or a signing bonus that's reported on a W-2.",
+  "First, pick the route. Should the person be benefits eligible before they start? If not, you hire them into an affiliate position. If so, and that's most new faculty, you hire them early, with no salary until the academic year. Summer eligibility is a third case.",
+  "Not eligible? Create a position for your department with job code nine nine zero three two, Compensated, Pre-Employee.",
+  "Then open Our Workforce, and under Quick Actions, select Hire an Employee. On Info to include, turn on Payroll details and Compensation, and leave Salary off. Enter the hire date. The legal employer is The Vanderbilt University.",
+  "Enter the person's date of birth, Social Security number, and home address. Oracle needs them, even though the affiliate position needs no I-9.",
+  "On When and why, select the nine nine zero three two position. On the Assignment page, check what it brings: zero hours, Temporary, Part time, and the assignment category Affiliated Individual with no employment relationship. They come from the position, so set them there.",
+  "Set the payroll to Regular Monthly, and leave the salary blank.",
+  "Then add the payment in Compensation. Under Plan, choose Add One-Time or Recurring Payment. The option choices are Lump Sum Payment, Sign on Bonus, and Relocation. Then enter the amount.",
+  "A background check is needed only if the person needs access to people, buildings, or systems for more than five days. Then request it from PEBC, the Pre-Employment Background Check team, on the Compliance Request Form. Otherwise, the affiliate position needs no background check, and no I-9.",
+  "After the hire is fully approved, set up costing for the payment. If the person can't get into Oracle for direct deposit, send a form to Payroll. And when employment begins, terminate the affiliate record, and rehire them into their actual position.",
+  "Now the second route. If the faculty member should be benefits eligible, the hire date matches the date on their appointment letter, which may also be called the contract or offer letter. Turn on Payroll details and Compensation, and leave Salary off. Use the payroll for the academic year, such as Academic Monthly.",
+  "Leave the salary off the hire. Instead, in Compensation, add the plan Add One-Time or Recurring Payment, and the right option, such as Lump Sum Payment.",
+  "Select the correct Faculty Appointment Type. If the faculty member should be fully benefits eligible but works less than point seven five F T E, enter them as full-time, enter the real F T E, and select Faculty-Full Status Partial Load.",
+  "Then submit a separate salary change, effective the first pay period of the academic year.",
+  "If the faculty member becomes benefits eligible in the summer before the contract starts, use the hire date on the appointment letter, when eligibility begins. Their salary is zero until the academic year, so add the Annual Base Benefit Rate, A B B R, with their actual salary. Clear Ongoing, and end it the day before the salary starts, such as August fifteenth.",
+  "Track each transaction in Created by Me. Questions go to Employee Records.",
+  "Three things to remember. Pick the route by benefits eligibility before the start date. Never put a salary on an early hire. And for an affiliate, terminate and rehire when they start."
+ ],
+ "clips": [
+  [
+   0.0,
+   12.43
   ],
-  "clips": [
-    [
-      0.0,
-      12.43
-    ],
-    [
-      12.93,
-      31.29
-    ],
-    [
-      31.88,
-      40.1
-    ],
-    [
-      40.52,
-      54.99
-    ],
-    [
-      55.41,
-      63.41
-    ],
-    [
-      63.82,
-      84.88
-    ],
-    [
-      85.33,
-      92.09
-    ],
-    [
-      92.51,
-      105.19
-    ],
-    [
-      0.0,
-      19.96,
-      "early-faculty-hire-crf.mp3"
-    ],
-    [
-      120.13,
-      135.4
-    ],
-    [
-      135.96,
-      152.5
-    ],
-    [
-      152.91,
-      163.83
-    ],
-    [
-      164.25,
-      180.71
-    ],
-    [
-      181.08,
-      186.64
-    ],
-    [
-      187.22,
-      210.08
-    ],
-    [
-      210.54,
-      216.04
-    ],
-    [
-      216.57,
-      229.41
-    ]
+  [
+   12.93,
+   31.29
   ],
-  "locked": false
+  [
+   31.88,
+   40.1
+  ],
+  [
+   40.52,
+   54.99
+  ],
+  [
+   55.41,
+   63.41
+  ],
+  [
+   63.82,
+   84.88
+  ],
+  [
+   85.33,
+   92.09
+  ],
+  [
+   92.51,
+   105.19
+  ],
+  [
+   0.0,
+   19.96,
+   "early-faculty-hire-crf.mp3"
+  ],
+  [
+   120.13,
+   135.4
+  ],
+  [
+   0.0,
+   20.63,
+   "fb-faculty.mp3"
+  ],
+  [
+   152.91,
+   163.83
+  ],
+  [
+   164.25,
+   180.71
+  ],
+  [
+   181.08,
+   186.64
+  ],
+  [
+   21.16,
+   45.11,
+   "fb-faculty.mp3"
+  ],
+  [
+   210.54,
+   216.04
+  ],
+  [
+   216.57,
+   229.41
+  ]
+ ],
+ "locked": true
 }

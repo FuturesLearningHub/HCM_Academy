@@ -1,28 +1,31 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "Paragraphs 0 to 4 and 12 are the original read (ukg-time-cards.mp3); the rest were re-voiced on Dec 15, 2026 (ukg-time-cards-g3.mp3) when the course was merged to 14 steps. Recreation of the Guidde walkthrough Managing Time Cards and PTO in Kronos UKG, in HCM Academy style. One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py; the cut between paragraphs 8 and 9 set by hand from the pause list; locked. clips[i] plays when segment i of the scene starts.",
+  "note": "Dec 18, 2026: rebuilt to 18 segments for the payroll edits (HCM can fix and approve when the manager is unavailable, Monday noon deadline, exceptions, holiday pay codes, correcting timesheets; Control Center and PTO increments removed). Paragraphs 1 to 4 and 14 are the original read (ukg-time-cards.mp3); 8, 11 and 15 are from ukg-time-cards-g3.mp3 (Dec 15); the rest were voiced on Dec 18 (ukg-time-cards-dec18.mp3) and cut by align(). Locked. clips[i] plays when segment i starts.",
   "script": [
-    "UKG time cards: managing time cards and P T O. As the HCM, you check your non-exempt employees' time cards every week, and step in when an employee can't enter their own time. Entering time is the employee's job. Approving is the line manager's.",
+    "U K G time cards: the weekly check, edits, and time off. As the H C M, you check your non-exempt employees' time cards every week. Entering time is the employee's job. The line manager approves first. If the manager is unavailable for any reason, you fix the time card and approve it, before the Monday noon deadline.",
     "Start in Oracle. On the home page, on the Me tab, under Apps, select UKG, Kronos, Timesheets.",
     "UKG opens on its home page. Scroll down to Links, and under Time, select By Pay Period. Timesheets, By Pay Period, opens on the most recently completed pay period.",
     "Filter to your employees. Use the filter row under the column headings. In this example, type the business unit under Business Unit, then select Refresh to update the list.",
     "Now choose the pay period you're reviewing or updating. Use the arrows on either side of Pay Period to move between periods. The date range shows the pay period for those employees.",
-    "Now check each employee. The Approval State column shows Open, Submitted, or Approved, PayPrep Ready. Open a time card to review the punches. Each row is a day with In and Out punches and the hours they total. A missing punch shows as an exception, in color. Look for a missing In or Out, a scheduled workday with no punches, and unusually long or short days. Where the employee has a schedule, compare the punches with it. Ask the line manager to resolve exceptions before they approve.",
-    "If a time card is missing or late, contact the line manager. Give them the employee's name, the pay period, and what's missing, such as no punches on Tuesday. Ask them to correct and approve it before the Time Card Due deadline on the H R and Payroll Calendar. Holiday weeks move it. Follow up every week, or every pay period for biweekly employees, until every time card shows Approved.",
+    "Now check each employee. The Approval State column shows Open, Submitted, or Approved, PayPrep Ready. Open a time card to review the punches. Each row is a day with In and Out punches and the hours they total. Look for a missing In or Out, a scheduled workday with no punches, and unusually long or short days.",
+    "When punches don't match the employee's schedule, U K G flags an exception. Exceptions only show for employees who have a schedule. Early In, Early Out, Late In, and Late Out are highlighted yellow. Attendance exceptions for union employees, such as absent or tardy, are highlighted orange. If the schedule changed at the last minute, update the schedule rather than deleting the exception. To clear one, use the trash can next to it, or the Exceptions tab, and add a comment saying why.",
+    "If a time card is missing or late, contact the line manager first. Give them the employee's name, the pay period, and what's missing, such as no punches on Tuesday. If the manager is unavailable for any reason, fix the time card and approve it yourself. Either way, it must be approved before the Monday noon deadline. Holiday weeks can move it, so check the H R and Payroll Calendar.",
     "If there's an error you can't resolve, contact payroll. Give them the employee's name and I D, the pay period, what the time card shows, and what you expected. Payroll decides whether a correction or an off-cycle payment is needed.",
-    "Know the approval chain. The employee submits their time card, and the line manager approves it. The manager's approval is the sign-off. Then payroll locks the time cards to pull the time into Oracle. After that, an approval can't be removed unless payroll unlocks it first.",
-    "If an employee couldn't submit their own time card, check the box next to their name and choose Submit. Then the line manager approves it, not you. Reject sends a time card back so it can be corrected. Remember, entering time is the employee's job. You step in for a system glitch, or a secondary time type, like P T O.",
+    "Know the approval chain. The employee submits their time card. The line manager approves it. If the manager is unavailable, the H C M approves it instead. Then payroll locks the time cards to pull the time into Oracle. After that, an approval can't be removed unless payroll unlocks it first.",
+    "If an employee couldn't submit their own time card, check the box next to their name and choose Submit. Then the line manager approves it, or you do, if the manager is unavailable. Reject sends a time card back so it can be corrected. Remember, entering time is the employee's job. You step in for a system glitch, or a secondary time type, like P T O.",
     "To enter P T O for an employee, check the box and select View. Their time card opens in Timesheet Edit. Find the day, and click the plus sign to add a new row. A pay code can't go on a row that already has punches. The new row shows the employee's assignment.",
-    "Enter From and To for the hours, in the increment your P T O policy allows. Here, eight a.m. to twelve p.m. Raw Total shows four hours. In the Time Off column, open the list and select Browse. Find the pay code, P T O Vacation, and select it.",
+    "Enter From and To for the hours. Here, eight a.m. to twelve p.m. Raw Total shows four hours. In the Time Off column, open the list and select Browse. Find the pay code, P T O Vacation, and select it.",
+    "Holiday pay is entered the same way, with a holiday pay code. If the time off falls on the holiday itself, use Holiday. If it's a supplemental day taken for the holiday, use Holiday Alternative.",
     "Scroll up and click Save. This is an open pay period, so don't click Submit; you'd have to edit, update, and resubmit the time card later. You can always come back, review the time, and make adjustments.",
     "Confirm the entry saved. Close the time card and open it again. The row should show the pay code and the hours. If it's missing, the save didn't go through, so enter it again.",
-    "Time off requests. Employees request time off in U K G. The line manager approves or refuses each request in Control Center, under employee requests. Only approved time off appears on the time card, so look for requests still pending.",
-    "Three things to remember. In an open pay period, save, don't submit. One person doesn't both submit and approve the same time card: if you submit for an employee, the line manager approves it. And exempt employees' time off is managed in Oracle, not U K G."
+    "Need to correct a time card? Where it sits in the workflow decides how. Submitted, but not approved: the employee can reopen it, or you or the line manager can edit it and save. Approved, but not paid: only the line manager or the H C M can edit it. Save, and it stays approved. Already paid: open the pay period and click Correct. Add a comment, and select Correct. Update the time, then submit and approve. The adjustment flows to the employee's next paycheck.",
+    "Three things to remember. The line manager approves first, but if they're unavailable, you fix and approve the time card before Monday noon. In an open pay period, save, don't submit. And exempt employees' time off is managed in Oracle, not U K G. For more payroll and U K G help, see the timesheet F A Qs on the H R payroll information page."
   ],
   "clips": [
     [
       0.0,
-      17.72
+      22.38,
+      "ukg-time-cards-dec18.mp3"
     ],
     [
       18.3,
@@ -41,14 +44,19 @@
       65.07
     ],
     [
-      0,
-      35.08,
-      "ukg-time-cards-g3.mp3"
+      22.92,
+      43.03,
+      "ukg-time-cards-dec18.mp3"
     ],
     [
-      35.08,
-      62.52,
-      "ukg-time-cards-g3.mp3"
+      43.32,
+      78.75,
+      "ukg-time-cards-dec18.mp3"
+    ],
+    [
+      79.25,
+      104.33,
+      "ukg-time-cards-dec18.mp3"
     ],
     [
       62.52,
@@ -56,14 +64,14 @@
       "ukg-time-cards-g3.mp3"
     ],
     [
-      77.88,
-      96.7,
-      "ukg-time-cards-g3.mp3"
+      104.76,
+      127.39,
+      "ukg-time-cards-dec18.mp3"
     ],
     [
-      96.7,
-      119.08,
-      "ukg-time-cards-g3.mp3"
+      127.69,
+      150.75,
+      "ukg-time-cards-dec18.mp3"
     ],
     [
       119.08,
@@ -71,9 +79,14 @@
       "ukg-time-cards-g3.mp3"
     ],
     [
-      137.58,
-      156.46,
-      "ukg-time-cards-g3.mp3"
+      151.13,
+      163.53,
+      "ukg-time-cards-dec18.mp3"
+    ],
+    [
+      163.94,
+      178.27,
+      "ukg-time-cards-dec18.mp3"
     ],
     [
       123.46,
@@ -85,14 +98,14 @@
       "ukg-time-cards-g3.mp3"
     ],
     [
-      168.74,
-      186.68,
-      "ukg-time-cards-g3.mp3"
+      178.65,
+      212.11,
+      "ukg-time-cards-dec18.mp3"
     ],
     [
-      186.8,
-      207.42,
-      "ukg-time-cards-g3.mp3"
+      212.59,
+      236.32,
+      "ukg-time-cards-dec18.mp3"
     ]
   ],
   "locked": true

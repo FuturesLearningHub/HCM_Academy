@@ -72,7 +72,7 @@
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
 .fl.off{ background:#EFEDEA; border-color:#E2DED9; color:#a9a49e; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
@@ -101,7 +101,7 @@
 .ro2{ display:grid; grid-template-columns:1fr 1fr 40px; gap:16px 28px; border-bottom:1px solid #DCD8D3; padding:0 0 18px; font-size:15.5px; width:620px; }
 .ro2 small{ display:block; font-size:12px; color:var(--o-ink2); margin-bottom:3px; }
 .ro2 svg{ width:20px; height:20px; color:#555; }
-.chip2{ display:inline-block; padding:3px 10px; border-radius:10px; background:#E4E8EE; font-size:12.5px; }
+.chip2{ display:inline-block; padding:3px 10px; border-radius:10px; background:#ECE9E6; font-size:12.5px; }
 /* Addresses */
 .addb{ display:inline-flex; gap:8px; align-items:center; border:1px solid #8F8A85; border-radius:6px; padding:10px 16px; font-size:15px; font-weight:600; background:#fff; }
 .addb svg{ width:18px; height:18px; }
@@ -112,13 +112,13 @@
 .asv{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr 40px; gap:12px; font-size:15px; width:624px; line-height:1.4; }
 .asv small{ display:block; font-size:12px; color:var(--o-ink2); }
 /* Position override */
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; color:#1F5BA8; font-weight:600; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; color:#312D2A; font-weight:600; }
 .ovt{ width:624px; font-size:14.5px; }
 .ovt .r{ display:grid; grid-template-columns:70px 1.2fr 1.4fr .6fr; gap:10px; padding:12px 0; border-top:1px solid #DCD8D3; align-items:center; }
 .ovt .r.h{ font-weight:600; border-top:0; }
 .sw2{ display:block; width:30px; height:18px; border-radius:9px; background:#D6D2CD; position:relative; }
 .sw2::after{ content:''; position:absolute; left:2px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; }
-.sw2.on{ background:#2F6FB5; } .sw2.on::after{ left:14px; }
+.sw2.on{ background:#6F6A65; } .sw2.on::after{ left:14px; }
 /* Search for combination */
 .cscrim{ position:absolute; left:0; top:0; width:1440px; height:1700px; background:rgba(22,21,19,.45); z-index:9; }
 .combo{ position:absolute; left:120px; top:760px; width:1200px; height:440px; background:#fff; border-radius:8px; z-index:10; box-shadow:0 12px 40px rgba(0,0,0,.35); }
@@ -130,7 +130,7 @@
 .combo .lst{ position:absolute; left:28px; top:118px; width:1144px; height:250px; border:1px solid #DCD8D3; border-radius:4px; overflow:hidden; }
 .combo .cr{ padding:11px 16px; font-size:15px; border-bottom:1px solid #EEEBE7; font-variant-numeric:tabular-nums; letter-spacing:.3px; }
 .combo .cr b{ font-weight:700; }
-.combo .cr.sel{ background:#E7EEF7; }
+.combo .cr.sel{ background:#F1EFED; }
 .combo .cb2{ position:absolute; right:28px; bottom:20px; display:flex; gap:10px; }
 .combo .cb2 span{ padding:8px 16px; border:1px solid #8F8A85; border-radius:6px; font-size:14px; font-weight:600; background:#fff; }
 .dmenu{ position:absolute; right:0; top:58px; width:230px; background:#fff; border:1px solid var(--o-line); border-radius:4px; box-shadow:0 6px 18px rgba(0,0,0,.18); padding:4px 0; z-index:8; }
@@ -140,20 +140,20 @@
 .mrow{ margin-top:22px; display:flex; align-items:center; gap:16px; width:624px; font-size:15px; position:relative; padding:6px 0; }
 .mrow .av{ width:44px; height:44px; font-size:16px; }
 .mrow small{ display:block; color:var(--o-ink2); font-size:13.5px; }
-.mrow .act{ padding:3px 10px; border-radius:10px; background:#E4E8EE; font-size:12.5px; }
+.mrow .act{ padding:3px 10px; border-radius:10px; background:#ECE9E6; font-size:12.5px; }
 .mrow .pen{ position:absolute; right:0; top:18px; width:20px; height:20px; color:#555; }
 /* Comments and attachments */
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .gta{ height:110px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px solid #DCD8D3; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); background:#fff; }
 .gatt svg{ width:20px; height:20px; }
 .gurl{ display:flex; gap:10px; margin-top:12px; }
 .gurl > div{ flex:1; } .gurl .fl{ height:44px; } .gurl span{ border:1px solid #8F8A85; border-radius:6px; padding:11px 16px; font-size:14px; font-weight:600; background:#fff; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
 .gfile svg{ width:20px; height:20px; color:#946E24; }
-.tg.on{ background:#2F6FB5; } .tg.on::after{ left:16px; }
-.kc.hot{ border-color:#2F6FB5; }
+.tg.on{ background:#6F6A65; } .tg.on::after{ left:16px; }
+.kc.hot{ border-color:#6F6A65; }
 </style>
 </head>
 <body>
@@ -186,7 +186,7 @@ var P = { ini:'TM', name:'Theo Marsh', num:'4207731' };
 var BU = 'People, Culture and Belonging', POS = 'Non-Employee Affiliate Intern', DEPT = '18200 - People, Culture and Belonging';
 VIDEO.add(C.home({ toast:'You submitted the work relationship for approval.' }));
 VIDEO.add(C.more());
-var nm = function(id, n){ return '<b' + (id ? ' id="' + id + '"' : '') + ' style="color:#2a6bb1">' + n + '</b>'; };
+var nm = function(id, n){ return '<b' + (id ? ' id="' + id + '"' : '') + ' style="color:#312D2A">' + n + '</b>'; };
 VIDEO.add(C.page('search', '<div class="tbar"><div class="tt">' + I('back') + 'Create Work Relationship</div></div>' +
   '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, business title, work email, or person number</span></span></div></div>' +
   '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
@@ -256,7 +256,7 @@ VIDEO.add(G('p8', L11, 8,
     '<div data-if="fu">' + crow(null, '6220') + crow(null, '6305') + crow('cr-x', '6715') + crow(null, '6740') + '</div></div>' +
     '<div class="cb2"><span>Cancel</span><span id="b-apply">Apply</span></div></div>' }));
 /* 9 Managers */
-VIDEO.add(G('p9', L11, 9, '<span class="addb" id="b-madd">' + I('plus') + 'Add</span><div class="mrow" id="mgr" data-if="mgr"><div class="av" style="background:#5B6E8C">RC</div><div><b>Renee Calloway</b><small>Director, People Operations</small><small>E4472915</small></div>' +
+VIDEO.add(G('p9', L11, 9, '<span class="addb" id="b-madd">' + I('plus') + 'Add</span><div class="mrow" id="mgr" data-if="mgr"><div class="av" style="background:#6F6A65">RC</div><div><b>Renee Calloway</b><small>Director, People Operations</small><small>E4472915</small></div>' +
   '<span class="act">Active</span><div><small>Manager Type</small>Line manager</div>' + I('pen').replace('class="i"', 'class="i pen"') + '</div>'));
 /* paid intern: Salary page */
 var L13 = ['Info to include', 'When and why', 'Names', 'Biographical info', 'National identifiers', 'Addresses', 'Position override', 'Assignment', 'Managers', 'Payroll details', 'Salary', 'Work relationship info', 'Comments and attachments'];
@@ -296,7 +296,7 @@ gc('#ks', 160, -50, 1.2); hl('#ks'); wait(1.2); hl(null); press('#k-kpay .tg', f
 press('#k-kpay .tg', function(){ flag('kpay', false); }, .4); press('#k-ksal .tg', function(){ flag('ksal', false); }, .4); next('#c-p1', 'p2');
 capS(5, 'Worker Type: Employee. Start date: the day the internship starts.');
 gc('#w-wt', 250, 80); pickG('#w-wt', 'dd-wt', '#o-emp', function(){ val('wt', 'Employee'); val('le', 'The Vanderbilt University'); }); fill('#w-sd', 'sd', '1/11/27', .7); wait(.3); mark(5, '#w-sd'); hold(-.3);
-capS(6, 'Legal Employer: Vanderbilt. Unpaid intern: Add Employee Work Relationship, reason Hire - Non-Employment Status.');
+capS(6, 'Legal Employer: The Vanderbilt University. Unpaid intern: Add Employee Work Relationship, reason Hire - Non-Employment Status.');
 gc('#w-le', 250, 60); hl('#w-le'); wait(.7); hl(null); pickG('#w-way', 'dd-way', '#o-way', function(){ val('way', 'Add Employee Work Relationship'); });
 pickG('#w-rsn', 'dd-rsn', '#o-rsn', function(){ val('rsn', 'Hire - Non-Employment Status'); }); mark(6, '#g-why'); hold(-.3);
 capS(7, 'Business Unit, then the intern position the business unit created. Continue.');
@@ -314,7 +314,7 @@ gc('#ovt', 160, -40, 1.2); hl('#ovt'); wait(.8); hl(null); hl('#o-mgr'); wait(.6
 capS(11, 'Unpaid: Active - No Payroll, Person Type Affiliate. Paid: Active - Payroll Eligible, Student Worker.');
 gc('#s-as', 250, 100); pickG('#s-as', 'dd-as2', '#o-anp', function(){ val('as', 'Active - No Payroll'); });
 move('#s-pt', .7); click(function(){ flag('dd-pt'); }); wait(.4); hl('#o-sw'); wait(1.2); hl(null); move('#o-aff', .5); click(function(){ flag('dd-pt', false); val('pt', 'Affiliate'); }); wait(.3); mark(11, '#r-1'); hold(-.3);
-capS(12, 'Reporting Establishment: Vanderbilt. Location: from the position. Unpaid: Affiliated Individual.');
+capS(12, 'Reporting Establishment: The Vanderbilt University. Location: from the position. Unpaid: Affiliated Individual.');
 gc('#s-re', -60, 120); pickG('#s-re', 'dd-re', '#o-re', function(){ val('re', 'The Vanderbilt University'); }); hl('#s-loc'); wait(.6); hl(null);
 gc('#s-ac', 250, 60); pickG('#s-ac', 'dd-ac', '#o-ac', function(){ val('ac', 'Affiliated Individual with no employment relationship'); }); mark(12, '#s-ac'); hold(-.3);
 capS(13, 'Hourly, and the weekly working hours. Working with Minors and Drives for University: Yes or No.');

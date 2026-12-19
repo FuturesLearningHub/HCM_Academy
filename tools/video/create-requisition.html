@@ -13,7 +13,7 @@
 <script src="engine/engine.js"></script>
 <script src="engine/house.js"></script>
 <script>
-VIDEO.set({ H:2000, steps:14 });
+VIDEO.set({ H:2000, steps:15 });
 var F = C.field;
 var yn = function(id, label, bind){ return F({ id:id, label:label, bind:bind, ph:'Select a value', icon:'down' }); };
 VIDEO.add(C.home());
@@ -26,7 +26,9 @@ VIDEO.add(C.page('hiring', C.title('Hiring') + '<div class="lp" style="top:160px
 VIDEO.add(C.page('reqs', C.title('Job Requisitions') + C.btns([{ t:'Create', cta:true, id:'b-create' }]) + '<div class="lp" style="top:160px">' +
   C.table({ cols:'.8fr 1.6fr 1fr 1.3fr .8fr', head:['Requisition', 'Title', 'Status', 'Hiring Manager', 'Openings'], rows:[
     { cells:['2611', 'Lab Manager', 'Open', 'Morgan Ellis', '1'] }, { cells:['2598', 'Research Analyst', 'Filled', 'Morgan Ellis', '1'] } ] }) + '</div>'));
-VIDEO.add(C.page('create', C.title('Create Job Requisition') + '<div class="lp" style="top:160px"><p class="flabel">Create Requisition Using</p>' +
+VIDEO.add(C.page('create', C.title('How to Start') + '<div class="lp" style="top:160px"><div class="fld2" style="margin-bottom:18px;grid-template-columns:420px">' +
+  F({ id:'f-rt', label:'Requisition Type', bind:'rt', ph:'Select a value', icon:'down', ddIf:'dd-rt', dd:[{ id:'o-rt', t:'Standard', s:'Always choose Standard' }, { t:'Pipeline', s:'Reserved for recruiters' }] }) +
+  '</div><p class="flabel">Create Requisition Using</p>' +
   '<div class="radio" id="r-std" data-cls="std:on"><span class="rd"></span><div>Position<small>Recruit for an active position.</small></div></div>' +
   '<div class="radio"><span class="rd"></span><div>Job<small>Not used for staff requisitions.</small></div></div><div class="fld2" style="margin-top:18px;grid-template-columns:420px 520px">' +
   F({ id:'f-bu', label:'Business Unit', bind:'bu', ph:'Select a value', icon:'down', ddIf:'dd-bu', dd:[{ id:'o-bu', t:'Arts and Science', s:'Filters to its active positions' }] }) +
@@ -75,55 +77,61 @@ VIDEO.add(C.home({ toast:'You submitted requisition Program Coordinator (Hybrid)
 
 VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Create a ', em:'requisition', post:'.', rule:true,
   p:"A requisition is the request to recruit. It's built from a position, and it copies that position the moment you submit. Check the position first. Hiring needs are on your business unit to plan.", meta:'Oracle Recruiting · Job Requisitions' }));
-VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Four things to ', em:'remember', post:'.', items:[
-  'Never select Unlimited openings.', 'Never use United States as the location.', 'New York: the New York (New_York_CSP) process and account VAN09, every time.', 'Using an external search firm? Contact internal TA before you create the PO or the requisition.'], meta:'Questions: pcb@vanderbilt.edu' }));
+VIDEO.addCard(C.card({ id:'pay', theme:'cream', eyebrow:'Before you create it · Pay transparency', pre:'Pay ', em:'transparency', post:' comes first.', top:220, items:[
+  'Tennessee does not require pay transparency.', 'New York and California do: a requisition that may reach candidates there needs a good faith pay range.',
+  'The range feeds the requisition and the posting.', 'Work with the Compensation team so the budget matches the pay posted on the requisition and the posting.'], meta:'Then create the requisition' }));
+VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Five things to ', em:'remember', post:'.', items:[
+  'May reach candidates in New York or California? Post a good faith pay range that matches your budget.', 'Never select Unlimited openings.', 'Never use United States as the location.', 'New York: the New York (New_York_CSP) process and account VAN09, every time.', 'Using an external search firm? Contact internal TA before you create the PO or the requisition.'], meta:'Questions: pcb@vanderbilt.edu' }));
 
 var cont = function(n){ press('#c' + n, function(){ flag('s' + n + '-done'); }); };
 seg(); card('intro'); scene('positions'); wait(3.5); hold(-.5);
 card('intro', false);
 capS(1, 'Check the position first: six-digit job code, the right location, and the right category.');
 wait(.6); hl('#r-pc'); wait(1.4); mark(1, '#r-pc'); hold(-.2); hl(null);
-capS(2, 'Our Workforce, Hiring, Job Requisitions, then Create.');
-scene('home'); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#app-hiring', null, .9); scene('hiring'); wait(.3);
-press('#h-reqs span', null, .8); scene('reqs'); wait(.3); move('#b-create', .8); hl('#b-create'); wait(.4); mark(2); hold(.2); click(function(){ hl(null); }); scene('create'); hold(-.2);
-capS(3, 'Create Requisition Using: Position. Pick the business unit, then the position.');
+capS(2, 'Before you start: pay transparency. Tennessee does not require it. New York and California do.');
+card('pay'); wait(4); mark(2); hold(-.6);
+capS(3, 'Our Workforce, Hiring, Job Requisitions, then Create.');
+scene('home'); card('pay', false); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#app-hiring', null, .9); scene('hiring'); wait(.3);
+press('#h-reqs span', null, .8); scene('reqs'); wait(.3); move('#b-create', .8); hl('#b-create'); wait(.4); mark(3); hold(.2); click(function(){ hl(null); }); scene('create'); hold(-.2);
+capS(4, 'How to Start: Requisition Type is always Standard. Create using Position, then pick the business unit and the position.');
+pick('#f-rt', 'dd-rt', '#o-rt', 'rt', 'Standard'); wait(.3);
 press('#r-std', function(){ flag('std'); }); pick('#f-bu', 'dd-bu', '#o-bu', 'bu', 'Arts and Science'); move('#f-pos', .8); click(function(){ fset('pos'); }); type('pos', 'Program', .5); flag('dd-pos'); wait(.3);
-press('#o-pos', function(){ flag('dd-pos', false); val('pos', '300051104 Program Coordinator'); fset(null); }, .5); mark(3); hold(.6);
+press('#o-pos', function(){ flag('dd-pos', false); val('pos', '300051104 Program Coordinator'); fset(null); }, .5); mark(4); hold(.6);
 press('#b-cont', function(){ val('title', 'Program Coordinator'); val('org', 'Vanderbilt University'); }); scene('req'); hold(-.2);
-capS(4, 'Requisition title: the posting title. Make it something candidates understand.');
+capS(5, 'Requisition title: the posting title. Make it something candidates understand.');
 camTo('#s1', 1.15, .9, 55, 80); wait(.4);
-move('#f-title', .8); click(function(){ fset('title'); }); type('title', 'Program Coordinator (Hybrid)', .5); wait(.2); fset(null); mark(4, '#f-title'); hold(-.2);
-capS(5, 'Justification: New Position or Replacement. Openings: Limited, with the exact number. Never Unlimited.');
-pick('#f-just', 'dd-just', '#o-new', 'just', 'New Position'); press('#f-open span', function(){ flag('lim'); }); fill('#f-n', 'n', '1', .3); mark(5); hold(.8); cont(1); hold(-.2);
-capS(6, 'Add the hiring manager. Recruiter is optional: leave Vanderbilt Recruiter if you don\'t know yours. Add collaborators.');
+move('#f-title', .8); click(function(){ fset('title'); }); type('title', 'Program Coordinator (Hybrid)', .5); wait(.2); fset(null); mark(5, '#f-title'); hold(-.2);
+capS(6, 'Justification: New Position or Replacement. Openings: Limited, with the exact number. Never Unlimited.');
+pick('#f-just', 'dd-just', '#o-new', 'just', 'New Position'); press('#f-open span', function(){ flag('lim'); }); fill('#f-n', 'n', '1', .3); mark(6); hold(.8); cont(1); hold(-.2);
+capS(7, 'Add the hiring manager. Recruiter is optional: leave Vanderbilt Recruiter if you don\'t know yours. Add collaborators.');
 camTo('#s2', 1.15, .9, 55, 60); wait(.3);
 move('#f-hm', .8); click(function(){ fset('hm'); }); type('hm', 'Morgan', .5); flag('dd-hm'); wait(.3); press('#o-hm', function(){ flag('dd-hm', false); val('hm', 'Morgan Ellis'); fset(null); }, .5);
-move('#f-col', .8); click(function(){ fset('col'); }); type('col', 'Jordan', .5); flag('dd-col'); wait(.3); press('#o-col', function(){ flag('dd-col', false); val('col', 'Jordan Avery'); fset(null); }, .5); hl('#f-rec'); wait(.8); hl(null); mark(6); hold(.8); cont(2); hold(-.2);
-capS(7, 'Requisition Structure, Recruiting Type: Standard is the full process. Abbreviated means you already have a candidate.');
+move('#f-col', .8); click(function(){ fset('col'); }); type('col', 'Jordan', .5); flag('dd-col'); wait(.3); press('#o-col', function(){ flag('dd-col', false); val('col', 'Jordan Avery'); fset(null); }, .5); hl('#f-rec'); wait(.8); hl(null); mark(7); hold(.8); cont(2); hold(-.2);
+capS(8, 'Requisition Structure, Recruiting Type: Standard is the full process. Abbreviated means you already have a candidate.');
 camTo('#s3', 1.15, .9, 55, 100); wait(.3);
-pick('#f-type', 'dd-type', '#o-std', 'rtype', 'Standard'); mark(7, '#f-type'); hold(-.2);
-capS(8, 'Organization is always Vanderbilt University. Pick the specific primary location, never United States.');
-hl('#f-org'); wait(.8); hl(null); pick('#f-loc', 'dd-loc', '#o-loc', 'loc', 'Nashville'); mark(8, '#f-loc'); hold(.8); cont(3); hold(-.2);
-capS(9, 'Details: Funding Source, Driving Required, Replacing a RIF\'d role, Fingerprint Required. Leave Tier blank.');
+pick('#f-type', 'dd-type', '#o-std', 'rtype', 'Standard'); mark(8, '#f-type'); hold(-.2);
+capS(9, 'Organization is always Vanderbilt University. Pick the specific primary location, never United States.');
+hl('#f-org'); wait(.8); hl(null); pick('#f-loc', 'dd-loc', '#o-loc', 'loc', 'Nashville'); mark(9, '#f-loc'); hold(.8); cont(3); hold(-.2);
+capS(10, 'Details: Funding Source, Driving Required, Replacing a RIF\'d role, Fingerprint Required. Leave Tier blank.');
 camTo('#s4', 1.15, .9, 55, 120); wait(.3);
 pick('#f-fund', 'dd-fund', '#o-int', 'fund', 'Internal'); press('#f-drive', function(){ val('drive', 'No'); }, .6); press('#f-rif', function(){ val('rif', 'No'); }, .5);
-press('#f-fp', function(){ val('fp', 'No'); }, .5); hl('#f-tier'); wait(.7); hl(null); mark(9); hold(.8); cont(4); hold(-.2);
-capS(10, 'Paste the position description so the recruiter can post it. They can\'t post from an attachment.');
+press('#f-fp', function(){ val('fp', 'No'); }, .5); hl('#f-tier'); wait(.7); hl(null); mark(10); hold(.8); cont(4); hold(-.2);
+capS(11, 'Paste the position description so the recruiter can post it. They can\'t post from an attachment.');
 camTo('#s5', 1.15, .9, 55, 120); wait(.3);
 press('#f-int', function(){ val('int', 'Coordinates lab programs, schedules, and events for the department. (Pasted from the position description.)'); }, .8);
-press('#f-ext', function(){ val('ext', 'Join our lab team as Program Coordinator. Hybrid. (Pasted from the position description.)'); }, .6); mark(10); hold(.8); cont(5); hold(-.2);
-capS(11, 'Offer info: pick On site, Hybrid, or Remote. Leave Primary work location as it is.');
+press('#f-ext', function(){ val('ext', 'Join our lab team as Program Coordinator. Hybrid. (Pasted from the position description.)'); }, .6); mark(11); hold(.8); cont(5); hold(-.2);
+capS(12, 'Offer info: pick On site, Hybrid, or Remote. Leave Primary work location as it is.');
 camTo('#s6', 1.15, .9, 55, 120); wait(.3);
-press('#wp-h', function(){ flag('hyb'); }); mark(11, '#f-wp'); hold(.8); cont(6); hold(-.2);
-capS(12, 'Attach the position description and the pre-search memo.');
+press('#wp-h', function(){ flag('hyb'); }); mark(12, '#f-wp'); hold(.8); cont(6); hold(-.2);
+capS(13, 'Attach the position description and the pre-search memo.');
 camTo('#s7', 1.15, .9, 55, 120); wait(.3);
-press('#f-att', function(){ flag('att1'); }); wait(.2); press('#f-att', function(){ flag('att2'); }, .4); mark(12); hold(.8); cont(7); hold(-.2);
-capS(13, 'Configuration: Standard process. Background check: + Add, HireRight, VAN000, Select. New York: its own process and VAN09.');
+press('#f-att', function(){ flag('att1'); }); wait(.2); press('#f-att', function(){ flag('att2'); }, .4); mark(13); hold(.8); cont(7); hold(-.2);
+capS(14, 'Configuration: Standard process. Background check: + Add, HireRight, VAN000, Select. New York: its own process and VAN09.');
 camTo('#s8', 1.15, .9, 55, 120); wait(.3);
 pick('#f-csp', 'dd-csp', '#o-csp', 'csp', 'Standard'); press('#b-add', function(){ flag('bc'); }, .7); press('#f-ven', function(){ val('ven', 'HireRight'); }, .6);
-pick('#f-acct', 'dd-acct', '#o-acct', 'acct', 'VAN000'); press('#b-sel', function(){ flag('pkg'); }, .6); wait(.5); press('#b-pkg', function(){ flag('pkg', false); }); mark(13); hold(.8); cont(8); hold(-.2);
-capS(14, 'Save, then Submit. Approval: hiring manager, BU-E approver, then central recruiting.');
-camTo(null, 1, .8); wait(.4); press('#b-save', function(){ flag('can-submit'); }); move('#b-submit', .8); hl('#b-submit'); wait(.4); mark(14, '#b-submit'); click(function(){ hl(null); });
+pick('#f-acct', 'dd-acct', '#o-acct', 'acct', 'VAN000'); press('#b-sel', function(){ flag('pkg'); }, .6); wait(.5); press('#b-pkg', function(){ flag('pkg', false); }); mark(14); hold(.8); cont(8); hold(-.2);
+capS(15, 'Save, then Submit. Approval: hiring manager, BU-E approver, then central recruiting.');
+camTo(null, 1, .8); wait(.4); press('#b-save', function(){ flag('can-submit'); }); move('#b-submit', .8); hl('#b-submit'); wait(.4); mark(15, '#b-submit'); click(function(){ hl(null); });
 wait(.2); scene('done'); flag('tab-wf'); flag('toast'); wait(.8); hold(-.6);
 seg(); card('out'); wait(2); hold(-2.2);
 VIDEO.run();

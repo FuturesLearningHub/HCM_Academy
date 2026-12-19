@@ -1,79 +1,85 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Faculty early retirement (FERDC), published from the HCM process document (Dec 11, 2026). FERDC is spelled \"Fer-dick\" in the script so the narrator says it the way Vanderbilt does. Cuts set from the ElevenLabs word timings. Re-read Dec 14, 2026 with the real Individual Compensation plan and path.",
-  "script": [
-    "Setting up Fer-dick in Oracle HCM. Fer-dick, Faculty Early Retirement, is the status for a faculty member who fully retires and keeps health insurance for a set period. You set it up in four parts: the position, payroll, costing, and the retirement incentive.",
-    "First, confirm it's a Fer-dick. The faculty member is fully retiring and keeping health insurance for a set period after their retirement date. That includes faculty who get the Early Retirement Incentive, a lump payout, and those fully retiring with benefit continuation.",
-    "On the Home page, open Our Workforce, and select Show More. Under Workforce Structures, select Positions. Search for the faculty member's position, and open it.",
-    "Select Edit, then Update. The effective date is August sixteenth for the standard cycle, or January first for an off-cycle Fer-dick. The action reason is Assignment Category.",
-    "Update the position. The job is ninety-nine sixty, Faculty Early Retirement Participant. Enter the Fer-dick position name, set the assignment category to Faculty Fer-dick Program, and keep it full-time. Add a comment, and Submit.",
-    "Next, payroll. Open the faculty member's payroll relationship, and make sure the payroll is Regular Monthly.",
-    "Then costing. Cost one hundred percent at the assignment level, to the Fer-dick costing string. Leave the Account segment blank.",
-    "For a faculty member who retires on December thirty-first, add element level costing too: the element FAR Earnings Results, with account fifty-one ten.",
-    "Before you add the award, wait. The position update has to be approved and sync to the assignment first.",
-    "Then open Individual Compensation from Quick Actions, and click Add. For the plan, choose Add One-Time or Recurring Payment. For the option, choose Faculty Assisted Retirement. Date it September first, so it pays on September thirtieth. There's no award for an off-cycle Fer-dick.",
-    "Each change goes to your business unit approver, then to HRIS.",
-    "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
-    "After approval, open Employment Info, and confirm the Fer-dick position, job ninety-nine sixty, and the Faculty Fer-dick Program category.",
-    "Three things to remember. Leave the Account segment blank in the assignment costing. Wait for the position to sync before the award. And there's no award for an off-cycle Fer-dick."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Faculty early retirement (FERDC), published from the HCM process document (Dec 11, 2026). FERDC is spelled \"Fer-dick\" in the script so the narrator says it the way Vanderbilt does. Cuts set from the ElevenLabs word timings. Re-read Dec 14, 2026 with the real Individual Compensation plan and path. Dec 17: faculty and costing reviewers' edits re-voiced from fb-*.mp3.",
+ "script": [
+  "Setting up Fer-dick in Oracle HCM. Fer-dick, Faculty Early Retirement, is the status for a faculty member who fully retires and keeps health insurance for a set period. You set it up in four parts: the position, payroll, costing, and the retirement incentive.",
+  "First, confirm it's a Fer-dick. The faculty member is fully retiring and keeping health insurance for a set period after their retirement date. That includes faculty who get the Early Retirement Incentive, a lump payout, and those fully retiring with benefit continuation.",
+  "On the Home page, open Our Workforce, and select Show More. Under Workforce Structures, select Positions. Search for the faculty member's position, and open it.",
+  "Select Edit, then Update. The effective date is the day after the retirement date, such as August sixteenth, or January first. Retirement dates differ by school. The action reason can be Retirement, Change Position Name, or Assignment Category.",
+  "Update the position. The job is ninety-nine sixty, Faculty Early Retirement Participant. Enter the Fer-dick position name, set the assignment category to Faculty Fer-dick Program, and keep it full-time. Add a comment, and Submit.",
+  "Wait for the position change to be approved, and check that the assignment shows the Fer-dick position. Then payroll. Open the faculty member's payroll relationship, and make sure the payroll is Regular Monthly.",
+  "Once payroll is approved, set up costing. Cost one hundred percent at the assignment level, to the Fer-dick costing string. Leave the Account field blank.",
+  "For a faculty member who retires on December thirty-first, add element level costing too: the element FAR Earnings Results, with account fifty-one ten.",
+  "Wait for each approval before the next step: the position change, the assignment, the payroll relationship, and costing. The award comes last.",
+  "Then open Individual Compensation from Quick Actions, and click Add. For the plan, choose Add One-Time or Recurring Payment. For the option, choose Faculty Assisted Retirement. Date it September first, so it pays on September thirtieth. For a Fer-dick effective January first, date it January first, so it pays on January thirty-first.",
+  "Each change goes to your business unit approver, then to HRIS.",
+  "Track the approval in Created by Me. It lists the transactions you submitted, and shows where each one is.",
+  "After approval, open Employment Info, and confirm the Fer-dick position, job ninety-nine sixty, and the Faculty Fer-dick Program category.",
+  "Three things to remember. Leave the Account field blank in the assignment costing. Wait for each approval before the next step. And a January first Fer-dick gets its award too, paid on January thirty-first."
+ ],
+ "clips": [
+  [
+   0,
+   19.8
   ],
-  "clips": [
-    [
-      0,
-      19.8
-    ],
-    [
-      19.8,
-      37.52
-    ],
-    [
-      37.52,
-      49.32
-    ],
-    [
-      49.32,
-      62.12
-    ],
-    [
-      62.2,
-      78.44
-    ],
-    [
-      78.56,
-      86.16
-    ],
-    [
-      86.16,
-      94.68
-    ],
-    [
-      94.72,
-      105.24
-    ],
-    [
-      105.32,
-      112.2
-    ],
-    [
-      112.24,
-      132.92
-    ],
-    [
-      133.0,
-      137.98
-    ],
-    [
-      137.98,
-      145.0
-    ],
-    [
-      145.0,
-      154.68
-    ],
-    [
-      154.8,
-      167.18
-    ]
+  [
+   19.8,
+   37.52
   ],
-  "locked": true
+  [
+   37.52,
+   49.32
+  ],
+  [
+   45.54,
+   63.0,
+   "fb-faculty.mp3"
+  ],
+  [
+   62.2,
+   78.44
+  ],
+  [
+   63.45,
+   75.71,
+   "fb-faculty.mp3"
+  ],
+  [
+   76.17,
+   89.15,
+   "fb-faculty.mp3"
+  ],
+  [
+   94.72,
+   105.24
+  ],
+  [
+   89.52,
+   96.22,
+   "fb-faculty.mp3"
+  ],
+  [
+   96.64,
+   122.59,
+   "fb-faculty.mp3"
+  ],
+  [
+   133.0,
+   137.98
+  ],
+  [
+   137.98,
+   145.0
+  ],
+  [
+   145.0,
+   154.68
+  ],
+  [
+   122.99,
+   135.17,
+   "fb-faculty.mp3"
+  ]
+ ],
+ "locked": true
 }

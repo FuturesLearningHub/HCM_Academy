@@ -1,49 +1,70 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Leave administration workflows within Oracle. Cuts set from the ElevenLabs word timings.",
-  "script": [
-    "Following a leave request through approval in Oracle. When an absence is submitted, it routes to approvers based on approval rules. Knowing the statuses, and where to look, lets you answer: where is my leave? This covers standard Oracle behavior. Vanderbilt's specific routing still needs to be confirmed.",
-    "A request starts in one of two ways: the employee submits it, or you enter it with Add Absence. Either way, the absence is submitted, and enters approval if the absence type requires it.",
-    "By default, it routes to the employee's line manager. Oracle's predefined absence approval rules send the request to the first-level manager. Rules can be configured to add approvers or change routing, so Vanderbilt's routing may differ.",
-    "Approvers act from the notification. Assigned tasks create email and in-app notifications. The approver opens the notification, and approves, rejects, or pushes it back. Push back sends it back to the submitter for changes.",
-    "Track progress in Created by Me on the Oracle home screen. You see the requests you submitted and their current approver. Open the absence to see its status. Submitted or Awaiting approval means it's still with an approver. Scheduled or Completed means it's approved.",
-    "To change a submitted or approved absence, edit it, or withdraw it. Edit the existing absence if only the dates or details change. If it should not exist, withdraw it. A withdrawal of an approved absence may need approval, and shows Awaiting withdrawal approval until it is approved.",
-    "After a withdrawal or rejection, resubmit with the corrected details. Enter a new absence with the right type and dates, submit, and track it again. Don't leave a withdrawn and a new absence overlapping.",
-    "Three things to remember. A request sitting with an approver has not reached payroll. Follow up on approvals before the payroll cutoff. And don't leave a withdrawn and a new absence overlapping."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Leave administration workflows within Oracle. Cuts set from the ElevenLabs word timings. Dec 18, 2026: paragraphs [0, 2, 3] re-voiced (leave-workflows-dec18.mp3) for the section audit answers. Dec 18: ABBR paragraphs 5 and 6 voiced in r3-dec18-a.mp3 and r3-dec18-c.mp3; all clips set.",
+ "script": [
+  "Absence administration workflows in Oracle. At Vanderbilt, the Leave team approves every absence beyond regular P T O, such as F M L A, and managers approve regular P T O. Knowing the statuses, and where to look, lets you answer: where is my absence?",
+  "A request starts in one of two ways: the employee submits it, or you enter it with Add Absence. Either way, the absence is submitted, and enters approval if the absence type requires it.",
+  "Who approves depends on the absence. Regular P T O routes to the employee's line manager. Every other absence, such as F M L A or parental leave, goes to the Leave team, which approves it.",
+  "The Leave team approves F M L A. You, the H C M, have no part in approving it, and you don't act on these requests in the notifications bell. The employee and manager submit the request to the Leave team, which approves it and sends the details to you.",
+  "Your part is the time. You know who is out on F M L A, so keep track of their timesheets and assignment statuses, and enter their paid and unpaid time in Oracle and in U K G.",
+  "The A B B R, the Annual Base Benefit Rate, is used to determine an employee's benefit deductions. If someone is out on leave and their salary is moved for payroll reasons, the A B B R lets us keep them on their benefits. Any time an employee is in an active or leave status and there is no salary in place, enter an A B B R. It's most often used with faculty, but staff who do not have a salary in Oracle should also have one. It also tells us how much the employee is charged for medical coverage, and, outside of benefits, how much they are charged for parking.",
+  "Why it matters. Empyrean, our benefits administrator, moves anyone without a salary to direct billing, because their system assumes that if there is no salary, there will be no pay. Direct billing is then the only way to collect premiums and continue coverage. When this happens, the A B B R is the key to keeping salary-based benefits, like life insurance and disability coverage. For an example of the A B B R process, see the Hire a faculty member course.",
+  "Track progress in Created by Me on the Oracle home screen. You see the requests you submitted and their current approver. Open the absence to see its status. Submitted or Awaiting approval means it's still with an approver. Scheduled or Completed means it's approved.",
+  "To change a submitted or approved absence, edit it, or withdraw it. Edit the existing absence if only the dates or details change. If it should not exist, withdraw it. A withdrawal of an approved absence may need approval, and shows Awaiting withdrawal approval until it is approved.",
+  "After a withdrawal or rejection, resubmit with the corrected details. Enter a new absence with the right type and dates, submit, and track it again. Don't leave a withdrawn and a new absence overlapping.",
+  "Three things to remember. A request sitting with an approver has not reached payroll. Follow up on approvals before the payroll cutoff. And don't leave a withdrawn and a new absence overlapping."
+ ],
+ "clips": [
+  [
+   0.0,
+   18.43,
+   "r2-dec18-1.mp3"
   ],
-  "clips": [
-    [
-      0,
-      20.48
-    ],
-    [
-      20.48,
-      33.4
-    ],
-    [
-      33.4,
-      49.0
-    ],
-    [
-      49.08,
-      65.0
-    ],
-    [
-      65.08,
-      83.86
-    ],
-    [
-      83.86,
-      103.0
-    ],
-    [
-      103.0,
-      117.4
-    ],
-    [
-      117.44,
-      131.34
-    ]
+  [
+   20.48,
+   33.4
   ],
-  "locked": true
+  [
+   17.43,
+   30.75,
+   "leave-workflows-dec18.mp3"
+  ],
+  [
+   19.01,
+   35.42,
+   "r2-dec18-1.mp3"
+  ],
+  [
+   35.88,
+   48.14,
+   "r2-dec18-1.mp3"
+  ],
+  [
+   0.0,
+   38.56,
+   "r3-dec18-c.mp3"
+  ],
+  [
+   38.51,
+   68.9,
+   "r3-dec18-a.mp3"
+  ],
+  [
+   65.08,
+   83.86
+  ],
+  [
+   83.86,
+   103.0
+  ],
+  [
+   103.0,
+   117.4
+  ],
+  [
+   117.44,
+   131.34
+  ]
+ ],
+ "locked": true
 }

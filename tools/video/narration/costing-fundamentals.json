@@ -1,41 +1,43 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Costing essentials: what it is, why it matters, and when to update it. Cuts set from the ElevenLabs word timings. Paragraphs 23 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>).",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Costing essentials: what it is, why it matters, and when to update it. Cuts set from the ElevenLabs word timings. Paragraphs 23 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>). FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 17: faculty and costing reviewers' edits re-voiced from fb-*.mp3. Dec 18, 2026: paragraph 18 re-voiced (qa-dec18.mp3) after independent QA.",
   "script": [
-    "Costing essentials in Oracle H C M. Payroll costing decides which costing string, C O A or POET, pays for a person's compensation, and for which periods. Each payroll run turns pay into costing results that move to the General Ledger, so wrong costing means wrong department, grant, and project financials. An assignment with no costing is not an error: the work unit default applies.",
-    "First, know the three levels Vanderbilt uses. Oracle uses the most specific costing it finds: the element, then the assignment, then the work unit default. An element is a type of pay, such as a lump sum. If the assignment is costed, all pay on the job follows it. With no specific costing, pay goes to the work unit's entity and financial unit, general unrestricted funds, zero five, and program and activity zero zero zero.",
+    "Costing essentials in Oracle H C M. Payroll costing decides which costing string, C O A or Poet, pays for a person's compensation, and for which periods. Each payroll run turns pay into costing results that move to the General Ledger, so wrong costing means wrong department, grant, and project financials. Every assignment needs costing.",
+    "First, know the two levels. Every assignment needs costing: it says where the job's pay is charged, and the Account field stays blank. Element costing is for one type of pay, such as a lump sum. It sends that element to its own funding source. There is no default, so blank costing is an error.",
     "To open Costing for Persons, go to Our Workforce on the Home page, then Quick Actions, and select Costing for Persons. A person search page opens.",
     "Costing is date-effective, so the date you search on is the date your entry applies to. Type the person's name, then click Advanced Search. Open Effective As-of Date, enter the date, click OK, and run the search. Use today's date, or the first day of the current pay period, to see what applies now.",
     "Select the person, then select an element or an assignment on the left. A green check means it has costing for the date you searched. The right side, Cost Accounts, shows the costing lines.",
-    "No data to display means no specific costing: salary charges to the work unit's default C O A, for example work unit four six one hundred, program zero zero zero. That is not an error. Lines on the right show the accounts and percentages currently charged.",
-    "Ask your eff you em whether your area uses program and activity codes. If it does, people need costing entered with the right codes. Otherwise, they default to zero zero zero.",
-    "Ask your eff you em or grants manager whether effort must be costed to a POET string. This step must be right. Work with them to decide when costing is needed and how much effort goes to each costing line.",
+    "No data to display means the assignment has no costing. That's an error. Every assignment needs costing, so enter it. When there is costing, the lines on the right show the accounts and percentages charged.",
+    "Ask your Fuum whether your area uses program and activity codes. Segments don't default to zeros. When a segment isn't used, enter the zeros yourself, and when there's no project, enter four zeros.",
+    "Ask your Fuum or grants manager whether effort must be costed to a Poet. This step must be right. Work with them to decide when costing is needed, and how much effort goes to each costing line. When you cost to a Poet, use the payroll clearing C O A shown on screen.",
     "Click Done, at the top right. It closes the person and returns you to the Home page. Viewing changes nothing.",
     "Costing for Persons holds the costing for a person. Review and update it when someone is hired or transfers, when funding changes, including new projects, when effort allocation or task numbers change, or when costing was wrong.",
-    "Oracle uses the most specific level first. Costing on an element overrides the assignment, and the assignment overrides the work unit default. Blank costing means the work unit default is used.",
+    "Element costing doesn't override assignment costing. It doesn't change where the assignment is charged. It allocates that one element, such as a bonus, to its own funding source. And every assignment needs costing.",
     "After payroll calculates, costing results go through Transfer to Subledger Accounting and Create Accounting, and post to the General Ledger. That is what department and grant reports show.",
-    "Costing must be right before payroll runs. This covers everything costed to a POET string, not only grants. Costing lines must total one hundred percent. Oracle won't let you leave the costing screen with less.",
+    "Costing must be right before payroll runs. Every assignment needs costing, not only the ones charged to a Poet. Costing lines must total one hundred percent. Oracle won't let you leave the costing screen with less.",
     "Costing follows a person who transfers business units. The H C M in the new business unit updates the costing so pay is charged correctly from the transfer date, and H C Ms in both areas confirm it was updated.",
-    "After payroll runs, a retro cost transfer, or R C T, is needed. It needs two things: the costing updated in Oracle, and the R C T form that moves the actual dollars.",
+    "When salary has already been charged to the wrong funding source, after payroll has run, a retro cost transfer, or R C T, is needed. It needs two things: the costing updated in Oracle, and the R C T form that moves the actual dollars.",
     "Check your area with the Departmental Playbook reports: H C M Assignment Cost Allocation Plan, H C M Element Cost Allocation Plan, and H C M Cost Allocation Verification Plan.",
     "To check costing for any event, search the person with the Effective As-of Date set to the first day of the pay period the change affects. Select the assignment, and read the Cost Accounts. Click History to see every past and future costing period.",
     "For a new hire, check on day one so the first paycheck charges the right place. Question every type of funding. Search on the hire date; a new hire won't appear if you search on an earlier date.",
-    "For a change within the work unit, the default doesn't change, but the funding may. If it changed, use Edit, then Update, from the first day of the pay period the change takes effect.",
+    "For a change within the work unit, the work unit may stay the same, but the funding may change. If it changed, use Edit, then Update, from the first day of the pay period the change takes effect.",
     "For a transfer to another work unit or business unit, existing costing follows the employee; it doesn't reset. The H C M in the new area updates the costing string. Search on the first day of the pay period the transfer takes effect.",
     "Should a bonus, lump sum, or interim pay charge a different funding source than salary? If yes, cost the element, so only that payment goes to the other funding source. The salary stays where it is.",
     "When another business unit funds an award for your employee, the H C M who owns the employee enters the award compensation and its costing, based on an email request from the funding business unit. Get the request in writing.",
     "When salary is distributed across multiple funding sources, enter two or more costing lines that total one hundred percent.",
     "Before every H C M Transaction Cutoff, check costing for your unit. Run the H C M Cost Allocation Verification Plan report; it flags mismatched data. The H C M Assignment Cost Allocation Plan report shows the costing that will apply.",
-    "Three things to remember. Costing affects budgets, and some costing changes can't be corrected, so validate with your eff you em. After a business unit transfer, costing does not reset on its own, so review it every time. And blank costing is not wrong by itself; confirm the work unit default is where the pay should go."
+    "Three things to remember. Costing affects budgets, and some costing changes can't be corrected, so validate with your Fuum. After a business unit transfer, costing does not reset on its own, so review it every time. And every assignment needs costing. Blank costing is an error."
   ],
   "clips": [
     [
       0.0,
-      29.32
+      25.16,
+      "fb-costing.mp3"
     ],
     [
-      29.32,
-      61.4
+      25.63,
+      46.19,
+      "fb-costing.mp3"
     ],
     [
       61.4,
@@ -50,18 +52,19 @@
       106.82
     ],
     [
-      106.82,
-      125.54
+      46.63,
+      60.52,
+      "fb-costing.mp3"
     ],
     [
-      0.0,
-      12.51,
-      "costing-fundamentals-fum6.mp3"
+      60.96,
+      72.93,
+      "fb-costing.mp3"
     ],
     [
-      0.0,
-      14.92,
-      "costing-fundamentals-fum7.mp3"
+      73.16,
+      92.72,
+      "fb-costing.mp3"
     ],
     [
       152.54,
@@ -72,24 +75,27 @@
       176.12
     ],
     [
-      176.12,
-      189.86
+      93.17,
+      107.27,
+      "fb-costing.mp3"
     ],
     [
       189.86,
       202.46
     ],
     [
-      202.46,
-      218.56
+      107.69,
+      122.3,
+      "fb-costing.mp3"
     ],
     [
       218.56,
       232.86
     ],
     [
-      232.86,
-      245.44
+      122.74,
+      139.1,
+      "fb-costing.mp3"
     ],
     [
       245.44,
@@ -104,8 +110,9 @@
       287.22
     ],
     [
-      287.22,
-      298.74
+      61.93,
+      73.86,
+      "qa-dec18.mp3"
     ],
     [
       298.74,
@@ -128,9 +135,9 @@
       366.36
     ],
     [
-      0.0,
-      24.03,
-      "costing-fundamentals-fum24.mp3"
+      139.51,
+      156.92,
+      "fb-costing.mp3"
     ]
   ],
   "locked": true
