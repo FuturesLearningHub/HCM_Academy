@@ -140,8 +140,10 @@ function autoMap(headers, keys){
   });
   return map;
 }
-var CODE_RE = /HCMA[\s_-]*ORA[\s_-]*(PRE|POST|\d{3})/i;
-function codeCols(headers){ var out = {}; headers.forEach(function(h, i){ var m = String(h).match(CODE_RE); if(m) out[m[1].toUpperCase()] = i; }); return out; }
+var CODE_RE = /HCMA[\s_-]*ORA[\s_-]*(PRE|POST|\d{1,2}[\s_.-]+\d{1,2}(?!\d))/i;
+/* HCMA-ORA-3-6, HCMA-ORA-03_06 and HCMA-ORA-03-06 are all course 03-06 */
+function normCode(x){ var t = String(x).toUpperCase(), d = t.match(/\d+/g); return d ? ('0' + d[0]).slice(-2) + '-' + ('0' + d[1]).slice(-2) : t; }
+function codeCols(headers){ var out = {}; headers.forEach(function(h, i){ var m = String(h).match(CODE_RE); if(m) out[normCode(m[1])] = i; }); return out; }
 function findHeader(rows){
   var best = 0, bestScore = -1;
   for(var i = 0; i < Math.min(rows.length, 25); i++){
@@ -178,7 +180,7 @@ function resOf(s){ var t = norm(s); return /^pass|passed/.test(t) ? 'pass' : /^f
 function scoreOf(v){ var n = num(v); if(n === null) return null; if(n > 0 && n <= 1) n = n * 100; return n >= 0 && n <= 100 ? Math.round(n * 10) / 10 : null; }
 function codeOf(kw, title){
   var m = String(kw || '').match(CODE_RE) || String(title || '').match(CODE_RE);
-  if(m) return m[1].toUpperCase();
+  if(m) return normCode(m[1]);
   var t = norm(title); if(!t) return null;
   if(/pre assessment/.test(t)) return 'PRE';
   if(/post assessment|final assessment/.test(t)) return 'POST';
@@ -231,7 +233,7 @@ function build(){
       }
     });
   });
-  var codes = Object.keys(seen).filter(function(c){ return /^\d{3}$/.test(c); });
+  var codes = Object.keys(seen).filter(function(c){ return /^\d{2}-\d{2}$/.test(c); });
   var order = CAT.courses.map(function(c){ return c.code; });
   REQ = order.concat(codes.filter(function(c){ return order.indexOf(c) < 0; }).sort());
   PEOPLE = list.filter(function(p){ return !out[p.key]; });
@@ -255,7 +257,7 @@ function derive(p){
   p.in = !(p.assigned && p.assigned > a);
   var cd = 0, prog = false, last = null, sec = {};
   REQ.forEach(function(code){
-    var e = p.c[code], s = COURSE[code] ? COURSE[code].sec : +code.charAt(0);
+    var e = p.c[code], s = COURSE[code] ? COURSE[code].sec : parseInt(code, 10);
     if(e && e.st === 'done' && at(e)){ cd++; sec[s] = (sec[s] || 0) + 1; if(e.d && (!last || e.d > last)) last = e.d; }
     else if(e && e.st === 'prog') prog = true;
   });
@@ -291,7 +293,7 @@ function inScope(p){
 }
 function scope(){ return BASE.filter(inScope); }
 function childLevel(){ if(!F.bu) return 0; if(!F.dept) return 1; if(!F.mgr) return 2; return 3; }
-function secCount(n){ return REQ.filter(function(c){ return (COURSE[c] ? COURSE[c].sec : +c.charAt(0)) === n; }).length; }
+function secCount(n){ return REQ.filter(function(c){ return (COURSE[c] ? COURSE[c].sec : parseInt(c, 10)) === n; }).length; }
 function groupBy(ps, k){
   var g = {}, out = [];
   ps.forEach(function(p){ var v = p[k]; if(!g[v]){ g[v] = { name:v, people:[] }; out.push(g[v]); } g[v].people.push(p); });
@@ -536,7 +538,7 @@ function heat(groups, ps, L, all){
 function courseRates(ps){
   return REQ.map(function(code){
     var c = COURSE[code], n = ps.filter(function(p){ var e = p.c[code]; return e && e.st === 'done' && !(e.d && e.d > F.asOf); }).length;
-    return { code:code, label:'HCMA-ORA-' + code + ' ' + (c ? c.title : ''), sec:c ? c.sec : +code.charAt(0), n:n, of:ps.length, v:ps.length ? n / ps.length * 100 : 0 };
+    return { code:code, label:'HCMA-ORA-' + code + ' ' + (c ? c.title : ''), sec:c ? c.sec : parseInt(code, 10), n:n, of:ps.length, v:ps.length ? n / ps.length * 100 : 0 };
   });
 }
 function lagChart(ps){
@@ -671,7 +673,7 @@ function openPerson(key){
   var p = BASE.filter(function(x){ return x.key === key; })[0]; if(!p) return;
   var d = $('#person'), at = function(e){ return e && e.st === 'done' && !(e.d && e.d > F.asOf) ? e : null; };
   var secs = SECS.map(function(s){
-    var codes = REQ.filter(function(c){ return (COURSE[c] ? COURSE[c].sec : +c.charAt(0)) === s.n; });
+    var codes = REQ.filter(function(c){ return (COURSE[c] ? COURSE[c].sec : parseInt(c, 10)) === s.n; });
     return '<div><h3>' + s.n + ' ' + esc(s.name) + ' <span class="note">(' + (p.sec[s.n] || 0) + ' of ' + codes.length + ')</span></h3><ul>' + codes.map(function(c){
       var e = at(p.c[c]);
       return '<li>' + esc(COURSE[c] ? COURSE[c].title : 'HCMA-ORA-' + c) + (e ? '<span class="ok">Complete' + (e.d ? ' ' + esc(fmtD(e.d)) : '') + '</span>' : '<span>Not complete</span>') + '</li>';

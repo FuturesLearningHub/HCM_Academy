@@ -19,7 +19,7 @@
     };
     /* how quickly each business unit moves, and which sections people put off */
     var DRIVE = { 'Finance': 0.9, 'Peabody College': 0.85, 'Research Administration': 0.75, 'College of Arts and Science': 0.6, 'School of Engineering': 0.55, 'Student Affairs': 0.5, 'Campus Operations': 0.4, 'University Libraries': 0.65 };
-    var HARD = { 7: 0.55, 3: 0.8, 4: 0.85 }, SLOW = { '309': 0.6, '701': 0.65, '706': 0.7 };
+    var HARD = { 7: 0.55, 3: 0.8, 4: 0.85 }, SLOW = { '03-06': 0.6, '07-01': 0.65, '07-07': 0.7 };
     var FIRST = ['Avery', 'Jordan', 'Riley', 'Casey', 'Morgan', 'Quinn', 'Rowan', 'Harper', 'Elliot', 'Sasha', 'Dana', 'Reese', 'Blake', 'Cameron', 'Drew', 'Emerson', 'Finley', 'Hayden', 'Jamie', 'Kendall', 'Logan', 'Parker', 'Remy', 'Skyler', 'Taylor', 'Alex', 'Marlowe', 'Noel', 'Peyton', 'Sage', 'Tatum', 'Lennox', 'Arden', 'Briar', 'Corin', 'Ellis'];
     var LAST = ['Abbott', 'Bellamy', 'Carver', 'Dalton', 'Ellison', 'Fairchild', 'Garrison', 'Hollis', 'Ingram', 'Jessup', 'Kimball', 'Langford', 'Merritt', 'Norwood', 'Oakley', 'Prescott', 'Quimby', 'Radcliffe', 'Sutton', 'Thorne', 'Underwood', 'Vance', 'Whitaker', 'Yardley', 'Ashby', 'Brennan', 'Calloway', 'Delacroix'];
     var used = {}, person = function () { for (var i = 0; i < 50; i++) { var n = pick(FIRST) + ' ' + pick(LAST); if (!used[n]) { used[n] = 1; return n; } } return 'Learner ' + Object.keys(used).length; };

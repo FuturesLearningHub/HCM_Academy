@@ -1,6 +1,8 @@
 ## Build Guide: Oracle HCM Specialization in Oracle Learning
 **Owner:** HCM Academy (Learning Administrator) | **Last Updated:** Dec 15, 2026 | **Review Cadence:** Each time a course is added or a process document changes
 
+> **Superseded Dec 18, 2026.** HCM Academy now loads into Oracle as SCORM files, one per course. Use docs/Oracle_Specialization_Setup_SCORM.md. This guide describes the older video-plus-web-link setup.
+
 ### Purpose
 Deliver the 38 Oracle courses from HCM Academy as one Specialization in Oracle Learning, so HCMs can enroll, see their progress, and leaders can report on completion in Oracle.
 
