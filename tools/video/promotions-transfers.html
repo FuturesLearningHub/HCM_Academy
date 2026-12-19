@@ -13,6 +13,12 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("board:3", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("out", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Employee Changes', pre:'Transfers and promotions: email PEBC for ', em:'clearance', post:'.',
   p:"You don't process a promotion or a transfer in Oracle. When an employee is moving to a new job, your part is one email.", meta:'Promotions and transfers',
   rail:['Email PEBC', 'What to include', 'Wait for clearance'],

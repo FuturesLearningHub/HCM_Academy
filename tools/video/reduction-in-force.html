@@ -71,15 +71,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -101,7 +101,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -132,7 +132,7 @@
 .arow{ position:relative; display:grid; grid-template-columns:1.3fr 1.5fr .8fr 1.5fr 36px; align-items:center; gap:14px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:15px 20px; margin-bottom:12px; font-size:15px; }
 .arow small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
 .arow b{ font-weight:600; }
-.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
+.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#F1EFED; color:#312D2A; white-space:nowrap; }
 .st.ok{ background:#E3EFE0; color:#2F6127; } .st.wait{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
 .arow .omenu{ right:10px; top:54px; }
 .kv2{ display:grid; grid-template-columns:200px 1fr; row-gap:14px; font-size:15px; margin:0; }
@@ -221,7 +221,7 @@ function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.n
   '<div class="apanel" id="apanel" style="top:200px"><h4>Absence details</h4><dl class="kv2">' + kv.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>'); }
 
 VIDEO.set({ H:1700, steps:10 });
-var P = { ini:'CL', c:'#5A6E8A', name:'Casey Lin', title:'Research Analyst', num:'105220' };
+var P = { ini:'CL', c:'#6F6A65', name:'Casey Lin', title:'Research Analyst', num:'105220' };
 VIDEO.add(C.home({ toast:'You submitted the termination of Casey Lin for approval.' }));
 VIDEO.add(C.more());
 termPages(P, { acts:[['o-inv', 'Involuntary Termination'], [null, 'Resignation']], rsns:[[null, 'Misconduct'], ['o-rif', 'Reduction in Force']] });
@@ -261,6 +261,10 @@ scene('cbm'); flag('toast', false); wait(.6); hl('#r-tx'); wait(1.0); mark(9, '#
 capS(10, 'After approval, check the record in Employment Info.');
 scene('emp'); wait(.6); hl('#wr'); wait(1.0); mark(10, '#wr'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "reduction-in-force--01", "Terminate Employment", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

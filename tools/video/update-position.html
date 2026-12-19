@@ -21,7 +21,7 @@ VIDEO.add(C.page('positions', C.title('Positions') + C.btns([{ t:'Add', cta:true
   '<div class="lp" style="top:160px"><div class="bar"><div class="field" id="p-search" data-focus="ps">' + C.I('search') + '<span class="grow"><span data-bind="ps"></span><span class="caret" data-caret="ps"></span><span class="ph" data-ph="ps">Search by name or code</span></span></div>' +
   '<span class="chip">Business Unit: Arts and Science</span><span class="chip on">Status: Active</span><span class="btn sec">Search</span></div>' +
   C.table({ cols:'1.4fr .8fr 1.5fr 1.2fr 1.2fr .7fr .7fr', head:['Name', 'Code', 'Job', 'Work Unit', 'Location', 'Status', 'Incumbents'], rows:[
-    { id:'r-pc', cells:['<b style="color:#2a6bb1">Program Coordinator</b>', '300051104', '104221 Program Coordinator', 'Biological Sciences', 'Nashville Main Campus', 'Active', '1'] },
+    { id:'r-pc', cells:['<b style="color:#312D2A">Program Coordinator</b>', '300051104', '104221 Program Coordinator', 'Biological Sciences', 'Nashville Main Campus', 'Active', '1'] },
     { cells:['Lab Manager', '300050872', '104118 Lab Manager', 'Biological Sciences', 'Nashville Main Campus', 'Active', '1'], if:'!pfilter' },
     { cells:['Research Analyst', '300050913', '104305 Research Analyst', 'Biological Sciences', 'Nashville Main Campus', 'Active', '2'], if:'!pfilter' } ] }) + '</div>'));
 
@@ -92,6 +92,10 @@ wait(.3); flag('toast', false); scene('cbm'); wait(.5); hl('#r-tx'); wait(1.0); 
 capS(7, "After approval, check each incumbent's assignment, and use Change Assignment for what didn't flow.");
 scene('done'); flag('tab-wf'); wait(.4); move('#qa-ca span', 1.0); hl('#qa-ca'); wait(.8); mark(7); wait(.6); card('sync'); wait(1.0); hold(-.6); hl(null);
 seg(); card('out'); wait(.6); card('sync', false); wait(1.4); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("sync", "quick-actions-person-info--04", "Our Workforce", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

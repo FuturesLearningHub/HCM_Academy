@@ -1,0 +1,103 @@
+{
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "One read of the whole script (Dec 18, 2026), cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Service Free Stipend, after the HCM recording Managing Service-Free Stipend Assignments in Oracle. Clips 9 to 12 set by hand on the pauses (align.py had matched them one sentence early).",
+  "script": [
+    "Set up a service free stipend in Oracle H C M. A service free stipend pays a student a stipend, such as a travel grant or an award, when the student performs no services for it. You add an assignment for one month, and after it's approved, you cost it.",
+    "Before you start, have the details in hand: the student's person number, the stipend type, the amount, the month it pays, and the department's C O A string for costing.",
+    "Under Our Workforce, select Employment Info. Open Advanced Search and set the Effective As-of Date to the first of the month the stipend pays. Keeping every date on the first of the month keeps the record and the costing consistent. Then search by the person number, and select the student.",
+    "Open Select assignment and look at what the student already has. An earlier assignment may belong to another financial unit. If there's an active service free stipend assignment for this stipend, don't add another. Submit Individual Compensation on it instead. And check the student's tax status. A ten forty-two scholar may be set up or paid another way, so ask before you start.",
+    "If there's no assignment for it yet, open More Actions, the three dots, and select Add Assignment.",
+    "On When and why, the assignment starts on the first of the month. For why you're adding it, choose Service-Free Award.",
+    "Choose Business Unit Graduate Education. Then pick the position that matches the stipend: Service Free Stipend G L I for a G L I travel grant, or the P h D Award or N S F position for those awards. Select Continue.",
+    "On Position override, let Oracle fill the assignment from the position, and select Continue. The manager is the one value you'll change, a little later.",
+    "On the Assignment page, leave most details as they are. Make sure Reporting Establishment is The Vanderbilt University, because it's sometimes blank. Hourly Paid or Salaried stays Salaried, and Working with Minors is No.",
+    "For the Default Expense Account, enter the department's C O A string, with account sixty-seven forty, miscellaneous expense. Then select Continue.",
+    "On Managers, the line manager comes from the position. Change it to the Graduate School's manager for service free stipends. Save, then Continue.",
+    "On Payroll details, choose Regular Monthly, Time Card Required No, and Tax Reporting Unit The Vanderbilt University. Leave the overtime period blank. A ten forty-two scholar uses a different payroll, so confirm it before you submit.",
+    "On Compensation, select Add. Choose the plan Service Free Stipends, and the option Service Free Stipends.",
+    "Enter the first of the month as the start date. Turn Ongoing off, and end it on the last day of the month, so the stipend pays once.",
+    "Enter the amount, and save. The processing type shows Recurring. The end date stops it after one month.",
+    "In Comments, say what the stipend is, who it's for, the department, and the month. Then Submit. The Chief Business Officer approves it, then H R S reviews it, and Oracle sends you a notification.",
+    "After approval, cost the new assignment. Under Our Workforce, select Costing for Persons. In Advanced Search, set the Effective As-of Date to the first of the month, find the student, and select the new assignment. Then Actions, Create, Create Costing.",
+    "Enter the department's C O A string at one hundred percent, and leave the Account blank. If the stipend is paid from a project, enter the project details. If not, the project segments stay zeros. Then Submit.",
+    "Four things to remember. Service free means no work or services. If the student is paid for work, use the Student Workers setup. If there's already an active stipend assignment for this, submit Individual Compensation instead. Start the dates on the first of the month, and end the compensation on the last day. And after approval, cost the new assignment. A ten forty-two scholar is set up differently."
+  ],
+  "clips": [
+    [
+      0.0,
+      17.55
+    ],
+    [
+      18.13,
+      28.91
+    ],
+    [
+      29.49,
+      49.17
+    ],
+    [
+      49.74,
+      74.93
+    ],
+    [
+      75.41,
+      82.14
+    ],
+    [
+      82.7,
+      90.87
+    ],
+    [
+      91.33,
+      107.88
+    ],
+    [
+      108.49,
+      118.27
+    ],
+    [
+      118.81,
+      133.9
+    ],
+    [
+      134.44,
+      142.18
+    ],
+    [
+      142.61,
+      153.29
+    ],
+    [
+      153.56,
+      166.01
+    ],
+    [
+      166.42,
+      180.0
+    ],
+    [
+      180.39,
+      188.99
+    ],
+    [
+      189.35,
+      196.47
+    ],
+    [
+      196.88,
+      207.85
+    ],
+    [
+      208.07,
+      226.82
+    ],
+    [
+      227.08,
+      243.16
+    ],
+    [
+      243.63,
+      270.56
+    ]
+  ]
+}

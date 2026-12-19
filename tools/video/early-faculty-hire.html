@@ -73,7 +73,6 @@
 .crow .k{ color:rgba(22,21,19,.68); font-size:13.5px; }
 .kv{ display:grid; grid-template-columns:200px 1fr; row-gap:12px; font-size:15px; }
 .kv dt{ color:rgba(22,21,19,.68); } .kv dd{ margin:0; font-weight:500; }
-.tag{ display:inline-block; background:#F1E6CC; color:#6E5318; border-radius:14px; padding:3px 12px; font-size:13px; margin-left:10px; }
 .xn{ text-decoration:line-through; opacity:.7; }
 </style>
 <style>.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; } .gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }</style>
@@ -85,7 +84,7 @@
 <script>
 
 var I = C.I, E = C.esc, F = C.field;
-var P = { ini:'CM', c:'#5A6E8A', name:'Casey Morgan', sub:'Faculty · Professor, History · Person Number 208714' };
+var P = { ini:'CM', c:'#6F6A65', name:'Casey Morgan', sub:'Faculty · Professor, History · Person Number 208714' };
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
@@ -94,7 +93,7 @@ function positions(rowName, rowJob){ return C.page('positions', C.title('Positio
   '<div class="lp" style="top:160px"><div class="bar"><div class="field" id="p-search" data-focus="ps">' + I('search') + '<span class="grow"><span data-bind="ps"></span><span class="caret" data-caret="ps"></span><span class="ph" data-ph="ps">Search by name or code</span></span></div>' +
   '<span class="chip">Business Unit: Arts and Science</span><span class="chip on">Status: Active</span><span class="btn sec">Search</span></div>' +
   C.table({ cols:'1.6fr .9fr 1.7fr 1.2fr .7fr .7fr', head:['Name', 'Code', 'Job', 'Work Unit', 'Status', 'Incumbents'], rows:[
-    { id:'r-pos', cells:['<b style="color:#2a6bb1" id="n-pos">' + rowName + '</b>', 'HIS-FAC-07', rowJob, 'History', 'Active', '1'] },
+    { id:'r-pos', cells:['<b style="color:#312D2A" id="n-pos">' + rowName + '</b>', 'HIS-FAC-07', rowJob, 'History', 'Active', '1'] },
     { cells:['Associate Professor, History', 'HIS-FAC-11', 'Associate Professor', 'History', 'Active', '1'], if:'!pfilter' },
     { cells:['Lecturer, History', 'HIS-FAC-14', 'Lecturer', 'History', 'Active', '2'], if:'!pfilter' } ] }) + '</div>'); }
 function posEdit(id, title, view, fields, sum, reasonDate){ return C.page(id, C.title(title) +
@@ -214,7 +213,7 @@ capS(8, 'More than five days of access? Request a background check on the Compli
 camTo(null, 1, .5); press('#b-sub', null, .6); card('checks'); flag('checks-on'); wait(1.8); mark(8); hold(-.4);
 capS(9, 'After approval: costing, direct deposit, then terminate and rehire at the start.');
 card('after'); flag('after-on'); wait(.2); card('checks', false); wait(1.8); mark(9); hold(-.4);
-capS(10, 'Eligible: hire on the first period they are paid. Payroll details and Compensation on, Salary off. Payroll: Academic Monthly.');
+capS(10, 'Eligible: the hire date on the appointment letter. Payroll details and Compensation on, Salary off. Payroll: Academic Monthly.');
 scene('h1'); card('after', false); val('gdate', ''); val('gpos', 'Assistant Professor, History'); wait(.3); gcam('#g-when'); fill('#g-date', 'gdate', '7/1/27', .8); wait(.3);
 camTo(null, 1, .5); scene('h5'); val('gpay', ''); wait(.3); gcam('#g-pay'); pickG('#g-payf', 'dd-pay', '#o-am', function(){ val('gpay', 'Academic Monthly'); }); hl('#nosal'); wait(.6); mark(10, '#g-pay'); hold(-.3); hl(null);
 capS(11, 'No salary yet. Compensation: Add One-Time or Recurring Payment, Lump Sum Payment. Then the Faculty Appointment Type.');
@@ -225,7 +224,7 @@ capS(12, 'Below 0.75 FTE but fully eligible: Full Time, the real FTE, Faculty-Fu
 camTo(null, 1, .5); scene('h4'); val('gpt', 'Faculty'); val('gpos2', 'Assistant Professor, History'); val('gjob', 'Assistant Professor'); val('gcat', 'Faculty'); val('grt', 'Regular'); val('gft', 'Full time'); val('ghrs', ''); val('gfat', 'Non-Faculty Appointment'); wait(.3); camTo('#g-emp', 1.12, .8, 150, 60); wait(.3);
 hl('#g-ft'); wait(.5); hl(null); fill('#g-hrs', 'ghrs', '24', .4); pickG('#g-fat', 'dd-fat', '#o-fat', function(){ val('gfat', 'Faculty-Full Status Partial Load'); }); wait(.3); mark(12, '#g-emp'); hold(-.3);
 capS(13, 'Then Change Salary, effective the first pay period of the academic year.');
-camTo(null, 1, .5); scene('sal'); wait(.3); cam('#salp', 1.1, 60, 20); fill('#f-sdate', 'sdate', '9/1/2027', .7); fill('#f-samt', 'samt', '92,000.00 USD', .8); flag('saln'); wait(.4); mark(13, '#salp'); hold(-.3);
+camTo(null, 1, .5); scene('sal'); wait(.3); cam('#salp', 1.1, 60, 20); fill('#f-sdate', 'sdate', '8/16/2027', .7); fill('#f-samt', 'samt', '92,000.00 USD', .8); flag('saln'); wait(.4); mark(13, '#salp'); hold(-.3);
 capS(14, 'Summer eligibility: hire when eligibility begins, and add the ABBR with the salary, ending the day before the salary starts.');
 camTo(null, 1, .5); scene('h7'); flag('cmp1', false); val('gplan', ''); val('gopt', ''); val('gamt', ''); val('gpd', ''); val('ged', ''); flag('ong'); wait(.3); press('#g-add', function(){ flag('drw'); }, .6); camTo('#drw', 1.15, .8, 0, 0);
 pickG('#g-plan', 'dd-plan', '#o-abbr', function(){ val('gplan', 'Annual Base Benefit Rate'); val('gopt', 'Annual Base Benefit Rate'); val('gpd', '7/1/27'); }); fill('#g-amt', 'gamt', '92,000.00', .7);
@@ -234,6 +233,11 @@ press('#b-dsave', function(){ flag('drw', false); flag('cmp1'); val('gpd', '7/1/
 capS(15, 'Track it in Created by Me. Questions: Employee Records, HRIS-VU@vanderbilt.edu.');
 camTo(null, 1, .5); scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(15, '#r-tx'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "early-faculty-hire--02", "Hire an Employee", 125, 0, 0);
+VIDEO.shot("after", "workflow-worklists--04", "Approval history", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

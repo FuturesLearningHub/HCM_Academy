@@ -1,8 +1,8 @@
 # Job Aid: HCM Academy Results in Oracle (Complete, Pass or Fail, Final %)
 
-**Owner:** HCM Academy (Learning Administrator) | **Last Updated:** Dec 16, 2026 | **Review Cadence:** After the first run in production, then after each Oracle quarterly update
+**Owner:** HCM Academy (Learning Administrator) | **Last Updated:** Dec 18, 2026 | **Review Cadence:** After the first run in production, then after each Oracle quarterly update
 
-One OTBI report shows every learner in the Oracle HCM Specialization with Complete or Not complete for each course, Pass or Fail on the post-assessment, and their final score in %. A learner has completed HCM Academy when every course is Complete and the post-assessment is Pass (80% or higher, 28 of 35). Learners get one retake; a second failure notifies their manager (Part 6).
+One OTBI report shows every learner in the HCM Academy Specialization with Complete or Not complete for each course, Pass or Fail on the post-assessment, and their final score in %. A learner has completed HCM Academy when every course is Complete and the post-assessment is Pass (80% or higher, 28 of 35). Learners get one retake; a second failure notifies their manager (Part 6).
 
 ## Before you start
 
@@ -13,7 +13,7 @@ One OTBI report shows every learner in the Oracle HCM Specialization with Comple
 | Part | Course code in Keywords | Done when |
 |---|---|---|
 | Section 0: Pre-Assessment | HCMA-ORA-PRE | Submitted. Not graded. |
-| Sections 1 to 7: the 38 courses | HCMA-ORA-101 to HCMA-ORA-706 | Video watched and course page opened, for every course |
+| Sections 1 to 7: the 57 courses | HCMA-ORA-01-01 to HCMA-ORA-07-07 | Every course's knowledge check answered right (the course's SCORM file then reports Completed) |
 | Section 8: Post-Assessment | HCMA-ORA-POST | **Passed: 80% or higher (28 of 35)**, within two attempts |
 
 **Report on the score, not on Completed.** The post-assessment tells Oracle two things on every attempt: completed (submitted) and passed or failed (the score against 80%). A learner who scored 70% can show **Completed** with a result of **Failed**. Always filter on the score or the Passed result. Until Part 4 confirms otherwise, don't rely on the Specialization's own Completed status either.
@@ -21,7 +21,7 @@ One OTBI report shows every learner in the Oracle HCM Specialization with Comple
 ## Part 1: Quick look, no report needed
 
 1. Navigator > My Client Groups > Learning > Specializations.
-2. Search **Oracle HCM Specialization** and open it.
+2. Search **HCM Academy** and open it.
 3. Open the **Learners** (or **Enrollments**) tab. It lists each learner's status and progress.
 4. Select a learner to see their status in each section, including Section 8, Post-Assessment.
 
@@ -31,7 +31,7 @@ One report shows, for every learner: **Complete** or **Not complete** for each c
 
 **What it looks like (summary view):**
 
-| Learner | HCMA-ORA-PRE | HCMA-ORA-101 | HCMA-ORA-102 | ... | HCMA-ORA-706 | HCMA-ORA-POST | Final % |
+| Learner | HCMA-ORA-PRE | HCMA-ORA-01-01 | HCMA-ORA-01-02 | ... | HCMA-ORA-07-07 | HCMA-ORA-POST | Final % |
 |---|---|---|---|---|---|---|---|
 | Jordan Ellis | Complete | Complete | Complete | ... | Complete | Pass | 86 |
 | Riley Chen | Complete | Complete | Not complete | ... | Not complete | Fail | 71 |
@@ -48,7 +48,7 @@ One report shows, for every learner: **Complete** or **Not complete** for each c
 | Learner | Person Number | Unique ID |
 | Learner | Learner Name (Display Name) | Who |
 | Learner | Department, Business Unit (if listed) | To sort by area |
-| Learning Item | Keywords | Holds the course code (HCMA-ORA-PRE, -101 to -706, -POST) |
+| Learning Item | Keywords | Holds the course code (HCMA-ORA-PRE, -01-01 to -07-07, -POST) |
 | Learning Item | Learning Item Title | The course name |
 | Enrollment | Enrollment Status | Feeds the Result column |
 | Enrollment | Completion Date | When they finished |
@@ -80,11 +80,11 @@ CASE WHEN "Learning Item"."Keywords" LIKE '%HCMA-ORA-POST%'
 If your score column is scaled from 0 to 1, use **>= 0.8** in Result and multiply by 100 in Final %.
 
 ### Step D: Filter
-- **Keywords contains HCMA-ORA** (the pre-assessment, the 38 courses and the post-assessment, and nothing else in Oracle Learning).
+- **Keywords contains HCMA-ORA** (the pre-assessment, the 57 courses and the post-assessment, and nothing else in Oracle Learning).
 - Optional: Department or Business Unit, to report on one area.
 
 ### Step E: Build the two views
-**Detail view (one row per learner per course).** On the Results tab, edit the table: Learner Name, Person Number, Keywords, Learning Item Title, Result, Final %, Completion Date. Sort by Learner Name, then Keywords. The first digit after HCMA-ORA- is the section (HCMA-ORA-3xx = Section 3).
+**Detail view (one row per learner per course).** On the Results tab, edit the table: Learner Name, Person Number, Keywords, Learning Item Title, Result, Final %, Completion Date. Sort by Learner Name, then Keywords. The two digits after HCMA-ORA- are the section (HCMA-ORA-03-xx = Section 3).
 
 **Summary view (one row per learner, as shown above).**
 1. Select **New View > Pivot Table**.
@@ -144,7 +144,7 @@ Do this before you share the report in production.
 
 ## Part 5: Export and schedule
 - **Export:** with the results open, select **Export > Data > Excel** (or CSV for a large list).
-- **Schedule:** in the catalog, select **More > Schedule** on the saved report. Run it monthly (or weekly during a launch), delivered to the Learning Administrator and the HCM Academy owner.
+- **Schedule:** in the catalog, select **More > Schedule** on the saved report. Run it monthly (or weekly during a launch), delivered to the Learning Administrator and the HCM Academy owner. For a daily email at 9 AM that Power Automate saves to the HCM SharePoint site, use docs/HCM_Academy_Engagement_Report_Delivery.md.
 - **Handle exports securely.** They contain names and emails. Store and share them only as Vanderbilt policy allows.
 
 ## Part 6: Manager notification on a second failure
@@ -171,4 +171,4 @@ Do this before you share the report in production.
 - The quizzes on the HCM Academy course pages are practice checks. Oracle doesn't receive those scores. The post-assessment is the only scored proof of completion.
 - Once a learner passes, the post-assessment keeps their best passing score, so a later retake never moves them from passed back to failed.
 - The attempt count lives in the learner's saved data for the post-assessment. Oracle must resume the same attempt on relaunch for the limit to hold (Oracle Specialization build guide, Open items).
-- Related: Oracle_Specialization_Build.md (Step 8: Reporting) and the HCM Academy courses *Run the reports your area needs* (HCMA-ORA-704) and *Filter, schedule, and export your reports* (HCMA-ORA-705).
+- Related: Oracle_Specialization_Setup_SCORM.md (Step 8: Reporting) and the HCM Academy courses *Reporting basics: BI reporting, the Departmental Playbook, and running reports* (HCMA-ORA-07-05) and *Reporting 201* (HCMA-ORA-07-06).

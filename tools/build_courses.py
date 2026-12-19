@@ -4,27 +4,33 @@ Writes courses/<slug>/index.html, the two assessment pages (assessment/pre, asse
 and changes/index.html (what changed, by date). Owners, versions, the change log, and the
 "Before you submit" block come from tools/governance.py.
 Run: python3 tools/build_courses.py"""
-import html, os, sys
+import html, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from course_content import COURSES, VERIFY  # noqa: E402
 import governance as G  # noqa: E402
 ROOT = os.path.dirname(HERE)
 E = lambda s: html.escape(s, quote=True)
-NUM = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+NUM = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen"}
 
 WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>'
 BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>'
 PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>'
 
-def step_items(steps, checklist):
+def step_items(steps, checklist, times=None, diff=None):
+    """times: per step, where the step starts in the course video (seconds); diff: (label, 1-based step numbers)."""
     out = []
     for i, s in enumerate(steps):
         t, sub, d = (s, [], "") if isinstance(s, str) else (s["t"], s.get("sub", []), s.get("d", ""))
         subs = ("<ul>" + "".join(f"<li>{E(x)}</li>" for x in sub) + "</ul>") if sub else ""
         if checklist:
             det = f'<span class="sd">{E(d)}</span>' if d else ""
-            out.append(f'<li><label><input type="checkbox" /><span class="st"><strong>{E(t)}</strong>{det}{subs}</span></label></li>')
+            is_diff = bool(diff and i + 1 in diff[1])
+            tag = f'<span class="dtag">{E(diff[0])}</span>' if is_diff else ""
+            watch = (f'<button type="button" class="wst" data-t="{times[i]}" aria-label="Watch step {i + 1} in the video">'
+                     f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch this step</button>') if times else ""
+            cls = ' class="diff"' if is_diff else ""
+            out.append(f'<li{cls}><label data-n="{i + 1}"><input type="checkbox" /><span class="st">{tag}<strong>{E(t)}</strong>{det}{subs}</span></label>{watch}</li>')
         else:
             out.append(f"<li>{E(t)}{subs}</li>")
     return "\n".join(out)
@@ -43,6 +49,7 @@ CHECKED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 
 def confirm(s):
     """Escape text, marking any 'To confirm: ...' part so an open point reads the same everywhere."""
+    if s is None: return ""   # nothing named in the source
     if "To confirm: " not in s: return E(s)
     a, b = s.split("To confirm: ", 1)
     return f'{E(a)}<span class="tb">To confirm: {E(b)}</span>'
@@ -59,8 +66,8 @@ def before_html(c):
     checks = "".join(f"<li>{E(x)}</li>" for x in b["checks"])
     cut = f'<div><h4>Cutoff</h4><p>{confirm(G.CUTOFF[b["cutoff"]])}</p></div>' if b.get("cutoff") else ""
     who = (f'<li><b>Who starts it:</b> {confirm(G.sentence(b["submits"]))}</li>'
-           f'<li><b>Who approves:</b> {confirm(b["approves"])}</li>'
-           f'<li><b>What happens next:</b> {confirm(b["then"])}</li>')
+           + (f'<li><b>Who approves:</b> {confirm(b["approves"])}</li>' if b.get("approves") else "")   # left out when the source names no approver
+           + (f'<li><b>What happens next:</b> {confirm(b["then"])}</li>' if b.get("then") else ""))
     std = f"<p>{E(G.STANDARD_CHECK)}</p>" if b.get("standard", True) else ""
     return (f'<div class="before" id="before"><h3>{CHECKED}{E(b.get("title", "Before you submit"))}</h3>'
             f'<p class="blede">The same four checks on every pay-impacting transaction. Draft: the owner for this area confirms anything marked To confirm.</p>'
@@ -124,6 +131,21 @@ def page(c, n, total):
 
 import vimeo
 VIMEO = vimeo.links()
+MARKS = json.load(open(os.path.join(os.path.dirname(__file__), "video", "marks.json"))) \
+    if os.path.exists(os.path.join(os.path.dirname(__file__), "video", "marks.json")) else {}
+
+def step_times(c):
+    """Where each step starts in the course's one video, from tools/video/marks.json; None when steps and video don't line up 1:1."""
+    v = c.get("video")
+    if c.get("videos") or not v or not v.get("src", "").endswith(".mp4"): return None
+    t = MARKS.get(os.path.basename(v["src"])[:-4])
+    return t if t and len(t) == len(c["steps"]) else None
+
+def diff_toggle(c):
+    if not c.get("diff"): return ""
+    n = len(c["diff"][1])
+    return (f'<p class="dtog"><button type="button" class="btn ghost" aria-pressed="false" data-n="{n}">'
+            f'Show only what\'s different ({n} of {len(c["steps"])})</button></p>')
 
 def one_video(v):
     video = ""
@@ -164,7 +186,11 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
         docs_box = f'<div class="docs"><h3>{BOOK}Official documentation</h3><p>Vendor documentation describes the standard process. Vanderbilt\'s setup, codes, and rules in this course take priority.</p><ul>{items}</ul></div>'
     if c.get("files"):   # process documents shipped with the course, in its own folder
         items = "".join(f'<li><a href="{E(f)}" target="_blank" rel="noopener">{E(l)}<span class="sr"> (opens in a new tab)</span></a></li>' for l, f in c["files"])
-        docs_box = f'<div class="docs"><h3>{BOOK}Process document</h3><p>The step-by-step example this course follows, with screenshots.</p><ul>{items}</ul></div>' + docs_box
+        fh, fp = c.get("files_box") or ("Process document", "The step-by-step example this course follows, with screenshots.")
+        docs_box = f'<div class="docs"><h3>{BOOK}{E(fh)}</h3><p>{E(fp)}</p><ul>{items}</ul></div>' + docs_box
+    if c.get("links"):   # Vanderbilt pages with more help on the topic
+        items = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(l)}<span class="sr"> (opens in a new tab)</span></a></li>' for l, u in c["links"])
+        docs_box += f'<div class="docs"><h3>{BOOK}More resources</h3><p>Vanderbilt pages with more help on this topic.</p><ul>{items}</ul></div>'
     det = c.get("detailed")
     detailed_html = ""
     if det:
@@ -204,7 +230,7 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
 <header class="top">
   <div class="wrap">
     <a class="logo" href="{back}" aria-label="HCM Academy home"><img src="../../assets/img/vu-lockup-white.png" alt="" width="122" height="32" /><span class="mono" aria-hidden="true">HCM Academy</span></a>
-    <a class="back" href="{back}">&larr; {E(m["title"])}</a>
+    <a class="back" href="{back}">&larr; <span class="bl">{E(m["title"])}</span><span class="bs" aria-hidden="true">Module</span></a>
   </div>
 </header>
 <section class="hero" aria-labelledby="t">
@@ -221,10 +247,10 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
 <main id="main" data-slug="{c["slug"]}">
   <div class="wrap">
     <section class="part" id="locked" aria-labelledby="hl" hidden>
-      <p class="mono num">Locked</p>
-      <h2 id="hl">Take the <em>pre-assessment</em> first.</h2>
-      <p>Courses unlock once you've taken the pre-assessment. It takes about 5 minutes, it's not graded, and your results show which topics to start with.</p>
-      <div class="acts"><a class="btn" href="../../assessment/pre/">Take the pre-assessment</a><a class="btn ghost" href="{back}">Back to the module</a></div>
+      <p class="mono num">3 &middot; Knowledge check</p>
+      <h2 id="hl">Take the <em>pre-assessment</em> to unlock the check.</h2>
+      <p>The video, the steps, and the job aid are open to use now. The knowledge check, and credit for this course, unlock once you've taken the pre-assessment. It takes about 5 minutes, it's not graded, and your results show which topics to start with.</p>
+      <div class="acts"><a class="btn" href="../../assessment/pre/">Take the pre-assessment</a></div>
     </section>
     {pending}
     <section class="part" id="intro" aria-labelledby="h1">
@@ -238,11 +264,12 @@ def page_rest(c, n, total, title_html, src, pending, intro, video):
       <p class="mono num">2 &middot; Walk through</p>
       <h2 id="h2">{steps_h}</h2>
       <p>{follow}</p>
-      <ol class="steps">
-{step_items(c["steps"], True)}
+      {diff_toggle(c)}<ol class="steps">
+{step_items(c["steps"], True, step_times(c), c.get("diff"))}
       </ol>
       <p class="stepcount" id="stepcount" aria-live="polite"></p>
       {table(c.get("table"))}
+      {"".join(table(t) for t in c.get("extra_tables", []))}
       {before_html(c)}
       <div class="watch"><h3>{WARN}Watch-outs</h3><ul>{watch}</ul></div>
       {docs_box}
@@ -569,7 +596,8 @@ def main():
     print(f"built {total} courses")
     import retire_individual_comp_dec16 as R, promotions_transfers_dec16 as PT   # retired courses: old links land on the course that replaced them
     moved = [(old, R.NEW, "Add additional compensation") for old in R.RETIRED] + \
-            [(old, PT.SLUG, PT.COURSE["name"]) for old in PT.RETIRED]
+            [(old, PT.SLUG, PT.COURSE["name"]) for old in PT.RETIRED] + \
+            [("rehire-eligibility", "voluntary-termination", "Voluntary termination")]   # Rehires removed: covered in the termination courses (Dec 18, 2026)
     for old, new, name in moved:
         d = os.path.join(ROOT, "courses", old); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:

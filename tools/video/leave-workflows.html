@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Leave administration workflows explainer</title>
+<title>Absence administration workflows explainer</title>
 <!-- Explainer video source (HCM Academy kit, tools/video/engine). Oracle Absence pages (Add Absence, Existing Absences, the approval notification) are
      standard Oracle Redwood in the Vanderbilt look; they are not in Vanderbilt's recordings, so absence type names are placeholders.
-     Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Leave administration workflows within Oracle". -->
+     Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Absence administration workflows" (Dec 18, 2026 owner note: two ABBR cards, steps 5 and 6) (retitled from "Leave administration workflows" Dec 18, 2026:
+     the Leave team approves FMLA, the HCM has no approval role, and tracks timesheets and statuses and enters paid and unpaid time in Oracle and UKG). -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* gold title cards, after the recording */
@@ -71,15 +72,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -101,7 +102,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -132,7 +133,7 @@
 .arow{ position:relative; display:grid; grid-template-columns:1.3fr 1.5fr .8fr 1.5fr 36px; align-items:center; gap:14px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:15px 20px; margin-bottom:12px; font-size:15px; }
 .arow small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
 .arow b{ font-weight:600; }
-.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
+.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#F1EFED; color:#312D2A; white-space:nowrap; }
 .st.ok{ background:#E3EFE0; color:#2F6127; } .st.wait{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
 .arow .omenu{ right:10px; top:54px; }
 .kv2{ display:grid; grid-template-columns:200px 1fr; row-gap:14px; font-size:15px; margin:0; }
@@ -220,7 +221,7 @@ function absExist(P, rows){ return C.page('exist', C.title('Existing Absences') 
 function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.name, { sub:'Assigned to you · Absence approval' }) + '<div class="fbtns" id="appr-btns"><span class="btn sec" id="b-pb">Push Back</span><span class="btn sec">Reject</span><span class="btn cta" id="b-appr">Approve</span></div>' +
   '<div class="apanel" id="apanel" style="top:200px"><h4>Absence details</h4><dl class="kv2">' + kv.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>'); }
 
-VIDEO.set({ H:1700, steps:6 });
+VIDEO.set({ H:1700, steps:9 });
 var P = { ini:'TR', c:'#4E7A5C', name:'Taylor Reed', title:'Administrative Assistant', num:'106042' };
 VIDEO.add(homeB({ toast:'You submitted the absence for Taylor Reed.', notif:'Absence request: Taylor Reed' }));
 VIDEO.add(absAdd(P, { types:[['o-vac', 'Vacation'], [null, 'Sick']], bal:[['Vacation', '12 Days']] }));
@@ -234,9 +235,13 @@ VIDEO.add(absExist(P, [
   { id:'e2', type:'Vacation', small:'Submitted', dates:'1/11/2027 to 1/13/2027', dur:'3 Days', st:'<span class="st wait">Awaiting approval</span>' },
   { id:'e3', type:'Sick', small:'Approved', dates:'11/9/2026', dur:'1 Day', st:'<span class="st ok">Completed</span>' }]));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Follow a leave request through <em>approval</em></h1>', 'Know the statuses and where to look, so you can answer: where is my leave?'));
-VIDEO.addCard(gold('route', 'Where it routes', 'By default, the line manager.', [['1 · Submitted', 'The absence', 'Enters approval if the absence type requires it.'],
-  ['2 · By default', 'Line manager', "The first-level manager, by Oracle's predefined rules."], ['3 · Configurable', 'Approval rules', "Can add approvers or change routing. Vanderbilt's may differ."]]));
+VIDEO.addCard(blk('intro', 'HCM Academy · Absence Administration', '<h1>Absence administration <em>workflows</em></h1>', 'Follow an absence request through approval. Know the statuses and where to look, so you can answer: where is my absence?'));
+VIDEO.addCard(gold('route', 'Who approves', 'It depends on the absence.', [['1 · Submitted', 'The absence', 'Enters approval if the absence type requires it.'],
+  ['2 · Regular PTO', 'Line manager', 'Sick and vacation.'], ['3 · Every other absence', 'The Leave team', 'Such as FMLA or parental leave.']]));
+VIDEO.addCard(gold('hcmrole', 'Who approves FMLA', "The Leave team approves. You don't.", [['Employee and manager', 'Submit the request', 'To the Leave team.'], ['The Leave team', 'Approves FMLA', 'Then sends you the details.'], ['You, the HCM', 'No approval role', "You don't act in the bell."]]));
+VIDEO.addCard(gold('fmla', 'Your part', 'Keep their time right.', [['People out on FMLA', 'Track timesheets', 'Know who is out, and when.'], ['Their assignment', 'Track statuses', 'Keep each status current.'], ['Oracle and UKG', 'Enter the time', 'Paid and unpaid.']]));
+VIDEO.addCard(gold('abbr', 'Annual Base Benefit Rate', 'No salary? Enter an ABBR.', [['Who needs one', 'Active or on leave', 'With no salary in place.'], ['Most often', 'Faculty', 'And staff with no salary in Oracle.'], ['What it sets', 'Benefit deductions', 'Also medical and parking charges.']]));
+VIDEO.addCard(gold('abbr2', 'Why it matters', 'The ABBR keeps their benefits.', [['Empyrean', 'No salary, direct billing', 'Its system assumes no salary, no pay.'], ['The ABBR', 'Keeps salary-based benefits', 'Like life insurance and disability.'], ['See an example', 'Hire a faculty member', 'That course shows the ABBR process.']]));
 VIDEO.addCard(outro(['A request with an approver has not reached payroll.', 'Follow up on approvals before the payroll cutoff.', "Don't leave a withdrawn and a new absence overlapping."]));
 
 seg(); card('intro'); scene('add'); wait(3.5); hold(-.5);
@@ -244,21 +249,33 @@ capS(1, 'A request starts when the employee submits it, or you enter it with Add
 card('intro', false); wait(.5); cam('.abs', 1.15, 0, -50);
 pickG('#f-type', 'dd-type', '#o-vac', function(){ val('atype', 'Vacation'); flag('bal'); }); fill('#f-start', 'astart', '1/11/2027', .6); fill('#f-end', 'aend', '1/13/2027', .6); val('adur', '3 Days'); wait(.4); mark(1, '#aform'); hold(.6);
 camTo(null, 1, .6); wait(.2); press('#b-asub', null, .7); scene('home'); flag('toast'); wait(.8);
-capS(2, "By default, it routes to the employee's line manager.");
+capS(2, 'Regular PTO goes to the line manager. Every other absence goes to the Leave team.');
 card('route'); flag('route-on'); wait(1.8); mark(2); hold(-.4);
-capS(3, 'Approvers act from the notification: approve, reject, or push back.');
-card('route', false); flag('toast', false); wait(.4); press('#bellhit', function(){ flag('notif'); }, .9); wait(.5); press('#n-item', function(){ flag('notif', false); }, .7); scene('appr'); wait(.4);
-hl('#apanel'); wait(.8); hl(null); move('#b-appr', .7); hl('#appr-btns'); wait(.6); mark(3, '#appr-btns'); hold(-.3); hl(null);
-capS(4, 'Track progress in Created by Me. Submitted or Awaiting approval: still with an approver.');
-scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(4, '#r-tx'); hold(-.3); hl(null);
-capS(5, 'To change a submitted or approved absence, edit it or withdraw it.');
-scene('exist'); wait(.5); cam('#e1', 1.2, 0, 60); press('#e1-kb', function(){ flag('e1-m'); }, .8); wait(.5); move('#e1-wd', .5); mark(5, '#e1'); hold(.4);
+capS(3, "The Leave team approves FMLA. You don't approve it, and you don't act in the bell.");
+card('hcmrole'); flag('hcmrole-on'); card('route', false); flag('toast', false); wait(1.8); mark(3); hold(-.4);
+capS(4, 'For people out on FMLA, track timesheets and statuses. Enter the paid and unpaid time in Oracle and UKG.');
+card('fmla'); flag('fmla-on'); card('hcmrole', false); wait(1.8); mark(4); hold(-.4);
+capS(5, 'Any time an employee is active or on leave with no salary in place, enter an ABBR.');
+card('abbr'); flag('abbr-on'); card('fmla', false); wait(1.8); mark(5); hold(-.4);
+capS(6, 'The ABBR keeps salary-based benefits. See the example in the Hire a faculty member course.');
+card('abbr2'); flag('abbr2-on'); card('abbr', false); wait(1.8); mark(6); hold(-.4);
+card('abbr2', false);
+capS(7, 'Track progress in Created by Me. Submitted or Awaiting approval: still with an approver.');
+scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(7, '#r-tx'); hold(-.3); hl(null);
+capS(8, 'To change a submitted or approved absence, edit it or withdraw it.');
+scene('exist'); wait(.5); cam('#e1', 1.2, 0, 60); press('#e1-kb', function(){ flag('e1-m'); }, .8); wait(.5); move('#e1-wd', .5); mark(8, '#e1'); hold(.4);
 click(function(){ flag('e1-m', false); flag('wd'); }); wait(.8); hold(-.3);
-capS(6, 'Resubmit after a withdrawal or rejection with the corrected details.');
+capS(9, 'Resubmit after a withdrawal or rejection with the corrected details.');
 camTo(null, 1, .5); scene('add'); val('atype', ''); val('astart', ''); val('aend', ''); val('adur', ''); flag('bal', false); wait(.4); cam('.abs', 1.15, 0, -50);
 pickG('#f-type', 'dd-type', '#o-vac', function(){ val('atype', 'Vacation'); flag('bal'); }); fill('#f-start', 'astart', '1/4/2027', .6); fill('#f-end', 'aend', '1/6/2027', .6); val('adur', '3 Days'); wait(.3);
-camTo(null, 1, .6); wait(.2); press('#b-asub', null, .7); scene('exist'); flag('new'); flag('wdone'); wait(.6); hl('#alist'); wait(1); mark(6, '#alist'); hold(-.3); hl(null);
+camTo(null, 1, .6); wait(.2); press('#b-asub', null, .7); scene('exist'); flag('new'); flag('wdone'); wait(.6); hl('#alist'); wait(1); mark(9, '#alist'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("fmla", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("abbr", "absence-records--08", "Absences and Entitlements", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

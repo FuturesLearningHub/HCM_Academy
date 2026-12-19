@@ -175,11 +175,10 @@ function draw(s, t){
   document.querySelectorAll('[data-ph]').forEach(function(el){ el.hidden = !!s.vals[el.dataset.ph] || s.focus === el.dataset.ph; });
   document.querySelectorAll('[data-caret]').forEach(function(el){ el.hidden = s.focus !== el.dataset.caret; });
   document.querySelectorAll('[data-focus]').forEach(function(el){ el.classList.toggle('focus', s.focus === el.dataset.focus); });
-  var camS = window.__stillHl !== undefined ? 1 : s.cam.s;   /* job aid stills: full page width, so nothing is cut at the sides */
-  var S = OUT * camS, tx = 960 - s.cam.x * S, ty = 540 - s.cam.y * S;
+  var S = OUT * s.cam.s, tx = 960 - s.cam.x * S, ty = 540 - s.cam.y * S;
   tx = Math.min(0, Math.max(1920 - W * S, tx)); ty = Math.min(0, Math.max(1080 - H * S, ty));
   cam.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + S.toFixed(4) + ')';
-  var inv = 1 / camS;
+  var inv = 1 / s.cam.s;
   cur.style.transform = 'translate(' + (s.cur.x - 4 * inv).toFixed(2) + 'px,' + (s.cur.y - 2.5 * inv).toFixed(2) + 'px) scale(' + inv.toFixed(4) + ')';
   cur.style.display = s.scene ? '' : 'none';
   if (s.click && s.click.p < 1){
@@ -218,18 +217,30 @@ function prime(){
   });
 }
 function seek(t){ draw(compute(t), t); }
+var SHOTS = [];
 
 window.VIDEO = {
   root: '../../',
   set: function(o){ if (o.H) H = o.H; if (o.steps) STEPS = o.steps; },
   add: function(html){ document.getElementById('cam').insertAdjacentHTML('beforeend', html); },
   addCard: function(html){ document.getElementById('stage').insertAdjacentHTML('beforeend', html); },
+  /* show the system beside a card's text, or as a board page's art, whenever the narration there names the system.
+     target: a card id, or 'boardId:page'. src: an image in tools/video/shots. z: zoom (% of the frame width);
+     x, y: which part of the frame stays in view (0 to 100). */
+  shot: function(target, src, where, z, x, y){ SHOTS.push([target, src, where, z || 100, x || 0, y || 0]); },
   run: function(){
     stage = document.getElementById('stage'); cam = document.getElementById('cam');
     cam.style.height = H + 'px';
     document.querySelectorAll('.ghs').forEach(function(h){ h.outerHTML = HEAD; });
     cam.insertAdjacentHTML('beforeend', '<div id="hl" hidden></div><div id="ripple" hidden></div><svg id="cursor" viewBox="0 0 30 30"><path d="M4 2.5v21l5.4-5 3.6 8.2 3.6-1.6-3.6-8h7.5z" fill="#161513" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>');
     stage.insertAdjacentHTML('beforeend', '<div class="cap" id="cap" hidden><div class="e"></div><div class="t"></div></div><div class="tag" id="tag">Training simulation <b>·</b> fictional names</div>');
+    SHOTS.forEach(function(o){
+      var z = o[3], top = Math.max(0, z * 9 / 16 - 62.5) * o[5] / 100;
+      var html = '<div class="cshot"><div class="dk">In ' + (/^UKG/.test(o[2]) ? '' : 'Oracle · ') + esc(o[2]) + '</div><div class="cshotbox"><img src="shots/' + o[1] + '.jpg" alt="" style="width:' + z + '%;margin-left:' + (-(z - 100) * o[4] / 100) + '%;margin-top:' + (-top) + '%" /></div></div>';
+      var m = /^(.+):(\d+)$/.exec(o[0]);
+      if (m){ var pg = document.querySelectorAll('#' + m[1] + ' .bpage')[+m[2] - 1], art = pg && pg.querySelector('.bart'); if (!art) throw new Error('no board page ' + o[0]); art.innerHTML = html; art.classList.add('withshot'); }
+      else { var c = document.getElementById(o[0]); if (!c) throw new Error('no card ' + o[0]); c.classList.add('withshot'); c.insertAdjacentHTML('beforeend', html); }
+    });
     /* cards sit above the caption */
     [].slice.call(stage.querySelectorAll('.card')).forEach(function(c){ stage.appendChild(c); });
     screens = [].slice.call(document.querySelectorAll('[data-screen]'));

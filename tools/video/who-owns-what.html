@@ -13,16 +13,24 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("board:1", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:4", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:6", "additional-compensation--13", "Individual Compensation", 125, 0, 0);
+VIDEO.shot("board:7", "additional-compensation--17", "Created by Me", 125, 0, 0);
+VIDEO.shot("out", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Know who owns ', em:'what', post:'.',
   p:"Many pay problems are handoff problems: each person assumed someone else had it. Here's your part as the HCM, who else acts, and what happens next.", meta:'Your part, by transaction',
-  rail:['You', 'Compensation', 'Recruiting', 'Employees and managers', 'FUMs', 'Payroll', 'Track it'],
+  rail:['You', 'Compensation', 'Requisitions', 'Employees and managers', 'FUMs', 'Payroll', 'Track it'],
   pages:[
     { pre:'You own the ', em:'record', post:'.', lines:['You enter hires, changes, and terminations for your area.', 'You check time cards every week.'],
       art:B.lines(1, 'Your part as the HCM', 'Payroll can only pay what the record says', [[1, 'Hires, changes, and terminations'], [1, 'Weekly time card checks']]) },
     { pre:'Compensation owns the ', em:'job', post:' behind the pay.', lines:['They pick the job code and level, and issue the pre-search and reclass memos.'],
       art:B.lines(2, 'Compensation', 'Not yours to decide', [[0, "Don't decide exempt or non-exempt status yourself."]]) },
-    { pre:'Recruiting and central HR own ', em:'requisition', post:' moves.', lines:['Recruiting and central HR close the loop on the requisition and the internal application.', 'Your part comes after it is final: review the assignment.'],
-      art:B.lines(3, 'From a requisition', 'Central HR processes it', [[0, "Don't submit the transfer or promotion yourself."], [1, 'Review the assignment once it is final.'], [0, 'Exceptions only at the direction of HRIS.']]) },
+    { pre:'Compensation and the People Advisors create ', em:'requisitions', post:'.', lines:['Compensation and the People Advisors work to create requisitions.', 'Then they pass the requisition to you, to create the position and the transactions that follow.'],
+      art:B.lines(3, 'Requisitions', 'Then it comes to you', [[0, 'Compensation and the People Advisors create it.'], [0, 'They pass it to you.'], [1, 'You create the position and what follows.']]) },
     { pre:'Employees and managers own the ', em:'hours', post:'.', lines:["You don't do these tasks, but you make sure employees and managers are held accountable for them."],
       art:B.doc(4, 'Time cards', 'Who does what', [['Employee', 'Submits their time card'], ['Manager', 'Approves it'], ['Payroll', 'Locks it to process pay']]) },
     { pre:'FUMs own the ', em:'funding', post:'.', lines:['FUMs are financial unit managers. Get the costing string from your FUM.'],

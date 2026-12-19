@@ -1,49 +1,62 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Job Architecture overview, Part 2: How our job architecture is set up in Oracle\". Cuts set from the ElevenLabs word timings.",
-  "script": [
-    "Job architecture, part two: how our job architecture is set up in Oracle. In Oracle, positions are attached to jobs, and one job can have many positions. Knowing which field is which keeps your positions and requisitions right. Read part one first for the terms.",
-    "Job codes and position numbers are different. A job code ties a position to the university job architecture. A position number identifies a position in a specific unit, and one position can hold more than one incumbent. Keep the headcount on one pooled position, instead of creating another position each time more support is needed. The job code is assigned to the position. They are separate fields in Oracle.",
-    "Six-digit job codes are the job architecture. Staff jobs mapped to the job architecture have six-digit job codes. Faculty jobs are outside it, and not every worker type has been mapped yet. Positions for students, postdocs, interns, affiliates, and contractors may still use other codes.",
-    "The job name carries its level. It ends with the job's level within its growth stream, such as Accountant Support S S two.",
-    "The job name becomes the business title. When someone is hired, their business title is the job name, for example Program Manager three, not the position name you chose. The requisition title is only the posting title, so you can make it clearer for candidates.",
-    "Skills come with the job. Core skills and skill levels are built into each job, so the requisition's Skills step pulls them in. You don't enter them.",
-    "Grades and pay ranges are outside Oracle today. Compensation manages grades and pay ranges. They aren't in Oracle today.",
-    "Three things to remember. Before you create a requisition, check that the job code on the memo matches the position. Correct the position first. A requisition whose job code doesn't match the memo is sent back."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Job Architecture overview, Part 2: How our job architecture is set up in Oracle\". Cuts set from the ElevenLabs word timings. Dec 18, 2026: paragraph 6 re-voiced (qa-dec18.mp3) after independent QA.",
+ "script": [
+  "Job architecture, part two: how our job architecture is set up in Oracle. In Oracle, positions are attached to jobs, and one job can have many positions. Knowing which field is which keeps your positions and requisitions right. Read part one first for the terms.",
+  "Job codes and position numbers are different. A job code ties a position to the university job architecture. A position number identifies a position in a specific unit, and one position can hold more than one incumbent. Keep the headcount on one pooled position, instead of creating another position each time more support is needed. The job code is assigned to the position. They are separate fields in Oracle.",
+  "Job descriptions and positions are different. The job is the role defined in the job architecture, with its job code, job family, growth stream, and level. The job description describes that job's duties and requirements. A position is a specific seat in a work unit. It's built on a job, it has its own number, and one or more people fill it.",
+  "Six-digit job codes are the job architecture. Staff jobs mapped to the job architecture have six-digit job codes. Faculty jobs are outside it, and not every worker type has been mapped yet. Positions for students, postdocs, interns, affiliates, and contractors may still use other codes.",
+  "The job name carries its level. It ends with the job's level within its growth stream, such as Accountant Support S S two.",
+  "The job name becomes the business title. When someone is hired, their business title is the job name, for example Program Manager three, not the position name you chose. The requisition title is only the posting title, so you can make it clearer for candidates.",
+  "Skills come with the job. Core skills and skill levels are built into each job, so the requisition's Skills step pulls them in. You don't enter them.",
+  "Grades aren't used. Compensation manages pay ranges, and pay ranges aren't in Oracle today.",
+  "To request a new position, use the new position request form. Go to H R dot vanderbilt dot e d u slash forms, and search for position in the search box. Download the new position request form, complete it, and send it back to Compensation for submission.",
+  "Three things to remember. Before you create a requisition, check that the job code on the memo matches the position. Correct the position first. A requisition whose job code doesn't match the memo is sent back."
+ ],
+ "clips": [
+  [
+   0,
+   20.12
   ],
-  "clips": [
-    [
-      0,
-      20.12
-    ],
-    [
-      20.28,
-      48.64
-    ],
-    [
-      48.66,
-      69.44
-    ],
-    [
-      69.44,
-      78.28
-    ],
-    [
-      78.4,
-      96.22
-    ],
-    [
-      96.22,
-      106.6
-    ],
-    [
-      106.76,
-      115.92
-    ],
-    [
-      115.92,
-      130.7
-    ]
+  [
+   20.28,
+   48.64
   ],
-  "locked": true
+  [
+   176.48,
+   205.52,
+   "r2-dec18-1.mp3"
+  ],
+  [
+   48.66,
+   69.44
+  ],
+  [
+   69.44,
+   78.28
+  ],
+  [
+   78.4,
+   96.22
+  ],
+  [
+   96.22,
+   106.6
+  ],
+  [
+   74.25,
+   80.49,
+   "qa-dec18.mp3"
+  ],
+  [
+   0.0,
+   17.9,
+   "r2-dec18-2.mp3"
+  ],
+  [
+   115.92,
+   130.7
+  ]
+ ],
+ "locked": true
 }

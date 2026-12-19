@@ -1,0 +1,112 @@
+{
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "Script from the course Hiring union employees, after the HCM guide and recording Configuring Hiring and Payroll Details for Union Employees (Dec 18, 2026). Voiced Dec 18 in union-employees.mp3, union-employees-b.mp3 (paragraphs 12 and 13) and union-employees-c.mp3 (14 and 15, Managers and Work relationship info); clips[i] plays when segment i starts.",
+ "script": [
+  "Hire a union employee in Oracle H C M. You use Hire an Employee, as for any hire. The main differences for union staff are on the Assignment and Payroll details pages, and in the salary basis.",
+  "Under Our Workforce, in Quick Actions, select Hire an Employee. On Info to include, choose the sections to complete. Turn on Payroll details and Salary.",
+  "On When and why, enter the hire date. Choose The Vanderbilt University as the Legal Employer, Hire as the way to hire, and Hire, Employment as the reason.",
+  "Then select the business unit the employee will reside in. Union workers are typically in dining or facilities, which is part of Business Services.",
+  "Then select the position you're hiring the employee into, for example Cook Assistant in the Rand Dining Center. Select Continue.",
+  "On Personal details, enter the employee's name, gender, and date of birth, and whether they're a U S citizen or permanent resident.",
+  "Under National identifiers, be sure to enter the employee's correct national I D. Save it, then select Continue.",
+  "On Communication info, add the employee's phone details and email details. Then select Continue.",
+  "On Addresses, add the employee's home address. Save it, then select Continue.",
+  "Then review the Position override page. These values come from the position. Check them for accuracy, and select Continue.",
+  "The main differences for union hires are on the Assignment and Payroll details pages. On Assignment, set Person Type to Staff, Union, not Staff, Exempt or Staff, Non-Exempt.",
+  "Further down, set Union Member to Yes. Then fill in the Bargaining Unit, Labors International Union of North America. There's only one choice. That's the union difference on this page.",
+  "Assignment Category is required on this page. Select a value before you continue, then select Continue.",
+  "On Managers, select Add. Choose the employee's manager, set Manager Type to Line manager, and Save. Then select Continue.",
+  "On Work relationship info, select Include in the new hire report. Payroll uses the new hire report to report new hires to the State of Tennessee, and a union hire is an employee. Then select Continue.",
+  "Payroll details is the other difference. Set Payroll to Weekly, instead of biweekly, or monthly for exempt staff. Set the Overtime Period for Payroll to V U Weekly Time Definition, and Time Card Required for Payroll to Yes. Then Save.",
+  "Under Other Info, set the Overtime Period for Assignment to V U Weekly Time Definition, and Time Card Required for Assignment to Yes. The time card is required. Select Continue.",
+  "On Salary, choose the salary basis V U Hourly Salary Basis. Then enter the employee's agreed upon hourly wage.",
+  "You're now ready to submit and hire the union employee. Select Submit.",
+  "Four things to remember. Union hires are typically in dining or facilities, so the business unit is Business Services. On Assignment, choose Person Type Staff, Union, set Union Member to Yes, and fill in the Bargaining Unit. Payroll is Weekly, with the V U Weekly Time Definition, and time cards are required. And the salary basis is V U Hourly Salary Basis, with the agreed hourly wage."
+ ],
+ "clips": [
+  [
+   0.0,
+   13.87
+  ],
+  [
+   14.48,
+   26.21
+  ],
+  [
+   26.73,
+   35.54
+  ],
+  [
+   35.93,
+   47.66
+  ],
+  [
+   48.15,
+   56.57
+  ],
+  [
+   57.18,
+   65.11
+  ],
+  [
+   65.63,
+   73.44
+  ],
+  [
+   74.09,
+   82.31
+  ],
+  [
+   82.58,
+   86.93
+  ],
+  [
+   87.53,
+   95.51
+  ],
+  [
+   96.16,
+   108.81
+  ],
+  [
+   0.0,
+   12.63,
+   "union-employees-b.mp3"
+  ],
+  [
+   13.13,
+   20.72,
+   "union-employees-b.mp3"
+  ],
+  [
+   0.0,
+   10.01,
+   "union-employees-c.mp3"
+  ],
+  [
+   10.57,
+   25.04,
+   "union-employees-c.mp3"
+  ],
+  [
+   126.54,
+   142.93
+  ],
+  [
+   143.15,
+   154.67
+  ],
+  [
+   155.29,
+   163.71
+  ],
+  [
+   164.15,
+   168.85
+  ],
+  [
+   169.7,
+   198.48
+  ]
+ ]
+}

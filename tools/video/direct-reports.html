@@ -72,15 +72,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -102,7 +102,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -118,7 +118,7 @@
 .rsel{ display:flex; gap:12px; align-items:center; padding:10px 0 10px 4px; font-size:14.5px; border-bottom:1px solid #E6E2DD; }
 .rsel .cb{ width:18px; height:18px; border:1.5px solid #8F8A85; border-radius:3px; display:flex; align-items:center; justify-content:center; background:#fff; }
 .rsel .cb svg{ width:14px; height:14px; color:#fff; opacity:0; }
-.rsel.on{ background:#E9F0F8; } .rsel.on .cb{ background:#312D2A; border-color:#312D2A; } .rsel.on .cb svg{ opacity:1; }
+.rsel.on{ background:#F1EFED; } .rsel.on .cb{ background:#312D2A; border-color:#312D2A; } .rsel.on .cb svg{ opacity:1; }
 .rsel .ra{ width:34px; height:34px; border-radius:4px; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
 .rsel small, .pm small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .rsel.all{ border-bottom:1px solid #DCD8D3; font-weight:500; }
@@ -146,9 +146,9 @@ VIDEO.set({ H:1000, steps:14 });
 var I = C.I, E = C.esc;
 var TRASH = '<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
 var M = { ini:'DB', name:'Dana Brooks', title:'Program Manager, Child Care Center' };
-var R = [['AP', 'Avery Price', 'Child Care Teacher', '#8A5A3C'], ['JL', 'Jamie Lee', 'Operations Support', '#7A6A9A'], ['KN', 'Kai Nguyen', 'Child Care Teacher', '#3E7C7A'],
+var R = [['AP', 'Avery Price', 'Child Care Teacher', '#8A5A3C'], ['JL', 'Jamie Lee', 'Operations Support', '#7A6A9A'], ['KN', 'Kai Nguyen', 'Child Care Teacher', '#6F6A65'],
          ['RS', 'Rowan Shaw', 'Child Care Teacher', '#4E7A5C'], ['EM', 'Ellis Moore', 'Operations Support', '#7A6A9A'], ['TB', 'Taylor Brooks', 'Child Care Teacher', '#8A5A3C'],
-         ['QF', 'Quinn Foster', 'Child Care Teacher', '#5A6E8A']];
+         ['QF', 'Quinn Foster', 'Child Care Teacher', '#6F6A65']];
 function fl(o){
   var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
   var dd = o.dd ? '<div class="gdd" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
@@ -161,7 +161,7 @@ function side(k){
   return '<div class="side"><div class="ct">' + k + '<small> | 6</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>';
 }
 function gpage(id, k, title, body, btns, top){
-  return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">Direct Reports</div><div class="gh2"><div class="bx" style="background:#5A7F86">' + M.ini + '</div><div><h3>' + title + '</h3><small>' + M.name + ', ' + M.title + '</small></div></div>' +
+  return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">Direct Reports</div><div class="gh2"><div class="bx" style="background:#6F6A65">' + M.ini + '</div><div><h3>' + title + '</h3><small>' + M.name + ', ' + M.title + '</small></div></div>' +
     '<div class="gbody"' + (top ? ' style="top:' + top + 'px"' : '') + '>' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k) + '</div>');
 }
 var B = function(k, sub){ return '<span class="lk">Cancel</span><span class="sc" id="b-c' + k + '">Continue</span><span class="pr' + (sub ? '' : ' off') + '" id="b-s' + k + '">Submit</span>'; };
@@ -209,7 +209,7 @@ VIDEO.addCard('<div class="card gold" id="decide"><div class="in" style="top:230
   '<div class="nd" data-in="dec-on" data-d=".6"><div class="k">Several of a manager\'s reports</div><b>Direct Reports</b><p>On their current manager\'s record.</p></div></div></div>');
 VIDEO.addCard('<div class="card gold" id="letter"><div class="in" style="top:250px;width:820px"><div class="e">Before you open Oracle</div><h2>Get the approving email.</h2>' +
   '<p>Which people move, from which manager to which manager, and why. It is required: you attach it for the approvers.</p></div>' +
-  '<div class="mail" data-in="letter-on" data-d=".3"><div class="hd"><div class="av" style="background:#4E5D7A">CD</div><div><b>Center Director</b><small>to you</small></div></div>' +
+  '<div class="mail" data-in="letter-on" data-d=".3"><div class="hd"><div class="av" style="background:#6F6A65">CD</div><div><b>Center Director</b><small>to you</small></div></div>' +
   '<p>Please move Avery, Jamie, Kai, Rowan, and Ellis from Dana Brooks to Morgan Ellis, effective Monday, December 14. Dana is moving to a new role.</p>' +
   '<div class="clip">' + I('clip') + 'Approval email - manager change.pdf</div></div></div>');
 VIDEO.addCard('<div class="card gold" id="appr"><div class="in" style="top:200px"><div class="e">After you submit</div><h2>Approval, then the <em>new manager</em>.</h2></div>' +
@@ -263,6 +263,12 @@ scene('cbm'); card('appr', false); wait(.6); hl('#r-tx'); wait(1.0); mark(13, '#
 capS(14, 'After approval, check the moved employees in Employment Info.');
 scene('emp'); wait(.6); hl('#mg'); wait(1.0); mark(14, '#mg'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "direct-reports--03", "Direct Reports", 125, 0, 0);
+VIDEO.shot("out", "direct-reports--14", "Employment Info", 125, 0, 0);
+VIDEO.shot("letter", "direct-reports--03", "Direct Reports", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

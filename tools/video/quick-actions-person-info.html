@@ -49,7 +49,7 @@
 .sortby svg{ width:16px; height:16px; }
 .etab .r{ display:grid; grid-template-columns:1.25fr 2.2fr .9fr 1.1fr 1.4fr .9fr; gap:14px; align-items:center; min-height:46px; font-size:14px; padding:0 8px; }
 .etab .r.h{ font-weight:600; font-size:14px; min-height:52px; }
-.etab .r b{ color:#1F6AA8; font-weight:600; }
+.etab .r b{ color:#312D2A; font-weight:600; }
 /* Employment Info detail */
 .eband2{ position:absolute; left:0; top:86px; width:1440px; height:250px; background:#3A3836; }
 .eper{ position:absolute; left:110px; top:160px; display:flex; gap:14px; align-items:center; color:#fff; }
@@ -63,7 +63,7 @@
 .egrid > div{ min-height:42px; }
 .egrid small{ display:block; font-size:12px; color:var(--o-ink2); }
 .egrid span{ font-size:15.5px; }
-.egrid a{ color:#1F6AA8; font-size:15.5px; text-decoration:none; }
+.egrid a{ color:#312D2A; font-size:15.5px; text-decoration:none; }
 .egrid .new{ background:#FBF0D6; border-radius:3px; padding:0 4px; margin-left:-4px; }
 .efil span.on{ background:#fff; color:#312D2A; }
 .ecw2{ position:absolute; left:60px; width:1320px; background:#fff; border-radius:6px; padding:22px 46px 26px; border-top:1px solid #E6E2DD; }
@@ -71,7 +71,7 @@
 .hlist{ position:absolute; left:60px; top:530px; width:1320px; background:#fff; border-radius:6px; padding:22px 46px 26px; }
 .hlist h4{ margin:0 0 8px; font-size:16px; font-weight:600; }
 .hlist .hrow{ display:grid; grid-template-columns:130px 1fr 140px; gap:14px; padding:12px 14px; border-top:1px solid var(--o-line); font-size:14.5px; background:#fff; }
-.hlist .hrow b{ font-weight:600; color:#2a6bb1; }
+.hlist .hrow b{ font-weight:600; color:#312D2A; }
 .hlist .tagf{ font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#946E24; }
 </style>
 </head>
@@ -110,7 +110,7 @@ function eiDetail(id, P, rows, extra, title){
     '<div class="ecw" id="' + id + '-card"><h4>' + (title || 'Assignment') + '</h4><div class="egrid">' + rows.map(function(r){
       return '<div id="' + id + '-' + eslug(r[0]) + '"><small>' + C.esc(r[0]) + '</small><span>' + C.esc(r[1]) + '</span></div>'; }).join('') + '</div></div>' + (extra || ''));
 }
-var P = { ini:'RT', c:'#2F7D7A', name:'Riley Thompson', title:'Program Coordinator', num:'104522' };
+var P = { ini:'RT', c:'#6F6A65', name:'Riley Thompson', title:'Program Coordinator', num:'104522' };
 VIDEO.add(eiSearch([['r-rt', 'Riley Thompson', 'Program Coordinator', '104522', 'E104522', 'Active - Payroll Eligible', 'Employee']]));
 VIDEO.add(eiDetail('emp', P, [['Business Unit', 'Arts and Science'], ['Department', 'Biological Sciences'], ['Job', 'Program Coordinator'], ['Position', 'BIO-PC-01 Program Coordinator'],
   ['Location', 'Nashville Main Campus'], ['Manager', 'Morgan Ellis'], ['Working Hours', '40'], ['Assignment Status', 'Active - Payroll Eligible'], ['Assignment Number', 'E104522']],
@@ -143,6 +143,11 @@ camTo('.hlist', 1, .8, 0, -25); wait(.3); press('#h-wh b', function(){ flag('ved
 capS(6, 'Check for future-dated changes before you submit anything new. If you see one, coordinate before acting.');
 hl('#h-fut'); wait(1.4); mark(6, '#h-fut'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("out", "quick-actions-person-info--06", "Our Workforce", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

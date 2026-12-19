@@ -174,7 +174,7 @@
 .sortby svg{ width:16px; height:16px; }
 .etab .r{ display:grid; grid-template-columns:1.25fr 2.2fr .9fr 1.1fr 1.4fr .9fr; gap:14px; align-items:center; min-height:46px; font-size:14px; padding:0 8px; }
 .etab .r.h{ font-weight:600; font-size:14px; min-height:52px; }
-.etab .r b{ color:#1F6AA8; font-weight:600; }
+.etab .r b{ color:#312D2A; font-weight:600; }
 /* Redwood guided flow */
 .gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
 .sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
@@ -195,7 +195,7 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .fl .ph{ color:rgba(22,21,19,.5); }
@@ -216,7 +216,7 @@
 .gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
-.gban{ display:flex; gap:12px; align-items:center; border:1px solid #CFE0EE; background:#F2F8FC; border-radius:6px; padding:14px 16px; font-size:14.5px; color:#1F5F8B; font-weight:600; margin-bottom:22px; }
+.gban{ display:flex; gap:12px; align-items:center; border:1px solid #DCD8D3; background:#F1EFED; border-radius:6px; padding:14px 16px; font-size:14.5px; color:#312D2A; font-weight:600; margin-bottom:22px; }
 .gban svg{ width:18px; height:18px; }
 .gsub{ font-size:16px; font-weight:600; margin:4px 0 14px; }
 .tgrid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
@@ -227,7 +227,7 @@
 .potab .r.h{ font-weight:600; font-size:12.5px; color:var(--o-ink2); min-height:36px; }
 .tg{ width:42px; height:24px; border-radius:12px; background:#B7B2AC; position:relative; }
 .tg::after{ content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; }
-.tg.on{ background:#1F6AA8; } .tg.on::after{ left:21px; }
+.tg.on{ background:#312D2A; } .tg.on::after{ left:21px; }
 </style>
 </head>
 <body>
@@ -248,7 +248,7 @@ function outCard(h, items, meta){ return '<div class="card blk" id="out"><div cl
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 
 /* the employee (fictional) */
-var P = { ini:'EB', c:'#3E6B7A', name:'Elena Brooks', title:'Patient Services Coordinator', num:'3091547' };
+var P = { ini:'EB', c:'#6F6A65', name:'Elena Brooks', title:'Patient Services Coordinator', num:'3091547' };
 var ASG = 'Student Affairs/16410 - Student Health Center/E3091547';
 
 /* ---------- Vanderbilt logins (single sign-on) ---------- */
@@ -306,7 +306,7 @@ VIDEO.add(U('ts', '<span class="bc">Time &nbsp;&rsaquo;&nbsp; Timesheets</span><
 var days = ['SUN Dec 20', 'MON Dec 21', 'TUE Dec 22', 'WED Dec 23', 'THU Dec 24', 'FRI Dec 25', 'SAT Dec 26', 'SUN Dec 27', 'MON Dec 28', 'TUE Dec 29', 'WED Dec 30', 'THU Dec 31', 'FRI Jan 1', 'SAT Jan 2'];
 var GX = { pa:205, toff:640, amt:858, raw:962, calc:1062, ind:1162, act:1340 };
 var z = function(){ return '<span class="z" style="left:' + GX.raw + 'px">0.00 hrs</span><span class="z" style="left:' + GX.calc + 'px">0.00 hrs</span>'; };
-var CODES = ['TMLA', 'Paid Administrative Leave', 'Military Leave', 'PTO-Sick', 'PTO-Vacation', 'FMLA', 'Unpaid Time Off', 'Holiday', 'Paid Time Off'];
+var CODES = ['Paid Administrative Leave', 'Military Leave', 'PTO-Sick', 'PTO-Vacation', 'FMLA', 'Unpaid Time Off', 'Holiday', 'Paid Time Off'];
 function picker(n){
   return '<div class="pick" id="u-pick' + n + '" data-if="pk' + n + '" style="left:' + GX.toff + 'px"><div class="ps" id="u-ps' + n + '" data-focus="ps' + n + '">' + I('search') +
     '<span><span data-bind="ps' + n + '"></span><span class="caret" data-caret="ps' + n + '"></span><span class="ph" data-ph="ps' + n + '">Search</span></span></div>' +
@@ -335,8 +335,8 @@ var grid = '<div class="grid" id="u-grid"><div class="gr hd"><span style="left:4
   '<span style="left:' + (GX.ind + 6) + 'px">In Date</span><span style="left:' + GX.act + 'px">Actions</span></div>' +
   days.map(function(d, i){
     if (i === 1) return plain(d, 'u-d1', '!m1') + '<div id="u-mon" data-if="m1">' + line({ day:d, first:true, n:1, ck:'asgk' }) + '<div data-if="m2">' + line({ day:d, n:2 }) + '</div>' +
-      '<div data-if="m3">' + line({ day:d, n:3 }) + '</div>' + addRow('u-plus2') + '</div>';
-    if (i >= 2 && i <= 5) return plain(d, 'u-d' + i, '!fd' + i) + '<div id="u-w' + i + '" data-if="fd' + i + '">' + line({ day:d, first:true, code:'TMLA' }) + line({ day:d, code:'FMLA' }) + line({ day:d, code:'Paid Parental Leave' }) + addRow() + '</div>';
+      addRow('u-plus2') + '</div>';
+    if (i >= 2 && i <= 5) return plain(d, 'u-d' + i, '!fd' + i) + '<div id="u-w' + i + '" data-if="fd' + i + '">' + line({ day:d, first:true, code:'FMLA' }) + line({ day:d, code:'Paid Parental Leave' }) + addRow() + '</div>';
     return plain(d);
   }).join('') + '</div>';
 VIDEO.add(U('edit', '<span class="bc" style="top:64px">Time</span><div class="ttl" style="top:92px">' + I('back') + 'Timesheet Edit</div>' +
@@ -426,12 +426,11 @@ capS(3, 'Open the timesheet for the leave. Add a line on the right assignment, w
 hl('#u-r1'); wait(.8); press('#u-r1-cb', function(){ flag('u-r1-sel'); flag('acts'); }, .8); wait(.2); press('#u-b0', function(){ hl(null); }, .8); scene('edit'); flag('u-r1-sel', false); flag('acts', false); wait(.5);
 camTo('#u-plus', 1.25, .9, 420, 90); wait(.4); press('#u-plus', function(){ flag('m1'); }, .8); wait(.4);
 press('#u-l1-asg', function(){ flag('asgk'); }, .8); hl('#u-l1-asg'); wait(.8); hl(null); hours(1); hl('#u-l1'); wait(.5); mark(3, '#u-l1'); hold(-.3); hl(null);
-capS(4, 'Time Off pay codes: TMLA and FMLA for the leave. Add the pay code that pays it, such as paid parental leave.');
-code(1, '#u-pk1-tmla', 'TMLA'); wait(.2);
-press('#u-plus2', function(){ flag('m2'); }, .8); code(2, '#u-pk2-fmla', 'FMLA'); hours(2);
-press('#u-plus2', function(){ flag('m3'); }, .8); press('#u-l3-toff', function(){ flag('pk3'); }, .7); wait(.3);
-press('#u-ps3', function(){ fset('ps3'); }, .6); type('ps3', 'Paid Parental Leave', 1.0); flag('pf3'); wait(.4); fset(null);
-move('#u-pk3-paid-parental-leave', .6); hl('#u-pk3-paid-parental-leave'); wait(.5); click(function(){ hl(null); flag('pk3', false); val('p3', 'Paid Parental Leave'); }); wait(.3); hours(3);
+capS(4, 'Time Off pay code: FMLA for the leave. Add the pay code that pays it, such as paid parental leave.');
+code(1, '#u-pk1-fmla', 'FMLA'); wait(.2);
+press('#u-plus2', function(){ flag('m2'); }, .8); press('#u-l2-toff', function(){ flag('pk2'); }, .7); wait(.3);
+press('#u-ps2', function(){ fset('ps2'); }, .6); type('ps2', 'Paid Parental Leave', 1.0); flag('pf2'); wait(.4); fset(null);
+move('#u-pk2-paid-parental-leave', .6); hl('#u-pk2-paid-parental-leave'); wait(.5); click(function(){ hl(null); flag('pk2', false); val('p2', 'Paid Parental Leave'); }); wait(.3); hours(2);
 hl('#u-mon'); wait(.6); mark(4, '#u-mon'); hold(-.3); hl(null);
 capS(5, 'Do it for every day out, in every pay period. Save.');
 camTo('#u-d3', 1, 1.0, 0, 60); wait(.5);
@@ -457,6 +456,13 @@ next('#c-g4', 'g5'); wait(.4); move('#s-g5', .7); hl('#s-g5'); wait(.3); click(f
 capS(9, 'Exempt or non-exempt, the Oracle side is the same. What differs is where the hours go.');
 card('cmp'); flag('cmp-on'); wait(.6); flag('toast', false); wait(2); mark(9); hold(-.4);
 seg(); card('out'); wait(.6); card('cmp', false); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "non-exempt-leave--02", "UKG \u00b7 Home page", 125, 0, 0);
+VIDEO.shot("two", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("cmp", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("out", "non-exempt-leave--08", "Home page", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

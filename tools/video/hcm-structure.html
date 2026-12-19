@@ -13,20 +13,28 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("board:1", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("board:5", "create-position--10", "New Position", 125, 0, 0);
+VIDEO.shot("board:7", "quick-actions-person-info--03", "Our Workforce", 125, 0, 0);
+VIDEO.shot("board:8", "convert-pending-worker--02", "Pending Workers", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'How Oracle HCM is ', em:'organized', post:'.',
   p:"HCM means you: the person inside the business who owns the people work for your area. Oracle HCM is the system you do that work in. Every transaction you submit changes one or more of its structures.", meta:'Oracle HCM · Key concepts',
-  rail:['Legal employer', 'Business and work unit', 'Work relationship', 'Job and position', 'Grades', 'Assignment', 'Person number', 'Person type'],
+  rail:['Legal employer', 'Business and work unit', 'Work relationship', 'Job and position', 'No grades', 'Assignment', 'Person number', 'Person type'],
   pages:[
-    { pre:'Start at the ', em:'top', post:'.', lines:['The enterprise is Vanderbilt as a whole in Oracle.', 'Every work relationship belongs to one legal employer.'],
-      art:B.doc(1, 'The top of the structure', 'Enterprise and legal employer', [['Enterprise', 'Vanderbilt as a whole'], ['Legal employer', 'Hires the person, pays them, and reports their taxes']]) },
-    { pre:'Business unit and ', em:'work unit', post:'.', lines:['A business unit does its own HR and finance processing.', 'A work unit is a smaller group inside it. Use work unit, the term Oracle uses, rather than department.'],
-      art:B.doc(2, 'Inside Vanderbilt', 'Two levels', [['Business unit (BU)', 'A large part of Vanderbilt'], ['Work unit', 'A group inside a BU, where people sit and are costed by default']], 'Several teams can share a single work unit.') },
+    { pre:'Start at the ', em:'top', post:'.', lines:['The enterprise is Vanderbilt as a whole in Oracle.', 'At Vanderbilt, the legal employer is always The Vanderbilt University.'],
+      art:B.doc(1, 'The top of the structure', 'Enterprise and legal employer', [['Enterprise', 'Vanderbilt as a whole'], ['Legal employer', 'The Vanderbilt University: hires the person, pays them, and reports their taxes']]) },
+    { pre:'Business unit and ', em:'work unit', post:'.', lines:['A business unit does its own HR and finance processing. Your HCM access is scoped to your business unit.', 'A work unit is a smaller group inside it. Work unit is the on-screen label for a department.'],
+      art:B.doc(2, 'Inside Vanderbilt', 'Two levels', [['Business unit (BU)', 'A large part of Vanderbilt'], ['Work unit', 'A group inside a BU, where people are organized']], 'Several teams can share a single work unit.') },
     { pre:'The work ', em:'relationship', post:'.', lines:["The person's link to a legal employer.", 'Each work relationship holds one or more assignments.'],
-      art:B.doc(3, 'Work relationship', 'For example, as an', [['Employee', ''], ['Nonworker', '']], 'Staff hold one assignment. More than one is for students, with a few exceptions such as faculty and emeritus.') },
+      art:B.doc(3, 'Work relationship', 'For example, as an', [['Employee', ''], ['Nonworker', '']], 'Staff typically hold one assignment. Students, faculty, and other worker types can hold more than one.') },
     { pre:'A job is not a ', em:'position', post:'.', lines:['People are hired into positions.', 'The assignment can inherit values from the position.'],
       art:B.doc(4, 'Job vs. position', 'Generic role vs. specific seat', [['Job', 'A generic role, such as Administrative Assistant'], ['Position', 'One instance of the job in a business unit and work unit'], ['Business unit', "Can't change: create a new position, transfer the incumbents, inactivate the old one"]], 'Job codes come from the job architecture.') },
-    { pre:'Grades are not in ', em:'Oracle', post:' today.', lines:['Compensation manages grades and pay ranges outside Oracle.', "A person's actual salary is recorded on the assignment."],
-      art:B.doc(5, 'Pay', 'Where each part lives', [['Grades and pay ranges', 'Compensation, outside Oracle'], ['Salary', 'On the assignment']]) },
+    { pre:'Grades are not used in ', em:'Oracle', post:'.', lines:['Positions are identified by growth stream and level in the job architecture.', "A person's actual salary is recorded on the assignment."],
+      art:B.doc(5, 'Pay', 'Where each part lives', [['Growth stream and level', 'Identify the position in the job architecture'], ['Salary', 'On the assignment']]) },
     { pre:'Read the ', em:'assignment', post:'.', lines:['One primary work relationship, and one primary assignment in it.', 'Change the primary only when the main job changes.'],
       art:B.doc(6, 'Assignment', 'Where it all lives', [['Job and position', ''], ['Work unit and location', ''], ['Manager and hours', ''], ['Payroll', '']]) },
     { pre:'Use the person ', em:'number', post:'.', lines:['Every person in Oracle has a unique person number.', 'Use it to search, and to tell apart people with similar names.'],

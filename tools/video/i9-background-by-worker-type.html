@@ -13,6 +13,12 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("board:3", "create-requisition--14", "Create Job Requisition", 125, 0, 0);
+VIDEO.shot("board:6", "convert-pending-worker--02", "Pending Workers", 125, 0, 0);
+VIDEO.shot("board:7", "create-requisition--03", "Job Requisitions", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Match the checks to the worker ', em:'type', post:'.',
   p:'Federal law requires a Form I-9 for every employee, and Vanderbilt requires background checks for some worker types. Get it wrong and you delay a start, or start someone without clearance.', meta:'I-9 · Background checks',
   rail:['Worker type', 'Who counts', 'The table', 'Section 1', 'Section 2', 'Clear to start', 'No requisition'],
@@ -21,11 +27,11 @@ boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Match the checks to the w
       art:B.doc(1, 'Worker types', 'Which one is it?', [['Student worker', ''], ['Staff or faculty', ''], ['Campus affiliate', ''], ['Service Free Stipend', ''], ['Student Expense Only', '']]) },
     { pre:'Know who counts as ', em:'each', post:'.', lines:['Only Vanderbilt students hold a student relationship.'],
       art:B.doc(2, 'Who counts', 'Interns and affiliates', [['Other interns', 'Postdocs, temporary staff, or term staff'], ['Campus affiliates', 'Independent contractors, vendor employees, or non-compensated']]) },
-    { pre:'Look up the ', em:'requirement', post:'.', lines:['Paid employees need an I-9. Staff and faculty also need a background check.'],
+    { pre:'Look up the ', em:'requirement', post:'.', lines:['Paid employees need an I-9. Staff and faculty also need a background check.', 'Every affiliate on campus needs an Oracle record, for building and network access.'],
       art:B.doc(3, 'Requirements by worker type', 'I-9 · Background check', [['Student workers', 'I-9: Yes · Check: No'], ['Staff and faculty', 'I-9: Yes · Check: Yes'], ['Campus affiliates', 'I-9: No · Check: Yes'], ['Service Free Stipend', 'Neither'], ['Student Expense Only', 'Neither']]) },
     { pre:'Section 1 by day ', em:'one', post:'.', lines:['The employee completes it any time after the offer is accepted, but no later than the first day of work for pay.'],
       art:B.lines(4, 'I-9 Section 1', 'The employee', [[1, 'Any time after the offer is accepted'], [0, 'No later than the first day of work for pay']]) },
-    { pre:'Section 2 in three business ', em:'days', post:'.', lines:["The employer reviews the employee's documents in person."],
+    { pre:'Section 2 in three business ', em:'days', post:'.', lines:["The employer reviews the employee's documents in person.", 'At Vanderbilt, PCB Operations completes Section 2, not the HCM.'],
       art:B.doc(5, 'I-9 Section 2', 'Within three business days', [['Start Monday', 'Due Thursday'], ['Job under three days', 'Finish it on day one']]) },
     { pre:'Wait for clear to ', em:'start', post:'.', lines:['PEBC clears the check, run through HireRight, and emails clear to start.'],
       art:B.lines(6, 'Background check', 'Before day one', [[1, 'Clear to start email from PEBC'], [0, "A pending worker can't be converted until PEBC marks the candidate cleared."], [0, "Don't enter a direct hire early: PEBC won't approve it without cleared checks."]]) },

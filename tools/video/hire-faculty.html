@@ -71,10 +71,9 @@
 .crow .k{ color:rgba(22,21,19,.68); font-size:13.5px; }
 .kv{ display:grid; grid-template-columns:200px 1fr; row-gap:12px; font-size:15px; }
 .kv dt{ color:rgba(22,21,19,.68); } .kv dd{ margin:0; font-weight:500; }
-.tag{ display:inline-block; background:#F1E6CC; color:#6E5318; border-radius:14px; padding:3px 12px; font-size:13px; margin-left:10px; }
 .xn{ text-decoration:line-through; opacity:.7; }
 </style>
-<style>.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; } .gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }</style>
+<style>.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; } .po{ margin-top:4px; } .po .bn{ display:flex; gap:10px; align-items:flex-start; padding:12px 16px; border:1px solid #D9D4CE; border-radius:6px; font-size:14px; color:#312D2A; margin-bottom:6px; } .po .bn i{ width:8px; height:8px; border-radius:50%; background:#312D2A; margin-top:6px; flex:none; } .po .pr{ display:grid; grid-template-columns:70px 1.2fr 1.3fr .8fr; align-items:center; min-height:29px; border-bottom:1px solid #E4E0DA; font-size:14px; } .po .pr.hd{ font-weight:600; min-height:34px; } .po .sw{ position:relative; display:block; width:34px; height:18px; border-radius:9px; background:#C9C4BE; } .po .sw::after{ content:''; position:absolute; left:3px; top:3px; width:12px; height:12px; border-radius:50%; background:#fff; } .po .sw.on{ background:#312D2A; } .po .sw.on::after{ left:19px; } .gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }</style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
@@ -83,7 +82,7 @@
 <script>
 
 var I = C.I, E = C.esc, F = C.field;
-var P = { ini:'CM', c:'#5A6E8A', name:'Casey Morgan', sub:'Faculty · Professor, History · Person Number 208714' };
+var P = { ini:'CM', c:'#6F6A65', name:'Casey Morgan', sub:'Faculty · Professor, History · Person Number 208714' };
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 function gold(id, eyebrow, h, nodes, p, top){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
@@ -112,7 +111,7 @@ VIDEO.add(hp('h1', 2, '<div class="row2" id="g-when">' + FL({ id:'g-date', label
   FL({ id:'g-act', label:"What's the way to hire an employee?", bind:'gact', icon:'down' }) +
   FL({ id:'g-why', label:'Why are you hiring an employee?', bind:'gwhy', icon:'down', ddIf:'dd-why', dd:{ cols:'1.5fr 1.2fr', w:520, head:['Action Reason', 'Action Reason Code'], rows:[['o-why', 'Hire - Employment', 'HIRE_EMPLOYMENT'], ['', 'Hire - Non-Employment Status', 'HIRE_NONEMPLOYMENT'], ['', 'Hire - Service Free Appointment', 'HIRE_SERVICE_FREE'], ['', 'Reestablish Employment', 'HIRE_REESTABLISH']] } }) +
   FL({ id:'g-bu', label:'Business Unit', bind:'gbu', icon:'down', req:true }) +
-  FL({ id:'g-pos', label:'Position', bind:'gpos', icon:'search', ddIf:'dd-pos', dd:{ cols:'1.4fr .8fr 1fr 1fr', w:640, head:['Name', 'Code', 'Job Name', 'Department Name'], rows:[['o-pos', 'Assistant Professor, Economics', '300051410', 'Assistant Professor', '12420 - Economics']] } }) + '</div>'));
+  FL({ id:'g-pos', label:'Position', bind:'gpos', icon:'search', ddIf:'dd-pos', dd:{ cols:'1.4fr .8fr 1fr 1fr', w:640, head:['Name', 'Code', 'Job Name', 'Department Name'], rows:[['o-pos', 'Assistant Professor, Economics', '300051166', 'Assistant Professor', '12740 - Economics']] } }) + '</div>'));
 VIDEO.add(hp('h2', 3, '<div id="g-pers"><div class="row2">' + FLR({ label:'Person Number', bind:'gpn' }) + '<div></div></div><div class="gsub">Global Name</div><div class="row2" id="g-name">' +
   FL({ id:'g-ln', label:'Last Name', bind:'gln', req:true }) + FL({ id:'g-fn', label:'First Name', bind:'gfn' }) + FL({ label:'Middle Name', bind:'gmn' }) + FL({ label:'Preferred First Name', bind:'gpf' }) +
   FL({ label:'Gender', bind:'ggen', icon:'down', req:true }) + FL({ id:'g-dob', label:'Date of Birth', bind:'gdob', icon:'cal', req:true }) +
@@ -124,8 +123,11 @@ VIDEO.add(hp('h3', 4, '<div id="g-comm"><span class="gob" id="g-ph">' + I('plus'
   '<span class="gob" id="g-em">' + I('plus') + 'Email details</span><div class="row2" style="margin-top:10px" data-if="emf">' + FL({ label:'Type', value:'Home Email', icon:'down' }) + FL({ id:'g-eml', label:'Email', bind:'geml' }) + '</div>' +
   '<div class="svd" style="margin-top:10px" data-if="em"><div><small>Type</small>Home Email</div><div><small>Email</small><span data-bind="geml"></span></div><div><span class="pill">Primary</span></div>' + ED + '</div></div>'));
 VIDEO.add(hp('h4', 5, '<div id="g-addr"><span class="gob">' + I('plus') + 'Address</span><div class="svd" style="margin-top:14px" data-if="addr"><div><small>Type</small>Home Address</div><div><small>Address</small>2207 Belmont Blvd<br>NASHVILLE, Davidson, TN 37212<br>UNITED STATES</div><div><span class="pill">Primary</span></div>' + ED + '</div></div>'));
+var pr = function(a, v, on){ return '<div class="pr"><span><span class="sw' + (on ? ' on' : '') + '"></span></span><span>' + a + '</span><span>' + v + '</span><span>-</span></div>'; };
+VIDEO.add(hp('hpo', 6, '<div class="po" id="g-po"><div class="bn"><i></i><span>The attribute switch is disabled when position synchronization is enabled. Set it to off to retain the assignment value, or on to synchronize from the position.</span></div>' +
+  '<div class="pr hd"><span></span><span>Attributes</span><span>Position</span><span>Assignment</span></div>' + pr('Synchronize from Position', '-', 0) + pr('Job', 'Assistant Professor', 0) + pr('Grade', 'VU - Default Grade', 1) + pr('Department', '12740 - Economics', 0) + pr('Location', 'Calhoun Hall 4th Floor', 1) + pr('Assignment Category', 'Faculty', 0) + pr('Regular or Temporary', 'Regular', 0) + pr('Full Time or Part Time', 'Part time', 0) + pr('Working Hours', '10 Weekly', 1) + pr('Derived Standard Working Hours', '40 Weekly', 0) + pr('Manager Name', 'Jordan Ellis', 1) + '</div>'));
 VIDEO.add(hp('h5', 7, '<div class="row2" id="g-emp" style="gap:14px 24px">' + FL({ id:'g-as', label:'Assignment Status', bind:'gas', icon:'down' }) + FL({ id:'g-pt', label:'Person Type', bind:'gpt', icon:'down' }) +
-  FLR({ label:'Business Unit', value:'College of Arts and Science' }) + FLR({ label:'Position', value:'Assistant Professor, Economics' }) + FLR({ label:'Job', value:'Assistant Professor' }) + FLR({ label:'Department', value:'12420 - Economics' }) +
+  FLR({ label:'Business Unit', value:'College of Arts and Science' }) + FLR({ label:'Position', value:'Assistant Professor, Economics' }) + FLR({ label:'Job', value:'Assistant Professor' }) + FLR({ label:'Department', value:'12740 - Economics' }) +
   FLR({ label:'Assignment Category', value:'Faculty' }) + FL({ label:'Grade', value:'VU - Default Grade', icon:'down' }) +
   FL({ id:'g-loc', label:'Location', bind:'gloc', icon:'down' }) + FL({ label:'Working at Home', value:'No', icon:'down' }) +
   FL({ id:'g-hs', label:'Hourly Paid or Salaried', bind:'ghs', icon:'down' }) + FL({ id:'g-hrs', label:'Working Hours', bind:'ghrs' }) +
@@ -135,10 +137,10 @@ VIDEO.add(hp('h6', 8, '<div id="g-mgr"><span class="gob" id="g-madd">' + I('plus
   '<div class="svd" style="margin-top:12px" data-if="mg"><div><small>Manager</small><span data-bind="gmgr"></span></div><div><small>Manager Type</small>Line manager</div>' + ED + '</div></div>'));
 VIDEO.add(hp('h7', 9, '<div id="g-wr"><div class="gsub">New hire report</div><div class="rwrad" id="g-nhr" style="flex-direction:column;align-items:flex-start;gap:14px;margin-top:10px">' +
   '<span><i data-cls="nhr:on"></i>Include in the new hire report</span><span><i></i>Exclude from the new hire report</span></div>' +
-  '<div class="gnote" style="margin-top:30px">Payroll reports new hires to the State of Tennessee. Every faculty employee needs an I-9: Include.</div></div>'));
+  '<div class="gnote" style="margin-top:30px">Payroll uses the new hire report to report new hires to the State of Tennessee: Include.</div></div>'));
 VIDEO.add(hp('h8', 10, '<div id="g-pay"><div class="gsub">Payroll Frequency</div><div class="row2">' + FL({ id:'g-payf', label:'Payroll', bind:'gpay', icon:'down', ddIf:'dd-pay', dd:[['o-am', 'Academic Monthly'], ['', 'Biweekly'], ['', 'IC16 Monthly'], ['', 'IC19 Regular Monthly'], ['', 'IC20 Biweekly'], ['', 'IC20 Regular Monthly'], ['o-rm', 'Regular Monthly'], ['', 'Service Free Stipends']] }) +
   FL({ label:'Overtime Period for Payroll', icon:'down' }) + '</div><div class="gnote" style="margin-top:30px">Monthly payrolls need no time card.</div></div>'));
-VIDEO.add(hp('h9', 11, '<div id="g-sal"><div class="row2">' + FL({ label:'Salary Basis', value:'VU Annual Salary Basis', icon:'down' }) + '<div></div>' + FL({ id:'g-samt', label:'Salary Amount', bind:'gsamt' }) + FL({ label:'Frequency', value:'USD Annually' }) + '</div>' +
+VIDEO.add(hp('h9', 11, '<div id="g-sal"><div class="row2">' + FL({ id:'g-sb', label:'Salary Basis', bind:'gsb', icon:'down', ddIf:'dd-sb', dd:[['o-s912', 'VU 9 over 12 Salary Basis'], ['o-sann', 'VU Annual Salary Basis'], ['', 'VU Hourly Salary Basis']] }) + '<div></div>' + FL({ id:'g-samt', label:'Salary Amount', bind:'gsamt' }) + FL({ label:'Frequency', value:'USD Annually' }) + '</div>' +
   '<div class="row2" style="margin-top:6px" data-if="salx">' + FLR({ label:'Annual Salary', value:'10,000.00 USD (FTE 0.25)' }) + FLR({ label:'Annualized Full-Time Salary', value:'40,000.00 USD' }) + '</div></div>'));
 VIDEO.add(hp('h10', 12, '<div id="g-comp"><span class="gob" id="g-add">' + I('plus') + 'Add</span>' +
   '<div class="cmp" data-if="cmp1"><b>Annual Base Benefit Rate</b><div class="ln">&bull; Annual Base Benefit Rate &nbsp; 1/1/27-5/15/27</div><div class="kv2"><div><small>Amount</small>USD 8,000.00</div><div><small>Processing Type</small>Recurring</div></div><span class="mo">&middot;&middot;&middot;</span></div>' +
@@ -153,7 +155,7 @@ VIDEO.add(cbm('Hire an Employee: Avery Lindqvist', 'New Position: Assistant Prof
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Faculty & Academic Appointments', '<h1>Hire a faculty <em>member</em></h1>', 'Hire an Employee, from the position to the appointment letter.'));
 VIDEO.addCard(gold('start', 'Before you start', 'Have four things ready.', [['1', 'The position', 'Created for this faculty member. Note its number.'], ['2', 'New employee form', 'Personal details and preferred email.'], ['3', 'Appointment letter', 'Signed. It drives dates, salary, and type.'], ['4', 'Background check', 'No requisition: PEBC runs it from the Compliance Request Form.']]));
-VIDEO.addCard(gold('pay', 'What changes', 'Semester, or 9 over 12?', [['Semester', 'Regular Monthly', 'Annual salary, plus the ABBR with an end date.'], ['9 over 12', 'Academic Monthly', 'The letter\'s salary. No ABBR.'], ['Early start, no salary', 'ABBR until 8/15', 'With the actual salary.']]));
+VIDEO.addCard(gold('pay', 'What changes', 'Semester, or 9 over 12?', [['One semester', 'Regular Monthly', 'VU Annual Salary Basis, the annualized salary from the salary calculator, and the ABBR with an end date.'], ['9 over 12', 'Academic Monthly', 'VU 9 over 12 Salary Basis, the letter\'s salary. No ABBR.'], ['Early start, no salary', 'ABBR until 8/15', 'With the actual salary.']]));
 VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Check the Social Security number before you save it.</li><li>Never leave an ABBR ongoing.</li><li>Include faculty in the new hire report.</li></ol><div class="meta" style="position:static;margin-top:40px">Questions: HRIS-VU@vanderbilt.edu</div>'));
 
 var gcam = function(sel){ camTo(sel, 1.25, .8, 150, 30); wait(.3); };
@@ -164,13 +166,13 @@ capS(1, 'Before you start: the position, the new employee form, the signed lette
 card('start'); flag('start-on'); card('intro', false); wait(1.8); mark(1); hold(-.4);
 capS(2, 'Our Workforce, Quick Actions, Hire an Employee.');
 card('start', false); flag('tab-wf'); wait(.4); cam('#qa-wf li:nth-child(7)', 1.4, 160, 60); hl('#qa-wf li:nth-child(7)'); wait(.5); hl(null); press('#qa-wf li:nth-child(7)', null, .7); camTo(null, 1, 0); scene('h0'); wait(.3); mark(2, '#g-info'); hold(-.3);
-capS(3, 'Info to include: Payroll details, Salary, and Compensation on. Direct reports off.');
+capS(3, 'Info to include: Payroll details and Salary on. Compensation only for a supplement or an ABBR. Direct reports off.');
 gcam('#g-info'); press('#tg-pay .tgs', function(){ flag('t-pay'); }, .5); press('#tg-sal .tgs', function(){ flag('t-sal'); }, .5); press('#tg-comp .tgs', function(){ flag('t-comp'); }, .5); hl('#tg-dr'); wait(.6); hl(null); mark(3, '#g-info'); hold(-.3);
 capS(4, 'The hire date, The Vanderbilt University, Hire, and Hire - Employment.');
 nxt('#b-h0', 'h1'); gcam('#g-when'); fill('#g-date', 'gdate', '1/1/2027', .7); move('#g-le', .5); click(function(){ val('gle', 'The Vanderbilt University'); }); wait(.2);
 move('#g-act', .5); click(function(){ val('gact', 'Hire'); }); wait(.2); pickG('#g-why', 'dd-why', '#o-why', function(){ val('gwhy', 'Hire - Employment'); }); mark(4, '#g-when'); hold(-.3);
 capS(5, 'Business unit, then paste the position number and select the position.');
-fill('#g-bu', 'gbu', 'College of Arts and Science', .8); move('#g-pos', .6); click(function(){ fset('gpos'); }); type('gpos', '300051410', .5); flag('dd-pos'); wait(.8);
+fill('#g-bu', 'gbu', 'College of Arts and Science', .8); move('#g-pos', .6); click(function(){ fset('gpos'); }); type('gpos', '300051166', .5); flag('dd-pos'); wait(.8);
 press('#o-pos', function(){ flag('dd-pos', false); val('gpos', 'Assistant Professor, Economics'); fset(null); }, .5); mark(5, '#g-when'); hold(-.3);
 capS(6, 'Personal details: the name as on the letter, gender, date of birth, citizenship.');
 nxt('#b-h1', 'h2'); val('gpn', 'Generated automatically'); gcam('#g-pers'); fill('#g-ln', 'gln', 'Lindqvist', .6); fill('#g-fn', 'gfn', 'Avery', .5); val('ggen', 'Female'); fill('#g-dob', 'gdob', '4/22/1986', .5); move('#g-cit', .5); click(function(){ val('gcit', 'Yes'); }); wait(.3); mark(6, '#g-name'); hold(-.3);
@@ -179,22 +181,23 @@ press('#g-nid', function(){ flag('nidf'); val('gidt', 'Social Security Number');
 flag('nidf', false); flag('nid'); wait(.4); mark(7, '#g-nids'); hold(-.3);
 capS(8, 'Communication info: Email details, Home Email, the preferred email.');
 nxt('#b-h2', 'h3'); gcam('#g-comm'); press('#g-em', function(){ flag('emf'); }, .5); fill('#g-eml', 'geml', 'avery.lindqvist@example.com', .9); wait(.2); flag('emf', false); flag('em'); wait(.4); mark(8, '#g-comm'); hold(-.3);
-capS(9, 'Addresses: the home address. Position override: leave it, and Continue.');
-nxt('#b-h3', 'h4'); flag('addr'); gcam('#g-addr'); wait(.6); mark(9, '#g-addr'); hold(-.3);
+capS(9, 'Addresses: the home address. Position override: leave the switches as they are, and Continue.');
+nxt('#b-h3', 'h4'); flag('addr'); gcam('#g-addr'); wait(.8);
+nxt('#b-h4', 'hpo'); camTo(null, 1, .3); wait(.4); hl('#g-po .bn'); wait(.9); hl(null); move('#g-po .pr:nth-child(5) .sw', .6); wait(.6); move('#g-po .pr:nth-child(11) .sw', .7); wait(.6); mark(9, '#g-po'); hold(-.3);
 capS(10, 'Assignment: Active - Payroll Eligible, and Person Type Faculty.');
-nxt('#b-h4', 'h5'); camTo('#g-emp', 1.12, .8, 150, 60); wait(.2); move('#g-as', .5); click(function(){ val('gas', 'Active - Payroll Eligible'); }); wait(.2); move('#g-pt', .5); click(function(){ val('gpt', 'Faculty'); }); wait(.3); mark(10, '#g-emp'); hold(-.3);
+nxt('#b-hpo', 'h5'); camTo('#g-emp', 1.12, .8, 150, 60); wait(.2); move('#g-as', .5); click(function(){ val('gas', 'Active - Payroll Eligible'); }); wait(.2); move('#g-pt', .5); click(function(){ val('gpt', 'Faculty'); }); wait(.3); mark(10, '#g-emp'); hold(-.3);
 capS(11, 'Location, Salaried, and the weekly working hours.');
 move('#g-loc', .5); click(function(){ val('gloc', 'Calhoun Hall 4th Floor'); }); wait(.2); move('#g-hs', .5); click(function(){ val('ghs', 'Salaried'); }); wait(.2); fill('#g-hrs', 'ghrs', '10', .4); wait(.3); mark(11, '#g-emp'); hold(-.3);
 capS(12, 'Faculty Appointment Type, Working with Minors, and the expense account.');
-pickG('#g-fat', 'dd-fat', '#o-fat', function(){ val('gfat', 'Faculty - Independent Appointment'); }); move('#g-wm', .5); click(function(){ val('gwm', 'No'); }); wait(.2); fill('#g-exp', 'gexp', '12420 Economics default', .7); wait(.3); mark(12, '#g-emp'); hold(-.3);
+pickG('#g-fat', 'dd-fat', '#o-fat', function(){ val('gfat', 'Faculty - Independent Appointment'); }); move('#g-wm', .5); click(function(){ val('gwm', 'No'); }); wait(.2); fill('#g-exp', 'gexp', '12740 Economics default', .7); wait(.3); mark(12, '#g-emp'); hold(-.3);
 capS(13, 'Managers: Add, the manager, Line manager, Save.');
-nxt('#b-h5', 'h6'); gcam('#g-mgr'); press('#g-madd', function(){ flag('mf'); }, .5); fill('#g-mn', 'gmgr', 'Jordan Ellison', .7); wait(.2); flag('mf', false); flag('mg'); wait(.4); mark(13, '#g-mgr'); hold(-.3);
+nxt('#b-h5', 'h6'); gcam('#g-mgr'); press('#g-madd', function(){ flag('mf'); }, .5); fill('#g-mn', 'gmgr', 'Jordan Ellis', .7); wait(.2); flag('mf', false); flag('mg'); wait(.4); mark(13, '#g-mgr'); hold(-.3);
 capS(14, 'Work relationship info: Include in the new hire report.');
 nxt('#b-h6', 'h7'); gcam('#g-wr'); press('#g-nhr span:first-child i', function(){ flag('nhr'); }, .5); wait(.5); mark(14, '#g-wr'); hold(-.3);
-capS(15, 'Payroll: Regular Monthly, or Academic Monthly for 9 over 12.');
+capS(15, 'Payroll: Academic Monthly for 9 over 12. Otherwise, such as one semester, Regular Monthly.');
 nxt('#b-h7', 'h8'); gcam('#g-pay'); pickG('#g-payf', 'dd-pay', '#o-rm', function(){ val('gpay', 'Regular Monthly'); }); wait(.3); mark(15, '#g-pay'); hold(-.3);
-capS(16, 'Salary: VU Annual Salary Basis, and the annual amount.');
-nxt('#b-h8', 'h9'); gcam('#g-sal'); fill('#g-samt', 'gsamt', '40,000.00', .7); flag('salx'); wait(.5); mark(16, '#g-sal'); hold(-.3);
+capS(16, 'Salary basis: VU 9 over 12 for 9 over 12, otherwise VU Annual. One semester: the annualized salary from the salary calculator.');
+nxt('#b-h8', 'h9'); gcam('#g-sal'); move('#g-sb', .7); click(function(){ flag('dd-sb'); }); wait(.4); hl('#o-s912'); wait(1.0); hl(null); move('#o-sann', .6); click(function(){ flag('dd-sb', false); val('gsb', 'VU Annual Salary Basis'); }); wait(.3); fill('#g-samt', 'gsamt', '40,000.00', .7); flag('salx'); wait(.5); mark(16, '#g-sal'); hold(-.3);
 capS(17, 'Compensation: Annual Base Benefit Rate, the actual salary, an end date. Never ongoing.');
 nxt('#b-h9', 'h10'); flag('ong'); flag('abbr'); press('#g-add', function(){ flag('drw'); }, .5); camTo('#drw', 1.15, .8, 0, 0);
 pickG('#g-plan', 'dd-plan', '#o-abbr', function(){ val('gplan', 'Annual Base Benefit Rate'); val('gopt', 'Annual Base Benefit Rate'); val('gsd', '1/1/27'); }); fill('#g-amt', 'gamt', '8,000.00', .6);
@@ -208,6 +211,10 @@ card('pay', false); nxt('#b-h10', 'h11'); gcam('#g-cmt'); fill('#g-com', 'gcom',
 capS(20, 'Track the approval in Created by Me.');
 camTo(null, 1, .4); press('#b-sub', null, .5); scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(20, '#r-tx'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "hire-faculty--02", "Hire an Employee", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

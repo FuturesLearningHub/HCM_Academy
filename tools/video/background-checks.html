@@ -53,7 +53,7 @@ function outCard(h, items, meta){ return '<div class="card blk" id="out"><div cl
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 VIDEO.set({ H:2000, steps:6 });
 var person = { name:'Casey Rivera', wtype:'Employee', start:'12/7/2026', pos:'300051104 Program Coordinator',
-  ban:{ ini:'CR', c:'#4A6FA5', name:'Casey Rivera', sub:'Pending worker · Program Coordinator · Proposed start 12/7/2026' } };
+  ban:{ ini:'CR', c:'#6F6A65', name:'Casey Rivera', sub:'Pending worker · Program Coordinator · Proposed start 12/7/2026' } };
 var X = function(k){ return convertSection(k, { pos:person.pos, hours:'30', ptype:'Staff exempt', whySum:'Hire · Employment',
   asgSum:'', mgrSum:'' }); };
 convertPages({ person:person, toast:'',
@@ -96,6 +96,11 @@ press('#f-cit', function(){ flag('dd-cit'); }); press('#o-yes', function(){ flag
 capS(6, 'Not on a requisition? Request the background check through the Compliance Request Form.');
 card('form'); flag('form-on'); wait(2.8); mark(6); hold(-.6);
 seg(); card('out'); wait(.6); card('form', false); camTo(null, 1, 0); wait(1.4); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "background-checks--01", "Create Job Requisition", 125, 0, 0);
+VIDEO.shot("out", "background-checks--05", "Convert", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

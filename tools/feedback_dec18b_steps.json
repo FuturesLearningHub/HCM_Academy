@@ -1,0 +1,1258 @@
+{
+ "create-requisition": {
+  "steps": [
+   {
+    "t": "Check the position first: six-digit job code, the right location, and the right category.",
+    "d": "Confirm it has a six-digit job code and the right location and category. The requisition snapshots the position at submission and can't be changed later, and bad data flows on to the new hire."
+   },
+   {
+    "t": "Before you start: pay transparency. Tennessee does not require it. New York and California do.",
+    "d": "Tennessee does not require pay transparency. New York and California do, so a requisition that may reach candidates there needs a good faith pay range. That range feeds the requisition and the posting. Work with the Compensation team so the budget matches the pay posted on the requisition and the posting."
+   },
+   {
+    "t": "Our Workforce, Hiring, Job Requisitions, then Create.",
+    "d": "Our Workforce > Hiring > Job Requisitions, then Create at the top. (Or go straight there: Our Workforce > Show More > Create Job Requisition.) You see the requisitions for your business unit, and you're a collaborator on any you create."
+   },
+   {
+    "t": "How to Start: Requisition Type is always Standard. Create using Position, then pick the business unit and the position.",
+    "d": "The first page, How to Start, asks for the Requisition Type: always choose Standard. Pipeline is reserved for recruiters. On the same page, for Create Requisition Using, choose Position, then select the business unit, which filters the list to the active positions in that business unit, and pick the position. Its job details fill in, and the position can't be changed after this."
+   },
+   {
+    "t": "Requisition title: the posting title. Make it something candidates understand.",
+    "d": "Change it to something candidates understand (for example, add Senior or Hybrid). It's only the posting title, not the business title."
+   },
+   {
+    "t": "Justification: New Position or Replacement. Openings: Limited, with the exact number. Never Unlimited.",
+    "d": "Justification: New Position or Replacement. Choose Limited and the exact number of seats. Never Unlimited.",
+    "sub": [
+     "Hold workforce planning meetings often and plan your hiring needs, so you open exactly what you need.",
+     "More than one opening also goes to the Central Finance Approval Group."
+    ]
+   },
+   {
+    "t": "Add the hiring manager. Recruiter is optional: leave Vanderbilt Recruiter if you don't know yours. Add collaborators.",
+    "d": "Add the hiring manager (not you, unless you are). Recruiter is optional: if you know your assigned recruiter, select them; if not, leave Vanderbilt Recruiter and the Talent Acquisition team reassigns it once the requisition is approved. Add collaborators who should see candidates or interview, including any HCM you work with. Hiring managers see candidates once the recruiter has reviewed them."
+   },
+   {
+    "t": "Requisition Structure, Recruiting Type: Standard is the full process. Abbreviated means you already have a candidate.",
+    "d": "Options are Standard, Abbreviated, Executive search, and Pipeline. Standard is the full recruiting process. Abbreviated means you already have a candidate, usually internal; it must still be posted internally for five business days.",
+    "sub": [
+     "External search firm: the sourcing model agreed with internal TA sets how the requisition is set up and who the Oracle recruiter is. See Executive and external search.",
+     "Pipeline is for recruiters only."
+    ]
+   },
+   {
+    "t": "Organization is always Vanderbilt University. Pick the specific primary location, never United States.",
+    "d": "Job Family and Job Function fill in from the position. Organization is always Vanderbilt University. Pick the specific Primary Location (Nashville, New York, California, West Palm Beach, and so on), never United States; it should match the position location. The Primary Location decides whether pay transparency applies and the pay range on the posting."
+   },
+   {
+    "t": "Details: Funding Source, Driving Required, Replacing a RIF'd role, Fingerprint Required. Leave Tier blank.",
+    "d": "Required: Funding Source (internal, external, or both; external adds contingent funding language to the offer), Driving Required, Replacing a recently RIF'd role, and Fingerprint Required. Optional when you have them: Job Shift, Education Level, Minimum Salary, Maximum Salary, and Relocation Budget. Tier can be left blank: the other details on the requisition generate it.",
+    "sub": [
+     "Work Requirements has no required fields; update the optional ones if they apply."
+    ]
+   },
+   {
+    "t": "Paste the position description so the recruiter can post it. They can't post from an attachment.",
+    "d": "Paste the position description so the recruiter can post it (they can't post from an attachment). For internal and external posting you can use the same description, or write a version for external sourcing. Skills come from the job and the job architecture, which is why you create the requisition from a position aligned to the right job."
+   },
+   {
+    "t": "Offer info: pick On site, Hybrid, or Remote. Leave Primary work location as it is.",
+    "d": "Pick On site, Hybrid, or Remote. Skip Grades. Leave Primary work location as it is."
+   },
+   {
+    "t": "Attach the position description and the pre-search memo.",
+    "d": "Central recruiting checks the memo exists, is from the last 12 months, and has the same job code as the requisition."
+   },
+   {
+    "t": "Configuration: Standard process. Background check: + Add, HireRight, VAN000, Select. New York: its own process and VAN09.",
+    "d": "Candidate Selection Process: Standard (Standard_CSP) for every location except New York, and New York (New_York_CSP) for New York. The process is the recruiting workflow the candidates follow. New York requires additional steps before an offer, so its workflow has application statuses the standard one doesn't. In the background check section, click + Add, set Partner Name to HireRight and User Account to VAN09 for New York or VAN000 everywhere else, click Select, close the pop-up, and save. Don't pick a package: the recruiter selects it at the offer, so it fits the person being offered the role.",
+    "sub": [
+     "New York requires non-criminal checks before any conditional offer. The wrong process breaks that law."
+    ]
+   },
+   {
+    "t": "Save, then Submit. Approval: hiring manager, BU-E approver, then central recruiting.",
+    "d": "Approval goes to the hiring manager, your BU-E approver, the Central Recruiting Approval Group, and the Central Finance Approval Group when there is more than one opening. Once approved, you and the recruiter get an email and the recruiter sets up the strategy meeting."
+   }
+  ],
+  "watch_add": [
+   "May reach candidates in New York or California? The requisition needs a good faith pay range. Work with the Compensation team so the budget matches the pay posted on the requisition and the posting. Tennessee does not require pay transparency."
+  ],
+  "watch_drop": []
+ },
+ "exempt-time-off": {
+  "intro": [
+   "Exempt (monthly) employees' time off is managed in Oracle, not UKG. Only managers approve it. You review it, follow up on its approval, and enter it on someone's behalf when needed.",
+   "To do it, search for the employee by name and work in their Absences and Entitlements: the Plans tab for balances, and Existing Absences to review, add, and correct absences."
+  ],
+  "steps": [
+   {
+    "t": "Search for the employee by name, then open their Absences and Entitlements.",
+    "d": "In Our Workforce, select Absences, enter the employee's name, and select them. Their Absences and Entitlements page opens, with the Existing Absences and Plans tabs."
+   },
+   {
+    "t": "Check the balance on the Plans tab before you enter time.",
+    "d": "The Plans tab shows what the person has available in each plan.",
+    "sub": [
+     "Exempt employees are eligible for regular PTO (sick and vacation), FMLA, Parental Leave, and short and long term disability (STD and LTD)."
+    ]
+   },
+   {
+    "t": "Review what is already recorded in Existing Absences.",
+    "d": "Existing Absences lists the person's absences with their status, so you can spot duplicates, overlaps, or requests still awaiting approval."
+   },
+   {
+    "t": "Only managers approve exempt time off. Still awaiting approval near the cutoff? Follow up with the manager.",
+    "d": "Managers approve exempt time off from their notifications. You don't approve it. If a request still shows Awaiting approval in Existing Absences as the cutoff nears, follow up with the manager."
+   },
+   {
+    "t": "Enter time off: on Existing Absences, select Add. Full days (8 hours) or half days (4 hours) only.",
+    "d": "Pick the absence type, enter the start and end dates, and enter full days (8 hours) or half days (4 hours) only. Add a reason or attachment if the type requires it, and submit."
+   },
+   {
+    "t": "Correct mistakes in Existing Absences: edit or withdraw, don't double-enter.",
+    "d": "Open the absence and edit the dates, or withdraw it if it should not exist. Then confirm the status in Existing Absences."
+   },
+   {
+    "t": "Finish before the exempt payroll cutoff. Check the HR/Payroll Calendar.",
+    "d": "Check the HR/Payroll Calendar for the cutoff, which is the source of truth."
+   }
+  ],
+  "watch_add": [
+   "HCMs typically add an absence by searching for the employee by name and using Add in their Absences and Entitlements, rather than the Add Absence quick action."
+  ],
+  "watch_drop": [],
+  "quiz": [
+   {
+    "q": "An exempt employee's vacation was entered with the wrong dates. What do you do?",
+    "o": [
+     "Edit the existing absence or withdraw it",
+     "Add a second absence with the right dates and leave the first",
+     "Enter the correction in UKG"
+    ],
+    "a": 0,
+    "why": "Editing or withdrawing avoids duplicate absences that overstate time used."
+   },
+   {
+    "q": "Where do you see what an exempt employee has available before entering time off?",
+    "o": [
+     "The UKG Approval State column",
+     "The payroll calendar",
+     "The Plans tab in their Absences and Entitlements"
+    ],
+    "a": 2,
+    "why": "The Plans tab in the person's Absences and Entitlements shows their plan balances."
+   },
+   {
+    "q": "How do HCMs typically add an absence for an exempt employee?",
+    "o": [
+     "Search for them by name, open their Absences and Entitlements, and select Add",
+     "Use the Add Absence quick action",
+     "Enter it in UKG"
+    ],
+    "a": 0,
+    "why": "HCMs typically search for the employee by name and add the absence on Existing Absences in their Absences and Entitlements."
+   },
+   {
+    "q": "Which system holds an exempt employee's time off?",
+    "o": [
+     "UKG (Kronos)",
+     "Oracle Absence Management",
+     "Oracle Recruiting"
+    ],
+    "a": 1,
+    "why": "At Vanderbilt, exempt time off is managed in Oracle."
+   },
+   {
+    "q": "An exempt employee needs two hours off for an appointment. How is it entered?",
+    "o": [
+     "As 2 hours",
+     "As a half day (4 hours)",
+     "In UKG"
+    ],
+    "a": 1,
+    "why": "Exempt time off is entered only in full days (8 hours) or half days (4 hours)."
+   },
+   {
+    "q": "Who approves exempt time off?",
+    "o": [
+     "The HCM",
+     "Only the manager",
+     "Payroll"
+    ],
+    "a": 1,
+    "why": "Only managers approve exempt time off. You follow up if it is still awaiting approval."
+   }
+  ]
+ },
+ "fmla-tmla-transactions": {
+  "steps": [
+   {
+    "t": "The Leave team approves and sends you the details. Confirm how it will be taken: continuous, intermittent, or reduced schedule.",
+    "d": "The employee and manager submit the leave request to the Leave team. The Leave team approves it, then sends you the details for reporting and the leave status update. Read their document. Continuous means one block of time off. Intermittent means separate blocks of time for one qualifying reason. Reduced schedule means fewer hours per day or week. An approved leave can often be a combination of both continuous leave and intermittent leave.",
+    "sub": [
+     "Continuous: one start and end date",
+     "Intermittent or reduced: record time as it is taken",
+     "An approved leave can often combine continuous and intermittent leave"
+    ]
+   },
+   {
+    "t": "Our Workforce, Apps, Absences, Add Absence. Pick the type that matches the approval.",
+    "d": "Go to Our Workforce > Apps > Absences and select Add Absence. After you pick the absence type, Oracle shows the person's balance for the plans in that type. Choose the FMLA or state leave type named in the approval, and the absence reason if the type asks for one."
+   },
+   {
+    "t": "Continuous: one absence with the approved start and end dates.",
+    "d": "Enter the first day off and the expected last day. If the dates change later, edit this absence rather than adding a second overlapping one."
+   },
+   {
+    "t": "Intermittent or reduced schedule: enter each occurrence, in hours, from the Leave team's documentation.",
+    "d": "You, the HCM, enter each occurrence on its date from the Leave team's documentation. FMLA is tracked in hours, and only the time actually taken counts against the entitlement. Do not book the whole approval period as one block."
+   },
+   {
+    "t": "Attach the Leave team's formal document naming the leave type and timeframe.",
+    "d": "Include the supporting document: the formal document from the Leave team that names the type of leave and the timeframe the person will be out."
+   },
+   {
+    "t": "Submit and track it in Created by Me. Every absence also needs a leave status change.",
+    "d": "An absence you submit starts in a Submitted or Awaiting approval status. Track it in Created by Me until it is approved. Every absence also needs a leave status change on the assignment (course: Leave status updates)."
+   },
+   {
+    "t": "Store the approval letter with Vanderbilt's leave records, outside Oracle Document Records.",
+    "d": "Leave and accommodation records, including New York Unpaid Sick Leave, Prenatal Leave, and Paid Family Leave documentation, are stored outside Oracle Document Records. Never upload medical or protected health information to Oracle."
+   },
+   {
+    "t": "To find FMLA balances: Person Management, search the person, Actions, Absences, Absence Records.",
+    "d": "Go to Person Management and search for the individual. Click Actions, then Absences, then Absence Records. This pulls up the balances for the FMLA leave, in hours.",
+    "sub": [
+     "Example: 480 Hours entitlement, 4 Hours used, 476 Hours balance"
+    ]
+   }
+  ],
+  "watch_add": [],
+  "watch_drop": [],
+  "quiz": [
+   {
+    "q": "An employee is approved for FMLA leave for chemotherapy one day every two weeks for six months. How do you enter it?",
+    "o": [
+     "One absence covering the full six months",
+     "One absence per treatment day, with the actual hours taken",
+     "Nothing until the six months are over"
+    ],
+    "a": 1,
+    "why": "This is intermittent leave. You enter each occurrence in hours from the Leave team's documentation; only the time actually taken counts against FMLA."
+   },
+   {
+    "q": "An approved FMLA letter arrives. Where does it go?",
+    "o": [
+     "Oracle Document Records",
+     "Where Vanderbilt stores leave records, outside Oracle Document Records",
+     "A comment on the payroll calendar"
+    ],
+    "a": 1,
+    "why": "Leave records are stored outside Oracle Document Records."
+   },
+   {
+    "q": "Which leave is entered as one absence with a start and end date?",
+    "o": [
+     "Intermittent leave",
+     "Reduced schedule leave",
+     "Continuous leave"
+    ],
+    "a": 2,
+    "why": "Continuous leave is one unbroken block, so a single absence with start and end dates fits it."
+   },
+   {
+    "q": "You entered an approved continuous FMLA absence. What else does it need?",
+    "o": [
+     "Nothing else",
+     "A leave status change on the assignment",
+     "A new position"
+    ],
+    "a": 1,
+    "why": "Every absence also needs a leave status change."
+   },
+   {
+    "q": "Where do you find a person's FMLA balance?",
+    "o": [
+     "Person Management: search the person, then Actions, Absences, Absence Records",
+     "Created by Me",
+     "Oracle Document Records"
+    ],
+    "a": 0,
+    "why": "Absence Records pulls up the balances for the FMLA leave."
+   }
+  ]
+ },
+ "job-architecture-oracle": {
+  "steps": [
+   {
+    "t": "Job code: the job architecture. Position number: one position in a unit. Separate fields.",
+    "d": "A job code ties a position to the university job architecture. A position number identifies a position in a specific unit, and one position can hold more than one incumbent: keep the headcount on one pooled position instead of creating another position each time more support is needed. The job code is assigned to the position; they are separate fields in Oracle."
+   },
+   {
+    "t": "A job description describes the job. A position is one seat in a work unit, built on that job.",
+    "d": "The job is the role defined in the job architecture, with its job code, job family, growth stream, and level. The job description describes that job's duties and requirements. A position is a specific seat in a work unit: it is built on a job, has its own number, and one or more people fill it.",
+    "sub": [
+     "Job: job code, job family, growth stream, and level",
+     "Job description: the job's duties and requirements",
+     "Position: one seat in a work unit, with its own number"
+    ]
+   },
+   {
+    "t": "Staff jobs in the job architecture have six-digit job codes. Faculty jobs are outside it.",
+    "d": "Staff jobs mapped to the job architecture have six-digit job codes. Faculty jobs are outside it, and not every worker type has been mapped yet: positions for students, postdocs, interns, affiliates, and contractors may still use other codes."
+   },
+   {
+    "t": "The job name ends with its level in the growth stream: Accountant Support SS2.",
+    "d": "The job name ends with the job's level within its growth stream, such as Accountant Support SS2."
+   },
+   {
+    "t": "The business title is the job name, Program Manager 3, not the position name.",
+    "d": "When someone is hired, their business title is the job name (for example, Program Manager 3), not the position name you chose. The requisition title is only the posting title, so you can make it clearer for candidates."
+   },
+   {
+    "t": "Skills come with the job. The requisition's Skills step pulls them in.",
+    "d": "Core skills and skill levels are built into each job, so the requisition's Skills step pulls them in. You don't enter them."
+   },
+   {
+    "t": "Grades aren't used. Compensation manages pay ranges, outside Oracle today.",
+    "d": "Grades aren't used: growth stream and level identify the job. Compensation manages pay ranges, which aren't in Oracle today."
+   },
+   {
+    "t": "New position? At hr.vanderbilt.edu/forms, search \"position\". Complete the request form, send it to Compensation.",
+    "d": "To request a new position, go to hr.vanderbilt.edu/forms and search \"position\" in the search box. Download the new position request form, complete it, and send it back to Compensation for submission.",
+    "sub": [
+     "Go to hr.vanderbilt.edu/forms",
+     "Search \"position\"",
+     "Download and complete the new position request form",
+     "Send it back to Compensation for submission"
+    ]
+   }
+  ],
+  "watch_add": [],
+  "watch_drop": [],
+  "quiz": [
+   {
+    "q": "How do a job code and a position number differ?",
+    "o": [
+     "They are the same field",
+     "The job code ties to the job architecture; a position can hold one or more incumbents",
+     "The position number sets pay"
+    ],
+    "a": 1,
+    "why": "They are separate fields: the job code is assigned to the position."
+   },
+   {
+    "q": "A student position has no six-digit job code. What does that mean?",
+    "o": [
+     "It must be deleted",
+     "Not every worker type has been mapped to the job architecture yet",
+     "It is a staff position"
+    ],
+    "a": 1,
+    "why": "Six-digit codes are for the staff jobs mapped so far. Student, faculty, and other worker types are outside the job architecture."
+   },
+   {
+    "q": "What becomes the new hire's business title?",
+    "o": [
+     "The position name",
+     "The job name",
+     "The requisition title"
+    ],
+    "a": 1,
+    "why": "The business title is the job name, such as Program Manager 3."
+   },
+   {
+    "q": "What is the difference between a job description and a position?",
+    "o": [
+     "They are the same thing",
+     "The job description describes the job's duties and requirements; a position is one seat in a work unit built on that job",
+     "A position describes the job's duties"
+    ],
+    "a": 1,
+    "why": "The job description describes the job. A position is a specific seat, with its own number, that one or more people fill."
+   },
+   {
+    "q": "You need a new position. What do you do?",
+    "o": [
+     "Create it in Oracle yourself",
+     "Download the new position request form from hr.vanderbilt.edu/forms, complete it, and send it to Compensation",
+     "Email the Leave team"
+    ],
+    "a": 1,
+    "why": "HCMs download and complete the new position request form and send it back to Compensation for submission."
+   }
+  ],
+  "links": [
+   [
+    "HR forms: search \"position\" for the new position request form",
+    "https://hr.vanderbilt.edu/forms/"
+   ]
+  ]
+ },
+ "leave-status-updates": {
+  "steps": [
+   {
+    "t": "The Leave team approves or denies the FMLA and notifies you. The approval letter has the dates.",
+    "d": "The Leave team decides whether the FMLA is approved or denied, then notifies the employee, the supervisor, and you. The approval letter has the leave dates. For FMLA for a birth or adoption, some areas also require the parental leave calendar the Leave team generates, to track the dates."
+   },
+   {
+    "t": "Our Workforce, Change Assignment. Search for the employee and select them.",
+    "d": "Go to Our Workforce and select Change Assignment. Search by name, business title, work email, or person number, and select the employee.",
+    "sub": [
+     "Our Workforce > Change Assignment"
+    ]
+   },
+   {
+    "t": "Info to include: nothing extra. Continue.",
+    "d": "Leave every section off and select Continue."
+   },
+   {
+    "t": "When and why: the date the leave starts. The way: Change Leave Status.",
+    "d": "Enter the date the leave starts. For the way to change the assignment, select Change Leave Status."
+   },
+   {
+    "t": "Why: the type of leave. Approved FMLA for the employee's own condition: Leave - Medical Leave.",
+    "d": "Select the reason that matches the approval. In the example the employee has approved FMLA for their own medical condition, so the reason is Leave - Medical Leave. Continue past Position override."
+   },
+   {
+    "t": "On STD: Assignment Status Paid Leave - Payroll Eligible from the leave start, for the 2-week waiting period.",
+    "d": "The employee is approved for continuous leave and is using STD. From the day the leave starts, set Assignment Status to Paid Leave - Payroll Eligible. That covers the 2-week STD waiting period and tells the Benefits team the employee is on paid leave."
+   },
+   {
+    "t": "Seniority dates to adjust? Continue. If not, Submit.",
+    "d": "Select Continue only if you need to adjust seniority dates. If not, select Submit."
+   },
+   {
+    "t": "After the 2-week STD waiting period: Change Assignment again from 1/18/2027. Change Leave Status.",
+    "d": "After the 2-week STD waiting period, open Change Assignment for the employee again. Enter the day after the waiting period ends (1/18/2027 in the example), select Change Leave Status and the same leave reason. Continue past Info to include and Position override."
+   },
+   {
+    "t": "Assignment Status: Unpaid Leave - Payroll Eligible for the rest of the FMLA period. Submit.",
+    "d": "Set Assignment Status to Unpaid Leave - Payroll Eligible for the rest of the FMLA period, and Submit. This sends a notification to Benefits to change how the payment is set up."
+   },
+   {
+    "t": "Back from leave: Change Assignment again. Change Leave Status, and the return reason.",
+    "d": "When the employee returns, open Change Assignment for them again. Enter the return date, select Change Leave Status, and the reason for a return from unpaid leave. Continue past Info to include and Position override."
+   },
+   {
+    "t": "Set Assignment Status back to Active - Payroll Eligible. Submit.",
+    "d": "Change the Assignment Status from Unpaid Leave - Payroll Eligible back to Active - Payroll Eligible. Continue to adjust seniority dates if you need to; if not, Submit."
+   },
+   {
+    "t": "While on leave, track FMLA and PTO. Non-exempt: two UKG entries. Exempt: the absence record in Oracle.",
+    "d": "While the employee is out, you also track their FMLA hours and the PTO used during the STD waiting period.",
+    "sub": [
+     "Non-exempt: enter the time in UKG as two entries, one for PTO and one for FMLA. UKG sends them to Oracle, which keeps the FMLA bank of time.",
+     "Exempt: enter it on the absence record in Oracle, with matching FMLA and PTO entries. After the waiting period, enter the unpaid time as a separate entry. It is the only way Payroll knows not to pay."
+    ]
+   },
+   {
+    "t": "Caring for family: PTO, then Unpaid Leave. Childbirth: Paid Leave for the 2-week hold, then Unpaid Leave.",
+    "d": "Two cases go differently.",
+    "sub": [
+     "Caring for a family member: no STD, only FMLA. The employee uses their PTO, then switches to Unpaid Leave - Payroll Eligible.",
+     "Childbirth: the mother uses STD. Paid Leave - Payroll Eligible for the 2-week hold, then Unpaid Leave - Payroll Eligible while she is on STD."
+    ]
+   }
+  ],
+  "watch_add": [
+   "If you leave or move to a new position during someone's leave, tell the Leave team, and who will replace you, so they can manage the leave.",
+   "After the 2-week STD waiting period, change the status to Unpaid Leave - Payroll Eligible. For exempt employees, also enter the unpaid time on the absence record: it is the only way Payroll knows not to pay."
+  ],
+  "watch_drop": [],
+  "intro": [
+   "When the Leave team approves a leave, you change the employee's leave status in Oracle with Change Assignment: when the leave starts, when the STD waiting period ends, and again when they come back.",
+   "The dates come from the approval letter the Leave team sends you. On STD, the status is Paid Leave - Payroll Eligible for the 2-week waiting period, then Unpaid Leave - Payroll Eligible for the rest of the FMLA period."
+  ],
+  "quiz": [
+   {
+    "q": "Where do the leave dates come from?",
+    "o": [
+     "The employee's manager",
+     "The approval letter the Leave team emails you",
+     "UKG"
+    ],
+    "a": 1,
+    "why": "The Leave team decides on the FMLA and notifies you; the dates are in the approval letter."
+   },
+   {
+    "q": "Which way to change the assignment do you select?",
+    "o": [
+     "Assignment Change",
+     "Change Leave Status",
+     "Primary Indicator"
+    ],
+    "a": 1,
+    "why": "Every leave status change uses Change Leave Status, under When and why."
+   },
+   {
+    "q": "An employee on approved continuous FMLA is using STD. Which Assignment Status from the day the leave starts?",
+    "o": [
+     "Unpaid Leave - Payroll Eligible",
+     "Paid Leave - Payroll Eligible",
+     "Active - No Payroll"
+    ],
+    "a": 1,
+    "why": "Paid Leave - Payroll Eligible covers the 2-week STD waiting period and tells Benefits the employee is on paid leave."
+   },
+   {
+    "q": "The 2-week STD waiting period is over. What do you do?",
+    "o": [
+     "Nothing until the employee returns",
+     "Change Assignment again: Unpaid Leave - Payroll Eligible for the rest of the FMLA period",
+     "Terminate the assignment"
+    ],
+    "a": 1,
+    "why": "The change to Unpaid Leave - Payroll Eligible notifies Benefits to change how the payment is set up."
+   },
+   {
+    "q": "An exempt employee is past the STD waiting period. How does Payroll know not to pay them?",
+    "o": [
+     "Payroll sees the leave in UKG",
+     "You enter the unpaid time as a separate entry on the absence record in Oracle",
+     "The Leave team tells Payroll"
+    ],
+    "a": 1,
+    "why": "For exempt employees, the separate unpaid entry after the waiting period is the only way Payroll knows not to pay."
+   },
+   {
+    "q": "The employee is back from leave. What do you change?",
+    "o": [
+     "Nothing; the leave ends on its own",
+     "Assignment Status back to Active - Payroll Eligible",
+     "Terminate and rehire"
+    ],
+    "a": 1,
+    "why": "Change Assignment again, Change Leave Status, and set the status back to Active - Payroll Eligible."
+   }
+  ]
+ },
+ "leave-workflows": {
+  "title_pre": "Absence administration",
+  "title_em": "workflows",
+  "intro": [
+   "At Vanderbilt, the Leave team approves every absence beyond regular PTO, such as FMLA, and managers approve regular PTO. Know the statuses and where to look, so you can answer: where is my absence?"
+  ],
+  "steps": [
+   {
+    "t": "A request starts when the employee submits it, or you enter it with Add Absence.",
+    "d": "Either way, the absence is submitted and enters approval if the absence type requires it."
+   },
+   {
+    "t": "Regular PTO goes to the line manager. Every other absence goes to the Leave team.",
+    "d": "Regular PTO (sick and vacation) routes to the employee's line manager. Every other absence, such as FMLA or parental leave, goes to the Leave team, which approves it."
+   },
+   {
+    "t": "The Leave team approves FMLA. You don't approve it, and you don't act in the bell.",
+    "d": "The employee and manager submit the request to the Leave team. The Leave team approves it and sends the details to you. The HCM has no part in approving it and does not act on these requests in the notifications bell."
+   },
+   {
+    "t": "For people out on FMLA, track timesheets and statuses. Enter the paid and unpaid time in Oracle and UKG.",
+    "d": "You know who is out on FMLA. Keep track of their timesheets and assignment statuses, and enter their paid and unpaid time in Oracle and in UKG."
+   },
+   {
+    "t": "Any time an employee is active or on leave with no salary in place, enter an ABBR.",
+    "d": "The ABBR (Annual Base Benefit Rate) is used to determine their benefit deductions. If someone is out on leave and their salary is moved for payroll reasons, having the ABBR makes it where we can keep them on their benefits. The ABBR is most often used with faculty, but staff who do not have a salary in Oracle should also have an ABBR entered. It also tells us how much the employee should be charged for medical coverage, and outside of benefits, how much they are charged for parking."
+   },
+   {
+    "t": "The ABBR keeps salary-based benefits. See the example in the Hire a faculty member course.",
+    "d": "Empyrean, our benefits administrator, has a rule that moves anyone without a salary to direct billing: their system assumes that if there is no salary, there will be no pay, so direct billing is the only way to collect premiums and continue coverage. When this happens, the ABBR is the key to continuing salary-based benefits like life insurance and disability coverage. For an example of the ABBR process, see the Hire a faculty member course."
+   },
+   {
+    "t": "Track progress in Created by Me. Submitted or Awaiting approval: still with an approver.",
+    "d": "It lists the requests you submitted and their current approver. Open the absence to see its status.",
+    "sub": [
+     "Scheduled or Completed: approved"
+    ]
+   },
+   {
+    "t": "To change a submitted or approved absence, edit it or withdraw it.",
+    "d": "Edit the existing absence if only the dates or details change. If it should not exist, withdraw it. A withdrawal of an approved absence may need approval and shows Awaiting withdrawal approval until it is approved."
+   },
+   {
+    "t": "Resubmit after a withdrawal or rejection with the corrected details.",
+    "d": "Enter a new absence with the right type and dates, submit, and track it again in Created by Me. Do not leave a withdrawn and a new absence overlapping."
+   }
+  ],
+  "watch_add": [
+   "The Leave team approves FMLA. You have no approval role and don't act on these requests in the bell. For people out on FMLA, track timesheets and assignment statuses, and enter the paid and unpaid time in Oracle and UKG.",
+   "Any time an employee is in an active or leave status with no salary in place, enter an ABBR (Annual Base Benefit Rate). It keeps salary-based benefits like life insurance and disability coverage. Without one, Empyrean moves them to direct billing."
+  ],
+  "watch_drop": [
+   "You don't act on leave requests in the bell",
+   "An employee on leave with no salary in place",
+   "Annual Base Benefit Rate"
+  ],
+  "quiz": [
+   {
+    "q": "An approved future absence will not happen after all. What do you do?",
+    "o": [
+     "Delete the employee's balance",
+     "Enter a second absence with zero hours",
+     "Withdraw the absence and track the withdrawal approval"
+    ],
+    "a": 2,
+    "why": "Withdrawing removes the absence; it may show Awaiting withdrawal approval until approved."
+   },
+   {
+    "q": "Who approves an absence beyond regular PTO, such as FMLA?",
+    "o": [
+     "The employee's line manager",
+     "The Leave team",
+     "The HCM who entered it"
+    ],
+    "a": 1,
+    "why": "The Leave team approves every absence beyond regular PTO, such as FMLA. Managers approve regular PTO. The HCM has no approval role."
+   },
+   {
+    "q": "An employee is out on FMLA. What is your part as the HCM?",
+    "o": [
+     "Approve the FMLA request in the bell",
+     "Track their timesheets and statuses, and enter the paid and unpaid time in Oracle and UKG",
+     "Nothing until they return"
+    ],
+    "a": 1,
+    "why": "The Leave team approves FMLA. You keep track of timesheets and statuses and enter the paid and unpaid time in Oracle and UKG."
+   },
+   {
+    "q": "An absence shows Awaiting approval. What does that tell you?",
+    "o": [
+     "It is approved and in payroll",
+     "It is still waiting on an approver",
+     "It was rejected"
+    ],
+    "a": 1,
+    "why": "Awaiting approval means an approver has not acted yet, so it has not reached payroll."
+   }
+  ],
+  "name": "Absence administration workflows within Oracle",
+  "use_when": "You need to know who approves an absence (the Leave team approves FMLA, not you), where a request is stuck, or how to change one that is already submitted.",
+  "change_note": "ABBR: two new steps (5 and 6) in the video and job aid, from the course owner's note. The Hire a faculty member course has an example of the ABBR process."
+ },
+ "student-hiring-process": {
+  "steps": [
+   {
+    "t": "Decide the setup: paid student worker, service free stipend, or student expense only.",
+    "d": "A student who performs work for pay is a student worker. A student who receives a stipend and performs no services is a service free stipend. A student who only needs expense reimbursement is student expense only.",
+    "sub": [
+     "Paid work: Student Workers course",
+     "Stipend, no services: Service Free Stipend course",
+     "Reimbursement only: Student Expense Only course"
+    ]
+   },
+   {
+    "t": "Check the record in Employment Info first. Include terminated work relationships in the search.",
+    "d": "Go to Our Workforce > Employment Info, search the person, and include terminated work relationships. An I-9 is good for 3 years, so this tells you whether you need to do the I-9 again. Oracle keeps one person record and adds work relationships to it, so you never create a second person. Note whether the student has only an enrolled student (N) record or already has an employee (E) assignment."
+   },
+   {
+    "t": "Student (N) record only: add a Work Relationship. Already an employee (E): add an assignment.",
+    "d": "This is the Vanderbilt rule for student workers. See the course Add Assignment, or add a work relationship? for the decision."
+   },
+   {
+    "t": "Confirm the position is active. Use one pooled position and add each student to it.",
+    "d": "An inactive position will not appear in the search. Don't start a new position for each student: use one pooled position for the job, and add each student to it."
+   },
+   {
+    "t": "Student workers: I-9 only, no background check. Stipend and expense only: neither.",
+    "d": "Student workers: I-9 only, no background check. Service Free Stipend and Student Expense Only: no I-9 and no background check, because these students don't perform services for pay.",
+    "sub": [
+     "Federal rules require Section 2 of Form I-9 within three business days of the first day of work for pay."
+    ]
+   },
+   {
+    "t": "Enter the start date and set it to Permanent. Hire reason Hire employment, status Active payroll eligible.",
+    "d": "Enter the start date and set the hire to Permanent: positions default to Temporary. Paid student workers use hire reason Hire employment with assignment status Active payroll eligible. Service free appointment is only for students receiving a stipend. Paid people need a US home address; if there is no SSN, get a placeholder number from the International Tax Office (ito@vanderbilt.edu)."
+   },
+   {
+    "t": "On both payrolls? Make the biweekly assignment primary so the department manages time cards.",
+    "d": "Know what the primary flag means. Some students are on both the monthly and the biweekly payroll; for them, the biweekly assignment should be primary, so the department is in charge of their time cards. A student with more than one job won't show up when line managers search for them in UKG, so this helps line managers find them and approve their time cards."
+   },
+   {
+    "t": "Track approval in Created by Me. Confirm the record before payroll cutoff.",
+    "d": "Open Created by Me on the Oracle home screen: it lists the transactions you submitted and shows where each one is in approval. After approval, open Employment Info and confirm the assignment, end date, and costing. Non-exempt students are paid from approved UKG time cards."
+   }
+  ],
+  "watch_add": [
+   "Positions default to Temporary, not Permanent. Set Permanent when you enter the start date.",
+   "Don't start a new position for each student. Use one pooled position and add each student to it."
+  ],
+  "watch_drop": [],
+  "quiz": [
+   {
+    "q": "A student will be paid hourly to work at a front desk. Which setup applies?",
+    "o": [
+     "Student Expense Only",
+     "Student worker",
+     "Service Free Stipend"
+    ],
+    "a": 1,
+    "why": "A student who performs work for pay is a student worker, which needs an I-9."
+   },
+   {
+    "q": "Which student setup requires an I-9?",
+    "o": [
+     "Student worker",
+     "Service Free Stipend",
+     "Student Expense Only"
+    ],
+    "a": 0,
+    "why": "Student workers need an I-9 only; stipend and expense-only setups need neither an I-9 nor a background check."
+   },
+   {
+    "q": "What should you do before adding anything for a student?",
+    "o": [
+     "Create a new person record",
+     "Submit a background check",
+     "Search the person in Employment Info and check for N or E records"
+    ],
+    "a": 2,
+    "why": "Oracle keeps one person record; the existing record type decides whether you add a work relationship or an assignment."
+   },
+   {
+    "q": "A student is on both the monthly and the biweekly payroll. Which assignment should be primary?",
+    "o": [
+     "The monthly assignment",
+     "The biweekly assignment",
+     "Whichever was added first"
+    ],
+    "a": 1,
+    "why": "Biweekly should be primary, so the department is in charge of time cards and line managers can find the student in UKG to approve them."
+   },
+   {
+    "q": "Why include terminated work relationships when you search the student?",
+    "o": [
+     "An I-9 is good for 3 years, so it tells you whether you need a new I-9",
+     "To reactivate the old assignment",
+     "To copy the old costing"
+    ],
+    "a": 0,
+    "why": "An I-9 is good for 3 years. Seeing past work relationships tells you whether you need to do the I-9 again."
+   }
+  ]
+ },
+ "what-is-an-hcm": {
+  "steps": [
+   {
+    "t": "HCM means the role: you.",
+    "d": "In HCM Academy, an HCM is the person who owns the people work for the departments and teams in their area. Oracle HCM is the system HCMs use to do that work. When a course means the system, it says Oracle HCM."
+   },
+   {
+    "t": "You serve the departments and teams in your area.",
+    "d": "You sit close to the managers and employees you support. You enter the hires, changes, and terminations their work needs, and you check that time and pay are right, working with managers, financial unit managers (FUMs), and others."
+   },
+   {
+    "t": "You do the work in Oracle HCM and UKG.",
+    "d": "You reach Oracle HCM through Our Workforce on the Oracle home page. Payroll can only pay what the record says.",
+    "sub": [
+     "Oracle HCM: positions, requisitions, hires, assignment changes, terminations, leave, costing, document records, and reports.",
+     "UKG (Kronos): weekly time cards and time off for non-exempt staff."
+    ]
+   },
+   {
+    "t": "Your work covers seven areas.",
+    "d": "Each area has its own topic in HCM Academy.",
+    "sub": [
+     "Hiring: positions, the compensation memo, requisitions, background checks, and converting pending workers.",
+     "Payroll and time cards: weekly time card checks, one-time payments, supplements, and off-cycle requests.",
+     "Assignments: changes to hours, salary, and managers; transfers, promotions, and terminations.",
+     "Leave: FMLA transactions, and exempt time off, in Oracle.",
+     "Costing: entering costing with the string from your FUM, and checking it before every cutoff.",
+     "Students and faculty: student workers, faculty, and their assignments between terms.",
+     "Records and reporting: document records and the reports your area needs."
+    ]
+   },
+   {
+    "t": "Protect sensitive data.",
+    "d": "As an HCM, you work with sensitive personal data: pay, home addresses, identification numbers, and leave and medical information. Be careful with it every time: access it only for your work, don't share or export it beyond what the task needs, and keep it secure."
+   },
+   {
+    "t": "You own the record.",
+    "d": "You enter hires, changes, and terminations for your area, and you check time cards every week. Payroll can only pay what the record says."
+   },
+   {
+    "t": "Compensation owns the job behind the pay.",
+    "d": "Compensation picks the job code and level, decides exempt or non-exempt status, and issues the pre-search and reclass memos. Use what Compensation decides to set up the position correctly; do not decide the status yourself."
+   },
+   {
+    "t": "Compensation and the People Advisors create requisitions, then pass them to you.",
+    "d": "Compensation and the People Advisors work to create requisitions. Then they pass the requisition to you, the HCM, to create the position and the transactions that follow."
+   },
+   {
+    "t": "Employees and managers own the hours.",
+    "d": "The employee submits their time card, the manager approves it, and payroll locks it to process pay. You don't do these tasks, but you make sure employees and managers are held accountable for them."
+   },
+   {
+    "t": "FUMs own the funding.",
+    "d": "Get the costing string from your FUM (financial unit manager). In many areas the FUM also enters costing, so confirm who owns it in your department."
+   },
+   {
+    "t": "Payroll owns the payroll run and every correction.",
+    "d": "Never try to correct pay yourself by editing the assignment, a salary or pay rate, or individual compensation. Send payroll a request with what happened before, the outcome you need, and the details, so payroll can decide the corrective action."
+   },
+   {
+    "t": "Track your transaction until it is approved.",
+    "d": "Open Created by Me on the Oracle home screen to see where each transaction you submitted is in approval. Check it before the cutoff: a transaction that is still pending does not pay."
+   }
+  ],
+  "watch_add": [],
+  "watch_drop": [],
+  "img_prefixes": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "who-owns-what-",
+   "who-owns-what-",
+   "who-owns-what-",
+   "who-owns-what-",
+   "who-owns-what-",
+   "who-owns-what-",
+   "who-owns-what-"
+  ]
+ },
+ "compensation-memo": {
+  "steps": [
+   {
+    "t": "Write the position description.",
+    "d": "Use the standard Vanderbilt position description template."
+   },
+   {
+    "t": "Download the position request form from the HR forms page.",
+    "d": "Go to hr.vanderbilt.edu/forms, search for \"position\", and download the position request form."
+   },
+   {
+    "t": "Complete the form, and include the work location.",
+    "d": "Fill in the position request form. The recommended pay range depends on location: say if the role is for New York, Miami, California, or another campus; don't let it default to Nashville."
+   },
+   {
+    "t": "Email it to the Compensation team.",
+    "d": "Email the completed form and the position description to the Compensation team (vu.compensation@vanderbilt.edu). New positions are requested through VU Compensation, not your engagement consultant (EC), but keep your EC informed."
+   },
+   {
+    "t": "Compensation opens a ticket and sends you the memo.",
+    "d": "They open a ticket for your request, review market data and internal equity, match the duties to a job in the job architecture, and send the memo: six-digit job code, job name and level, assignment category, and recommended pay range. A reclassification gets a reclass memo instead."
+   },
+   {
+    "t": "Use the memo to build the position.",
+    "d": "Enter the job code, name, and category from the memo, and attach the memo to the position. Central HR won't approve a staff position without it."
+   },
+   {
+    "t": "Attach it to the requisition too.",
+    "d": "Central recruiting checks the memo is from the last 12 months and that its job code matches the requisition. If the range on the memo doesn't fit your department's budget, talk with Compensation about the classification and range instead of working around it."
+   }
+  ],
+  "watch_add": [],
+  "watch_drop": [],
+  "links": [
+   [
+    "HR forms: search \"position\" for the position request form",
+    "https://hr.vanderbilt.edu/forms/"
+   ]
+  ]
+ },
+ "create-position": {
+  "steps": [
+   {
+    "t": "Decide: a new position or an update?",
+    "d": "Use the table below. A new role, or a seat in a different location or business unit, needs a new position. The same role changing, such as its name, job code, work unit, location, or headcount, is an update to the existing position (see Update a position). Never repurpose a position that is no longer used for a new role: inactivate it (the next two steps) and create a new position.",
+    "sub": [
+     "Positions can't move between business units.",
+     "Fix the position before any requisition; the requisition copies it when submitted.",
+     "Inactivate a position you are not recruiting for, and reactivate it when you need it again, so vacant-position rosters stay accurate. Before you reuse a position, bring it up to current guidelines."
+    ]
+   },
+   {
+    "t": "Old position no longer used? Inactivate it: Our Workforce, Workforce Structures, Positions. Search for it, open it, then Update.",
+    "d": "Our Workforce > Show More > Workforce Structures > Positions. Search for the position, open it, then select Edit and Update."
+   },
+   {
+    "t": "Enter the effective date of the status change, set Status to Inactive, add any comments or attachments, and Submit.",
+    "d": "Enter the effective date of the status change, then change Status to Inactive. Add any comments or attachments, and Submit."
+   },
+   {
+    "t": "Open Positions: Our Workforce, Show More, then Positions under Workforce Structures. Filter Status: Active.",
+    "d": "Sign in to Oracle Cloud with single sign-on (SSO). On the Home page, go to Our Workforce and select Show More. Under Workforce Structures, click Positions. Search by name, code, parent position, or incumbent, and use the Status filter (Active) to see every active position in your business unit."
+   },
+   {
+    "t": "Click Add Position. The New Position page opens: one long form, starting with Basic details.",
+    "d": "The New Position page opens: one long form, starting with Basic details. Cancel and Submit stay at the top."
+   },
+   {
+    "t": "Effective date: today, not the start date. Faculty: about a month before the start date.",
+    "d": "The position must be approved and active before it can be posted. Create it effective today; dating it for the person's start date means it can't be used until then.",
+    "sub": [
+     "Faculty position: set it about a month before the start date, or earlier, so it is approved by the hire date. For a January 1 start, use December 1. Every faculty position is unique to one faculty member."
+    ]
+   },
+   {
+    "t": "Action Reason: New Position. Status: Active.",
+    "d": "New positions always use these two values. Status defaults to Active; leave it."
+   },
+   {
+    "t": "Business unit and name. Oracle fills in Code: the position number.",
+    "d": "Type your business unit slowly and select it (for example, College of Arts and Science). Name is what you call the position (for example, Program Coordinator). You don't enter a code: Oracle fills in Code, the position number you use on the requisition or the hire. Note it so you can find the position later.",
+    "sub": [
+     "Faculty: copy the title from the appointment letter and paste it, so the spelling matches the letter."
+    ]
+   },
+   {
+    "t": "Work unit: what we call the department.",
+    "d": "Oracle calls it work unit. At Vanderbilt you may hear it called the department. Select it from the list (for example, 12510 - Biological Sciences)."
+   },
+   {
+    "t": "Job: type the job code from the pre-search memo and select it. Leave Manager blank.",
+    "d": "Type the job code from the memo in the Job field to find it, and select it from the list; Job Code fills in (for example, Program Coordinator, 104221). The job name becomes the employee's business title and ties the position to Vanderbilt's job architecture. Leave Manager blank: managers change, and the manager belongs on the assignment.",
+    "sub": [
+     "Staff jobs mapped to the job architecture use six-digit codes. Faculty jobs are not in it.",
+     "Not every worker type has been mapped yet; positions for students, postdocs, interns, affiliates, and contractors may use other codes.",
+     "Faculty: type the title (for example, Assistant) or the faculty job code (for example, 2035) and select the job. The list shows each job's name and code, and Job Code fills in."
+    ]
+   },
+   {
+    "t": "Location: the AIM location, the building and floor where the incumbent would sit.",
+    "d": "Use the AIM location where the incumbent would sit. The position location and the requisition's Primary Location should align: a position in Nashville should not be used to post a requisition for New York. The position location determines where the role is benchmarked; the requisition's Primary Location decides the pay range on the posting.",
+    "sub": [
+     "Pick the building and floor (for example, Stevenson Center 5th Floor); Location Code fills in. For a satellite office, such as New York, select that location."
+    ]
+   },
+   {
+    "t": "Assignment category: the one on the memo. Faculty positions: Faculty.",
+    "d": "For staff positions, use the category on the pre-search memo. Most used: Professional exempt, Staff non-exempt, and VTS (Vanderbilt Temporary Services).",
+    "sub": [
+     "Faculty positions: Faculty."
+    ]
+   },
+   {
+    "t": "Standard working hours: always 40. Working hours: the actual hours. 20 of 40 is FTE 0.5.",
+    "d": "Oracle calculates FTE: Working hours ÷ Standard working hours. Set these fields:",
+    "sub": [
+     "Standard Working Hours: always 40. Typing 20 here makes FTE 20 ÷ 20 = 1 by mistake: the most common position error.",
+     "Working Hours: the actual weekly hours. A 20-hour position is 20 ÷ 40 = FTE 0.5.",
+     "Full Time or Part Time: 30 to 40 hours is Full time; under 30, Part time.",
+     "Regular or Temporary: Temporary means less than six months.",
+     "Frequency: leave both at Weekly."
+    ]
+   },
+   {
+    "t": "Hiring Status: Approved. Head Count 1 is Single incumbent. Faculty: always Single incumbent.",
+    "d": "Headcount 1 is Single incumbent. More than 1 is Pooled, and the FTE multiplies: 3 full-time seats = 3 × (40 ÷ 40) = FTE 3. Vanderbilt doesn't use None or Shared. Seats in different locations need separate positions, each with its own headcount. Hiring Status defaults to Approved; leave it.",
+    "sub": [
+     "Faculty positions are always Single incumbent: never pooled."
+    ]
+   },
+   {
+    "t": "Overlap Allowed: Yes. Leave Start Time and End Time blank. Term/Flex: Term, Flex, or NA. Faculty use NA.",
+    "d": "Overlap lets you recruit and hire into the position while the current incumbent is still on payroll. Leave Start Time and End Time blank: entering them has stopped hires from processing. Term/Flex is required, and it offers three choices:",
+    "sub": [
+     "Term: a fixed role of up to 12 months. Temporary doesn't automatically mean Term.",
+     "Flex: per diem work.",
+     "NA: neither. Faculty positions use NA."
+    ]
+   },
+   {
+    "t": "Attach the pre-search memo, add comments, and click Submit. Faculty: the signed appointment letter.",
+    "d": "Central HR approves only with the pre-search memo attached. The position description isn't required, but attach it so your departmental approvers have it handy. Attachments stay on the position, so you keep its history. Approval goes to your business unit entity (BU-E) approver, then to central HR (HRIS).",
+    "sub": [
+     "Faculty position: attach the signed appointment letter, usually from the dean's office or faculty affairs (it varies by school). In Comments, put the name, department, and start date, for example: Snow White, Econ, new hire as of 1/1/27. The comment shows in the approval email.",
+     "VTS staff (Vanderbilt Temporary Services, temporary employees) don't need a pre-search memo."
+    ]
+   },
+   {
+    "t": "Track the approval in Created by Me on the Oracle home screen.",
+    "d": "Open Created by Me on the Oracle home screen: it lists the transactions you submitted and shows where each one is in approval."
+   },
+   {
+    "t": "After approval, open the position and confirm it is active with the details you entered.",
+    "d": "Open the position and confirm it is active with the details you entered before you use it on a requisition."
+   }
+  ],
+  "watch_add": [],
+  "watch_drop": []
+ },
+ "end-assignment-vs-terminate": {
+  "steps": [
+   {
+    "t": "Count the person's assignments in Employment Info, and note which one is primary.",
+    "d": "Go to Our Workforce > Employment Info, search the person, and list their active assignments and which one is primary. Staff can hold only one assignment, so for staff, ending the job is a termination. More than one assignment applies to students and faculty."
+   },
+   {
+    "t": "Leaving everything? Use Terminate Employment. It ends all of the assignments.",
+    "d": "Terminating the work relationship ends all of its assignments. Only termination ends the work relationship; ending an assignment never does."
+   },
+   {
+    "t": "Keeping at least one job? End only the assignment that stops, through Terminate Employment.",
+    "d": "In Terminate Employment, select the assignment that is ending and choose Assignment. The work relationship and the other assignments keep going."
+   },
+   {
+    "t": "Ending the only assignment? You must terminate the work relationship.",
+    "d": "Oracle does not let you end the only assignment in a work relationship. You end the work relationship instead."
+   },
+   {
+    "t": "Ending the primary assignment? Make another one primary first.",
+    "d": "Oracle does not let you end the primary assignment directly. Set the job the person keeps as primary, then end the old one."
+   },
+   {
+    "t": "Note each assignment's business unit and manager, so you know who owns each job.",
+    "d": "In Employment Info, note each assignment's business unit and manager, so you know which HCM owns each job."
+   },
+   {
+    "t": "Ask: is the person leaving all jobs, or only yours?",
+    "d": "If they keep any job, you end only your assignment. If they are leaving all jobs, Terminate Employment ends them all.",
+    "sub": [
+     "Keeps a job: End Assignment on yours",
+     "Leaves all: Terminate Employment"
+    ]
+   },
+   {
+    "t": "Coordinate with the HCM who owns the other assignment: the date and who submits.",
+    "d": "Tell them the date and what you plan to submit. Agree on who submits a full termination and on the date, so both jobs end correctly."
+   },
+   {
+    "t": "Your job is primary? Change Assignment on the kept job: Primary Assignment Yes, first.",
+    "d": "Use Our Workforce > Quick Actions > Change Assignment on the job they keep and set Primary Assignment to Yes, effective on or before the end date. Oracle will not end a primary assignment otherwise."
+   },
+   {
+    "t": "Non-exempt? Before you end the assignment, confirm the employee entered all of their hours in UKG.",
+    "d": "For a non-exempt employee, do not end the assignment until you confirm the employee has entered all of their hours in UKG. When the assignment is ended, it disappears from the UKG dropdown, so you would have to work with VUIT to re-add the assignment for the time card if they still need to log or submit hours."
+   },
+   {
+    "t": "Terminate Employment: pick the assignment that is not primary, then Assignment. Ending everything? Work relationship.",
+    "d": "Open Terminate Employment and select the person. On When and why, choose what you're terminating: Assignment, for the assignment that isn't primary, to end one job; Work relationship to end them all. Enter the notification date and the termination date, revoke access After termination (standard), and leave payroll eligibility as defaulted."
+   },
+   {
+    "t": "Confirm in Employment Info: the remaining job is primary and active payroll eligible.",
+    "d": "After approval, check that only the intended assignments are inactive and the remaining one is primary and still active payroll eligible."
+   }
+  ],
+  "watch_add": [
+   "Non-exempt employee: do not end the assignment until you confirm the employee has entered all of their hours in UKG. Once it is ended, it disappears from the UKG dropdown, and you would have to work with VUIT to re-add it for the time card if they still need to log or submit hours."
+  ],
+  "change_note": "New step 10 in the video and job aid: for a non-exempt employee, confirm all hours are entered in UKG before you end the assignment. Also a watch-out."
+ },
+ "job-architecture": {
+  "steps": [
+   {
+    "t": "Job architecture",
+    "d": "The framework that organizes every job by the kind of work and the level of the work. Vanderbilt's job architecture covers staff jobs, including temporary (VTS) roles as Compensation moves them in. Faculty, union, and student roles are outside it."
+   },
+   {
+    "t": "Job family and sub-family",
+    "d": "A job family groups jobs that do a similar kind of work. A sub-family is a narrower group inside a family. Vanderbilt has 18 job families and 92 sub-families (see the table below)."
+   },
+   {
+    "t": "Growth stream",
+    "d": "The career track a job sits in. Every job is aligned to one of five growth streams, and jobs in the same stream grow in scope as their level goes up.",
+    "sub": [
+     "Service and Support (SS): institutional support or administrative services for daily operations.",
+     "Individual Contributor (IC): professional or technical expertise in a discipline. May manage up to two staff members.",
+     "Project/Program Management (PM): manages projects, programs, or initiatives across teams or functions.",
+     "Management (M): manages teams and oversees day-to-day operations. Typically supervises over three direct reports.",
+     "Executive (E): sets strategic vision and direction, often overseeing a large function or area."
+    ]
+   },
+   {
+    "t": "Job level",
+    "d": "The job's hierarchical position within its growth stream: its scope, complexity, and impact. Levels run 1 to 11, and each role is assigned a growth stream and a level. The job name ends with it, such as Accountant Support SS2.",
+    "sub": [
+     "Service and Support: SS1 to SS4, levels 1 to 4",
+     "Individual Contributor: IC1 to IC5, levels 3 to 7",
+     "Project/Program Management: PM1 to PM5, levels 3 to 7",
+     "Management: M1 to M5, levels 4 to 8",
+     "Executive: E1 to E3, levels 9 to 11"
+    ]
+   },
+   {
+    "t": "Compensation matches the role to a job.",
+    "d": "Compensation compares the role's duties to the job architecture and gives you the job on the pre-search memo."
+   },
+   {
+    "t": "Review the positions in your area.",
+    "d": "Look at the positions in your assigned area and how they fit in the job architecture. An employee roster report or workforce position report shows each person's job code, job name, and position name."
+   }
+  ],
+  "watch_add": [],
+  "watch_drop": [
+   "add a chart of the growth streams"
+  ],
+  "extra_tables": [
+   {
+    "title": "Vanderbilt's job families and sub-families (18 families, 92 sub-families)",
+    "head": [
+     "Job family",
+     "Sub-families"
+    ],
+    "rows": [
+     [
+      "Academic Affairs",
+      "Academic Advising; Academic Program Management; Curriculum & Instructional Development"
+     ],
+     [
+      "Athletics & Recreation",
+      "Athletics Operations; Coaching; Recreation"
+     ],
+     [
+      "Data Analytics",
+      "Data & Analysis; Data & Strategy; Data Science; Database Systems & Warehousing"
+     ],
+     [
+      "Development & Alumni Relations",
+      "Alumni Relations; Development; Gift and Donor Services; Research & Prospect Development; Donor Relations & Events"
+     ],
+     [
+      "Facilities",
+      "Construction; Custodial & Cleaning Services; Facilities & Maintenance; Groundskeeping; Real Estate Planning"
+     ],
+     [
+      "Financial Operations",
+      "Accounting; Business & Financial Operations; Financial Planning & Analysis; Grants; Investments; Purchasing Services"
+     ],
+     [
+      "Health Services",
+      "Clinical Services; Community & Health Education; Student Well-being"
+     ],
+     [
+      "Information Technology",
+      "Application and System Administration; Application Development; Client & Academic Technical Support; Data Infrastructure; Hosting; Information Security, Governance, & Compliance; IT Consulting, Collaboration, & Relationship Management; Network Support"
+     ],
+     [
+      "Internal & External Relations",
+      "Community Relations; Event Management; Government Relations; Industry Relations"
+     ],
+     [
+      "Legal, Risk & Compliance",
+      "Compliance; Legal; Risk Management"
+     ],
+     [
+      "Library & Museum Services",
+      "Library Services; Special Collections & Museum Services"
+     ],
+     [
+      "Marketing & Communications",
+      "Brand Strategy & Management; Creative Services & Design; Digital Marketing & Content Strategy; Editing & Writing; Public Relations & Communications"
+     ],
+     [
+      "People Operations",
+      "Consulting; Health & Wellness; HRIS; Learning & Development; Payroll; Talent Acquisition; Title IX & EEO; Total Rewards"
+     ],
+     [
+      "Public Safety",
+      "Campus Safety & Security; Safety & Technology; Emergency Management; Mobility and Transportation; Parking and Transportation Services; Police; Records"
+     ],
+     [
+      "Research",
+      "Core Research and Laboratory; Environmental Health & Safety; External Funding Administration; Research Program Administration; Technology Transfer"
+     ],
+     [
+      "Student Services",
+      "Admissions; Career Services; Financial Aid; Registrar; Residential Life; Student Accounts; Student Life; International Services"
+     ],
+     [
+      "University Administration",
+      "Business Administration; Project Management; University Leadership"
+     ],
+     [
+      "University Operations",
+      "Administrative Support; Athletic Concessions; Auxiliary Services; Catering; Childcare Center; Credit Union; Dining Services; Presenting Services; Presenting Services Operations; Sustainability"
+     ]
+    ]
+   },
+   {
+    "title": "Growth streams and levels",
+    "head": [
+     "Growth stream",
+     "Codes",
+     "Levels"
+    ],
+    "rows": [
+     [
+      "Service and Support (SS)",
+      "SS1 to SS4",
+      "1 to 4"
+     ],
+     [
+      "Individual Contributor (IC)",
+      "IC1 to IC5",
+      "3 to 7"
+     ],
+     [
+      "Project/Program Management (PM)",
+      "PM1 to PM5",
+      "3 to 7"
+     ],
+     [
+      "Management (M)",
+      "M1 to M5",
+      "4 to 8"
+     ],
+     [
+      "Executive (E)",
+      "E1 to E3",
+      "9 to 11"
+     ]
+    ]
+   }
+  ],
+  "change_note": "Reworked from the course owner's Dec 18 notes: Vanderbilt's 18 job families and 92 sub-families, the five growth streams, and growth levels 1 to 11 added to the video and steps; family and growth level tables added."
+ },
+ "offboarding-requirements": {
+  "steps": [
+   {
+    "t": "Confirm the type of exit and get advice when needed.",
+    "d": "For misconduct, get documentation from the people advisor and the hiring manager before you act. A reduction in force (RIF) needs 60 days' notice."
+   },
+   {
+    "t": "Check for other assignments.",
+    "d": "Staff can hold only one assignment, so for staff, go straight to the termination. For a student or faculty member, check Employment Info for other assignments, and end only yours if they keep one."
+   },
+   {
+    "t": "Move direct reports first.",
+    "d": "Move any direct reports to a new manager before the termination date."
+   },
+   {
+    "t": "Submit Terminate Employment with the right dates.",
+    "d": "Enter the notification date and termination date. Revoke access After termination (standard; use Immediately only when needed). Leave payroll eligibility as defaulted. Set Recommended for Rehire: No only when the people advisor says the person is not recommended; otherwise Yes. Not Specified is the default.",
+    "sub": [
+     "Access: After termination is standard",
+     "Leave payroll eligibility as defaulted"
+    ]
+   },
+   {
+    "t": "Let payroll handle final pay once the termination is in.",
+    "d": "Termination stops pay and Oracle notifies payroll."
+   },
+   {
+    "t": "For non-exempt employees, get the final UKG time card approved.",
+    "d": "Final weekly or biweekly pay depends on the approved time card. Follow up with the manager until it shows Approved."
+   },
+   {
+    "t": "Know that costing ends with the assignment.",
+    "d": "Costing set up on the assignment ends with it, because those pay elements won't run anymore."
+   },
+   {
+    "t": "File records in Document Records.",
+    "d": "Add any final documents (for example, Performance and Discipline) to the person's Document Records."
+   },
+   {
+    "t": "Complete the VUIT Off-Board / Decommission request form to start the computer collection.",
+    "d": "HCMs complete the VUIT Off-Board / Decommission request form to start the computer collection process. Include any notes about shipping label requirements for out-of-state returns in that form. For more information, see the VUIT article How to On-Board and Off-Board."
+   },
+   {
+    "t": "Close out the rest: equipment, exit survey.",
+    "d": "Collect equipment and follow up on any exit survey, so nothing is left open after the last day.",
+    "sub": [
+     "Fully remote employee: plan the returns before the last day, such as how the laptop and other equipment come back and the OneCard. For the computer, put any shipping label needs for an out-of-state return in the VUIT form (the step before). For other equipment and the OneCard, follow your business unit's process."
+    ]
+   }
+  ],
+  "links": [
+   [
+    "VUIT Off-Board / Decommission request form",
+    "https://tdx.vanderbilt.edu/TDClient/33/Portal/Requests/ServiceOffering/110/Off-Board-Decommission/Request"
+   ]
+  ],
+  "change_note": "New step 9 in the video and job aid: complete the VUIT Off-Board / Decommission request form to start the computer collection, with shipping label notes for out-of-state returns. Link to the form added."
+ }
+}

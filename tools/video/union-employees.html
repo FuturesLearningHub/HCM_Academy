@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Union Employees explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Built Dec 18, 2026 from the HCM step guide and recording "Configuring Hiring and Payroll Details for Union Employees": Hire an Employee for a union hire (Info to include, When and why with Business Unit Business Services and the position, Personal details and national identifier, Communication info, Addresses, Position override, Assignment with Person Type Staff - Union, Union Member and Bargaining Unit, Payroll details with Weekly payroll, VU Weekly Time Definition and time cards required, Salary with VU Hourly Salary Basis, Submit), in the production look. Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Hiring union employees". No blue: focus and toggles in Oracle's charcoal. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* the closing card has four watch-outs */
+#out .in{ top:110px !important; }
+#out h2{ margin:20px 0 22px; }
+#out ol li{ font-size:32px; margin-bottom:18px; }
+/* Redwood guided flow: Hire an Employee */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.gf.tall{ height:1414px; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:100%; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:100%; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:150px; margin:0; padding:0; list-style:none; }
+.side li{ padding:13px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.5); position:relative; }
+.side li.dn{ color:#fff; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gbody{ position:absolute; left:48px; top:120px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.off{ background:#EFEDEA; border-color:#E2DED9; color:#a9a49e; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.fl .req{ position:absolute; right:0; bottom:-18px; font-size:11px; color:var(--o-ink2); }
+.fl .sfx{ position:absolute; right:14px; top:24px; font-size:14px; color:var(--o-ink2); }
+.row2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px 28px; margin-bottom:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gdd.wide{ width:780px; }
+.gdd.wide div{ display:grid; grid-template-columns:200px 100px 190px 1fr; gap:10px; justify-content:start; }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.gsub{ font-size:15px; font-weight:600; margin:4px 0 12px; }
+.gsub.big{ font-size:17px; margin:10px 0 16px; }
+/* Info to include */
+.ksel{ display:grid; grid-template-columns:1fr 1fr; gap:14px; width:600px; }
+.kc{ border:1px solid #DCD8D3; border-radius:6px; background:#fff; padding:14px 16px; font-size:13.5px; color:var(--o-ink2); }
+.kc b{ display:block; color:#161513; font-size:14.5px; margin-bottom:4px; }
+.tg{ display:block; width:32px; height:18px; border-radius:9px; background:#C9C4BE; position:relative; margin-top:12px; }
+.tg::after{ content:''; position:absolute; left:2px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; }
+.tg.on{ background:#312D2A; } .tg.on::after{ left:16px; }
+/* add buttons, inline forms, saved rows */
+.addb{ display:inline-flex; gap:8px; align-items:center; border:1px solid #8F8A85; border-radius:6px; padding:10px 16px; font-size:15px; font-weight:600; background:#fff; }
+.addb svg{ width:18px; height:18px; }
+.aform{ margin-top:14px; border:2px dashed #555; border-radius:4px; padding:16px 16px 70px; position:relative; width:624px; box-sizing:border-box; }
+.aform .ab{ position:absolute; right:14px; bottom:16px; display:flex; gap:10px; }
+.aform .ab span{ padding:9px 16px; border:1px solid #8F8A85; border-radius:6px; font-size:14.5px; font-weight:600; background:#fff; }
+.asv{ margin:16px 0 20px; display:grid; grid-template-columns:1fr 1fr 40px; gap:12px; font-size:15px; width:624px; line-height:1.4; }
+.asv small{ display:block; font-size:12px; color:var(--o-ink2); }
+.asv svg{ width:20px; height:20px; color:#555; }
+.chip2{ display:inline-block; padding:3px 10px; border-radius:10px; background:#E4E1DD; font-size:12.5px; }
+.gnote{ font-size:14px; font-weight:600; margin:14px 0 0; }
+.rad{ display:flex; flex-direction:column; gap:14px; margin-top:10px; font-size:15px; }
+.rad span{ display:flex; align-items:center; gap:10px; }
+.rad i{ width:18px; height:18px; border:2px solid #6F6A65; border-radius:50%; box-sizing:border-box; display:inline-block; }
+.rad i.on{ border:6px solid #161513; }
+/* Position override */
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; color:#312D2A; font-weight:600; }
+.ovt{ width:624px; font-size:14.5px; }
+.ovt .r{ display:grid; grid-template-columns:70px 1.2fr 1.4fr .6fr; gap:10px; padding:12px 0; border-top:1px solid #DCD8D3; align-items:center; }
+.ovt .r.h{ font-weight:600; border-top:0; }
+.sw2{ display:block; width:30px; height:18px; border-radius:9px; background:#D6D2CD; position:relative; }
+.sw2::after{ content:''; position:absolute; left:2px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; }
+.sw2.on{ background:#312D2A; } .sw2.on::after{ left:14px; }
+/* Payroll details: the saved Payroll Frequency block */
+.pfs{ display:grid; grid-template-columns:1fr 1fr 40px; gap:14px; font-size:15px; width:624px; margin-bottom:8px; }
+.pfs small{ display:block; font-size:12px; color:var(--o-ink2); }
+.pfs svg{ width:20px; height:20px; color:#555; }
+.pbtn{ display:flex; justify-content:flex-end; gap:10px; margin:6px 0 14px; }
+.pbtn span{ padding:9px 16px; border:1px solid #8F8A85; border-radius:6px; font-size:14.5px; font-weight:600; background:#fff; }
+/* Salary */
+.prop{ font-size:12px; color:var(--o-ink2); }
+.prop b{ display:block; font-size:18px; color:#161513; margin-top:3px; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+var I = C.I, E = C.esc;
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function outCard(items, mail){ return blk('out', 'Watch-outs', '<h2>' + ['', 'One thing', 'Two things', 'Three things', 'Four things'][items.length] + ' to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol><div class="meta" style="position:static;margin-top:40px">Questions: ' + (mail || 'pcb@vanderbilt.edu') + '</div>'); }
+/* a Redwood floating-label field: {id, label, bind, value, icon, ro, off, req, dd:[[id, text, code]], ddIf, head, wide, wrap, extra, sfx} */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd' + (o.wide ? ' wide' : '') + '" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3">' + o.head.map(function(h){ return '<span>' + h + '</span>'; }).join('') + '</div>' : '') +
+    o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '>' + x.slice(1).map(function(c, j){ return j && !o.wide ? '<small>' + E(c) + '</small>' : '<span>' + E(c) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + (o.off ? ' data-cls="' + o.off + ':off"' : '') + '>' +
+    '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.sfx ? '<span class="sfx">' + E(o.sfx) + '</span>' : '') + (o.icon ? I(o.icon) : '') + (o.req ? '<span class="req">Required</span>' : '') + '</div>' + dd + (o.extra || '') + '</div>';
+}
+var L11 = ['Info to include', 'When and why', 'Personal details', 'Communication info', 'Addresses', 'Position override', 'Assignment', 'Managers', 'Work relationship info', 'Payroll details', 'Salary'];
+/* one page of the Hire an Employee guided flow */
+function G(id, k, body, o){ o = o || {};
+  var side = '<div class="side"><div class="ct">' + k + '<small> | ' + L11.length + '</small></div><ul>' + L11.map(function(t, i){ return '<li class="' + (i + 1 === k ? 'on' : i + 1 < k ? 'dn' : '') + '">' + t + '</li>'; }).join('') + '</ul></div>';
+  return C.page(id, '<div class="gf' + (o.tall ? ' tall' : '') + '"><div class="sheet"><div class="gk">Hire an Employee</div><div class="gh2"><h3>' + L11[k - 1] + '</h3></div>' +
+    '<div class="gbody">' + body + '</div><div class="gbtn">' + (o.btns || '<span class="lk">Cancel</span><span class="sc" id="c-' + id + '">Continue</span><span class="pr off">Submit</span>') + '</div></div>' + side + '</div>' + (o.extra || '')); }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+
+VIDEO.set({ H:1700, steps:18 });
+var P = { first:'Darius', last:'Coleman' };
+var BU = 'Business Services', POS = 'Cook Assistant', JOB = 'Cook\'s Assistant', DEPT = '36546 - Rand Dining Center', LOC = 'Rand Hall 2nd Floor';
+var BARG = 'Labors Int\'l Union of N.A.', OT = 'VU Weekly Time Definition';
+
+/* home: Our Workforce, Quick Actions, Hire an Employee */
+VIDEO.add(C.home({ toast:'You submitted the hire.' }));
+
+/* 1 Info to include */
+var kc = function(t, d, id){ return '<div class="kc"' + (id ? ' id="k-' + id + '"' : '') + '><b>' + t + '</b>' + d + '<span class="tg"' + (id ? ' id="tg-' + id + '" data-cls="' + id + ':on"' : '') + '></span></div>'; };
+VIDEO.add(G('p1', 1, '<div class="ksel" id="ks">' +
+  kc('Payroll details', 'Add details about overtime period, time card required and so on.', 'kpay') + kc('Salary', 'Add details about salary basis, salary amount, next salary review date and so on.', 'ksal') +
+  kc('Compensation', 'Add details about spot bonus, sign on bonus, retention bonus, or car allowance.') + kc('Direct reports', 'Add direct reports and other report types.') + '</div>'));
+/* 2 When and why */
+VIDEO.add(G('p2', 2, '<div class="row2" id="g-when">' + fl({ id:'w-sd', label:'When is the employee hire date?', bind:'sd', icon:'cal', req:true }) +
+  fl({ id:'w-le', label:'Legal Employer', bind:'le', icon:'down', ddIf:'dd-le', head:['Name', 'Legislation Code'], dd:[['o-le', 'The Vanderbilt University', 'US']] }) +
+  fl({ id:'w-way', label:'What\'s the way to hire an employee?', bind:'way', icon:'down', ddIf:'dd-way', dd:[['o-way', 'Hire']] }) +
+  fl({ id:'w-why', label:'Why are you hiring an employee?', bind:'why', icon:'down', ddIf:'dd-why', head:['Action Reason'], dd:[['o-why', 'Hire - Employment'], ['', 'Hire - Non-Employment Status']] }) + '</div>' +
+  '<div class="row2" id="g-bp">' + fl({ id:'w-bu', label:'Business Unit', bind:'bu', icon:'down', req:true, ddIf:'dd-bu', head:['Name'], dd:[['', 'Athletics and Student Recreation'], ['o-bu', BU], ['', 'Finance: Operations'], ['', 'Graduate Education']] }) +
+  fl({ id:'w-pos', label:'Position', bind:'pos', icon:'down', off:'!posok', ddIf:'dd-pos', wide:true, head:['Name', 'Code', 'Job Name', 'Department Name'], dd:[
+    ['o-pos', POS, '00184302', JOB, DEPT],
+    ['', 'Cook Lead', '00184317', 'Cook Lead', DEPT],
+    ['', 'Retail Market Clerk PYS', '00184355', 'Retail Market Clerk PYS', '36570 - Wasabi'],
+    ['', 'Cook\'s Assistant PYS', '00184362', 'Cook\'s Assistant PYS', '36547 - Commons Dining Center']] }) + '</div>'));
+/* 3 Personal details, with the national identifier */
+VIDEO.add(G('p3', 3, '<div class="row2">' + fl({ label:'Person Number', value:'Generated automatically', ro:true }) + '<div></div></div>' +
+  '<div id="pd"><div class="gsub">Global Name</div><div class="row2">' + fl({ id:'p-ln', label:'Last Name', bind:'ln' }) + fl({ id:'p-fn', label:'First Name', bind:'fn' }) +
+  fl({ id:'p-gen', label:'Gender', bind:'gen', icon:'down', ddIf:'dd-gen', dd:[['', 'Female'], ['o-gen', 'Male']] }) + fl({ id:'p-dob', label:'Date of Birth', bind:'dob', icon:'cal' }) +
+  fl({ id:'p-cit', label:'US Citizen or Permanent Resident', bind:'cit', icon:'down', ddIf:'dd-cit', dd:[['', 'No'], ['o-cit', 'Yes']] }) + '<div></div></div></div>' +
+  '<span class="addb" id="b-nid">' + I('plus') + 'National identifiers</span>' +
+  '<div class="aform" id="nform" data-if="nf"><div class="row2">' + fl({ label:'Country', value:'United States', icon:'down' }) +
+  fl({ id:'n-type', label:'National ID Type', bind:'ntype', icon:'down', req:true, ddIf:'dd-nt', dd:[['o-nt', 'Social Security Number']] }) +
+  fl({ id:'n-id', label:'National ID', bind:'nid', req:true }) + fl({ label:'Issue Date', icon:'cal' }) + '</div>' +
+  '<div class="ab"><span>Cancel</span><span id="n-save">Save</span></div></div>' +
+  '<div class="asv" id="nsaved" data-if="nsaved"><div><small>National ID Type</small>Social Security Number</div><div><small>National ID</small>&bull;&bull;&bull;-&bull;&bull;-&bull;&bull;&bull;&bull;</div>' + I('pen') + '</div>'));
+/* 4 Communication info */
+VIDEO.add(G('p4', 4, '<span class="addb" id="b-ph">' + I('plus') + 'Phone details</span>' +
+  '<div class="aform" id="phform" data-if="phf"><div class="row2">' + fl({ label:'Country', value:'United States 1', icon:'down' }) +
+  fl({ id:'ph-type', label:'Type', bind:'phtype', icon:'down', req:true, ddIf:'dd-pht', dd:[['', 'Home Phone'], ['o-pht', 'Home Mobile Phone'], ['', 'Work Phone']] }) +
+  fl({ label:'Area Code' }) + fl({ id:'ph-num', label:'Number', bind:'phnum', req:true }) + '</div><div class="ab"><span>Cancel</span><span id="ph-save">Save</span></div></div>' +
+  '<div class="asv" id="phsaved" data-if="phsaved"><div><small>Type</small>Home Mobile Phone<br><span class="chip2">Primary</span></div><div><small>Number</small>1-615-5550148</div>' + I('pen') + '</div>' +
+  '<div style="margin-top:16px"><span class="addb" id="b-em">' + I('plus') + 'Email details</span></div>' +
+  '<p class="gnote" data-if="!emf !emsaved">Add an email address for work-related communication purposes.</p>' +
+  '<div class="aform" id="emform" data-if="emf"><div class="row2">' + fl({ id:'em-type', label:'Type', bind:'emtype', icon:'down', ddIf:'dd-emt', dd:[['o-emt', 'Home Email'], ['', 'Work Email']] }) +
+  fl({ id:'em-addr', label:'Email', bind:'emaddr' }) + '</div><div class="ab"><span>Cancel</span><span id="em-save">Save</span></div></div>' +
+  '<div class="asv" id="emsaved" data-if="emsaved"><div><small>Type</small>Home Email<br><span class="chip2">Primary</span></div><div><small>Email</small>dcoleman.home@example.com</div>' + I('pen') + '</div>'));
+/* 5 Addresses */
+VIDEO.add(G('p5', 5, '<span class="addb" id="b-addr">' + I('plus') + 'Address</span>' +
+  '<div class="aform" data-if="af" id="aform"><div class="row2">' + fl({ label:'Country', value:'United States', icon:'down' }) +
+  fl({ id:'a-type', label:'Type', bind:'atype', icon:'down', ddIf:'dd-at', dd:[['o-home', 'Home Address'], ['', 'Mailing Address']] }) + '</div>' +
+  fl({ id:'a-srch', label:'Address Search', bind:'asrch', icon:'down', ddIf:'dd-as', dd:[['o-as', '2150 Larkspur Ln, Nashville, TN 37209']] }) +
+  '<div class="ab"><span>Cancel</span><span id="a-save">Save</span></div></div>' +
+  '<div class="asv" id="asaved" data-if="asaved"><div><small>Type</small>Home Address<br><span class="chip2">Primary</span></div><div><small>Address</small>2150 Larkspur Ln<br>NASHVILLE, Davidson<br>TN 37209<br>UNITED STATES</div>' + I('pen') + '</div>'));
+/* 6 Position override */
+var orow = function(a, p, on){ return '<div class="r"><span class="sw2' + (on ? ' on' : '') + '"></span><span>' + a + '</span><span>' + p + '</span><span>-</span></div>'; };
+VIDEO.add(G('p6', 6, '<div class="ginfo">This is the information from the position. Check it for accuracy.</div>' +
+  '<div class="ovt" id="ovt"><div class="r h"><span></span><span>Attributes</span><span>Position</span><span>Assignment</span></div>' +
+  orow('Job', JOB) + orow('Department', DEPT) + orow('Location', LOC, true) + orow('Regular or Temporary', 'Regular') +
+  orow('Full Time or Part Time', 'Full time') + orow('Working Hours', '40 Weekly', true) + orow('Start and End Time', '8:00 AM to 4:00 PM', true) + '</div>'));
+/* 7 Assignment (long page) */
+VIDEO.add(G('p7', 7,
+  '<div class="row2" id="r-pt">' + fl({ label:'Assignment Status', value:'Active - Payroll Eligible', icon:'down' }) +
+  fl({ id:'s-pt', label:'Person Type', bind:'pt', value:'Employee', icon:'down', ddIf:'dd-pt', dd:[['', 'Affiliate'], ['', 'Employee'], ['', 'Faculty'], ['', 'Post Doc'], ['', 'Staff - Exempt'], ['', 'Staff - Non-Exempt'], ['o-pt', 'Staff - Union'], ['', 'Student']] }) + '</div>' +
+  '<div class="row2">' + fl({ label:'Business Unit', value:BU, ro:true }) + fl({ label:'Position', value:POS, ro:true }) +
+  fl({ label:'Job', value:JOB, ro:true }) + fl({ label:'Grade', icon:'down' }) +
+  fl({ label:'Department', value:DEPT, ro:true }) + fl({ label:'Reporting Establishment', value:'The Vanderbilt University', icon:'down' }) +
+  fl({ label:'Location', value:LOC, icon:'down' }) + fl({ label:'Working at Home', value:'No', icon:'down' }) +
+  fl({ id:'s-ac', label:'Assignment Category', icon:'down', req:true }) + fl({ label:'Regular or Temporary', value:'Regular', ro:true }) +
+  fl({ label:'Full Time or Part Time', value:'Full time', ro:true }) + fl({ label:'Hourly Paid or Salaried', value:'Hourly', icon:'down' }) +
+  fl({ label:'Working Hours', value:'40' }) + fl({ label:'Working Hours Frequency', value:'Weekly', icon:'down' }) +
+  fl({ label:'Start Time', value:'8:00 AM' }) + fl({ label:'End Time', value:'4:00 PM' }) + '</div>' +
+  '<div class="row2" id="r-un">' + fl({ id:'s-um', label:'Union Member', bind:'um', icon:'down', ddIf:'dd-um', dd:[['', 'No'], ['o-um', 'Yes']] }) +
+  fl({ id:'s-bu', label:'Bargaining Unit', bind:'barg', icon:'down', ddIf:'dd-barg', dd:[['o-barg', BARG]] }) + '</div>' +
+  '<div class="row2">' + fl({ label:'Working as a Manager', value:'No', icon:'down' }) + fl({ label:'Overtime Period', icon:'down' }) +
+  fl({ label:'Faculty Appointment Type', value:'Non-Faculty Appointment', icon:'down' }) + fl({ label:'Remote/Hybrid Work', icon:'down' }) +
+  fl({ label:'Working with Minors', icon:'down', req:true }) + fl({ label:'Drives for University', icon:'down' }) +
+  fl({ label:'People Group', icon:'dots' }) + fl({ label:'Default Expense Account', value:'.....000.000.0.0', icon:'dots' }) + '</div>',
+  { tall:true }));
+/* 8 Managers */
+VIDEO.add(G('p8', 8, '<div id="mg"><span class="addb" id="b-mg">' + I('plus') + 'Add</span>' +
+  '<div class="aform" data-if="mgf"><div class="row2">' + fl({ id:'mg-n', label:'Manager Name', bind:'mgn', icon:'search' }) + fl({ label:'Manager Type', value:'Line manager', icon:'down' }) +
+  '</div><div class="ab"><span>Cancel</span><span id="mg-save">Save</span></div></div>' +
+  '<div class="asv" id="mgsaved" data-if="mgsaved"><div><small>Manager</small>Tanya Brooks</div><div><small>Manager Type</small>Line manager</div>' + I('pen') + '</div></div>'));
+/* 9 Work relationship info */
+VIDEO.add(G('p9', 9, '<div id="wr"><div class="gsub">New hire report</div><div class="rad" id="nhr">' +
+  '<span><i data-cls="nhr:on"></i>Include in the new hire report</span><span><i></i>Exclude from the new hire report</span></div>' +
+  '<div class="gnote" style="margin-top:30px">Payroll uses the new hire report to report new hires to the State of Tennessee: Include.</div></div>'));
+/* 10 Payroll details */
+VIDEO.add(G('p10', 10, '<div class="gsub big">Payroll Frequency</div>' +
+  '<div id="pf" data-if="!pfsaved"><div class="row2">' + fl({ id:'f-pay', label:'Payroll', bind:'pay', icon:'down', ddIf:'dd-pay', dd:[['', 'Biweekly'], ['', 'Regular Monthly'], ['', 'Regular Semimonthly'], ['o-pay', 'Weekly']] }) +
+  fl({ id:'f-otp', label:'Overtime Period for Payroll', bind:'otp', icon:'down', ddIf:'dd-otp', dd:[['o-otp', OT]] }) +
+  fl({ id:'f-tcp', label:'Time Card Required for Payroll', bind:'tcp', icon:'down', ddIf:'dd-tcp', dd:[['', 'No'], ['o-tcp', 'Yes']] }) + '<div></div></div>' +
+  '<div class="pbtn"><span>Cancel</span><span id="pf-save">Save</span></div></div>' +
+  '<div class="pfs" id="pfs" data-if="pfsaved"><div><small>Payroll</small>Weekly</div><div><small>Overtime Period for Payroll</small>' + OT + '</div>' + I('pen') + '<div><small>Time Card Required for Payroll</small>Yes</div></div>' +
+  '<div id="oi"><div class="gsub big">Other Info</div><div class="row2">' + fl({ label:'Tax Reporting Unit', value:'The Vanderbilt University', icon:'down' }) +
+  fl({ id:'f-ota', label:'Overtime Period for Assignment', bind:'ota', icon:'down', ddIf:'dd-ota', dd:[['o-ota', OT]] }) +
+  fl({ id:'f-tca', label:'Time Card Required for Assignment', bind:'tca', icon:'down', ddIf:'dd-tca', dd:[['', 'No'], ['o-tca', 'Yes']] }) + '<div></div></div></div>',
+  { btns:'<span class="lk">Cancel</span><span class="sc" id="c-p10">Continue</span><span class="pr">Submit</span>' }));
+/* 11 Salary */
+VIDEO.add(G('p11', 11, '<div id="sal"><div class="row2">' + fl({ id:'y-sb', label:'Salary Basis', bind:'sb', icon:'down', ddIf:'dd-sb', dd:[['o-sb', 'VU Hourly Salary Basis']] }) + '<div></div>' +
+  fl({ id:'y-amt', label:'Salary Amount', bind:'amt', req:true, sfx:'USD Hourly' }) + fl({ label:'End Date', icon:'cal' }) +
+  '<div class="fl ro"><div class="lb">Annual Salary</div><div class="v"><span data-bind="ann"></span></div></div><div class="fl ro"><div class="lb">Annualized Full-Time Salary</div><div class="v"><span data-bind="annf"></span></div></div>' +
+  fl({ label:'Next Salary Review Date', icon:'cal' }) + '<div></div><div></div><div class="prop" data-if="amtok">Proposed Salary and Range Info<b>21.50 USD Hourly</b></div></div></div>',
+  { btns:'<span class="lk">Cancel</span><span class="pr" id="b-sub">Submit</span>' }));
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Non-Workers, Interns, & Special Worker Types', '<h1>Hire a union <em>employee</em></h1>', 'Hire an Employee, with the assignment and payroll details that differ for union staff.'));
+VIDEO.addCard(outCard(['Union hires are typically in dining or facilities: Business Unit Business Services.', 'Assignment: Person Type Staff - Union, Union Member Yes, and the Bargaining Unit.',
+  'Payroll: Weekly, VU Weekly Time Definition, and time cards required.', 'Salary: VU Hourly Salary Basis and the agreed hourly wage.']));
+
+var gc = function(sel, dx, dy, s){ camTo(sel, s || 1.3, .8, dx === undefined ? 150 : dx, dy === undefined ? 40 : dy); wait(.3); };
+var next = function(btn, to){ camTo(null, 1, .5); press(btn, null, .7); scene(to); wait(.3); };
+
+seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
+capS(1, 'Our Workforce, Quick Actions, Hire an Employee. Info to include: turn on Payroll details and Salary.');
+card('intro', false); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); cam('#qa-wf li:nth-child(7)', 1.4, 160, 60); hl('#qa-wf li:nth-child(7)'); wait(.5); hl(null);
+press('#qa-wf li:nth-child(7)', null, .7); camTo(null, 1, 0); scene('p1'); wait(.3);
+gc('#ks', 160, 40, 1.2); press('#tg-kpay', function(){ flag('kpay'); }, .6); press('#tg-ksal', function(){ flag('ksal'); }, .6); hl('#ks'); wait(.6); mark(1, '#ks'); hold(-.8); hl(null); next('#c-p1', 'p2');
+capS(2, 'When and why: the hire date, Legal Employer The Vanderbilt University, Hire, and Hire - Employment.');
+gc('#w-sd', 250, 80); fill('#w-sd', 'sd', '1/4/27', .6); pickG('#w-le', 'dd-le', '#o-le', function(){ val('le', 'The Vanderbilt University'); });
+pickG('#w-way', 'dd-way', '#o-way', function(){ val('way', 'Hire'); }); pickG('#w-why', 'dd-why', '#o-why', function(){ val('why', 'Hire - Employment'); }); mark(2, '#g-when'); hold(-.3);
+capS(3, 'Business Unit: union workers are typically in dining or facilities, part of Business Services.');
+gc('#w-bu', 250, 60); pickG('#w-bu', 'dd-bu', '#o-bu', function(){ val('bu', BU); flag('posok'); }); hl('#w-bu'); wait(.6); mark(3, '#w-bu'); hold(-.3); hl(null);
+capS(4, 'Position: the position you are hiring the employee into, for example Cook Assistant. Continue.');
+gc('#w-pos', 300, 120, 1.1); pickG('#w-pos', 'dd-pos', '#o-pos', function(){ val('pos', POS); }); hl('#g-bp'); wait(.6); mark(4, '#g-bp'); hold(-.8); hl(null); next('#c-p2', 'p3');
+capS(5, 'Personal details: the name, gender, date of birth, and US citizen or permanent resident status.');
+gc('#pd', 180, 40, 1.15); fill('#p-ln', 'ln', P.last, .5); fill('#p-fn', 'fn', P.first, .5); pickG('#p-gen', 'dd-gen', '#o-gen', function(){ val('gen', 'Male'); });
+fill('#p-dob', 'dob', '6/14/90', .5); pickG('#p-cit', 'dd-cit', '#o-cit', function(){ val('cit', 'Yes'); }); mark(5, '#pd'); hold(-.3);
+capS(6, 'National identifiers: be sure to enter the employee\'s correct national ID. Save, then Continue.');
+gc('#b-nid', 250, 160, 1.15); press('#b-nid', function(){ flag('nf'); }, .6); wait(.3); pickG('#n-type', 'dd-nt', '#o-nt', function(){ val('ntype', 'Social Security Number'); });
+fill('#n-id', 'nid', '•••-••-••••', .7); hl('#nform'); wait(.5); mark(6, '#nform'); hold(-.8); hl(null);
+press('#n-save', function(){ flag('nf', false); flag('nsaved'); }, .6); wait(.3); next('#c-p3', 'p4');
+capS(7, 'Communication info: add the employee\'s phone and email details. Continue.');
+gc('#b-ph', 250, 160, 1.15); press('#b-ph', function(){ flag('phf'); }, .6); pickG('#ph-type', 'dd-pht', '#o-pht', function(){ val('phtype', 'Home Mobile Phone'); });
+fill('#ph-num', 'phnum', '615-555-0148', .6); press('#ph-save', function(){ flag('phf', false); flag('phsaved'); }, .5);
+press('#b-em', function(){ flag('emf'); }, .5); pickG('#em-type', 'dd-emt', '#o-emt', function(){ val('emtype', 'Home Email'); }); fill('#em-addr', 'emaddr', 'dcoleman.home@example.com', .8);
+press('#em-save', function(){ flag('emf', false); flag('emsaved'); }, .5); hl('#phsaved'); wait(.3); mark(7, '#phsaved'); hold(-.8); hl(null); next('#c-p4', 'p5');
+capS(8, 'Addresses: add the employee\'s home address. Save, then Continue.');
+gc('#b-addr', 250, 160, 1.2); press('#b-addr', function(){ flag('af'); }, .6); pickG('#a-type', 'dd-at', '#o-home', function(){ val('atype', 'Home Address'); });
+fill('#a-srch', 'asrch', '2150 Larkspur', .6); flag('dd-as'); wait(.3); press('#o-as', function(){ flag('dd-as', false); val('asrch', '2150 Larkspur Ln, Nashville, TN 37209'); }, .5);
+press('#a-save', function(){ flag('af', false); flag('asaved'); }, .6); wait(.3); hl('#asaved'); wait(.5); mark(8, '#asaved'); hold(-.8); hl(null); next('#c-p5', 'p6');
+capS(9, 'Position override: review the values from the position and check them for accuracy. Continue.');
+gc('#ovt', 160, -20, 1.2); hl('#ovt'); wait(1.2); mark(9, '#ovt'); hold(-.8); hl(null); next('#c-p6', 'p7');
+capS(10, 'Assignment: the main union difference. Person Type: Staff - Union, not Staff - Exempt or Non-Exempt.');
+gc('#s-pt', 250, 160, 1.2); move('#s-pt', .7); click(function(){ flag('dd-pt'); }); wait(.5); move('#o-pt', .6); click(function(){ flag('dd-pt', false); val('pt', 'Staff - Union'); }); wait(.3);
+hl('#r-pt'); wait(.5); mark(10, '#r-pt'); hold(-.3); hl(null);
+capS(11, 'Union Member: Yes. Bargaining Unit: Labors Int\'l Union of N.A., the only choice.');
+gc('#r-un', 160, 0, 1.25); pickG('#s-um', 'dd-um', '#o-um', function(){ val('um', 'Yes'); }); pickG('#s-bu', 'dd-barg', '#o-barg', function(){ val('barg', BARG); });
+hl('#r-un'); wait(.6); mark(11, '#r-un'); hold(-.8); hl(null);
+capS(12, 'Assignment Category is required. Select a value before you continue, then Continue.');
+gc('#s-ac', 250, 160, 1.2); hl('#s-ac'); wait(1.2); mark(12, '#s-ac'); hold(-.8); hl(null); gc('#c-p7', -300, -200, 1.1); press('#c-p7', null, .6); camTo(null, 1, 0); scene('p8'); wait(.3);
+capS(13, 'Managers: Add, the manager, Manager Type Line manager, Save. Continue.');
+gc('#mg', 200, 60, 1.2); press('#b-mg', function(){ flag('mgf'); }, .6); fill('#mg-n', 'mgn', 'Tanya Brooks', .7); press('#mg-save', function(){ flag('mgf', false); flag('mgsaved'); }, .6); wait(.3);
+hl('#mgsaved'); wait(.5); mark(13, '#mgsaved'); hold(-.8); hl(null); next('#c-p8', 'p9');
+capS(14, 'Work relationship info: Include in the new hire report. Continue.');
+gc('#wr', 200, 40, 1.2); press('#nhr span:first-child i', function(){ flag('nhr'); }, .5); wait(.3); hl('#wr'); wait(.6); mark(14, '#wr'); hold(-.8); hl(null); next('#c-p9', 'p10');
+capS(15, 'Payroll details: Payroll Weekly, not biweekly or monthly. Overtime period VU Weekly Time Definition. Time card Yes.');
+gc('#pf', 180, 40, 1.2); pickG('#f-pay', 'dd-pay', '#o-pay', function(){ val('pay', 'Weekly'); }); pickG('#f-otp', 'dd-otp', '#o-otp', function(){ val('otp', OT); });
+pickG('#f-tcp', 'dd-tcp', '#o-tcp', function(){ val('tcp', 'Yes'); }); hl('#pf'); wait(.4); mark(15, '#pf'); hold(-.8); hl(null); press('#pf-save', function(){ flag('pfsaved'); }, .6); wait(.3);
+capS(16, 'Other Info: Overtime Period for Assignment VU Weekly Time Definition. Time Card Required for Assignment: Yes.');
+gc('#oi', 180, 20, 1.2); pickG('#f-ota', 'dd-ota', '#o-ota', function(){ val('ota', OT); }); pickG('#f-tca', 'dd-tca', '#o-tca', function(){ val('tca', 'Yes'); });
+hl('#oi'); wait(.5); mark(16, '#oi'); hold(-.8); hl(null); next('#c-p10', 'p11');
+capS(17, 'Salary: Salary Basis VU Hourly Salary Basis. Then enter the employee\'s agreed hourly wage.');
+gc('#sal', 180, 60, 1.2); pickG('#y-sb', 'dd-sb', '#o-sb', function(){ val('sb', 'VU Hourly Salary Basis'); }); fill('#y-amt', 'amt', '21.50', .5);
+val('ann', '44,720.00 USD (FTE 1)'); val('annf', '44,720.00 USD'); flag('amtok'); wait(.4); hl('#sal'); wait(.6); mark(17, '#sal'); hold(-.3); hl(null);
+capS(18, 'You are now ready to submit and hire the union employee. Submit.');
+camTo(null, 1, .5); move('#b-sub', .8); hl('#b-sub'); wait(.6); mark(18, '#b-sub'); hl(null); press('#b-sub', null, .4); scene('home'); flag('tab-wf'); flag('toast'); wait(1.2); hold(-.6); flag('toast', false);
+seg(); card('out'); wait(2); hold(-2.2);
+
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "union-employees--01", "Hire an Employee", 125, 0, 0);
+VIDEO.shot("out", "union-employees--18", "Home page", 125, 0, 0);
+/* system screens: end */
+VIDEO.run();
+</script>
+</body>
+</html>

@@ -69,15 +69,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -99,7 +99,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -136,7 +136,7 @@
 .tgr small{ display:block; font-size:12.5px; color:var(--o-ink2); margin-top:2px; }
 .sw{ width:46px; height:26px; border-radius:13px; background:#A9A39C; position:relative; flex:none; }
 .sw::after{ content:''; position:absolute; left:4px; top:4px; width:18px; height:18px; border-radius:50%; background:#fff; }
-.sw.on{ background:#2F6FB5; } .sw.on::after{ left:24px; }
+.sw.on{ background:#6F6A65; } .sw.on::after{ left:24px; }
 .alist{ position:absolute; left:150px; width:1140px; }
 .arow{ position:relative; display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:16px 20px; margin-bottom:12px; font-size:14.5px; }
 .arow b{ font-size:16px; font-weight:600; } .arow small{ display:block; color:var(--o-ink2); font-size:13px; margin-top:3px; }
@@ -144,7 +144,7 @@
 .arow.new{ border:2px solid #B08A3E; padding:15px 19px; }
 .egrid{ position:absolute; left:150px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:22px 28px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px 30px; }
 .egrid > div{ font-size:15px; } .egrid small{ display:block; font-size:12px; color:var(--o-ink2); margin-bottom:2px; }
-.egrid .acct{ color:#2a6bb1; }
+.egrid .acct{ color:#312D2A; }
 .lvl{ display:inline-block; padding:0 4px; border-radius:3px; background:#F1E6CC; }
 .nest{ border:2px dashed rgba(148,110,36,.55); border-radius:12px; padding:16px 20px; font:600 24px/1.3 Inter; color:var(--oak); margin-top:12px; }
 .nest small{ display:block; font:400 20px/1.35 Inter; color:rgba(28,28,28,.7); margin-top:4px; }
@@ -222,7 +222,7 @@ function boardStart(n){ BN = n; VIDEO.set({ H:1700, steps:n }); seg(); card('int
 function bstep(k){ if (k === 1){ card('board'); wait(.6); card('intro', false); } stepTo(k, BN); wait(3.2); }
 function boardEnd(){ seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2); }
 
-VIDEO.set({ H:1700, steps:6 });
+VIDEO.set({ H:1700, steps:8 });
 var cell = function(k, v, o){ o = o || {}; return '<div' + (o.id ? ' id="' + o.id + '"' : '') + (o.cls ? ' data-cls="' + o.cls + '"' : '') + '><small>' + k + '</small>' + v + '</div>'; };
 VIDEO.add(C.home());
 VIDEO.add(C.more());
@@ -230,7 +230,7 @@ VIDEO.add(C.page('positions', C.title('Positions') + C.btns([{ t:'Add', cta:true
   '<div class="lp" style="top:160px"><div class="bar"><div class="field" id="p-search" data-focus="ps">' + I('search') + '<span class="grow"><span data-bind="ps"></span><span class="caret" data-caret="ps"></span><span class="ph" data-ph="ps">Search by name or code</span></span></div>' +
   '<span class="chip">Business Unit: Finance</span><span class="chip on">Status: Active</span><span class="btn sec">Search</span></div>' +
   C.table({ cols:'1.7fr 1fr .8fr 1.3fr .8fr .8fr', head:['Name', 'Position Code', 'Job Code', 'Job', 'Headcount', 'Incumbents'], rows:[
-    { id:'r-pos', cells:['<b style="color:#2a6bb1" id="n-pos">Program Manager, Finance Office</b>', '300047215', '214507', 'Program Manager 3', '3', '3'] },
+    { id:'r-pos', cells:['<b style="color:#312D2A" id="n-pos">Program Manager, Finance Office</b>', '300047215', '214507', 'Program Manager 3', '3', '3'] },
     { cells:['Accountant, Finance Office', '300047388', '130412', 'Accountant Support SS2', '2', '2'], if:'!pfilter' },
     { cells:['Business Officer, Finance Office', '300047402', '214611', 'Business Officer 2', '1', '1'], if:'!pfilter' } ] }) + '</div>'));
 VIDEO.add(C.page('pos', C.title('Program Manager, Finance Office', { sub:'Position' }) +
@@ -249,13 +249,17 @@ VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:'AL', c:'#7A5C
   '<div class="egrid" id="eg" style="top:262px">' + cell('Person Number', '3118842') + cell('Business Title', 'Program Manager 3', { id:'bt', cls:'bt:pk' }) + cell('Assignment Number', 'E3118842') +
   cell('Position', 'Program Manager, Finance Office', { cls:'bt:rv' }) + cell('Job Code', '214507') + cell('Job', 'Program Manager 3', { cls:'bt:pk' }) + '</div>' +
   '<div class="ecard" id="rq" style="position:absolute;left:150px;top:470px;width:1140px" data-in="rq-on"><h4>Job requisition</h4><dl><dt>Requisition title</dt><dd>Program Manager, Finance Operations</dd><dt>Used for</dt><dd>The posting title only. Make it clearer for candidates.</dd></dl></div>'));
-var G = flow('Create Job Requisition', ['Basic info', 'Hiring team', 'Skills', 'Description', 'Comments and attachments'], { ini:'PM', c:'#4E5D7A', name:'Program Manager, Finance Office', title:'Program Manager 3' });
+var G = flow('Create Job Requisition', ['Basic info', 'Hiring team', 'Skills', 'Description', 'Comments and attachments'], { ini:'PM', c:'#6F6A65', name:'Program Manager, Finance Office', title:'Program Manager 3' });
 VIDEO.add(G('rq3', 3, '<div id="sk"><p class="gq">Skills from the job: Program Manager 3</p>' +
   [['Project Management', 'Advanced'], ['Budgeting', 'Intermediate'], ['Stakeholder Communication', 'Advanced']].map(function(s, i){ return '<div class="skl" data-in="sk-on" data-d="' + (.2 + i * .3) + '"><span>' + s[0] + '</span><small>Level: ' + s[1] + '</small></div>'; }).join('') +
   '<div class="gnote" id="sknote">Built into the job. You don\'t enter them.</div></div>'));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Hiring &amp; Position Management', '<h1>Job architecture, <em>part 2</em></h1>', 'In Oracle, positions are attached to jobs, and one job can have many positions. Knowing which field is which keeps your positions and requisitions right.'));
-VIDEO.addCard(gold('grade', 'Outside Oracle', 'Grades and pay ranges.', [['Who', 'Compensation', 'Manages grades and pay ranges.'], ['Where', 'Not in Oracle', 'Not in Oracle today.']]));
+VIDEO.addCard(gold('jd', 'Job description or position?', 'They are different things.', [['Job', 'The role in the job architecture', 'It has a job code, job family, growth stream, and level.'],
+  ['Job description', 'What the job involves', "Describes that job's duties and requirements."], ['Position', 'One seat in a work unit', 'Built on a job, with its own number. One or more people fill it.']]));
+VIDEO.addCard(gold('req', 'Not in Oracle: hr.vanderbilt.edu/forms', 'Request a new position.', [['1. Go to', 'hr.vanderbilt.edu/forms', 'The HR forms page.'], ['2. Search', '"position"', 'Use the search box on the forms page.'],
+  ['3. Download', 'The new position request form', 'Then complete it.'], ['4. Send it back', 'To Compensation', 'Compensation submits it.']]));
+VIDEO.addCard(gold('grade', 'Not in Oracle', 'Grades and pay ranges.', [['Grades', 'Not used', 'Growth stream and level identify the job.'], ['Pay ranges', 'Compensation', 'Managed outside Oracle today.']]));
 VIDEO.addCard(outCard(['Before you create a requisition, check that the job code on the memo matches the position.', 'Correct the position first.', "A requisition whose job code doesn't match the memo is sent back."]));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
@@ -263,20 +267,29 @@ capS(1, 'Job code: the job architecture. Position number: one position in a unit
 card('intro', false); wait(.4); more('#more-workforce-structures-positions'); scene('positions'); wait(.3);
 fill('#p-search', 'ps', 'Program Manager', .8); flag('pfilter'); wait(.3); hl('#r-pos'); wait(.6); hl(null); press('#n-pos', null, .7); scene('pos'); wait(.3);
 cam('#pg', 1.2, 0, 60); flag('pc'); move('#c-pc', .6); wait(.6); flag('jc'); move('#c-jc', .6); wait(.6); flag('hc'); move('#c-hc', .6); wait(.6); mark(1, '#pg'); hold(-.3);
-capS(2, 'Staff jobs in the job architecture have six-digit job codes. Faculty jobs are outside it.');
-flag('pc', false); flag('jc', false); flag('hc', false); camTo(null, 1, .5); scene('home'); wait(.3); more('#more-workforce-structures-jobs'); scene('jobs'); wait(.4);
-cam('#jt', 1.2, 0, 60); flag('six'); wait(1.0); mark(2, '#jt'); hold(-.3);
-capS(3, 'The job name ends with its level in the growth stream: Accountant Support SS2.');
-flag('six', false); cam('#lv', 1.7, 200, 60); move('#lv', .7); hl('#lv'); wait(1.0); mark(3, '#lv'); hold(-.3); hl(null);
-capS(4, 'The business title is the job name, Program Manager 3, not the position name.');
-camTo(null, 1, .5); scene('emp'); wait(.4); cam('#eg', 1.15, 0, 80); flag('bt'); move('#bt', .7); wait(.8); flag('rq-on'); wait(.8); mark(4, '#bt'); hold(-.3);
-capS(5, "Skills come with the job. The requisition's Skills step pulls them in.");
+capS(2, 'A job description describes the job. A position is one seat in a work unit, built on that job.');
+card('jd'); flag('jd-on'); wait(1.8); mark(2); hold(-.4);
+capS(3, 'Staff jobs in the job architecture have six-digit job codes. Faculty jobs are outside it.');
+flag('pc', false); flag('jc', false); flag('hc', false); camTo(null, 1, .5); scene('home'); card('jd', false); wait(.3); more('#more-workforce-structures-jobs'); scene('jobs'); wait(.4);
+cam('#jt', 1.2, 0, 60); flag('six'); wait(1.0); mark(3, '#jt'); hold(-.3);
+capS(4, 'The job name ends with its level in the growth stream: Accountant Support SS2.');
+flag('six', false); cam('#lv', 1.7, 200, 60); move('#lv', .7); hl('#lv'); wait(1.0); mark(4, '#lv'); hold(-.3); hl(null);
+capS(5, 'The business title is the job name, Program Manager 3, not the position name.');
+camTo(null, 1, .5); scene('emp'); wait(.4); cam('#eg', 1.15, 0, 80); flag('bt'); move('#bt', .7); wait(.8); flag('rq-on'); wait(.8); mark(5, '#bt'); hold(-.3);
+capS(6, "Skills come with the job. The requisition's Skills step pulls them in.");
 flag('bt', false); camTo(null, 1, .5); scene('home'); wait(.3); more('#more-hiring-create-job-requisition'); scene('rq3'); wait(.3);
-camTo('#sk', 1.25, .8, 150, 60); wait(.3); flag('sk-on'); wait(1.2); hl('#sknote'); wait(.8); mark(5, '#sk'); hold(-.3); hl(null);
-capS(6, 'Grades and pay ranges: Compensation manages them. They are not in Oracle today.');
-card('grade'); flag('grade-on'); wait(1.8); mark(6); hold(-.4);
-seg(); card('out'); wait(.6); card('grade', false); wait(2); hold(-2.2);
+camTo('#sk', 1.25, .8, 150, 60); wait(.3); flag('sk-on'); wait(1.2); hl('#sknote'); wait(.8); mark(6, '#sk'); hold(-.3); hl(null);
+capS(7, "Grades aren't used. Compensation manages pay ranges, outside Oracle today.");
+card('grade'); flag('grade-on'); wait(1.8); mark(7); hold(-.4);
+capS(8, 'New position? At hr.vanderbilt.edu/forms, search "position". Complete the request form, send it to Compensation.');
+card('req'); flag('req-on'); wait(.6); card('grade', false); wait(1.8); mark(8); hold(-.4);
+seg(); card('out'); wait(.6); card('req', false); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "job-architecture-oracle--01", "Program Manager, Finance Office", 125, 0, 0);
+VIDEO.shot("grade", "create-position--10", "New Position", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

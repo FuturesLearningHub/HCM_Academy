@@ -5,7 +5,7 @@
 <title>Offboarding process requirements explainer</title>
 <!-- Explainer video source (HCM Academy kit, tools/video/engine). A branded process board (the course is a checklist, system Process), with the
      black title and closing cards of the newer Oracle scenes.
-     Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Offboarding process requirements". -->
+     Names, numbers, and dates are fictional. Every caption and narration line comes from the course "Offboarding process requirements". Dec 18, 2026 (owner note): step 9 adds the VUIT Off-Board / Decommission request form. -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* gold title cards, after the recording */
@@ -71,15 +71,15 @@
 .gbody{ position:absolute; left:48px; top:140px; width:624px; }
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
-.fl.focus{ border:2px solid #1F5BA8; padding:6px 39px 0 13px; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
 .fl .lb{ font-size:11.5px; color:var(--o-ink2); }
 .fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
 .fl .ph{ color:rgba(22,21,19,.5); }
 .fl.empty .lb{ font-size:15px; margin-top:9px; }
 .fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
 .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
-.ginfo{ border:1px solid #D6E3F2; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
-.ginfo b{ color:#1F5BA8; display:block; margin-bottom:3px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
 .gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
 .grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
 .grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
@@ -101,7 +101,7 @@
 .sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
 .sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
 .gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
-.gta.focus{ border:2px solid #1F5BA8; }
+.gta.focus{ border:2px solid #312D2A; }
 .gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
 .gatt svg{ width:20px; height:20px; }
 .gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
@@ -132,7 +132,7 @@
 .arow{ position:relative; display:grid; grid-template-columns:1.3fr 1.5fr .8fr 1.5fr 36px; align-items:center; gap:14px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:15px 20px; margin-bottom:12px; font-size:15px; }
 .arow small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
 .arow b{ font-weight:600; }
-.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#E9F0F8; color:#1F4E89; white-space:nowrap; }
+.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#F1EFED; color:#312D2A; white-space:nowrap; }
 .st.ok{ background:#E3EFE0; color:#2F6127; } .st.wait{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
 .arow .omenu{ right:10px; top:54px; }
 .kv2{ display:grid; grid-template-columns:200px 1fr; row-gap:14px; font-size:15px; margin:0; }
@@ -220,7 +220,7 @@ function absExist(P, rows){ return C.page('exist', C.title('Existing Absences') 
 function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.name, { sub:'Assigned to you · Absence approval' }) + '<div class="fbtns" id="appr-btns"><span class="btn sec" id="b-pb">Push Back</span><span class="btn sec">Reject</span><span class="btn cta" id="b-appr">Approve</span></div>' +
   '<div class="apanel" id="apanel" style="top:200px"><h4>Absence details</h4><dl class="kv2">' + kv.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>'); }
 
-VIDEO.set({ H:1700, steps:9 });
+VIDEO.set({ H:1700, steps:10 });
 var pages = [
   { pre:'Confirm the type of ', em:'exit', post:'.', lines:['Get advice when needed.'], art:C.doc({ kicker:'Step 1', title:'Type of exit', rows:[['Misconduct', 'Documentation from the people advisor and hiring manager first', 'st-1', .6], ['Reduction in force', "60 days' notice", 'st-1', 1.0]] }) },
   { pre:'Check for other ', em:'assignments', post:'.', lines:['Students and faculty only. Staff hold one.'], art:C.doc({ kicker:'Step 2', title:'Employment Info', rows:[['Staff', 'One assignment only', 'st-2', .4], ['Students and faculty', 'Check for others', 'st-2', .7], ['Keeps one', 'End only yours', 'st-2', 1.0]] }) },
@@ -230,10 +230,11 @@ var pages = [
   { pre:'Final UKG time ', em:'card', post:'.', lines:['For non-exempt employees.'], art:C.doc({ kicker:'Step 6', title:'UKG time card', rows:[['Final pay', 'Depends on it', 'st-6', .6], ['Follow up', 'Until it shows Approved', 'st-6', 1.0]] }) },
   { pre:'Costing ends with the ', em:'assignment', post:'.', lines:['Those pay elements won\'t run anymore.'], art:C.doc({ kicker:'Step 7', title:'Costing', rows:[['Set up on the assignment', 'Ends with it', 'st-7', .6]] }) },
   { pre:'File in Document ', em:'Records', post:'.', lines:['Add any final documents.'], art:C.doc({ kicker:'Step 8', title:'Document Records', rows:[['For example', 'Performance and Discipline', 'st-8', .6]] }) },
-  { pre:'Close out the ', em:'rest', post:'.', lines:['Nothing left open after the last day.'], art:C.doc({ kicker:'Step 9', title:'Close out', rows:[['Collect', 'Equipment', 'st-9', .6], ['Follow up', 'Exit survey', 'st-9', 1.0]] }) }
+  { pre:'Start the computer ', em:'return', post:'.', lines:['VUIT Off-Board / Decommission request form.'], art:C.doc({ kicker:'Step 9', title:'VUIT request form', rows:[['Complete', 'Off-Board / Decommission', 'st-9', .5], ['It starts', 'Computer collection', 'st-9', .8], ['Out-of-state return', 'Shipping label notes go in the form', 'st-9', 1.1], ['More information', 'VUIT article: How to On-Board and Off-Board', 'st-9', 1.4]] }) },
+  { pre:'Close out the ', em:'rest', post:'.', lines:['Nothing left open after the last day.'], art:C.doc({ kicker:'Step 10', title:'Close out', rows:[['Collect', 'Equipment', 'st-10', .6], ['Follow up', 'Exit survey', 'st-10', 1.0]] }) }
 ];
 VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Close out every <em>exit</em></h1>', 'The termination stops pay, notifies payroll, and ends access. Everything around it still needs you.'));
-VIDEO.addCard(C.board({ id:'board', steps:['Exit type', 'Other jobs', 'Reports', 'Terminate', 'Final pay', 'Time card', 'Costing', 'Records', 'Close out'], pages:pages }));
+VIDEO.addCard(C.board({ id:'board', steps:['Exit type', 'Other jobs', 'Reports', 'Terminate', 'Final pay', 'Time card', 'Costing', 'Records', 'Computer', 'Close out'], pages:pages }));
 VIDEO.addCard(outro(["Don't terminate someone who keeps another job. End only your assignment.", 'A termination can be reversed. Fix it fast so pay is not affected.', 'Final pay and vacation payout depend on the employee\'s state. Check the state table; pay due before the next payroll needs an off-cycle request.']));
 var CAPS = ["Confirm the type of exit. Misconduct: documentation from the people advisor first. A RIF needs 60 days' notice.",
   'Staff hold only one assignment. For students and faculty, check Employment Info for others, and end only yours if they keep one.',
@@ -243,13 +244,23 @@ var CAPS = ["Confirm the type of exit. Misconduct: documentation from the people
   'Non-exempt: get the final UKG time card approved.',
   'Costing set up on the assignment ends with it.',
   'File final documents in Document Records.',
+  'Complete the VUIT Off-Board / Decommission request form to start the computer collection.',
   'Close out the rest: equipment and the exit survey.'];
 seg(); card('intro'); wait(3.5); hold(-.5);
-for (var k = 1; k <= 9; k++){
+for (var k = 1; k <= 10; k++){
   capS(k, CAPS[k - 1]); if (k === 1){ card('board'); wait(.6); card('intro', false); }
-  stepTo(k, 9); wait(3.2); mark(k); hold(-.7);
+  stepTo(k, 10); wait(3.2); mark(k); hold(-.7);
 }
 seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("board:2", "quick-actions-person-info--04", "Our Workforce", 125, 0, 0);
+VIDEO.shot("board:5", "voluntary-termination--03", "Terminate Employment", 125, 0, 0);
+VIDEO.shot("board:6", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:8", "add-document-record--12", "Document Records", 125, 0, 0);
+VIDEO.shot("out", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>
