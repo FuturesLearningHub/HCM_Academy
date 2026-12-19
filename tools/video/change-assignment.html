@@ -344,6 +344,10 @@ capS(12, 'After approval, check the record in Employment Info on its effective d
 scene('det2'); flag('done'); wait(.3); wait(.3); hl('#det2-position'); wait(.7); hl('#det2-work-unit'); wait(.7); hl(null); mark(12, '#det2-card'); hold(-.3);
 seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "change-assignment--01", "Change Assignment", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

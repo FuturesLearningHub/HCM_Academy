@@ -143,6 +143,11 @@ camTo('.hlist', 1, .8, 0, -25); wait(.3); press('#h-wh b', function(){ flag('ved
 capS(6, 'Check for future-dated changes before you submit anything new. If you see one, coordinate before acting.');
 hl('#h-fut'); wait(1.4); mark(6, '#h-fut'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("out", "quick-actions-person-info--06", "Our Workforce", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

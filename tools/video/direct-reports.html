@@ -263,6 +263,12 @@ scene('cbm'); card('appr', false); wait(.6); hl('#r-tx'); wait(1.0); mark(13, '#
 capS(14, 'After approval, check the moved employees in Employment Info.');
 scene('emp'); wait(.6); hl('#mg'); wait(1.0); mark(14, '#mg'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "direct-reports--03", "Direct Reports", 125, 0, 0);
+VIDEO.shot("out", "direct-reports--14", "Employment Info", 125, 0, 0);
+VIDEO.shot("letter", "direct-reports--03", "Direct Reports", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

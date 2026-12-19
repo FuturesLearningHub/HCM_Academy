@@ -378,6 +378,14 @@ scene('corr'); wait(1.0); hl('#u-cst'); wait(1.6); hl(null); move('#u-corr', 1.0
 move('.cdlg .ta', .7); click(function(){ fset('cmt'); }); type('cmt', 'Missed punch on Oct 6 per manager', 1.6); wait(.3); fset(null); mark(16, '#u-cdlg');
 move('#u-cok', .7); hl('#u-cok'); wait(.5); click(function(){ hl(null); flag('cdlg', false); flag('corrd'); }); wait(.8); hl('#u-csub'); wait(1.0); hl('#u-capp'); wait(1.0); hl(null); hold(-.4);
 seg(); card('out'); wait(2.6); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "ukg-time-cards--01", "Home page", 125, 0, 0);
+VIDEO.shot("mgr", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("pay", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("chain", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("out", "ukg-time-cards--16", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

@@ -287,6 +287,12 @@ camTo(null, 1, .5); scene('home'); flag('toast'); wait(1); hold(-.3);
 capS(12, 'Confirm in Employment Info: the remaining job is primary and active payroll eligible.');
 scene('asg'); flag('toast', false); flag('done'); wait(.6); cam('#asgs', 1.2, 0, -80); hl('#a2'); wait(1.2); mark(12, '#asgs'); hold(-.3); hl(null);
 seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "end-assignment-vs-terminate--01", "End Assignment", 125, 0, 0);
+VIDEO.shot("rules", "create-position--10", "New Position", 125, 0, 0);
+VIDEO.shot("ukg", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

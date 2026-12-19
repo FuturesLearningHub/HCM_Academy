@@ -263,6 +263,11 @@ capS(9, 'Run the HCM Cost Allocation Verification Plan report. Correct errors be
 scene('rep'); wait(.5); cam('#rp1', 1.2, 0, 40); hl('#rp1'); wait(1.2); mark(9, '#rp1'); hold(-.3); hl(null);
 /* outro */
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "enter-edit-costing--01", "Home page", 125, 0, 0);
+VIDEO.shot("out", "enter-edit-costing--09", "Costing for Persons", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

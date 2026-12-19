@@ -330,6 +330,10 @@ capS(8, 'Either way: after approval, check the record in Employment Info.');
 scene('det3'); flag('done'); wait(.3); hl('#det3-working-hours'); wait(.8); hl('#det3-fte'); wait(.8); hl(null); mark(8, '#det3-card'); hold(-.3);
 seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "change-working-hours--02", "Change Working Hours", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

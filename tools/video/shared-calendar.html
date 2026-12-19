@@ -13,6 +13,14 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:2", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:3", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:5", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:7", "additional-compensation--17", "Created by Me", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Work to the HR/Payroll ', em:'calendar', post:'.',
   p:'Payroll runs on fixed dates. A transaction has to be approved before its cutoff, and a time card has to be in by its deadline, or the pay waits for the next run.', meta:'HR/Payroll Calendar · People Experience',
   rail:['Open it', 'Pay group', 'Monthly and semi-monthly', 'Weekly and biweekly', 'Time cards', 'Off cycle', 'Approvals', 'If you miss it'],

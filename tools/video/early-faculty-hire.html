@@ -233,6 +233,11 @@ press('#b-dsave', function(){ flag('drw', false); flag('cmp1'); val('gpd', '7/1/
 capS(15, 'Track it in Created by Me. Questions: Employee Records, HRIS-VU@vanderbilt.edu.');
 camTo(null, 1, .5); scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(15, '#r-tx'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "early-faculty-hire--02", "Hire an Employee", 125, 0, 0);
+VIDEO.shot("after", "workflow-worklists--04", "Approval history", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

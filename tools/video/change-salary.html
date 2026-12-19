@@ -328,6 +328,10 @@ capS(10, 'After approval, check the record in Employment Info on its effective d
 scene('det2'); flag('done'); wait(.3); cam('#det2-sal', 1, 0, -250); hl('#det2-samt'); wait(1.0); hl(null); mark(10, '#det2-sal'); hold(-.3);
 seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "change-salary--01", "Change Salary", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

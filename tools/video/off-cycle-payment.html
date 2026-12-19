@@ -408,6 +408,11 @@ capS(15, 'Payroll reviews it. Tell the employee when to expect it, then check th
 card('rev'); flag('rev-on'); wait(1.8); mark(15); hold(-.4);
 seg(); card('out'); wait(.6); card('rev', false); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "off-cycle-payment--02", "Payroll Information", 125, 0, 0);
+VIDEO.shot("out", "additional-compensation--17", "Created by Me", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

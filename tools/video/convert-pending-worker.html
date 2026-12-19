@@ -100,6 +100,10 @@ flag('toast', false); scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(15, '
 capS(16, 'After approval, check the record in Employment Info on its effective date.');
 scene('emp'); wait(.6); hl('#mg'); wait(1.0); mark(16, '#mg'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("out", "convert-pending-worker--16", "Employment Info", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

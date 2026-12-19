@@ -417,6 +417,12 @@ press('#d-add2', function(){ flag('drw2', false); flag('drec2'); flag('dtoast2')
 capS(14, 'Every other transaction: use the table. To confirm? Ask your FUM or PCB consultant first.'); card('board'); stepTo(5, 5); wait(3.2); mark(14); hold(-.7);
 seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("board:2", "workflow-worklists--04", "Approval history", 125, 0, 0);
+VIDEO.shot("board:3", "add-document-record--12", "Document Records", 125, 0, 0);
+VIDEO.shot("out", "what-to-attach--14", "Comments and Attachments", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

@@ -134,6 +134,10 @@ capS(15, 'Save, then Submit. Approval: hiring manager, BU-E approver, then centr
 camTo(null, 1, .8); wait(.4); press('#b-save', function(){ flag('can-submit'); }); move('#b-submit', .8); hl('#b-submit'); wait(.4); mark(15, '#b-submit'); click(function(){ hl(null); });
 wait(.2); scene('done'); flag('tab-wf'); flag('toast'); wait(.8); hold(-.6);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "create-requisition--01", "Positions", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

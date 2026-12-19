@@ -92,6 +92,10 @@ wait(.3); flag('toast', false); scene('cbm'); wait(.5); hl('#r-tx'); wait(1.0); 
 capS(7, "After approval, check each incumbent's assignment, and use Change Assignment for what didn't flow.");
 scene('done'); flag('tab-wf'); wait(.4); move('#qa-ca span', 1.0); hl('#qa-ca'); wait(.8); mark(7); wait(.6); card('sync'); wait(1.0); hold(-.6); hl(null);
 seg(); card('out'); wait(.6); card('sync', false); wait(1.4); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("sync", "quick-actions-person-info--04", "Our Workforce", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

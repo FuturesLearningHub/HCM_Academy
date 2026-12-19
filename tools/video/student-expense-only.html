@@ -329,6 +329,10 @@ capS(18, 'After approval, tell the student how to submit an expense report.');
 flag('toast', false); wait(.3); press('#bellhit', function(){ flag('notif'); }, .8); wait(.3); cam('#n-item', 1.35, -160, 100); hl('#n-item'); wait(1.0); mark(18, '#n-item'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "student-expense-only--01", "Add a Nonworker", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

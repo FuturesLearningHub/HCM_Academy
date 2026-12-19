@@ -13,6 +13,14 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("board:1", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("board:5", "create-position--10", "New Position", 125, 0, 0);
+VIDEO.shot("board:7", "quick-actions-person-info--03", "Our Workforce", 125, 0, 0);
+VIDEO.shot("board:8", "convert-pending-worker--02", "Pending Workers", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'How Oracle HCM is ', em:'organized', post:'.',
   p:"HCM means you: the person inside the business who owns the people work for your area. Oracle HCM is the system you do that work in. Every transaction you submit changes one or more of its structures.", meta:'Oracle HCM · Key concepts',
   rail:['Legal employer', 'Business and work unit', 'Work relationship', 'Job and position', 'No grades', 'Assignment', 'Person number', 'Person type'],

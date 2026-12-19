@@ -227,6 +227,11 @@ flag('r-fmla'); wait(.3); hl('#r-fmla'); flag('fm-note'); wait(1.4); mark(8, '#r
 capS(9, 'After the 480 FMLA hours: PTO or paid parental leave, as the leave is set up.');
 card('after'); flag('after-on'); wait(1.8); mark(9); hold(-.4);
 seg(); card('out'); wait(.6); card('after', false); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "absence-records--02", "Absences and Entitlements", 125, 0, 0);
+VIDEO.shot("out", "absence-records--08", "Absences and Entitlements", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

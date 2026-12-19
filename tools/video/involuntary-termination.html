@@ -275,6 +275,10 @@ scene('cbm'); flag('toast', false); wait(.6); hl('#r-tx'); wait(.9); hl(null); f
 capS(15, 'After approval, check the record in Employment Info.');
 scene('emp'); wait(.6); hl('#wr'); wait(1.0); mark(15, '#wr'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "involuntary-termination--02", "Terminate Employment", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

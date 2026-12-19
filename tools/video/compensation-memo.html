@@ -47,6 +47,10 @@ for (var k = 1; k <= 7; k++){
   stepTo(k, 7); wait(3.2); mark(k); hold(-.7);
 }
 seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("board:7", "create-requisition--03", "Job Requisitions", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

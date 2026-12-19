@@ -321,6 +321,11 @@ capS(18, 'After approval, check each payment in Employment Info.');
 scene('emp'); wait(.6); hl('#ec'); wait(1.0); mark(18, '#ec'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "additional-compensation--02", "Individual Compensation", 125, 0, 0);
+VIDEO.shot("out", "additional-compensation--18", "Employment Info", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

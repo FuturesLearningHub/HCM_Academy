@@ -311,6 +311,12 @@ camTo(null, 1, 0); scene('pm'); wait(.4); cam('#f-pmn', 1.35, 260, 80); fill('#f
 cam('#pmres', 1.3, 380, -40); press('#pm-act', function(){ flag('m-act'); }, .7); wait(.3); move('#mi-abs', .6); flag('m-abs'); wait(.4); press('#mi-ar', function(){ flag('m-act', false); flag('m-abs', false); }, .6);
 camTo(null, 1, 0); scene('ar'); wait(.4); cam('#ar-bal', 1.25, 0, 60); hl('#ar-bal'); wait(1.2); mark(8, '#ar-bal'); hold(-.3); hl(null);
 seg(); card('out'); wait(2.6); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "fmla-tmla-transactions--02", "Add Absence", 125, 0, 0);
+VIDEO.shot("store", "add-document-record--12", "Document Records", 125, 0, 0);
+VIDEO.shot("out", "fmla-tmla-transactions--08", "Absences", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

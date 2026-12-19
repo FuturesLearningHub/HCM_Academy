@@ -13,6 +13,14 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("board:1", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:4", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:6", "additional-compensation--13", "Individual Compensation", 125, 0, 0);
+VIDEO.shot("board:7", "additional-compensation--17", "Created by Me", 125, 0, 0);
+VIDEO.shot("out", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Know who owns ', em:'what', post:'.',
   p:"Many pay problems are handoff problems: each person assumed someone else had it. Here's your part as the HCM, who else acts, and what happens next.", meta:'Your part, by transaction',
   rail:['You', 'Compensation', 'Requisitions', 'Employees and managers', 'FUMs', 'Payroll', 'Track it'],

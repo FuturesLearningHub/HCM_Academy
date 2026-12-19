@@ -280,6 +280,11 @@ click(function(){ flag('e2-m', false); flag('wd'); }); wait(.8); hold(-.3);
 capS(7, 'Finish before the exempt payroll cutoff. Check the HR/Payroll Calendar.');
 camTo(null, 1, .5); card('cut'); flag('cut-on'); wait(1.8); mark(7); hold(-.4);
 seg(); card('out'); wait(.6); card('cut', false); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "exempt-time-off--01", "Absences and Entitlements", 125, 0, 0);
+VIDEO.shot("out", "exempt-time-off--06", "Absences and Entitlements", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

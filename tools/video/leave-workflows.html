@@ -270,6 +270,12 @@ camTo(null, 1, .5); scene('add'); val('atype', ''); val('astart', ''); val('aend
 pickG('#f-type', 'dd-type', '#o-vac', function(){ val('atype', 'Vacation'); flag('bal'); }); fill('#f-start', 'astart', '1/4/2027', .6); fill('#f-end', 'aend', '1/6/2027', .6); val('adur', '3 Days'); wait(.3);
 camTo(null, 1, .6); wait(.2); press('#b-asub', null, .7); scene('exist'); flag('new'); flag('wdone'); wait(.6); hl('#alist'); wait(1); mark(9, '#alist'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("fmla", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("abbr", "absence-records--08", "Absences and Entitlements", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

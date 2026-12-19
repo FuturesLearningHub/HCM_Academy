@@ -228,6 +228,11 @@ fill('#f-svn', 'svn', 'Active workers by department', 1.0); hl('#sv-my'); wait(.
 press('#sv-ok', function(){ flag('dlg', false); val('edtitle', 'Active workers by department'); }, .6); camTo(null, 1, .5); wait(.6);
 /* outro */
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "reporting-301--01", "Reports and Analytics", 125, 0, 0);
+VIDEO.shot("out", "reporting-301--06", "Untitled Analysis", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

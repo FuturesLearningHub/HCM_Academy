@@ -75,6 +75,11 @@ move('#h-wait', .7); hl('#h-wait'); flag('wd'); wait(1.4); mark(5, '#h-wait'); h
 capS(6, 'Also an approver? Before planned time away, set up delegation, so nothing gets stuck.');
 flag('wd', false); card('del'); wait(2.8); mark(6); hold(-.6);
 seg(); card('out'); wait(.6); card('del', false); wait(1.4); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "workflow-worklists--01", "Home page", 125, 0, 0);
+VIDEO.shot("out", "workflow-worklists--05", "Approval history", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

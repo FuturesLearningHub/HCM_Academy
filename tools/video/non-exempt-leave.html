@@ -456,6 +456,13 @@ next('#c-g4', 'g5'); wait(.4); move('#s-g5', .7); hl('#s-g5'); wait(.3); click(f
 capS(9, 'Exempt or non-exempt, the Oracle side is the same. What differs is where the hours go.');
 card('cmp'); flag('cmp-on'); wait(.6); flag('toast', false); wait(2); mark(9); hold(-.4);
 seg(); card('out'); wait(.6); card('cmp', false); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "non-exempt-leave--02", "UKG \u00b7 Home page", 125, 0, 0);
+VIDEO.shot("two", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("cmp", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("out", "non-exempt-leave--08", "Home page", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

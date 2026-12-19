@@ -13,6 +13,12 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("board:3", "create-requisition--14", "Create Job Requisition", 125, 0, 0);
+VIDEO.shot("board:6", "convert-pending-worker--02", "Pending Workers", 125, 0, 0);
+VIDEO.shot("board:7", "create-requisition--03", "Job Requisitions", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Match the checks to the worker ', em:'type', post:'.',
   p:'Federal law requires a Form I-9 for every employee, and Vanderbilt requires background checks for some worker types. Get it wrong and you delay a start, or start someone without clearance.', meta:'I-9 · Background checks',
   rail:['Worker type', 'Who counts', 'The table', 'Section 1', 'Section 2', 'Clear to start', 'No requisition'],

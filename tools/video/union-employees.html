@@ -299,6 +299,11 @@ capS(18, 'You are now ready to submit and hire the union employee. Submit.');
 camTo(null, 1, .5); move('#b-sub', .8); hl('#b-sub'); wait(.6); mark(18, '#b-sub'); hl(null); press('#b-sub', null, .4); scene('home'); flag('tab-wf'); flag('toast'); wait(1.2); hold(-.6); flag('toast', false);
 seg(); card('out'); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "union-employees--01", "Hire an Employee", 125, 0, 0);
+VIDEO.shot("out", "union-employees--18", "Home page", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

@@ -359,6 +359,11 @@ capS(13, 'Caring for family: PTO, then Unpaid Leave. Childbirth: Paid Leave for 
 card('cases'); flag('cs1'); wait(.6); card('track', false); wait(1.6); flag('cs2'); wait(1.6); mark(13); hold(-.4);
 seg(); card('out'); wait(.6); card('cases', false); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "leave-status-updates--02", "Change Assignment", 125, 0, 0);
+VIDEO.shot("track", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

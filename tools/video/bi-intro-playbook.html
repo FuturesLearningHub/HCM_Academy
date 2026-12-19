@@ -211,6 +211,12 @@ camTo(null, 1, .6); wait(.2); cam('#prm', 1.15, 0, 120); val('dep', ''); pick('#
 press('#b-apply', function(){ flag('res', false); flag('res2'); }, .7); camTo(null, 1, .6); wait(.4); hl('#res2'); wait(.8); mark(11, '#res2'); hold(-.3); hl(null);
 /* outro */
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "bi-intro-playbook--01", "Home page", 125, 0, 0);
+VIDEO.shot("sec", "reporting-201--01", "Home page", 125, 0, 0);
+VIDEO.shot("out", "bi-intro-playbook--11", "Home page", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

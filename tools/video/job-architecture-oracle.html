@@ -285,6 +285,11 @@ capS(8, 'New position? At hr.vanderbilt.edu/forms, search "position". Complete t
 card('req'); flag('req-on'); wait(.6); card('grade', false); wait(1.8); mark(8); hold(-.4);
 seg(); card('out'); wait(.6); card('req', false); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "job-architecture-oracle--01", "Program Manager, Finance Office", 125, 0, 0);
+VIDEO.shot("grade", "create-position--10", "New Position", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

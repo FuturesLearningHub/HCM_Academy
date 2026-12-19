@@ -235,6 +235,12 @@ capS(12, "Check the new record in the employee's Document Records list.");
 hl('#r-new'); wait(1.2); mark(12, '#r-new'); hold(-.3); hl(null);
 /* outro */
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "add-document-record--02", "Document Records", 125, 0, 0);
+VIDEO.shot("out", "add-document-record--12", "Document Records", 125, 0, 0);
+VIDEO.shot("save", "add-document-record--02", "Document Records", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

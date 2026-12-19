@@ -262,6 +262,10 @@ press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(15, '#sec8'); h
 camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(1.0); flag('toast', false);
 seg(); card('out'); wait(2); hold(-2.2);
 
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "hire-non-worker--01", "Add a Nonworker", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

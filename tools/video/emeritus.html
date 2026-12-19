@@ -237,6 +237,10 @@ scene('cbm'); card('appr', false); wait(.6); hl('#r-tx'); wait(1.0); mark(9, '#r
 capS(10, 'After approval, check the record in Employment Info.');
 scene('emp'); wait(.6); hl('#mg'); wait(1.0); mark(10, '#mg'); hold(-.3); hl(null);
 seg(); card('out'); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "emeritus--03", "Positions", 125, 0, 0);
+/* system screens: end */
 VIDEO.run();
 </script>
 </body>

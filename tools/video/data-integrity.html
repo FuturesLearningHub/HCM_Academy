@@ -13,6 +13,11 @@
 <script src="engine/house.js"></script>
 <script src="board-scene.js"></script>
 <script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
+VIDEO.shot("board:3", "quick-actions-person-info--06", "Our Workforce", 125, 0, 0);
+/* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Start Here', pre:'Bad data in, bad data ', em:'out', post:'.',
   p:"In Oracle HCM, one record feeds the next. A wrong value on a position or assignment doesn't stay put. It flows into pay, costing, and every report built on it.", meta:'Oracle HCM · Data integrity',
   rail:['Position to pay', 'Synchronization', 'Dates', 'Costing', "What doesn't flow", 'Review'],
