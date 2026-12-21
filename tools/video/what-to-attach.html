@@ -289,8 +289,8 @@ function action(det, item){ press('#' + det + '-kb', function(){ flag(det + '-me
 
 VIDEO.set({ H:1700, steps:11 });
 var P = { ini:'RB', c:'#7A4A2E', name:'Riley Bennett', title:'Development Officer IC2', num:'3058214' };
-/* any payroll transaction; shown here as Change Assignment, after the Dec 17 recording's order (feedback: not only Change Salary) */
-var G = { kick:'Change Assignment', P:P, list:['When and Why', 'Assignment', 'Document Records', 'Comments and Attachments'] };
+/* one example transaction, Change Salary, as in the Dec 17 recording; the narration says it is only one example (owner feedback) */
+var G = { kick:'Change Salary', P:P, list:['When and Why', 'Salary Details', 'Document Records', 'Comments and Attachments'] };
 var FILE = 'Salary Increase Letter - Riley Bennett (signed).pdf';
 
 /* person search, after Vanderbilt's screen (Change Salary, Document Records). Ids: <p>-q, bind <p>q, flag <p>res */
@@ -323,7 +323,7 @@ function drawer(sx){
   return sx ? h.replace(/(id|data-if|data-in|data-bind|data-caret|data-focus)="([^"!]+)"/g, function(m, a, b){ return a + '="' + b + sx + '"'; }).replace(/data-cls="h-([a-z]+):has"/g, 'data-cls="h-$1' + sx + ':has"') : h;
 }
 
-VIDEO.add(C.home({ toast:'You submitted the assignment change for Riley Bennett for approval.' }));
+VIDEO.add(C.home({ toast:'You submitted the salary change for Riley Bennett for approval.' }));
 VIDEO.add(C.more());
 VIDEO.add(srch('css', 'Change Salary', 'cs', people('r-p')));
 VIDEO.add(srch('drs', 'Document Records', 'dr', people('r-p2')));
@@ -376,11 +376,12 @@ for (var k = 1; k <= 4; k++){
 }
 /* into Oracle: any transaction, then its Document Records and Comments and Attachments sections (the Dec 17 recording) */
 seg(); cap(0, ''); card('board', false); wait(2.0); hold(-.4);
-capS(5, 'Initiate the transaction you need to submit, and update the changes to the assignment.');
+capS(5, 'One example: Change Salary. Many transactions need a document. Start it, find the person, make your changes.');
 press('#tab-wf', function(){ flag('tab-wf'); }, .9); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-['#more-employment-change-assignment', '#more-employment-change-working-hours', '#more-employment-promote', '#more-compensation-change-salary', '#more-compensation-individual-compensation'].forEach(function(id){ camTo(id, 1.2, .8, 120, -40); hl(id); wait(.6); });
-mark(5, '#more-compensation-individual-compensation'); hold(-.3); hl(null);
-camTo(null, 1, 0); scene('g3'); wait(.4);
+camTo('#more-compensation-change-salary', 1.3, 1.0, 120, -40); wait(.3); hl('#more-compensation-change-salary'); wait(.6); hl(null);
+press('#more-compensation-change-salary span', null, .6); camTo(null, 1, 0); scene('css'); wait(.3);
+cam('#cs-q', 1.4, 200, 60); fillG('#cs-q', 'csq', 'Riley Bennett', .8); flag('csres'); wait(.3); camTo(null, 1, .7); wait(.2); hl('#r-p'); wait(.6); mark(5, '#r-p'); hold(-.3);
+hl(null); press('#r-p-n', null, .6); camTo(null, 1, 0); scene('g3'); wait(.4);
 capS(6, 'New: the transaction has a Document Records section. Select Add, choose the type, and drag and drop the file.');
 press('#f-dadd', function(){ flag('drw'); }, .7); wait(.4); camTo(null, 1, .6); wait(.2);
 move('#f-dt', .7); click(function(){ flag('dd-dt'); }); wait(.9); move('#o-cl', .7); click(function(){ flag('dd-dt', false); setv('dt', 'Compensation Letters'); flag('dtyp'); }); wait(.8);

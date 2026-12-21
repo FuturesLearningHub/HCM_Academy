@@ -5,9 +5,9 @@ Follows the Dec 17 recording with the course owner and their notes on the Dec 21
   Document Records section and Comments and Attachments.
 - Adding it in the transaction's Document Records section replaces the old separate upload to the employee's
   Document Records. Easier than before, and the course says so.
-- It applies to any payroll-impacting transaction, not only Change Salary. The video starts in any transaction
-  ("initiate the transaction you need to submit, update the necessary changes to the assignment") and makes the
-  Document Records and Comments and Attachments sections the main content.
+- It applies to any payroll-impacting transaction, not only Change Salary. The video clicks through one Change
+  Salary example, says it is only one example, and makes the Document Records and Comments and Attachments
+  sections the main content.
 - Only once the transaction is approved does the document flow into the employee's Document Records. If it is
   rejected, it does not. The employee's Document Records page is shown only as where to find it afterward.
 """
@@ -37,9 +37,10 @@ STEPS = [
      "d": "This applies to any payroll-impacting transaction, not just one. Whatever you submit, if it changes pay or the "
           "payroll schedule, these are the requirements. To see when a document is required, use the "
           "Payroll-Impacting Documentation Requirements guide in this module."},
-    {"t": "Initiate the transaction you need to submit, and update the changes to the assignment.",
-     "d": "Start the transaction you need to submit from Our Workforce, and update the necessary changes to the "
-          "assignment. The video shows Change Assignment; the document steps are the same in any payroll transaction."},
+    {"t": "One example: Change Salary. Many transactions need a document. Start it, find the person, make your changes.",
+     "d": "This example uses Change Salary, just one of the many transactions that need a supporting document. Start "
+          "the transaction, find the person, and make your changes as you normally would. The document steps that "
+          "follow are the same in any payroll-impacting transaction."},
     {"t": "New: the transaction has a Document Records section. Select Add, choose the type, and drag and drop the file.",
      "d": "In the transaction's Document Records section, select Add and choose your document type, just as you would "
           "when adding a document to the employee's Document Records. For a pay letter, that's Compensation Letters. "
