@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Payroll cadence explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A branded board in five sections, after the course owner's
+     review: the VU Payroll Calendar, pay periods by employee type, the cutoffs and time card issues, UKG reports, a missed deadline.
+     Every line comes from the course "Payroll cadence" (tools/payroll_cadence_dec21.py). Where the narration names UKG, the page
+     shows a redrawn UKG Ready screen (ukg-reports.html, ukg-time-cards.html); names are fictional. -->
+<link rel="stylesheet" href="engine/engine.css" />
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script src="engine/house.js"></script>
+<script src="board-scene.js"></script>
+<script>
+/* system screens: start */
+/* where the narration names UKG, show its screen (house rule) */
+VIDEO.shot("board:4", "ukg-time-cards--05", "UKG · Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:5", "ukg-time-cards--06", "UKG · Timesheet Edit", 190, 100, 0);
+VIDEO.shot("board:6", "ukg-reports--01", "UKG · Home · Links", 165, 0, 45);
+VIDEO.shot("board:7", "ukg-reports--02", "UKG · Timesheets (By Pay Period)", 125, 0, 0);
+VIDEO.shot("board:8", "ukg-reports--03", "UKG · Timesheets (By Pay Period)", 140, 100, 0);
+VIDEO.shot("board:9", "ukg-reports--05", "UKG · Report Hub", 120, 0, 40);
+VIDEO.shot("out", "ukg-reports--02", "UKG · Timesheets (By Pay Period)", 125, 0, 0);
+/* system screens: end */
+boardScene({ eyebrow:'HCM Academy · Payroll & Timekeeping', pre:'Payroll ', em:'cadence', post:'.',
+  p:"As the HCM, you track and manage your work unit's time cards, and make sure approvals are in by the deadlines on the VU Payroll Calendar.", meta:'Dates: the VU Payroll Calendar',
+  rail:['Find the calendar', 'Pay periods', 'Know the cutoffs', 'Catch issues', 'Manager out?', 'Quick Links', 'Timesheets report', 'Every few days', 'Report Hub', 'If you miss it'],
+  pages:[
+    { pre:'Find the ', em:'VU Payroll Calendar', post:'.', lines:['HR website: Compensation, Payroll Calendar. Download the file.', 'Your key dates: the HCM Transaction Cutoff column.'],
+      art:B.doc(1, 'VU Payroll Calendar', 'Download the file', [['Where', 'hr.vanderbilt.edu/compensation/payroll-calendar'], ['Do', 'Download the calendar file'], ['Look at', 'The HCM Transaction Cutoff column'], ['Check', 'Every pay period: holidays move dates']]) },
+    { pre:'Pay periods by ', em:'employee type', post:'.', lines:['Compensation has already placed each employee in a pay cadence group,', 'from their home address and their place in the job architecture.'],
+      art:B.doc(2, 'Pay periods', 'By employee type', [['Non-exempt staff', 'Biweekly: two weeks, Sunday to Saturday'], ['Union employees', 'Weekly: Monday to Sunday'], ['Exempt staff', 'Monthly: the calendar month'], ['Exempt, living outside Tennessee', 'Semi-monthly, where the state requires it'], ['Faculty, 9 over 12', 'Academic Monthly: the 16th to the 15th']]) },
+    { pre:'Know the ', em:'cutoffs', post:'.', lines:['Time cards: approved by Monday noon, Central time.', 'Transactions: fully approved by the HCM Transaction Cutoff.'],
+      art:B.lines(3, 'Cutoffs', 'Submitted is not enough', [[1, 'Weekly and biweekly: time cards approved by the Monday noon deadline'], [1, 'Monthly and semi-monthly: transactions fully approved by the HCM Transaction Cutoff'], [0, 'Pending approvals do not pay']]) },
+    { pre:'Catch time card ', em:'issues', post:' early.', lines:['Missing punches, exceptions, time cards not submitted.', 'Get the line manager to fix and approve before the deadline.'],
+      art:B.lines(4, 'Time card issues', 'Tell the line manager', [[1, 'The employee, the pay period, what is wrong']]) },
+    { pre:'Manager out? You can ', em:'fix and approve', post:'.', lines:['Fix the time card and Save. Not a student? Approve it from the same screen.', 'Approved but not yet paid? You can still update it.'],
+      art:B.lines(5, 'Manager out', 'You step in', [[1, 'Fix and Save']]) },
+    { pre:'Run UKG reports: ', em:'Quick Links', post:'.', lines:['On the UKG home page, scroll down to Links.', 'Quick Links has the reports you use most.'],
+      art:B.lines(6, 'Quick Links', 'Most used reports', [[1, 'All Timesheets']]) },
+    { pre:'All Timesheets, ', em:'By Pay Period', post:'.', lines:["Who has submitted, and the hours they've worked.", 'Approval State shows what still needs attention.'],
+      art:B.lines(7, 'Timesheets', 'By Pay Period', [[1, 'Approval State']]) },
+    { pre:'Filter, sort, and run it ', em:'every few days', post:'.', lines:['Boxes at the top, the filter icon, or the ellipses menu.', 'A few fixes at a time make the cutoff less overwhelming.'],
+      art:B.lines(8, 'Reports', 'Every few days', [[1, 'Filter and sort']]) },
+    { pre:'More reports: ', em:'Report Hub', post:'.', lines:['Main menu, then My Reports, then Report Hub.', 'My Team, Time Management, Accruals, and Schedule.'],
+      art:B.lines(9, 'Report Hub', 'Popular Solutions', [[1, 'My Reports']]) },
+    { pre:'If a deadline is ', em:'missed', post:'.', lines:['It misses that payroll. The employee may be paid late, or paid wrong.', 'The fix comes later; an off-cycle payment is payroll\'s call.'],
+      art:B.lines(10, 'Missed the deadline', 'Payroll and the employee', [[0, 'The time card or change misses that payroll'], [0, 'The employee may be paid late, or paid wrong'], [1, 'Fixed later: a retroactive adjustment, or the next scheduled paycheck'], [1, 'Off-cycle payment? You request it; payroll decides']]) }
+  ],
+  out:{ pre:'Three things to ', em:'remember', post:'.', items:['Your dates are in the HCM Transaction Cutoff column of the VU Payroll Calendar.', 'Run your UKG reports every few days, especially before the deadline.', "Submitted isn't enough. A time card or transaction pays only once it's approved by its cutoff."] } });
+</script>
+</body>
+</html>
