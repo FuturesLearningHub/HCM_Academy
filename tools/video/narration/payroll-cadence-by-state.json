@@ -1,18 +1,69 @@
 {
- "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
- "note": "Script from the course Payroll cadence (tools/payroll_cadence_dec21.py, Dec 21, 2026, restructured from the course owner's review). One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py; clips[i] plays when segment i of the scene starts.",
- "script": [
-  "Payroll cadence. As the H C M, you track and manage your work unit's time cards, and make sure approvals are in by the deadlines on the University's V U Payroll Calendar. Here's how: find the calendar, know the pay periods and the cutoffs, catch time card issues early, and know what happens if a deadline is missed.",
-  "First, find the V U Payroll Calendar. It's on the H R website, under Compensation, Payroll Calendar. Download the file. Your key dates are in the H C M Transaction Cutoff column. Check it every pay period, because holidays move the dates.",
-  "Next, the pay periods by employee type. Non-exempt staff are paid biweekly, two weeks from Sunday to Saturday. Union employees are paid weekly, Monday to Sunday. Exempt staff are paid monthly, for the calendar month, and exempt staff who live outside Tennessee are paid semi-monthly, where their state requires it. Faculty on a nine over twelve appointment are paid on Academic Monthly. You don't choose the group. Compensation has already placed each employee in a pay cadence group, based on their home address and their placement in the job architecture.",
-  "Know the cutoffs. Weekly and biweekly pay needs time cards approved by the Monday noon deadline, Central time. Monthly and semi-monthly pay needs transactions fully approved, not just submitted, by the H C M Transaction Cutoff. Pending approvals don't pay.",
-  "Stay aware of time card issues. In U K G, a missing punch, an exception, or a time card that hasn't been submitted will hold up pay. When you see one, contact the line manager with the employee's name, the pay period, and what's wrong, so they can fix it and approve it before the deadline.",
-  "If the manager is out, you can step in. Open the submitted time card, make the change, and Save. If the employee isn't a student, you can approve it from the same screen. And a time card that's approved, but not yet paid, can still be updated by the manager, or by you.",
-  "Now, reports. On the U K G home page, scroll down to Links. Quick Links has the reports you'll use most: Report Hub, All Timesheets, Approve Time Entries, Time Off Pending Approval, Missing Punches, and Accrual Details.",
-  "All Timesheets, By Pay Period, gives you a snapshot of who on your team has submitted their time card, and the hours they've worked. The Approval State column shows what still needs attention.",
-  "Filter and sort with the boxes at the top of the report, the filter icon, or the ellipses menu, where you can also save a view, add columns, and export. Run your reports every few days, especially before the deadline. Fixing a few issues at a time makes the cutoff far less overwhelming to review and approve.",
-  "For more reports, open the main menu, then My Reports, then Report Hub. Popular Solutions sorts them into My Team, Time Management, Accruals, and Schedule.",
-  "Finally, what if a deadline is missed? The time card or the change misses that payroll, and the employee may be paid late, or paid wrong. The fix comes in a later run, as a retroactive adjustment, or on the next scheduled paycheck. If the employee can't wait, you request an off-cycle payment, and payroll decides.",
-  "Three things to remember. Your dates are in the H C M Transaction Cutoff column of the V U Payroll Calendar. Run your U K G reports every few days. And submitted isn't enough: a time card or a transaction pays only once it's approved by its cutoff."
- ]
+  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+  "note": "Script from the course Payroll cadence (tools/payroll_cadence_dec21.py, Dec 21, 2026, restructured from the course owner's review). One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py; clips[i] plays when segment i of the scene starts. Clip edges set from a Scribe transcript's word timings (align.py misplaced five cuts), so align.py leaves them (locked).",
+  "script": [
+    "Payroll cadence. As the H C M, you track and manage your work unit's time cards, and make sure approvals are in by the deadlines on the University's V U Payroll Calendar. Here's how: find the calendar, know the pay periods and the cutoffs, catch time card issues early, and know what happens if a deadline is missed.",
+    "First, find the V U Payroll Calendar. It's on the H R website, under Compensation, Payroll Calendar. Download the file. Your key dates are in the H C M Transaction Cutoff column. Check it every pay period, because holidays move the dates.",
+    "Next, the pay periods by employee type. Non-exempt staff are paid biweekly, two weeks from Sunday to Saturday. Union employees are paid weekly, Monday to Sunday. Exempt staff are paid monthly, for the calendar month, and exempt staff who live outside Tennessee are paid semi-monthly, where their state requires it. Faculty on a nine over twelve appointment are paid on Academic Monthly. You don't choose the group. Compensation has already placed each employee in a pay cadence group, based on their home address and their placement in the job architecture.",
+    "Know the cutoffs. Weekly and biweekly pay needs time cards approved by the Monday noon deadline, Central time. Monthly and semi-monthly pay needs transactions fully approved, not just submitted, by the H C M Transaction Cutoff. Pending approvals don't pay.",
+    "Stay aware of time card issues. In U K G, a missing punch, an exception, or a time card that hasn't been submitted will hold up pay. When you see one, contact the line manager with the employee's name, the pay period, and what's wrong, so they can fix it and approve it before the deadline.",
+    "If the manager is out, you can step in. Open the submitted time card, make the change, and Save. If the employee isn't a student, you can approve it from the same screen. And a time card that's approved, but not yet paid, can still be updated by the manager, or by you.",
+    "Now, reports. On the U K G home page, scroll down to Links. Quick Links has the reports you'll use most: Report Hub, All Timesheets, Approve Time Entries, Time Off Pending Approval, Missing Punches, and Accrual Details.",
+    "All Timesheets, By Pay Period, gives you a snapshot of who on your team has submitted their time card, and the hours they've worked. The Approval State column shows what still needs attention.",
+    "Filter and sort with the boxes at the top of the report, the filter icon, or the ellipses menu, where you can also save a view, add columns, and export. Run your reports every few days, especially before the deadline. Fixing a few issues at a time makes the cutoff far less overwhelming to review and approve.",
+    "For more reports, open the main menu, then My Reports, then Report Hub. Popular Solutions sorts them into My Team, Time Management, Accruals, and Schedule.",
+    "Finally, what if a deadline is missed? The time card or the change misses that payroll, and the employee may be paid late, or paid wrong. The fix comes in a later run, as a retroactive adjustment, or on the next scheduled paycheck. If the employee can't wait, you request an off-cycle payment, and payroll decides.",
+    "Three things to remember. Your dates are in the H C M Transaction Cutoff column of the V U Payroll Calendar. Run your U K G reports every few days. And submitted isn't enough: a time card or a transaction pays only once it's approved by its cutoff."
+  ],
+  "clips": [
+    [
+      0.0,
+      21.32
+    ],
+    [
+      21.64,
+      38.88
+    ],
+    [
+      38.92,
+      76.32
+    ],
+    [
+      76.44,
+      94.68
+    ],
+    [
+      95.24,
+      114.28
+    ],
+    [
+      114.28,
+      132.24
+    ],
+    [
+      132.36,
+      149.24
+    ],
+    [
+      149.48,
+      160.84
+    ],
+    [
+      161.08,
+      182.04
+    ],
+    [
+      182.2,
+      194.92
+    ],
+    [
+      195.16,
+      216.76
+    ],
+    [
+      217.08,
+      235.92
+    ]
+  ],
+  "locked": true
 }
