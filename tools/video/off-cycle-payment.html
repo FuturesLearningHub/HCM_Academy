@@ -380,7 +380,7 @@ move('#o-for-1', .6); click(function(){ flag('dd-for', false); flag('tipwl', fal
 capS(5, 'Off Cycle Pay shows the Off Cycle Policy. Make sure it fits, then check Policy Acknowledgement.');
 cam('#pol', 1.2, 0, 40); hl('#pol'); wait(1.6); hl(null); cam('#q-ack', 1.35, 0, -60); press('#ck-ack', function(){ flag('ack'); }, .6); wait(.3); mark(5, '#pol'); hold(-.3);
 capS(6, 'Employee name. Involuntary termination? If Yes, enter the state the employee resides in.');
-cam('#q-nm', 1.35, 0, 110); fill('#f-nm', 'nm', 'Morgan Hale', .6); pick1('inv', 0, 'Yes', function(){ flag('inv'); }); wait(.2); fill('#f-st', 'st', 'TN', .4); wait(.3); mark(6, '#q-st'); hold(-2.6);
+cam('#q-nm', 1.35, 0, 110); fill('#f-nm', 'nm', 'Morgan Hale', .6); pick1('inv', 0, 'Yes', function(){ flag('inv'); }); wait(.2); fill('#f-st', 'st', 'TN', .4); wait(.3); mark(6, '#q-st'); hold(11.1);   /* the states card comes in on "For example, California" */
 card('st'); flag('st-on'); wait(2.2); hold(-.3);
 capS(7, 'In Oracle, Our Workforce, then Person Management. Search the name, copy the Person Number.');
 camTo(null, 1, 0); scene('home'); card('st', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .8); cam('#app-pm', 1.3, -80, 80); press('#app-pm', null, .7);

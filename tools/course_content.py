@@ -1005,6 +1005,8 @@ import feedback_dec18b
 feedback_dec18b.apply(COURSES, VERIFY)   # course owner's Dec 18 notes, round 2 (Dec 18, 2026)
 import payroll_90days_dec18
 payroll_90days_dec18.apply(COURSES, VERIFY)   # payroll comment: run Employee Assignments not paid in 90 days monthly (Dec 18, 2026)
+import leave_dec21
+leave_dec21.apply(COURSES, VERIFY)   # Leave section: STD spelled out, parental leave after STD, time reporting codes chart (Dec 21, 2026)
 import videos_truth_dec18
 videos_truth_dec18.apply(COURSES, VERIFY)   # last: step titles are the video captions, job aid rows repeat their steps (Dec 18, 2026)
 import qa_round3_dec18

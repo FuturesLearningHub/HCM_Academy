@@ -1,65 +1,71 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Non-Exempt Employee Leave and Payroll in UKG and Oracle (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings. TMLA is no longer covered: those paragraphs are re-read in no-tmla.mp3 (Dec 17, 2026).",
-  "script": [
-    "Managing non-exempt employee leave and payroll in U K G and Oracle. When a non-exempt employee goes out on an approved leave, you record their hours in U K G, and their leave status in Oracle.",
-    "A non-exempt employee is paid from their U K G timesheet, so the leave hours go there, day by day. The leave status goes on their assignment in Oracle.",
-    "Open U K G from the Vanderbilt logins page or single sign-on. Search for the employee's name and go to All Timesheets.",
-    "Open the upcoming timesheet that covers the leave. For each day out, add a line, check it is on the right assignment, and enter the hours, such as 8. If you don't, the day is neither paid nor taken from the right balance.",
-    "In the example, the leave is for the birth of a child: a line with the Time Off pay code F M L A, and a line for paid parental leave. Search the pay code list for it.",
-    "Enter every day the employee is out, in every pay period the leave covers, and Save.",
-    "When each biweekly payroll cycle comes up, submit the timesheet on the employee's behalf.",
-    "Open Oracle Cloud from the Vanderbilt logins page. Go to Our Workforce, Change Assignment, and search for the employee. Under When and why, change the leave status. See Leave status updates. Continue past Position override.",
-    "The employee is paid through parental leave, so their Assignment Status stays payroll eligible: Paid Leave, Payroll Eligible. Continue past Seniority dates, and Submit.",
-    "Exempt time off is entered in Oracle. A non-exempt employee's leave hours go on the U K G timesheet. The leave status change in Oracle is the same for both.",
-    "Three things to remember. Enter every day out, on the right assignment, in every pay period. Save in an open period. Submit each payroll cycle. Exempt hours go in Oracle. Non-exempt hours go in U K G."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Managing Non-Exempt Employee Leave and Payroll in UKG and Oracle (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings. TMLA is no longer covered: those paragraphs are re-read in no-tmla.mp3 (Dec 17, 2026).",
+ "script": [
+  "Managing non-exempt employee leave and payroll in U K G and Oracle. When a non-exempt employee goes out on an approved leave, you record their hours in U K G, and their leave status in Oracle.",
+  "A non-exempt employee is paid from their U K G timesheet, so the leave hours go there, day by day. The leave status goes on their assignment in Oracle.",
+  "Open U K G from the Vanderbilt logins page or single sign-on. Search for the employee's name and go to All Timesheets.",
+  "Open the upcoming timesheet that covers the leave. For each day out, add a line, check it is on the right assignment, and enter the hours, such as 8. If you don't, the day is neither paid nor taken from the right balance.",
+  "In the example, the leave is for the birth of a child: a line with the Time Off pay code F M L A, and a line for paid parental leave. Search the pay code list for it.",
+  "Pick the time reporting code that matches the leave. This chart lists the codes for non-exempt staff. F M L A, F M L A Military Caregiver, Military Leave, and Parental Leave need approval before they're used. If you're not sure which code to use, check the chart in this course, or ask the Leave team.",
+  "Enter every day the employee is out, in every pay period the leave covers, and Save.",
+  "When each biweekly payroll cycle comes up, submit the timesheet on the employee's behalf.",
+  "Open Oracle Cloud from the Vanderbilt logins page. Go to Our Workforce, Change Assignment, and search for the employee. Under When and why, change the leave status. See Leave status updates. Continue past Position override.",
+  "The employee is paid through parental leave, so their Assignment Status stays payroll eligible: Paid Leave, Payroll Eligible. Continue past Seniority dates, and Submit.",
+  "Exempt time off is entered in Oracle. A non-exempt employee's leave hours go on the U K G timesheet. The leave status change in Oracle is the same for both.",
+  "Three things to remember. Enter every day out, on the right assignment, in every pay period. Save in an open period. Submit each payroll cycle. Exempt hours go in Oracle. Non-exempt hours go in U K G."
+ ],
+ "clips": [
+  [
+   0.0,
+   14.04
   ],
-  "clips": [
-    [
-      0.0,
-      14.04
-    ],
-    [
-      14.04,
-      24.29
-    ],
-    [
-      24.29,
-      33.02
-    ],
-    [
-      33.02,
-      47.62
-    ],
-    [
-      78.25,
-      88.92,
-      "no-tmla.mp3"
-    ],
-    [
-      61.03,
-      67.49
-    ],
-    [
-      67.49,
-      73.32
-    ],
-    [
-      73.32,
-      89.93
-    ],
-    [
-      89.93,
-      101.53
-    ],
-    [
-      101.53,
-      112.54
-    ],
-    [
-      112.54,
-      129.15
-    ]
+  [
+   14.04,
+   24.29
   ],
-  "locked": true
+  [
+   24.29,
+   33.02
+  ],
+  [
+   33.02,
+   47.62
+  ],
+  [
+   78.25,
+   88.92,
+   "no-tmla.mp3"
+  ],
+  [
+   0.0,
+   21.85,
+   "codes-dec21.mp3"
+  ],
+  [
+   61.03,
+   67.49
+  ],
+  [
+   67.49,
+   73.32
+  ],
+  [
+   73.32,
+   89.93
+  ],
+  [
+   89.93,
+   101.53
+  ],
+  [
+   101.53,
+   112.54
+  ],
+  [
+   112.54,
+   129.15
+  ]
+ ],
+ "locked": true
 }

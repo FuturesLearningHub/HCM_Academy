@@ -2,7 +2,7 @@
  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Leave status updates (Dec 17, 2026): paragraph i is step i's text. Cuts set from the ElevenLabs word timings. TMLA is no longer covered: those paragraphs are re-read in no-tmla.mp3 (Dec 17, 2026).",
  "script": [
-  "Leave status updates. When the Leave team approves a leave, you change the employee's leave status in Oracle with Change Assignment: when the leave starts, when the S T D waiting period ends, and again when they come back.",
+  "Leave status updates. When the Leave team approves a leave, you change the employee's leave status in Oracle with Change Assignment: when the leave starts, when the short-term disability, or S T D, waiting period ends, and again when they come back.",
   "The Leave team decides whether the F M L A is approved or denied, then notifies the employee, the supervisor, and you. The approval letter has the leave dates. For F M L A for a birth or adoption, some areas also require the parental leave calendar the Leave team generates, to track the dates.",
   "Go to Our Workforce and select Change Assignment. Search by name, business title, work email, or person number, and select the employee.",
   "Leave every section off and select Continue.",
@@ -15,14 +15,14 @@
   "When the employee returns, open Change Assignment for them again. Enter the return date, select Change Leave Status, and the reason for a return from unpaid leave. Continue past Info to include and Position override.",
   "Change the Assignment Status from Unpaid Leave, Payroll Eligible back to Active, Payroll Eligible. Continue to adjust seniority dates if you need to; if not, Submit.",
   "While the employee is out, you also track their F M L A hours, and the P T O used during the S T D waiting period. For a non-exempt employee, enter the time in U K G as two entries: one for P T O and one for F M L A. U K G sends them to Oracle, which keeps the F M L A bank of time. For an exempt employee, enter it on the absence record in Oracle, with matching F M L A and P T O entries. After the waiting period, enter the unpaid time as a separate entry. That is the only way Payroll knows not to pay.",
-  "Two cases go differently. An employee caring for a family member can't use S T D, only F M L A. They use their P T O, then switch to Unpaid Leave, Payroll Eligible. For childbirth, the mother uses S T D: Paid Leave, Payroll Eligible for the two week hold, then Unpaid Leave, Payroll Eligible while she is on S T D.",
+  "Two cases go differently. An employee caring for a family member can't use S T D, only F M L A. They use their P T O, then switch to Unpaid Leave, Payroll Eligible. For childbirth, the mother uses S T D. P T O is used only during the two week S T D waiting period, so her status is Paid Leave, Payroll Eligible. While she's on S T D, it's Unpaid Leave, Payroll Eligible. Vanderbilt's parental leave is eight weeks, so after she uses her S T D, she then uses her eight weeks of parental leave. Once she's back at work, change her assignment back to Active, Payroll Eligible.",
   "Four things to remember. Take the dates from the approval letter, and use Change Leave Status, not Assignment Change. On S T D, it's Paid Leave for the two week waiting period, then Unpaid Leave. Don't forget the return: back to Active, Payroll Eligible. And if you leave or change jobs during someone's leave, tell the Leave team who will replace you, so they can manage the leave."
  ],
  "clips": [
   [
    0.0,
-   15.06,
-   "r2-dec18-0.mp3"
+   17.08,
+   "leave-dec21.mp3"
   ],
   [
    15.64,
@@ -80,9 +80,9 @@
    "r2-dec18-0.mp3"
   ],
   [
-   150.94,
-   175.11,
-   "r2-dec18-0.mp3"
+   17.66,
+   60.3,
+   "leave-dec21.mp3"
   ],
   [
    175.87,

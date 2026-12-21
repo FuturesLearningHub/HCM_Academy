@@ -26,7 +26,6 @@
   "Common error: the wrong effective date. A wrong date pays someone too early or too late, or creates retro pay. Check dates as carefully as amounts. See the course Oracle H C M structure and data integrity.",
   "Common error: Amount and Net mixed up on a one-time payment. Amount is gross. Net is take-home. Using the wrong field changes what the employee receives. See the course Add additional compensation.",
   "Common error: a supplement that never ends. An ongoing supplement keeps paying until someone ends it. Set an end date, or set a reminder. See the course Add additional compensation.",
-  "Common error: hours and salary changed in separate transactions when both should change. Changing hours alone is right when pay should not change. When both change, use Change Assignment with Salary selected, so both change in one transaction. See the course Change Working Hours.",
   "Common error: a missing or unapproved time card. A time card that isn't approved won't pay correctly. Review time cards weekly and contact the manager before the deadline. See the course U K G time cards.",
   "Common error: Terminate Employment used when the person keeps another job. Ending the whole work relationship stops pay for every job. The termination action lets you select only the assignment that is ending. See the course End an assignment or terminate employment, including multiple assignments.",
   "Common error: costing left as it was after a move. Costing follows the employee and does not reset. Review it after a transfer, a team change, or a funding change. See the course Costing essentials.",
@@ -144,11 +143,6 @@
    0.0,
    14.45,
    "hcm-role-in-payroll-ac2.mp3"
-  ],
-  [
-   115.96,
-   136.08,
-   "hcm-role-in-payroll-g3.mp3"
   ],
   [
    136.08,

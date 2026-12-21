@@ -5,7 +5,7 @@
 - "Ask payroll" leaves the pay rules; a closing Questions step says to email payroll@vanderbilt.edu.
 - A transition step before Common errors.
 - "Vanderbilt HR" becomes "Vanderbilt's department of People, Culture, and Belonging"; the calendar is the VU Payroll Calendar.
-The video (tools/video/hcm-role-in-payroll.html) was changed first; these steps mirror it, 29 in all.
+The video (tools/video/hcm-role-in-payroll.html) was changed first; these steps mirror it, 28 in all.
 """
 
 SLUG = "hcm-role-in-payroll"
@@ -46,7 +46,7 @@ SWAP = [("Vanderbilt HR/Payroll Calendar", "VU Payroll Calendar"), ("HR/Payroll 
 NOTES = {SLUG: "Reviewer notes: the pay rules are grouped into four steps (overtime; holidays and shift differentials; on-call and "
                "unapproved time; the weekly review). \"Ask payroll\" moved to a closing step: email payroll@vanderbilt.edu with questions "
                "on pay policy or a specific transaction. A transition now leads into Common errors. The calendar is the VU Payroll "
-               "Calendar. Video re-voiced to match; 29 steps."}
+               "Calendar. Video re-voiced to match. Second round: the \"hours and salary changed\" error is dropped, and the closing Questions step is text only; 28 steps."}
 
 
 def _swap(x):
@@ -67,8 +67,11 @@ def apply(COURSES, VERIFY):
     s = c["steps"]
     assert len(s) == 31 and s[12]["t"].startswith("Check the time card, then ask payroll"), (len(s), s[12]["t"])
     new = s[0:5] + [OVERTIME, POLICY, ONCALL, REVIEW] + s[13:20] + [NEXT] + s[20:31] + [QUESTIONS]
+    # Second round of notes (Dec 21): "Hours and salary changed" is not one of the errors to cover; drop it.
+    assert new[23]["t"].startswith("Error: hours and salary changed"), new[23]["t"]
+    del new[23]
     c["steps"] = [dict(x) for x in new]
-    assert len(c["steps"]) == 29
+    assert len(c["steps"]) == 28
     d = c.get("detailed")
     if d:
         d["steps"] = [dict(t=x["t"], d=x["d"], img=f"step-{k:02d}.jpg", **({"sub": list(x["sub"])} if x.get("sub") else {}))
