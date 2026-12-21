@@ -76,17 +76,18 @@ SECTIONS = [
                   lessons=["add-assignment"]),
          ]),
     dict(id="payroll", short="Payroll & Comp", title="Payroll & Compensation",
-         blurb="Your part in payroll, UKG time cards, and individual compensation: one-time payments, supplements, grossed-up payments, and off-cycle requests.",
+         blurb="Your part in payroll: the payroll calendar and cutoffs, UKG time cards, and off-cycle and watch list requests. Then individual compensation: one-time payments, supplements, and grossed-up payments.",
          modules=[
              dict(slug="payroll-timekeeping", title="Payroll & Timekeeping Fundamentals",
                   covers=["Payroll essentials", "Payroll cadence", "UKG time cards", "Time card corrections", "Time-off considerations",
-                          "Common payroll errors"],
+                          "Common payroll errors", "Off-cycle payments and watch list requests"],
                   lessons=["hcm-role-in-payroll", "ukg-time-cards",
-                           "payroll-cadence-by-state"]),   # built Dec 21, 2026, restructured from the course owner's review (tools/payroll_cadence_dec21.py)
+                           "payroll-cadence-by-state",   # built Dec 21, 2026, restructured from the course owner's review (tools/payroll_cadence_dec21.py)
+                           "off-cycle-payment"]),   # moved from Individual Compensation (Dec 21, 2026, course owner); last, so its SCORM file stays 04-4
              dict(slug="individual-compensation", title="Individual Compensation",
                   covers=["Additional compensation: one-time payments, staff supplements, grossed-up (net) payments, ABBR, taxable items",
-                          "Off-cycle payments and watch list requests", "Documentation requirements"],
-                  lessons=["additional-compensation", "off-cycle-payment"]),
+                          "Documentation requirements"],
+                  lessons=["additional-compensation"]),
          ]),
     dict(id="changes", short="Employee Changes", title="Employee Changes",
          blurb="Changing an assignment, hours, salary, or manager; promotions and transfers; and separations and offboarding.",
