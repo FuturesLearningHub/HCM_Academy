@@ -962,6 +962,8 @@ import video_edits_dec16
 video_edits_dec16.apply(COURSES)   # What is an HCM confidentiality reminder; F U M read as letters (Dec 16, 2026)
 import ukg_time_cards_dec18
 ukg_time_cards_dec18.apply(COURSES, VERIFY)   # UKG time cards: payroll edits, exceptions, holiday pay, correcting time cards (Dec 18, 2026)
+import ukg_time_cards_dec21
+ukg_time_cards_dec21.apply(COURSES, VERIFY)   # UKG time cards: VU Payroll Calendar, correcting time cards shown in three steps (Dec 21, 2026)
 import feedback_dec18b
 feedback_dec18b.apply_video_steps(COURSES, VERIFY, skip={"what-is-an-hcm"})   # reworked videos' steps, so the caption check sees them (Dec 18, 2026)
 import steps_follow_videos_dec16
@@ -1010,3 +1012,5 @@ qa_round3_dec18.apply(COURSES, VERIFY)   # final QA: toggle wording without colo
 import what_to_attach_dec21
 what_to_attach_dec21.apply(COURSES, VERIFY)   # What to attach: attach once, Oracle places it in Document Records; spotlight only (Dec 21, 2026)
 what_to_attach_dec21.reword_table(COURSES)
+import get_pay_right_dec21
+get_pay_right_dec21.apply(COURSES, VERIFY)   # Get pay right: pay rules regrouped, transition, Questions step (Dec 21, 2026)
