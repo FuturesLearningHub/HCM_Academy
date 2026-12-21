@@ -2907,4 +2907,4 @@ VERIFY_R = {'hcm-structure': ['Which person types and work relationship types Va
                                'Who has Transaction Console and Quick Convert access at Vanderbilt.',
                                'Whether approval notifications reach HCMs by email as well as the bell.']}
 # shared-calendar is parked here because tools/courses_v02.py carries the version built from the published calendar.
-PARKED_R = ['shared-calendar', 'confidentiality-agreement', 'hire-union', 'out-of-state-risk', 'pay-transparency', 'payroll-cadence-by-state', 'regional-benefits-leave', 'leave-status-updates', 'leave-monthly-vs-biweekly', 'student-expense-only', 'service-free-stipend', 'faculty-hiring-process', 'hire-faculty', 'emeritus', 'ferdc', 'student-faculty-approvals']
+PARKED_R = ['shared-calendar', 'confidentiality-agreement', 'hire-union', 'out-of-state-risk', 'pay-transparency', 'regional-benefits-leave', 'leave-status-updates', 'leave-monthly-vs-biweekly', 'student-expense-only', 'service-free-stipend', 'faculty-hiring-process', 'hire-faculty', 'emeritus', 'ferdc', 'student-faculty-approvals']

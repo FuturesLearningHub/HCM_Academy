@@ -82,7 +82,7 @@ SECTIONS = [
                   covers=["Payroll essentials", "Payroll cadence", "UKG time cards", "Time card corrections", "Time-off considerations",
                           "Common payroll errors"],
                   lessons=["hcm-role-in-payroll", "ukg-time-cards",
-                           SOON("Payroll cadence", "How often each group is paid, and what that means for your cutoffs.")]),
+                           "payroll-cadence-by-state"]),   # built Dec 21, 2026 from facts the other courses state (tools/payroll_cadence_dec21.py)
              dict(slug="individual-compensation", title="Individual Compensation",
                   covers=["Additional compensation: one-time payments, staff supplements, grossed-up (net) payments, ABBR, taxable items",
                           "Off-cycle payments and watch list requests", "Documentation requirements"],

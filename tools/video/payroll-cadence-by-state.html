@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Payroll cadence explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A concept course, shown as a branded board.
+     Every line comes from the course "Payroll cadence" (tools/payroll_cadence_dec21.py), which only repeats facts other courses state. -->
+<link rel="stylesheet" href="engine/engine.css" />
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script src="engine/house.js"></script>
+<script src="board-scene.js"></script>
+<script>
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("board:3", "union-employees--15", "Hire an Employee · Payroll details", 100, 0, 0);
+VIDEO.shot("board:6", "ukg-time-cards--05", "UKG · Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:7", "additional-compensation--17", "Created by Me", 125, 0, 0);
+VIDEO.shot("board:9", "what-to-attach--14", "Document Records", 125, 0, 0);
+/* system screens: end */
+boardScene({ eyebrow:'HCM Academy · Payroll & Timekeeping', pre:'Payroll ', em:'cadence', post:'.',
+  p:'Non-exempt staff are paid biweekly, union employees weekly, and exempt staff monthly. Exempt staff who live outside Tennessee are paid semi-monthly when their state requires it.', meta:'Dates: the HR/Payroll Calendar',
+  rail:['Start with the person', 'Biweekly', 'Weekly', 'Monthly', 'Semi-monthly', 'Time card cutoff', 'Transaction cutoff', 'If you miss it', 'Changing the payroll'],
+  pages:[
+    { pre:'Start with the ', em:'person', post:'.', lines:['Exempt status, a union role, and where an exempt employee lives decide the payroll.', 'Compensation decides exempt or non-exempt, not you.'],
+      art:B.doc(1, 'Who is paid when', 'Four cadences', [['Non-exempt staff', 'Biweekly'], ['Union employees', 'Weekly'], ['Exempt staff', 'Monthly'], ['Exempt staff living outside Tennessee', 'Semi-monthly, where the state requires it']]) },
+    { pre:'Non-exempt staff: ', em:'biweekly', post:'.', lines:['Two weeks, Sunday to Saturday.', 'Paid from submitted, approved time cards.'],
+      art:B.doc(2, 'Non-exempt staff', 'Biweekly', [['Pay period', 'Two weeks, Sunday to Saturday'], ['Pay comes from', 'Approved time cards']]) },
+    { pre:'Union employees: ', em:'weekly', post:'.', lines:['Payroll Weekly, VU Weekly Time Definition, time cards required.', 'The weekly pay period is Monday to Sunday.'],
+      art:B.doc(3, 'Union employees', 'Weekly', [['Payroll', 'Weekly'], ['Overtime period', 'VU Weekly Time Definition'], ['Time cards', 'Required'], ['Pay period', 'Monday to Sunday']]) },
+    { pre:'Exempt staff: ', em:'monthly', post:'.', lines:['Paid a salary on Regular Monthly, from the salary on the record.', 'No time cards.'],
+      art:B.doc(4, 'Exempt staff', 'Monthly', [['Payroll', 'Regular Monthly'], ['Pay period', 'The calendar month'], ['Time cards', 'None'], ['Faculty, 9 over 12', 'Academic Monthly, the 16th to the 15th']]) },
+    { pre:'Outside Tennessee: ', em:'semi-monthly', post:'.', lines:['Only for exempt staff who live outside Tennessee, where the state requires it.', 'Fewer than 100 people across the university.'],
+      art:B.lines(5, 'Semi-monthly', 'Twice a month', [[1, 'Exempt, and living outside Tennessee'], [1, "Only where the state's rules require it"], [1, 'Added on the 2027 HR/Payroll Calendar'], [0, 'To confirm with Payroll: which states, and the first run']]) },
+    { pre:'Weekly and biweekly: approved ', em:'time cards', post:'.', lines:['The employee submits; the line manager approves, or you do if they are unavailable.', 'Before the Monday noon deadline, in Central time.'],
+      art:B.lines(6, 'Time Card Due', 'Weekly and biweekly', [[1, 'Employee submits'], [1, 'Line manager approves (you, if they are unavailable)'], [1, 'Payroll locks the time cards to process pay'], [0, 'Holiday weeks move the deadline']]) },
+    { pre:'Monthly and semi-monthly: fully ', em:'approved', post:'.', lines:['Each payroll has its own HCM Transaction Cutoff.', 'Pending approvals do not pay.'],
+      art:B.lines(7, 'HCM Transaction Cutoff', 'Monthly and semi-monthly', [[1, 'Fully approved, not just submitted'], [1, 'Leave time for every approver; track it in Created by Me'], [0, 'To confirm with Payroll: the date for each payroll']]) },
+    { pre:'If you ', em:'miss', post:' it.', lines:['The change pays later, as a retroactive adjustment.'],
+      art:B.lines(8, 'Missed the cutoff', 'The pay waits', [[0, 'The person may be paid late.'], [0, 'Or need a correction.'], [1, 'An off-cycle payment? You request it; payroll decides.']]) },
+    { pre:'Changing the ', em:'payroll', post:'? Attach it.', lines:['A payroll frequency change affects pay: it needs supporting documentation.'],
+      art:B.doc(9, 'Payroll frequency change', 'One document, two places', [['The transaction', 'Comments and Attachments'], ['Document Records', 'The same document'], ['To confirm with Payroll', 'Who starts it when someone moves states']]) }
+  ],
+  out:{ pre:'Two things to ', em:'remember', post:'.', items:["The dates are on the HR/Payroll Calendar. Don't work from memory; holidays move them.", "Submitted isn't enough. A time card or transaction pays only once it's approved by its cutoff."] } });
+</script>
+</body>
+</html>

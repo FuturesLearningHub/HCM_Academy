@@ -979,6 +979,8 @@ import service_free_stipend_dec18
 service_free_stipend_dec18.apply(COURSES, VERIFY)   # Service Free Stipend from the HCM guide and recording (Dec 18, 2026)
 import union_employees_dec18
 union_employees_dec18.apply(COURSES, VERIFY)   # Union Employees from the HCM guide and recording (Dec 18, 2026)
+import payroll_cadence_dec21
+payroll_cadence_dec21.apply(COURSES, VERIFY)   # Payroll cadence: who is paid weekly, biweekly, monthly, semi-monthly, and the cutoff for each (Dec 21, 2026)
 import governance as _G   # the Who owns what and What to attach tables read governance: drop retired rows and rebuild them
 for _s in list(retire_individual_comp_dec16.RETIRED) + list(promotions_transfers_dec16.RETIRED): _G.BEFORE.pop(_s, None)
 for _c in COURSES:
