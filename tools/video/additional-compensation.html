@@ -7,7 +7,9 @@
      Additional Compensation in Payroll Systems" (HCM Academy Support Sync, Dec 16, 2026), and it replaces the three
      Individual Compensation courses: Add a one-time payment, Add a staff supplement, and Process grossed-up individual
      compensation. Screens reuse the Individual Compensation pages of staff-supplement.html. Names are fictional.
-     Every caption and narration line is the course "Add additional compensation". -->
+     Every caption and narration line is the course "Add additional compensation". Dec 21, 2026: step 16 follows the new
+     Document Records process (the Dec 17 recording with the course owner): the transaction's own Document Records section, then
+     the same document in Comments and Attachments; only once approved does it flow into the employee's Document Records. -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* black title and closing cards, with the Vanderbilt logo */
@@ -134,6 +136,17 @@
 .apch .an.cur{ border:2px solid #946E24; }
 .apch .ar{ align-self:center; font-size:30px; color:#946E24; }
 .aph{ position:absolute; left:110px; top:388px; font-size:17px; font-weight:600; }
+/* the transaction's Document Records section and the New Document Record drawer (Dec 21, 2026), as in what-to-attach */
+.dempty{ margin-top:22px; font-size:15px; font-weight:600; }
+.drec{ margin-top:20px; border-top:1px solid #DCD8D3; padding-top:14px; font-size:15px; }
+.drec b{ display:block; font-weight:600; } .drec small{ font-size:13.5px; color:var(--o-ink2); }
+.dtoast{ position:absolute; left:46px; top:520px; display:flex; gap:10px; align-items:center; background:#fff; border-radius:6px; box-shadow:0 6px 20px rgba(0,0,0,.18); padding:12px 16px; font-size:14.5px; }
+.dtoast svg{ width:18px; height:18px; color:#312D2A; }
+.ndr .db{ position:absolute; left:36px; top:90px; width:838px; }
+.ndr .row3{ display:grid; grid-template-columns:repeat(3, 266px); gap:16px 20px; margin-bottom:16px; }
+.ndr .kv small{ display:block; font-size:11.5px; color:var(--o-ink2); } .ndr .kv span{ font-size:14px; }
+.ndr .desc{ font-size:13.5px; line-height:1.45; margin:6px 0 16px; }
+.ndr .icm{ height:70px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:10px 14px; font-size:13.5px; color:var(--o-ink2); }
 </style>
 </head>
 <body>
@@ -233,8 +246,17 @@ function acFlow(P){
     fl({ id:'f-ps', label:'Process Separately', v:'Yes', icon:'down', ddIf:'dd-ps', dd:[['', 'No'], ['o-ps', 'Yes']] }) +
     fl({ label:'Reporting Unit', v:'None', ro:true }) + fl({ label:'Periodicity Conversion Rule', v:'Standard Working Hours Rate Annualized', ro:true }) +
     '</div><div class="dbtn"><span class="sc" id="b-cancel">Cancel</span><span class="pr" id="b-save">Save</span></div></div>';
+  var ndr = '<div class="dscrim" data-if="ddrw"></div><div class="drw ndr" data-if="ddrw"><div class="dh">New Document Record</div><div class="db">' +
+    '<div style="width:300px;margin-bottom:16px">' + fl({ id:'f-dt', label:'Document Type', bind:'dt', icon:'down', ddIf:'dd-dt', dd:[['', 'Adoption'], ['', 'Common law spouse affidavit'], ['o-cl', 'Compensation Letters', 'Compensation'], ['', 'Compensation Notification'], ['', 'Completion']] }) + '</div>' +
+    '<div data-if="dtyp"><div class="row3 kv"><div><small>Country</small><span>All Countries</span></div><div><small>Category</small><span>Compensation</span></div><div><small>Tags</small><span>Employment</span></div></div>' +
+    '<div class="kv"><small>Description</small></div><div class="desc">This document type should be used for any letters that are related to an employee\'s compensation.<br>Please use the following naming convention for the "name" field: Annual increase letter, Bonus letter, Interim pay letter, Salary increase letter</div>' +
+    '<p class="gq">Attachments</p><div class="gatt" id="f-datt">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div>' +
+    '<div class="gfile" data-in="dfile">' + I('doc') + 'Bonus and Supplement Letter - Morgan Hale (signed).pdf</div>' +
+    '<div class="row3" style="margin-top:16px">' + fl({ id:'f-dn', label:'Name', bind:'dn' }) + fl({ label:'From Date', v:'12/1/26', icon:'cal' }) + fl({ id:'f-diss', label:'Issued On', bind:'diss', icon:'cal' }) + '</div>' +
+    '<p class="gq">Issuing Comments</p><div class="icm">Issuing Comments</div></div></div>' +
+    '<div class="dbtn"><span class="sc">Cancel</span><span class="pr" id="d-add">Add</span></div></div>';
   return C.page('flow', '<div class="icl"><div class="ick">Individual Compensation</div><div class="ich2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>Additional Compensation</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
-    '<div class="icb2" data-if="!p2"><span class="addb" id="b-add">' + I('plus') + 'Add</span>' +
+    '<div class="icb2" data-if="!pd !p2"><span class="addb" id="b-add">' + I('plus') + 'Add</span>' +
     '<div class="empty" data-if="!saved1 !prior">After individual compensations are added, you can see them here.</div>' +
     '<div class="pitem" id="plist1" data-if="saved1"><div class="pt">Add One-Time or Recurring Payment</div><div class="po"><i></i>Bonus</div><div class="pdt">12/1/26-12/31/26</div>' +
     '<div class="pg"><span><small>Amount</small>USD 500.00</span><span><small>Processing Type</small>Once</span></div><span class="more">&middot;&middot;&middot;</span></div>' +
@@ -243,10 +265,14 @@ function acFlow(P){
     '<div class="pitem" id="prior" data-if="prior"><div class="pdt" style="color:#161513;font-weight:600">&bull; 9/15/26-</div>' +
     '<div class="pg"><span><small>Value</small>USD 300.00</span><span><small>Processing Type</small>Once</span></div></div>' +
     '<div><span class="plink2" id="l-prior">Show prior compensation</span></div></div>' +
+    '<div class="icb" id="secd" data-if="pd !p2" style="width:700px"><span class="addb" id="f-dadd">' + I('plus') + 'Add</span>' +
+    '<div class="dempty" data-if="!drec">After you add a document record, you can view it here.</div>' +
+    '<div class="drec" id="g-drec" data-if="drec"><b>Bonus Letter</b><small>Compensation Letters &middot; Issued On 12/16/26 &middot; Bonus and Supplement Letter - Morgan Hale (signed).pdf</small></div>' +
+    '<div class="dtoast" data-if="dtoast">' + I('checkc') + 'Document record created</div></div>' +
     '<div class="icb" id="sec2" data-if="p2" style="width:700px"><p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
-    '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att1">' + I('doc') + 'Approved compensation request - Morgan Hale.pdf</div></div>' +
-    '<div class="icbtn"><span class="lk">Cancel</span><span class="sc" id="b-cont" data-if="!p2">Continue</span><span class="pr" id="b-sub">Submit</span></div></div>' +
-    '<div class="icside"><div class="ct"><span data-if="!p2">1</span><span data-if="p2">2</span><small> | 2</small></div><ul><li data-cls="!p2:on">Additional Compensation</li><li data-cls="p2:on">Comments and Attachments</li></ul></div>' + drawer); }
+    '<p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att1">' + I('doc') + 'Bonus and Supplement Letter - Morgan Hale (signed).pdf</div></div>' +
+    '<div class="icbtn"><span class="lk">Cancel</span><span class="sc" id="b-cont" data-if="!pd !p2">Continue</span><span class="sc" id="b-cont2" data-if="pd !p2">Continue</span><span class="pr" id="b-sub">Submit</span></div></div>' +
+    '<div class="icside"><div class="ct"><span data-if="!pd !p2">1</span><span data-if="pd !p2">2</span><span data-if="p2">3</span><small> | 3</small></div><ul><li data-cls="!pd !p2:on">Additional Compensation</li><li data-cls="pd !p2:on">Document Records</li><li data-cls="p2:on">Comments and Attachments</li></ul></div>' + drawer + ndr); }
 function cbm2(){ return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
   C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
     { id:'r-tx', cells:['<b>Individual Compensation: Morgan Hale</b>', '12/16/2026', 'Pending approval', 'Business Officer'] },
@@ -263,7 +289,7 @@ VIDEO.add(empInfo(P, [['Bonus', 'USD 500.00, 12/1/2026 to 12/31/2026, Once'], ['
 VIDEO.addCard(blk('intro', 'HCM Academy · Individual Compensation', '<h1>Add additional <em>compensation</em></h1>', 'Anything paid outside regular salary or an hourly rate. Same steps every time: only the plan and the option change.'));
 VIDEO.addCard(gold('plans', 'Pick the plan', 'Four plans. Pick by what you are paying.', [['One-time or recurring', 'Add One-Time or Recurring Payment', 'A bonus, relocation, separation pay, a sign-on bonus.'],
   ['Extra duties', 'Add Staff Supplement', 'Administrative, interim appointment, or temporary.'], ['No salary', 'Annual Base Benefit Rate', 'The ABBR, for someone active or on leave with no salary.'], ['Not cash', 'Record Taxable Item', 'A taxable gift or item, such as a gift card.']]));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Amount is gross. Net is take-home. Never both.</li><li>Ongoing supplements keep paying until someone ends them. Set a reminder.</li><li>Attach the approved document, then load it to Document Records.</li></ol>'));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>Amount is gross. Net is take-home. Never both.</li><li>Ongoing supplements keep paying until someone ends them. Set a reminder.</li><li>Add the approved document in the transaction: Document Records, and Comments and Attachments.</li></ol>'));
 
 var openPlan = function(){ cam('#f-plan', 1.35, 260, 120); move('#f-plan', .8); click(function(){ flag('dd-plan'); }); wait(.5); };
 var resetD = function(){ ['plan', 'opt', 'start', 'end', 'amt', 'net'].forEach(function(k){ val(k, ''); }); ['optd', 'pone', 'psup', 'ptax', 'showend'].forEach(function(k){ flag(k, false); }); };
@@ -312,8 +338,14 @@ capS(15, 'Record Taxable Item: a non-cash item they are taxed on, such as a gift
 move('#o-p4', .6); click(function(){ flag('dd-plan', false); val('plan', 'Record Taxable Item'); }); wait(.4);
 move('#f-opt', .8); click(function(){ flag('dd-o4'); }); wait(.6); hl('#o-gift'); wait(1.2); mark(15, '#o-gift'); hold(-.3); hl(null);
 click(function(){ flag('dd-o4', false); }); press('#b-cancel', function(){ flag('drw', false); resetD(); }, .6); camTo(null, 1, .5); wait(.3);
-capS(16, 'Continue, attach the approved document, and Submit. Then load it to Document Records.');
-submitFlow('Holiday bonus, and administrative supplement for added program duties. Approved request attached.'); mark(16, '#sec2'); hold(-.3);
+capS(16, 'Continue. Add the document in Document Records, attach it in Comments and Attachments, and Submit.');
+camTo(null, 1, .6); press('#b-cont', function(){ flag('pd'); }, .7); wait(.3); cam('#secd', 1.3, 60, 40);
+press('#f-dadd', function(){ flag('ddrw'); }, .7); camTo(null, 1, .5); wait(.3);
+move('#f-dt', .7); click(function(){ flag('dd-dt'); }); wait(.7); move('#o-cl', .6); click(function(){ flag('dd-dt', false); val('dt', 'Compensation Letters'); flag('dtyp'); }); wait(.6);
+press('#f-datt', function(){ flag('dfile'); }, .7); wait(.3); fill('#f-dn', 'dn', 'Bonus Letter', .7); fill('#f-diss', 'diss', '12/16/26', .6); wait(.2);
+press('#d-add', function(){ flag('ddrw', false); flag('drec'); flag('dtoast'); }, .7); wait(.3); cam('#secd', 1.3, 60, 40); hl('#g-drec'); wait(1.0); hl(null); mark(16, '#g-drec'); flag('dtoast', false);
+camTo(null, 1, .6); press('#b-cont2', function(){ flag('pd', false); flag('p2'); }, .7); wait(.3); cam('#sec2', 1.3, 60, 40);
+fill('#f-com', 'com', 'Holiday bonus, and administrative supplement for added program duties. Signed letter attached.', 1.2); press('#f-att', function(){ flag('att1'); }, .7); wait(.4); hold(-.3);
 camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(1.0); flag('toast', false);
 capS(17, 'Approval: Business Officer, then HRIS, then payroll. Track it in Created by Me.');
 scene('cbm'); wait(.6); hl('#r-tx'); wait(.9); hl(null); flag('apch'); wait(1.4); hl('#ap1'); wait(.8); mark(17, '#apch'); hold(-.3); hl(null);

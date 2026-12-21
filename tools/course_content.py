@@ -1010,3 +1010,5 @@ qa_round3_dec18.apply(COURSES, VERIFY)   # final QA: toggle wording without colo
 import what_to_attach_dec21
 what_to_attach_dec21.apply(COURSES, VERIFY)   # What to attach: attach once, Oracle places it in Document Records; spotlight only (Dec 21, 2026)
 what_to_attach_dec21.reword_table(COURSES)
+import document_records_dec21
+document_records_dec21.apply(COURSES, VERIFY)   # the other payroll courses follow the new Document Records process: add it in the transaction, no separate upload (Dec 21, 2026)

@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script (Dec 16, 2026), from the HCM recording Managing Additional Compensation in Payroll Systems and the three courses it replaces, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i starts. FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element.",
+  "note": "One read of the whole script (Dec 16, 2026), from the HCM recording Managing Additional Compensation in Payroll Systems and the three courses it replaces, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i starts. FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 21, 2026: paragraphs 17 and 20 re-read in ac-dr-dec21.mp3 (one take, cut by align.py) for the new Document Records process: add the document in the transaction's Document Records section and in Comments and Attachments; it flows into the employee's Document Records only once approved.",
   "script": [
     "Add additional compensation. Anything you pay outside someone's regular salary or hourly rate goes in Individual Compensation: a bonus, a supplement, an allowance, or a taxable item. The steps are the same every time. Only the plan and the option change.",
     "Pick the plan by what you're paying. Add One-Time or Recurring Payment, for a bonus or an allowance. Add Staff Supplement, for extra duties over a period. Annual Base Benefit Rate, the A B B R, for someone with no salary. Or Record Taxable Item, for something taxable that isn't cash.",
@@ -18,10 +18,10 @@
     "The start date is the date you enter it. No known end? Leave Ongoing on, and set a reminder to end it. Known end? Turn Ongoing off, and enter the end date. Periodicity is Periodically. Here, two hundred fifty dollars a month. Save.",
     "Annual Base Benefit Rate is the A B B R. Use it for someone in an active or leave status with no salary.",
     "Record Taxable Item is for something taxable the employee received that isn't cash, such as a ten dollar gift card. Pick the matching option, here Taxable Gift, and enter its value.",
-    "Click Continue. Add a comment, attach the approved supporting document, and submit. Then load the same document to the employee's Document Records. Both places are required.",
+    "Click Continue. This transaction now has its own Document Records section. Select Add, choose the document type, for example Compensation Letters, and drag and drop the approved document. Name it, enter the issued on date, and select Add. Then continue to Comments and Attachments. Add a comment, attach the same document, and submit. That's easier than before: you don't upload it again afterward. Once the transaction is approved, and only if it's approved, the document flows into the employee's Document Records. If it's rejected, it doesn't.",
     "Approval goes to the Business Officer, then H R I S, then payroll. Track it in Created by Me.",
     "After approval, open Employment Info, and check that each payment shows correctly on its effective date.",
-    "Three things to remember. Amount is gross, and Net is take-home: never fill in both. Ongoing supplements keep paying until someone ends them. And attach the approved document, then load it to Document Records."
+    "Three things to remember. Amount is gross, and Net is take-home: never fill in both. Ongoing supplements keep paying until someone ends them. And add the approved document inside the transaction, in Document Records and in Comments and Attachments."
   ],
   "clips": [
     [
@@ -90,8 +90,9 @@
       196.8
     ],
     [
-      196.89,
-      211.13
+      0.0,
+      37.95,
+      "ac-dr-dec21.mp3"
     ],
     [
       211.35,
@@ -102,8 +103,9 @@
       222.9
     ],
     [
-      223.47,
-      238.92
+      38.51,
+      56.64,
+      "ac-dr-dec21.mp3"
     ]
   ],
   "locked": true
