@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <title>What to attach explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). A walkthrough of Change Salary in Oracle, after the HCM recording "Example of New Document Attachment Process for Payroll Changes" (Dec 17, 2026) and the look of Vanderbilt's production instance in the HCM recordings. Every page is redrawn; names and numbers are fictional. -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A walkthrough of Change Salary in Oracle in the order of the "Payroll-Impacting Documentation Requirements" one-pager (Dec 21, 2026): attach in Comments and Attachments, submit, then load the same document to Document Records and the look of Vanderbilt's production instance in the HCM recordings. Every page is redrawn; names and numbers are fictional. -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* gold title cards, after the recording */
@@ -287,7 +287,7 @@ function action(det, item){ press('#' + det + '-kb', function(){ flag(det + '-me
   hl('#' + det + '-m-' + slug(item)); wait(.6); }
 
 
-VIDEO.set({ H:1700, steps:14 });
+VIDEO.set({ H:1700, steps:13 });
 var P = { ini:'RB', c:'#7A4A2E', name:'Riley Bennett', title:'Development Officer IC2', num:'3058214' };
 var G = { kick:'Change Salary', P:P, list:['When and Why', 'Salary Details', 'Document Records', 'Comments and Attachments'] };
 var FILE = 'Annual Increase Letter - Riley Bennett (signed).pdf';
@@ -344,7 +344,7 @@ VIDEO.add(gpage('g1', G, 1, '<div class="row2" id="g-when">' +
 VIDEO.add(gpage('g2', G, 2, salBody(), B('g2', true)));
 VIDEO.add(gpage('g3', G, 3, '<div id="g-doc"><span class="dadd" id="f-dadd">' + I('plus') + 'Add</span><div class="dempty" data-if="!drec">After you add a document record, you can view it here.</div>' +
   '<div class="drec" id="g-drec" data-if="drec"><b>Compensation Letters</b><small>Annual Increase Letter</small></div></div>' +
-  '<div class="dtoast" data-if="dtoast">' + I('checkc') + 'Document record created</div>', B('g3', true)).replace('<div class="side">', drawer() + '<div class="side">'));
+  '<div class="dtoast" data-if="dtoast">' + I('checkc') + 'Document record created</div>', B('g3', true)));
 VIDEO.add(gpage('g4', G, 4, '<p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
   '<div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div>' +
   '<div class="gurl">' + fl({ label:'URL' }) + '<span class="ubtn">Add URL</span></div><div class="gfile" data-in="att1">' + I('doc') + E(FILE) + '</div>', B('g4', true)));
@@ -360,7 +360,7 @@ pages.push({ pre:'What it must ', em:'support', post:'.', lines:['The approved a
 pages.push({ pre:'One document, two ', em:'locations', post:'.', lines:['Attach it to the transaction, in Comments and Attachments.', 'Load the same document to Document Records. Both are required.'],
   art:C.doc({ kicker:'Step 3', title:'Where to upload in Oracle', rows:[['1 Transaction', 'Comments and Attachments', 'st-3', .6], ['2 Document Records', 'Our Workforce > Show More > Document Records', 'st-3', .9], ['Both required', 'Attaching does not replace Document Records', 'st-3', 1.2]] }) });
 pages.push({ pre:'Every other transaction: ', em:'the table', post:'.', lines:['The document each course names, by category, and its status today.', 'To confirm? Ask your FUM or PCB consultant before you submit.'],
-  art:C.doc({ kicker:'Step 14', title:'Status today', rows:[['Required', 'The course says you need it', 'st-5', .6], ['Attach', 'Attach or file it', 'st-5', .9], ['If finance asks', 'Your finance approver decides', 'st-5', 1.2], ['To confirm', 'Ask before you submit', 'st-5', 1.5]] }) });
+  art:C.doc({ kicker:'Step 13', title:'Status today', rows:[['Required', 'The course says you need it', 'st-5', .6], ['Attach', 'Attach or file it', 'st-5', .9], ['If finance asks', 'Your finance approver decides', 'st-5', 1.2], ['To confirm', 'Ask before you submit', 'st-5', 1.5]] }) });
 VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Know what to <em>attach</em></h1>', 'Supporting documentation is required whenever a transaction changes an employee\'s pay or payroll schedule. One document, two required locations.'));
 VIDEO.addCard(C.board({ id:'board', steps:['Required when', 'Must support', 'Two locations', 'In Oracle', 'Other transactions'], pages:[pages[0], pages[1], pages[2], pages[2], pages[3]] }));
 VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>A change to pay or the payroll schedule needs a supporting document.</li><li>Both locations: the transaction and Document Records.</li><li>Final, signed, approved, and matching what you enter in Oracle.</li></ol><div class="meta" style="position:static;margin-top:40px">Not sure? Ask your FUM or PCB consultant</div>'));
@@ -388,40 +388,33 @@ val('cur', '81,542.63 USD Annually'); val('curd', '+2,757.46 ( +3.50% )'); val('
 capS(7, 'Salary Details: choose the salary basis, enter the new salary amount, then Continue.');
 gcam('#g-sal', 1.25, 150, 160); pickG('#f-basis', 'dd-basis', '#o-vab', function(){ setv('basis', 'VU Annual Salary Basis'); }); wait(.2); fillG('#f-samt', 'samt', '85,000.00', .8); val('aamt', '3,457.37'); val('apct', '4.24'); val('asal', '85,000.00 USD (FTE 1)'); val('afs', '85,000.00 USD');
 val('prop', '85,000.00 USD Annually'); val('propd', '+3,457.37 ( +4.24% )'); wait(.3); hl('#g-prop'); wait(1.0); hl(null); mark(7, '#g-sal'); hold(-.3);
-next('#c-g2', 'g3');
-capS(8, 'Document Records: select Add, choose Compensation Letters, and drag and drop the file.');
-press('#f-dadd', function(){ flag('drw'); }, .7); wait(.4); camTo(null, 1, .6); wait(.2);
-move('#f-dt', .7); click(function(){ flag('dd-dt'); }); wait(.9); move('#o-cl', .7); click(function(){ flag('dd-dt', false); setv('dt', 'Compensation Letters'); flag('dtyp'); }); wait(.8);
-press('#f-datt', function(){ flag('dfile'); }, .8); wait(.5); mark(8, '#f-dt'); hold(-.3);
-capS(9, 'Name it, enter the From Date and Issued On, and select Add.');
-fillG('#f-dn', 'dn', 'Annual Increase Letter', .8); fillG('#f-dfrom', 'dfrom', '12/14/26', .6); fillG('#f-diss', 'diss', '12/14/26', .6); wait(.3);
-camTo(null, 1, .7); press('#d-add', function(){ flag('drw', false); flag('drec'); flag('dtoast'); }, .7); wait(.3); hl('#g-drec'); wait(1.0); hl(null); mark(9, '#g-drec'); hold(-.3);
-flag('dtoast', false); next('#c-g3', 'g4');
-capS(10, 'Comments and Attachments: say what is changing and why, and attach the same document.');
+next('#c-g2', 'g3'); next('#c-g3', 'g4');
+capS(8, 'Comments and Attachments: attach the approved document before you submit.');
 gcam('#f-com', 1.3, 150, 80); fillG('#f-com', 'com', 'Annual increase for Riley Bennett, effective 12/14/26. Signed letter attached.', 1.4);
-press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(10); hold(-.3);
-capS(11, 'Select Submit. The document flows into Document Records once approved.');
-camTo('#s-g4', 1.15, .8, -250, -200); wait(.2); move('#s-g4', .7); hl('#s-g4'); wait(.6); mark(11, '#s-g4'); click(function(){ hl(null); }); wait(.3); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); hold(-.3);
-capS(12, 'Then check Document Records: Our Workforce, Show More, Document Records, and find the person.');
+press('#f-att', function(){ flag('att1'); }, .7); wait(.4); hl('#f-att'); wait(.8); hl(null); mark(8, '#f-att'); hold(-.3);
+capS(9, 'Select Submit. That is the first location.');
+camTo('#s-g4', 1.15, .8, -250, -200); wait(.2); move('#s-g4', .7); hl('#s-g4'); wait(.6); mark(9, '#s-g4'); click(function(){ hl(null); }); wait(.3); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); hold(-.3);
+capS(10, 'Second location: Our Workforce > Show More > Document Records > Document Records. Find the person.');
 flag('toast', false); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
 camTo('#more-document-records-document-records', 1.3, 1.0, 120, -40); wait(.4); hl('#more-document-records-document-records'); wait(.8); hl(null);
 press('#more-document-records-document-records span', null, .6); camTo(null, 1, 0); scene('drs'); wait(.3);
-cam('#dr-q', 1.4, 200, 60); fillG('#dr-q', 'drq', 'Riley Bennett', .8); flag('drres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p2'); wait(.8); mark(12, '#r-p2'); hold(-.3);
+cam('#dr-q', 1.4, 200, 60); fillG('#dr-q', 'drq', 'Riley Bennett', .8); flag('drres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p2'); wait(.8); mark(10, '#r-p2'); hold(-.3);
 hl(null); press('#r-p2-n', null, .6); scene('drd'); wait(.6);
-capS(13, 'Not there yet? Select Add and upload the same approved document. Both locations are required.');
+capS(11, 'Select Add, then upload the same approved document.');
 press('#f-dadd2', function(){ flag('drw2'); }, .7); wait(.4);
 move('#f-dt2', .7); click(function(){ flag('dd-dt2'); }); wait(.8); move('#o-cl2', .7); click(function(){ flag('dd-dt2', false); setv('dt2', 'Compensation Letters'); flag('dtyp2'); }); wait(.6);
-press('#f-datt2', function(){ flag('dfile2'); }, .8); wait(.3);
+press('#f-datt2', function(){ flag('dfile2'); }, .8); wait(.4); mark(11, '#f-dt2'); hold(-.3);
+capS(12, 'Name it, enter the From Date and Issued On, and select Add. Both locations are required.');
 fillG('#f-dn2', 'dn2', 'Annual Increase Letter', .8); fillG('#f-dfrom2', 'dfrom2', '12/14/26', .6); fillG('#f-diss2', 'diss2', '12/14/26', .6); wait(.2);
-press('#d-add2', function(){ flag('drw2', false); flag('drec2'); flag('dtoast2'); }, .7); wait(.3); hl('#g-drec2'); wait(1.0); hl(null); mark(13, '#g-drec2'); hold(-.3);
-capS(14, 'Every other transaction: use the table. To confirm? Ask your FUM or PCB consultant first.'); card('board'); stepTo(5, 5); wait(3.2); mark(14); hold(-.7);
+press('#d-add2', function(){ flag('drw2', false); flag('drec2'); flag('dtoast2'); }, .7); wait(.3); hl('#g-drec2'); wait(1.0); hl(null); mark(12, '#g-drec2'); hold(-.3);
+capS(13, 'Every other transaction: use the table. To confirm? Ask your FUM or PCB consultant first.'); card('board'); stepTo(5, 5); wait(3.2); mark(13); hold(-.7);
 seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
 
 /* system screens: start */
 /* where the narration names Oracle or UKG, show its screen (house rule) */
 VIDEO.shot("board:2", "workflow-worklists--04", "Approval history", 125, 0, 0);
 VIDEO.shot("board:3", "add-document-record--12", "Document Records", 125, 0, 0);
-VIDEO.shot("out", "what-to-attach--14", "Comments and Attachments", 125, 0, 0);
+VIDEO.shot("out", "what-to-attach--14", "Document Records", 125, 0, 0);
 /* system screens: end */
 VIDEO.run();
 </script>
