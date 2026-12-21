@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <title>What to attach explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). A walkthrough of Change Salary in Oracle in the order of the "Payroll-Impacting Documentation Requirements" one-pager (Dec 21, 2026): attach in Comments and Attachments, submit, then load the same document to Document Records and the look of Vanderbilt's production instance in the HCM recordings. Every page is redrawn; names and numbers are fictional. -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). The standard on cards, then any payroll transaction in Oracle (Dec 21, 2026, after the Dec 17 recording and course owner notes): add the document in the transaction's Document Records section and attach the same document in Comments and Attachments; once approved, and only if approved, it flows into the employee's Document Records -->
 <link rel="stylesheet" href="engine/engine.css" />
 <style>
 /* gold title cards, after the recording */
@@ -287,10 +287,11 @@ function action(det, item){ press('#' + det + '-kb', function(){ flag(det + '-me
   hl('#' + det + '-m-' + slug(item)); wait(.6); }
 
 
-VIDEO.set({ H:1700, steps:13 });
+VIDEO.set({ H:1700, steps:11 });
 var P = { ini:'RB', c:'#7A4A2E', name:'Riley Bennett', title:'Development Officer IC2', num:'3058214' };
-var G = { kick:'Change Salary', P:P, list:['When and Why', 'Salary Details', 'Document Records', 'Comments and Attachments'] };
-var FILE = 'Annual Increase Letter - Riley Bennett (signed).pdf';
+/* any payroll transaction; shown here as Change Assignment, after the Dec 17 recording's order (feedback: not only Change Salary) */
+var G = { kick:'Change Assignment', P:P, list:['When and Why', 'Assignment', 'Document Records', 'Comments and Attachments'] };
+var FILE = 'Salary Increase Letter - Riley Bennett (signed).pdf';
 
 /* person search, after Vanderbilt's screen (Change Salary, Document Records). Ids: <p>-q, bind <p>q, flag <p>res */
 function srch(id, title, p, rows){
@@ -322,7 +323,7 @@ function drawer(sx){
   return sx ? h.replace(/(id|data-if|data-in|data-bind|data-caret|data-focus)="([^"!]+)"/g, function(m, a, b){ return a + '="' + b + sx + '"'; }).replace(/data-cls="h-([a-z]+):has"/g, 'data-cls="h-$1' + sx + ':has"') : h;
 }
 
-VIDEO.add(C.home({ toast:'You submitted the salary change for Riley Bennett for approval.' }));
+VIDEO.add(C.home({ toast:'You submitted the assignment change for Riley Bennett for approval.' }));
 VIDEO.add(C.more());
 VIDEO.add(srch('css', 'Change Salary', 'cs', people('r-p')));
 VIDEO.add(srch('drs', 'Document Records', 'dr', people('r-p2')));
@@ -331,7 +332,7 @@ VIDEO.add(C.page('drd', '<div class="eband2"></div><div class="etitle">' + I('ba
   '<div class="eper"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><b>' + E(P.name) + '</b><small>' + E(P.title) + ' · Person Number ' + P.num + '</small></div></div>' +
   '<div class="ecw" style="min-height:560px"><div style="display:flex;gap:10px"><span class="dadd" id="f-dadd2">' + I('plus') + 'Add</span><span class="dadd">Download' + I('down') + '</span></div>' +
   '<div class="dempty" data-if="!drec2">After you add a document record, you can view it here.</div>' +
-  '<div class="drec" id="g-drec2" data-if="drec2"><b>Compensation Letters</b><small>Annual Increase Letter · Issued On 12/14/26</small></div></div>' +
+  '<div class="drec" id="g-drec2" data-if="drec2"><b>Compensation Letters</b><small>Salary Increase Letter · Issued On 12/14/26</small></div></div>' +
   '<div class="dtoast" data-if="dtoast2">' + I('checkc') + 'Document record created</div>' + drawer('2')));
 VIDEO.add(gpage('g1', G, 1, '<div class="row2" id="g-when">' +
   fl({ id:'f-when', label:'When does the salary change start?', bind:'when', icon:'cal', req:true }) +
@@ -343,8 +344,8 @@ VIDEO.add(gpage('g1', G, 1, '<div class="row2" id="g-when">' +
   '</div>', B('g1')));
 VIDEO.add(gpage('g2', G, 2, salBody(), B('g2', true)));
 VIDEO.add(gpage('g3', G, 3, '<div id="g-doc"><span class="dadd" id="f-dadd">' + I('plus') + 'Add</span><div class="dempty" data-if="!drec">After you add a document record, you can view it here.</div>' +
-  '<div class="drec" id="g-drec" data-if="drec"><b>Compensation Letters</b><small>Annual Increase Letter</small></div></div>' +
-  '<div class="dtoast" data-if="dtoast">' + I('checkc') + 'Document record created</div>', B('g3', true)));
+  '<div class="drec" id="g-drec" data-if="drec"><b>Compensation Letters</b><small>Salary Increase Letter</small></div></div>' +
+  '<div class="dtoast" data-if="dtoast">' + I('checkc') + 'Document record created</div>', B('g3', true)).replace('<div class="side">', drawer() + '<div class="side">'));
 VIDEO.add(gpage('g4', G, 4, '<p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
   '<div class="gatt" id="f-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div>' +
   '<div class="gurl">' + fl({ label:'URL' }) + '<span class="ubtn">Add URL</span></div><div class="gfile" data-in="att1">' + I('doc') + E(FILE) + '</div>', B('g4', true)));
@@ -357,57 +358,49 @@ pages.push({ pre:'When is a document ', em:'required', post:'?', lines:['Wheneve
   art:C.doc({ kicker:'Step 1', title:'When documentation is required', rows:[['Compensation', 'Salary or hourly rate up or down', 'st-1', .6], ['Additional pay', 'One-time or recurring', 'st-1', .9], ['Payroll frequency', 'Weekly, biweekly, semi-monthly, monthly', 'st-1', 1.2], ['Payroll basis', 'VU Hourly or VU Annual Salary Basis', 'st-1', 1.5], ['Other pay impacts', 'Retro changes to amount or timing', 'st-1', 1.8]] }) });
 pages.push({ pre:'What it must ', em:'support', post:'.', lines:['The approved amount, effective date, and transaction details you enter in Oracle.', 'Required approvals come first. Final, signed copies only.'],
   art:C.doc({ kicker:'Step 2', title:'The document supports', rows:[['Approved amount', 'Matches Oracle', 'st-2', .6], ['Effective date', 'Matches Oracle', 'st-2', .9], ['Transaction details', 'Match Oracle', 'st-2', 1.2], ['Approvals', 'Before you submit', 'st-2', 1.5]] }) });
-pages.push({ pre:'One document, two ', em:'locations', post:'.', lines:['Attach it to the transaction, in Comments and Attachments.', 'Load the same document to Document Records. Both are required.'],
-  art:C.doc({ kicker:'Step 3', title:'Where to upload in Oracle', rows:[['1 Transaction', 'Comments and Attachments', 'st-3', .6], ['2 Document Records', 'Our Workforce > Show More > Document Records', 'st-3', .9], ['Both required', 'Attaching does not replace Document Records', 'st-3', 1.2]] }) });
+pages.push({ pre:'New, and ', em:'easier', post:'.', lines:['Every payroll transaction now has a Document Records section. Add the document there and in Comments and Attachments.', 'No separate upload to Document Records afterward: adding it in the transaction replaces that step.'],
+  art:C.doc({ kicker:'Step 3', title:'Two places, one transaction', rows:[['Document Records', 'The section inside the transaction', 'st-3', .6], ['Comments and Attachments', 'The same document, for approvers', 'st-3', .9], ['Before', 'A separate upload to Document Records', 'st-3', 1.2], ['Now', 'Oracle files it once approved', 'st-3', 1.5]] }) });
+pages.push({ pre:'Any payroll ', em:'transaction', post:'.', lines:['Whatever you submit, if it changes pay or the payroll schedule, these are the requirements.', 'When is a document required? Use the Payroll-Impacting Documentation Requirements guide in this module.'],
+  art:C.doc({ kicker:'Step 4', title:'Not just one transaction', rows:[['Pay changes', 'Salary or hourly rate', 'st-4', .6], ['Additional pay', 'One-time or recurring', 'st-4', .9], ['Payroll schedule', 'Frequency or salary basis', 'st-4', 1.2], ['Retro changes', 'Amount or timing', 'st-4', 1.5]] }) });
 pages.push({ pre:'Every other transaction: ', em:'the table', post:'.', lines:['The document each course names, by category, and its status today.', 'To confirm? Ask your FUM or PCB consultant before you submit.'],
-  art:C.doc({ kicker:'Step 13', title:'Status today', rows:[['Required', 'The course says you need it', 'st-5', .6], ['Attach', 'Attach or file it', 'st-5', .9], ['If finance asks', 'Your finance approver decides', 'st-5', 1.2], ['To confirm', 'Ask before you submit', 'st-5', 1.5]] }) });
-VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Know what to <em>attach</em></h1>', 'Supporting documentation is required whenever a transaction changes an employee\'s pay or payroll schedule. One document, two required locations.'));
-VIDEO.addCard(C.board({ id:'board', steps:['Required when', 'Must support', 'Two locations', 'In Oracle', 'Other transactions'], pages:[pages[0], pages[1], pages[2], pages[2], pages[3]] }));
-VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>A change to pay or the payroll schedule needs a supporting document.</li><li>Both locations: the transaction and Document Records.</li><li>Final, signed, approved, and matching what you enter in Oracle.</li></ol><div class="meta" style="position:static;margin-top:40px">Not sure? Ask your FUM or PCB consultant</div>'));
-var CAPS = ['A document is required whenever a change affects pay or the payroll schedule.', 'It must support the approved amount, effective date, and details. Approvals first.', 'One document, two locations: the transaction and Document Records.'];
+  art:C.doc({ kicker:'Step 11', title:'Status today', rows:[['Required', 'The course says you need it', 'st-6', .6], ['Attach', 'Attach or file it', 'st-6', .9], ['If finance asks', 'Your finance approver decides', 'st-6', 1.2], ['To confirm', 'Ask before you submit', 'st-6', 1.5]] }) });
+VIDEO.addCard(blk('intro', 'HCM Academy · Costing, Records, &amp; Reporting', '<h1>Know what to <em>attach</em></h1>', 'Supporting documentation is required whenever a transaction changes an employee\'s pay or payroll schedule. Two places, both loaded inside the transaction.'));
+VIDEO.addCard(C.board({ id:'board', steps:['Required when', 'Must support', 'New and easier', 'Any transaction', 'In Oracle', 'Other transactions'], pages:[pages[0], pages[1], pages[2], pages[3], pages[3], pages[4]] }));
+VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol><li>A change to pay or the payroll schedule needs a supporting document.</li><li>Add it in the transaction: Document Records and Comments and Attachments.</li><li>Final, signed, approved, and matching what you enter in Oracle.</li></ol><div class="meta" style="position:static;margin-top:40px">Not sure? Ask your FUM or PCB consultant</div>'));
+var CAPS = ['A document is required whenever a change affects pay or the payroll schedule.', 'It must support the approved amount, effective date, and details. Approvals first.',
+  'New and easier: add it in the transaction, in Document Records and in Comments and Attachments.', 'Any payroll-impacting transaction. See the guide in this module for when it is required.'];
 seg(); scene('home'); flag('tab-wf'); card('intro'); wait(3.5); hold(-.5);
-for (var k = 1; k <= 3; k++){
+for (var k = 1; k <= 4; k++){
   capS(k, CAPS[k - 1]); if (k === 1){ card('board'); wait(.6); card('intro', false); }
-  stepTo(k, 5); wait(3.2); mark(k); hold(-.7);
+  stepTo(k, 6); wait(3.2); mark(k); hold(-.7);
 }
-/* into Oracle: Our Workforce */
-seg(); cap(0, ''); card('board', false); wait(2.6); hold(-.4);
-capS(4, 'Under Our Workforce, select Show More, then Change Salary.');
+/* into Oracle: any transaction, then its Document Records and Comments and Attachments sections (the Dec 17 recording) */
+seg(); cap(0, ''); card('board', false); wait(2.0); hold(-.4);
+capS(5, 'Initiate the transaction you need to submit, and update the changes to the assignment.');
 press('#tab-wf', function(){ flag('tab-wf'); }, .9); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-camTo('#more-compensation-change-salary', 1.3, 1.0, 120, -40); wait(.4); hl('#more-compensation-change-salary'); wait(.8); mark(4, '#more-compensation-change-salary'); hold(-.3);
-hl(null); press('#more-compensation-change-salary span', null, .6); camTo(null, 1, 0); scene('css'); wait(.3);
-capS(5, 'Search for the person and select them.');
-cam('#cs-q', 1.4, 200, 60); fillG('#cs-q', 'csq', 'Riley Bennett', .8); flag('csres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p'); wait(.8); mark(5, '#r-p'); hold(-.3);
-hl(null); press('#r-p-n', null, .6); scene('g1'); wait(.3);
-capS(6, 'When and Why: the start date, the action Change Salary, and the reason.');
-gcam('#g-when', 1.35, 150, 20); fillG('#f-when', 'when', '12/14/26', .7); wait(.2);
-pickG('#f-way', 'dd-way', '#o-cs', function(){ setv('way', 'Change Salary'); }); wait(.2);
-pickG('#f-why', 'dd-why', '#o-ai', function(){ setv('why', 'Pay Increase - Annual Increase'); }); wait(.4); mark(6, '#g-when'); hold(-.3);
-next('#c-g1', 'g2'); setv('samt', '81,542.63'); setv('aamt', '0.00'); setv('apct', '0.00'); val('asal', '81,542.63 USD (FTE 1)'); val('afs', '81,542.63 USD');
-val('cur', '81,542.63 USD Annually'); val('curd', '+2,757.46 ( +3.50% )'); val('prop', '81,542.63 USD Annually'); val('propd', '+0.00 ( +0.00% )');
-capS(7, 'Salary Details: choose the salary basis, enter the new salary amount, then Continue.');
-gcam('#g-sal', 1.25, 150, 160); pickG('#f-basis', 'dd-basis', '#o-vab', function(){ setv('basis', 'VU Annual Salary Basis'); }); wait(.2); fillG('#f-samt', 'samt', '85,000.00', .8); val('aamt', '3,457.37'); val('apct', '4.24'); val('asal', '85,000.00 USD (FTE 1)'); val('afs', '85,000.00 USD');
-val('prop', '85,000.00 USD Annually'); val('propd', '+3,457.37 ( +4.24% )'); wait(.3); hl('#g-prop'); wait(1.0); hl(null); mark(7, '#g-sal'); hold(-.3);
-next('#c-g2', 'g3'); next('#c-g3', 'g4');
-capS(8, 'Comments and Attachments: attach the approved document before you submit.');
-gcam('#f-com', 1.3, 150, 80); fillG('#f-com', 'com', 'Annual increase for Riley Bennett, effective 12/14/26. Signed letter attached.', 1.4);
-press('#f-att', function(){ flag('att1'); }, .7); wait(.4); hl('#f-att'); wait(.8); hl(null); mark(8, '#f-att'); hold(-.3);
-capS(9, 'Select Submit. That is the first location.');
-camTo('#s-g4', 1.15, .8, -250, -200); wait(.2); move('#s-g4', .7); hl('#s-g4'); wait(.6); mark(9, '#s-g4'); click(function(){ hl(null); }); wait(.3); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); hold(-.3);
-capS(10, 'Second location: Our Workforce > Show More > Document Records > Document Records. Find the person.');
+['#more-employment-change-assignment', '#more-employment-change-working-hours', '#more-employment-promote', '#more-compensation-change-salary', '#more-compensation-individual-compensation'].forEach(function(id){ camTo(id, 1.2, .8, 120, -40); hl(id); wait(.6); });
+mark(5, '#more-compensation-individual-compensation'); hold(-.3); hl(null);
+camTo(null, 1, 0); scene('g3'); wait(.4);
+capS(6, 'New: the transaction has a Document Records section. Select Add, choose the type, and drag and drop the file.');
+press('#f-dadd', function(){ flag('drw'); }, .7); wait(.4); camTo(null, 1, .6); wait(.2);
+move('#f-dt', .7); click(function(){ flag('dd-dt'); }); wait(.9); move('#o-cl', .7); click(function(){ flag('dd-dt', false); setv('dt', 'Compensation Letters'); flag('dtyp'); }); wait(.8);
+press('#f-datt', function(){ flag('dfile'); }, .8); wait(.5); mark(6, '#f-dt'); hold(-.3);
+capS(7, 'Name it, enter the From Date and Issued On, add comments if needed, and select Add. It is now part of the transaction.');
+fillG('#f-dn', 'dn', 'Salary Increase Letter', .8); fillG('#f-dfrom', 'dfrom', '12/14/26', .6); fillG('#f-diss', 'diss', '12/14/26', .6); wait(.3);
+camTo(null, 1, .7); press('#d-add', function(){ flag('drw', false); flag('drec'); flag('dtoast'); }, .7); wait(.3); hl('#g-drec'); wait(1.0); hl(null); mark(7, '#g-drec'); hold(-.3);
+flag('dtoast', false); next('#c-g3', 'g4');
+capS(8, 'Comments and Attachments: your comments, and the same document, so approvers see it in both places.');
+gcam('#f-com', 1.3, 150, 80); fillG('#f-com', 'com', 'Salary increase for Riley Bennett, effective 12/14/26. Signed letter attached.', 1.4);
+press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(8); hold(-.3);
+capS(9, 'Select Submit. Only once approved does it flow into Document Records. If rejected, it does not.');
+camTo('#s-g4', 1.15, .8, -250, -200); wait(.2); move('#s-g4', .7); hl('#s-g4'); wait(.6); mark(9, '#s-g4'); click(function(){ hl(null); }); wait(.3); camTo(null, 1, 0); scene('home'); flag('tab-wf'); flag('toast'); wait(1.0); hold(-.3);
+capS(10, 'After approval, find it: Our Workforce > Show More > Document Records. Nothing to upload.');
 flag('toast', false); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
-camTo('#more-document-records-document-records', 1.3, 1.0, 120, -40); wait(.4); hl('#more-document-records-document-records'); wait(.8); hl(null);
+camTo('#more-document-records-document-records', 1.3, 1.0, 120, -40); wait(.4); hl('#more-document-records-document-records'); wait(.6); hl(null);
 press('#more-document-records-document-records span', null, .6); camTo(null, 1, 0); scene('drs'); wait(.3);
-cam('#dr-q', 1.4, 200, 60); fillG('#dr-q', 'drq', 'Riley Bennett', .8); flag('drres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p2'); wait(.8); mark(10, '#r-p2'); hold(-.3);
-hl(null); press('#r-p2-n', null, .6); scene('drd'); wait(.6);
-capS(11, 'Select Add, then upload the same approved document.');
-press('#f-dadd2', function(){ flag('drw2'); }, .7); wait(.4);
-move('#f-dt2', .7); click(function(){ flag('dd-dt2'); }); wait(.8); move('#o-cl2', .7); click(function(){ flag('dd-dt2', false); setv('dt2', 'Compensation Letters'); flag('dtyp2'); }); wait(.6);
-press('#f-datt2', function(){ flag('dfile2'); }, .8); wait(.4); mark(11, '#f-dt2'); hold(-.3);
-capS(12, 'Name it, enter the From Date and Issued On, and select Add. Both locations are required.');
-fillG('#f-dn2', 'dn2', 'Annual Increase Letter', .8); fillG('#f-dfrom2', 'dfrom2', '12/14/26', .6); fillG('#f-diss2', 'diss2', '12/14/26', .6); wait(.2);
-press('#d-add2', function(){ flag('drw2', false); flag('drec2'); flag('dtoast2'); }, .7); wait(.3); hl('#g-drec2'); wait(1.0); hl(null); mark(12, '#g-drec2'); hold(-.3);
-capS(13, 'Every other transaction: use the table. To confirm? Ask your FUM or PCB consultant first.'); card('board'); stepTo(5, 5); wait(3.2); mark(13); hold(-.7);
+cam('#dr-q', 1.4, 200, 60); fillG('#dr-q', 'drq', 'Riley Bennett', .8); flag('drres'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p2'); wait(.5); hl(null);
+press('#r-p2-n', null, .6); scene('drd'); flag('drec2'); wait(.5); hl('#g-drec2'); wait(1.2); mark(10, '#g-drec2'); hold(-.3); hl(null);
+capS(11, 'Every other transaction: use the table. To confirm? Ask your FUM or PCB consultant first.'); card('board'); stepTo(6, 6); wait(3.2); mark(11); hold(-.7);
 seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
 
 /* system screens: start */
