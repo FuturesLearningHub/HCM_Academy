@@ -1,63 +1,18 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "Script from the course Payroll cadence (tools/payroll_cadence_dec21.py, Dec 21, 2026), built from facts other courses state. One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py; clips[i] plays when segment i of the scene starts.",
-  "script": [
-    "Payroll cadence. Vanderbilt runs more than one payroll. Non-exempt staff are paid biweekly, union employees weekly, and exempt staff monthly. Exempt staff who live outside Tennessee are paid semi-monthly when their state requires it. Each cadence has its own cutoff, and the dates are on the H R Payroll Calendar.",
-    "Start with the person. Exempt status, a union role, and, for exempt staff, living outside Tennessee decide the payroll. You don't decide exempt or non-exempt status yourself. Compensation does.",
-    "Non-exempt staff are paid biweekly. The pay period is two weeks, Sunday to Saturday, and their pay comes from submitted, approved time cards.",
-    "Union employees are paid weekly instead. In Oracle, on the hire's Payroll details, Payroll is Weekly, the overtime period is V U Weekly Time Definition, and time cards are required. The weekly pay period is Monday to Sunday.",
-    "Exempt staff are paid monthly, on Regular Monthly, from the salary on the record. The pay period is the calendar month, and there are no time cards. Faculty on a nine over twelve appointment are paid on Academic Monthly, the sixteenth to the fifteenth.",
-    "Semi-monthly pay is twice a month. Exempt employees move to it only if they live outside Tennessee and their state's rules require it. It's a small population: fewer than one hundred people across the university. Which states, and when the first run is, are still to confirm with Payroll.",
-    "For weekly and biweekly pay, the cutoff is approved time cards. In U K G, the employee submits the time card, and the line manager approves it, or you do, if the manager is unavailable, before the Monday noon deadline, in Central time. Payroll then locks the time cards to process pay. Holiday weeks move the deadline.",
-    "For monthly and semi-monthly pay, the cutoff is the H C M Transaction Cutoff. Each payroll has its own, on the calendar. A transaction counts only once it's fully approved, so leave time for every approver, and track it in Oracle, in Created by Me. Pending approvals don't pay.",
-    "Miss the cutoff, and a change that arrives after payroll is calculated is picked up as a retroactive adjustment in a later run. The person may be paid late, or need a correction. If a correction needs an off-cycle payment, you request it, and payroll decides.",
-    "Changing someone's payroll frequency affects pay, so it needs supporting documentation. Attach it to the transaction, and load the same document to the employee's Document Records in Oracle. Who starts the change when someone moves states is still to confirm with Payroll.",
-    "Two things to remember. The dates are on the H R Payroll Calendar. Don't work from memory: holidays move them. And submitted isn't enough. A time card or a transaction pays only once it's approved by its cutoff."
-  ],
-  "clips": [
-    [
-      0.0,
-      22.23
-    ],
-    [
-      22.91,
-      35.62
-    ],
-    [
-      35.95,
-      43.98
-    ],
-    [
-      44.32,
-      61.58
-    ],
-    [
-      61.98,
-      79.66
-    ],
-    [
-      80.0,
-      100.56
-    ],
-    [
-      101.05,
-      120.23
-    ],
-    [
-      120.68,
-      140.13
-    ],
-    [
-      140.57,
-      157.38
-    ],
-    [
-      157.61,
-      175.41
-    ],
-    [
-      175.97,
-      191.6
-    ]
-  ]
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "Script from the course Payroll cadence (tools/payroll_cadence_dec21.py, Dec 21, 2026, restructured from the course owner's review). One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py; clips[i] plays when segment i of the scene starts.",
+ "script": [
+  "Payroll cadence. As the H C M, you track and manage your work unit's time cards, and make sure approvals are in by the deadlines on the University's V U Payroll Calendar. Here's how: find the calendar, know the pay periods and the cutoffs, catch time card issues early, and know what happens if a deadline is missed.",
+  "First, find the V U Payroll Calendar. It's on the H R website, under Compensation, Payroll Calendar. Download the file. Your key dates are in the H C M Transaction Cutoff column. Check it every pay period, because holidays move the dates.",
+  "Next, the pay periods by employee type. Non-exempt staff are paid biweekly, two weeks from Sunday to Saturday. Union employees are paid weekly, Monday to Sunday. Exempt staff are paid monthly, for the calendar month, and exempt staff who live outside Tennessee are paid semi-monthly, where their state requires it. Faculty on a nine over twelve appointment are paid on Academic Monthly. You don't choose the group. Compensation has already placed each employee in a pay cadence group, based on their home address and their placement in the job architecture.",
+  "Know the cutoffs. Weekly and biweekly pay needs time cards approved by the Monday noon deadline, Central time. Monthly and semi-monthly pay needs transactions fully approved, not just submitted, by the H C M Transaction Cutoff. Pending approvals don't pay.",
+  "Stay aware of time card issues. In U K G, a missing punch, an exception, or a time card that hasn't been submitted will hold up pay. When you see one, contact the line manager with the employee's name, the pay period, and what's wrong, so they can fix it and approve it before the deadline.",
+  "If the manager is out, you can step in. Open the submitted time card, make the change, and Save. If the employee isn't a student, you can approve it from the same screen. And a time card that's approved, but not yet paid, can still be updated by the manager, or by you.",
+  "Now, reports. On the U K G home page, scroll down to Links. Quick Links has the reports you'll use most: Report Hub, All Timesheets, Approve Time Entries, Time Off Pending Approval, Missing Punches, and Accrual Details.",
+  "All Timesheets, By Pay Period, gives you a snapshot of who on your team has submitted their time card, and the hours they've worked. The Approval State column shows what still needs attention.",
+  "Filter and sort with the boxes at the top of the report, the filter icon, or the ellipses menu, where you can also save a view, add columns, and export. Run your reports every few days, especially before the deadline. Fixing a few issues at a time makes the cutoff far less overwhelming to review and approve.",
+  "For more reports, open the main menu, then My Reports, then Report Hub. Popular Solutions sorts them into My Team, Time Management, Accruals, and Schedule.",
+  "Finally, what if a deadline is missed? The time card or the change misses that payroll, and the employee may be paid late, or paid wrong. The fix comes in a later run, as a retroactive adjustment, or on the next scheduled paycheck. If the employee can't wait, you request an off-cycle payment, and payroll decides.",
+  "Three things to remember. Your dates are in the H C M Transaction Cutoff column of the V U Payroll Calendar. Run your U K G reports every few days. And submitted isn't enough: a time card or a transaction pays only once it's approved by its cutoff."
+ ]
 }

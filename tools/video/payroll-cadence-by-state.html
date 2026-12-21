@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <title>Payroll cadence explainer</title>
-<!-- Explainer video source (HCM Academy kit, tools/video/engine). A concept course, shown as a branded board.
-     Every line comes from the course "Payroll cadence" (tools/payroll_cadence_dec21.py), which only repeats facts other courses state. -->
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). A branded board in five sections, after the course owner's
+     review: the VU Payroll Calendar, pay periods by employee type, the cutoffs and time card issues, UKG reports, a missed deadline.
+     Every line comes from the course "Payroll cadence" (tools/payroll_cadence_dec21.py). Where the narration names UKG, the page
+     shows a redrawn UKG Ready screen (ukg-reports.html, ukg-time-cards.html); names are fictional. -->
 <link rel="stylesheet" href="engine/engine.css" />
 </head>
 <body>
@@ -14,36 +16,41 @@
 <script src="board-scene.js"></script>
 <script>
 /* system screens: start */
-/* where the narration names Oracle or UKG, show its screen (house rule) */
-VIDEO.shot("board:3", "union-employees--15", "Hire an Employee · Payroll details", 100, 0, 0);
-VIDEO.shot("board:6", "ukg-time-cards--05", "UKG · Timesheet Edit", 125, 0, 0);
-VIDEO.shot("board:7", "additional-compensation--17", "Created by Me", 125, 0, 0);
-VIDEO.shot("board:9", "what-to-attach--14", "Document Records", 125, 0, 0);
+/* where the narration names UKG, show its screen (house rule) */
+VIDEO.shot("board:4", "ukg-time-cards--05", "UKG · Timesheet Edit", 125, 0, 0);
+VIDEO.shot("board:5", "ukg-time-cards--06", "UKG · Timesheet Edit", 190, 100, 0);
+VIDEO.shot("board:6", "ukg-reports--01", "UKG · Home · Links", 165, 0, 45);
+VIDEO.shot("board:7", "ukg-reports--02", "UKG · Timesheets (By Pay Period)", 125, 0, 0);
+VIDEO.shot("board:8", "ukg-reports--03", "UKG · Timesheets (By Pay Period)", 140, 100, 0);
+VIDEO.shot("board:9", "ukg-reports--05", "UKG · Report Hub", 120, 0, 40);
+VIDEO.shot("out", "ukg-reports--02", "UKG · Timesheets (By Pay Period)", 125, 0, 0);
 /* system screens: end */
 boardScene({ eyebrow:'HCM Academy · Payroll & Timekeeping', pre:'Payroll ', em:'cadence', post:'.',
-  p:'Non-exempt staff are paid biweekly, union employees weekly, and exempt staff monthly. Exempt staff who live outside Tennessee are paid semi-monthly when their state requires it.', meta:'Dates: the HR/Payroll Calendar',
-  rail:['Start with the person', 'Biweekly', 'Weekly', 'Monthly', 'Semi-monthly', 'Time card cutoff', 'Transaction cutoff', 'If you miss it', 'Changing the payroll'],
+  p:"As the HCM, you track and manage your work unit's time cards, and make sure approvals are in by the deadlines on the VU Payroll Calendar.", meta:'Dates: the VU Payroll Calendar',
+  rail:['Find the calendar', 'Pay periods', 'Know the cutoffs', 'Catch issues', 'Manager out?', 'Quick Links', 'Timesheets report', 'Every few days', 'Report Hub', 'If you miss it'],
   pages:[
-    { pre:'Start with the ', em:'person', post:'.', lines:['Exempt status, a union role, and where an exempt employee lives decide the payroll.', 'Compensation decides exempt or non-exempt, not you.'],
-      art:B.doc(1, 'Who is paid when', 'Four cadences', [['Non-exempt staff', 'Biweekly'], ['Union employees', 'Weekly'], ['Exempt staff', 'Monthly'], ['Exempt staff living outside Tennessee', 'Semi-monthly, where the state requires it']]) },
-    { pre:'Non-exempt staff: ', em:'biweekly', post:'.', lines:['Two weeks, Sunday to Saturday.', 'Paid from submitted, approved time cards.'],
-      art:B.doc(2, 'Non-exempt staff', 'Biweekly', [['Pay period', 'Two weeks, Sunday to Saturday'], ['Pay comes from', 'Approved time cards']]) },
-    { pre:'Union employees: ', em:'weekly', post:'.', lines:['Payroll Weekly, VU Weekly Time Definition, time cards required.', 'The weekly pay period is Monday to Sunday.'],
-      art:B.doc(3, 'Union employees', 'Weekly', [['Payroll', 'Weekly'], ['Overtime period', 'VU Weekly Time Definition'], ['Time cards', 'Required'], ['Pay period', 'Monday to Sunday']]) },
-    { pre:'Exempt staff: ', em:'monthly', post:'.', lines:['Paid a salary on Regular Monthly, from the salary on the record.', 'No time cards.'],
-      art:B.doc(4, 'Exempt staff', 'Monthly', [['Payroll', 'Regular Monthly'], ['Pay period', 'The calendar month'], ['Time cards', 'None'], ['Faculty, 9 over 12', 'Academic Monthly, the 16th to the 15th']]) },
-    { pre:'Outside Tennessee: ', em:'semi-monthly', post:'.', lines:['Only for exempt staff who live outside Tennessee, where the state requires it.', 'Fewer than 100 people across the university.'],
-      art:B.lines(5, 'Semi-monthly', 'Twice a month', [[1, 'Exempt, and living outside Tennessee'], [1, "Only where the state's rules require it"], [1, 'Added on the 2027 HR/Payroll Calendar'], [0, 'To confirm with Payroll: which states, and the first run']]) },
-    { pre:'Weekly and biweekly: approved ', em:'time cards', post:'.', lines:['The employee submits; the line manager approves, or you do if they are unavailable.', 'Before the Monday noon deadline, in Central time.'],
-      art:B.lines(6, 'Time Card Due', 'Weekly and biweekly', [[1, 'Employee submits'], [1, 'Line manager approves (you, if they are unavailable)'], [1, 'Payroll locks the time cards to process pay'], [0, 'Holiday weeks move the deadline']]) },
-    { pre:'Monthly and semi-monthly: fully ', em:'approved', post:'.', lines:['Each payroll has its own HCM Transaction Cutoff.', 'Pending approvals do not pay.'],
-      art:B.lines(7, 'HCM Transaction Cutoff', 'Monthly and semi-monthly', [[1, 'Fully approved, not just submitted'], [1, 'Leave time for every approver; track it in Created by Me'], [0, 'To confirm with Payroll: the date for each payroll']]) },
-    { pre:'If you ', em:'miss', post:' it.', lines:['The change pays later, as a retroactive adjustment.'],
-      art:B.lines(8, 'Missed the cutoff', 'The pay waits', [[0, 'The person may be paid late.'], [0, 'Or need a correction.'], [1, 'An off-cycle payment? You request it; payroll decides.']]) },
-    { pre:'Changing the ', em:'payroll', post:'? Attach it.', lines:['A payroll frequency change affects pay: it needs supporting documentation.'],
-      art:B.doc(9, 'Payroll frequency change', 'One document, two places', [['The transaction', 'Comments and Attachments'], ['Document Records', 'The same document'], ['To confirm with Payroll', 'Who starts it when someone moves states']]) }
+    { pre:'Find the ', em:'VU Payroll Calendar', post:'.', lines:['HR website: Compensation, Payroll Calendar. Download the file.', 'Your key dates: the HCM Transaction Cutoff column.'],
+      art:B.doc(1, 'VU Payroll Calendar', 'Download the file', [['Where', 'hr.vanderbilt.edu/compensation/payroll-calendar'], ['Do', 'Download the calendar file'], ['Look at', 'The HCM Transaction Cutoff column'], ['Check', 'Every pay period: holidays move dates']]) },
+    { pre:'Pay periods by ', em:'employee type', post:'.', lines:['Compensation has already placed each employee in a pay cadence group,', 'from their home address and their place in the job architecture.'],
+      art:B.doc(2, 'Pay periods', 'By employee type', [['Non-exempt staff', 'Biweekly: two weeks, Sunday to Saturday'], ['Union employees', 'Weekly: Monday to Sunday'], ['Exempt staff', 'Monthly: the calendar month'], ['Exempt, living outside Tennessee', 'Semi-monthly, where the state requires it'], ['Faculty, 9 over 12', 'Academic Monthly: the 16th to the 15th']]) },
+    { pre:'Know the ', em:'cutoffs', post:'.', lines:['Time cards: approved by Monday noon, Central time.', 'Transactions: fully approved by the HCM Transaction Cutoff.'],
+      art:B.lines(3, 'Cutoffs', 'Submitted is not enough', [[1, 'Weekly and biweekly: time cards approved by the Monday noon deadline'], [1, 'Monthly and semi-monthly: transactions fully approved by the HCM Transaction Cutoff'], [0, 'Pending approvals do not pay']]) },
+    { pre:'Catch time card ', em:'issues', post:' early.', lines:['Missing punches, exceptions, time cards not submitted.', 'Get the line manager to fix and approve before the deadline.'],
+      art:B.lines(4, 'Time card issues', 'Tell the line manager', [[1, 'The employee, the pay period, what is wrong']]) },
+    { pre:'Manager out? You can ', em:'fix and approve', post:'.', lines:['Fix the time card and Save. Not a student? Approve it from the same screen.', 'Approved but not yet paid? You can still update it.'],
+      art:B.lines(5, 'Manager out', 'You step in', [[1, 'Fix and Save']]) },
+    { pre:'Run UKG reports: ', em:'Quick Links', post:'.', lines:['On the UKG home page, scroll down to Links.', 'Quick Links has the reports you use most.'],
+      art:B.lines(6, 'Quick Links', 'Most used reports', [[1, 'All Timesheets']]) },
+    { pre:'All Timesheets, ', em:'By Pay Period', post:'.', lines:["Who has submitted, and the hours they've worked.", 'Approval State shows what still needs attention.'],
+      art:B.lines(7, 'Timesheets', 'By Pay Period', [[1, 'Approval State']]) },
+    { pre:'Filter, sort, and run it ', em:'every few days', post:'.', lines:['Boxes at the top, the filter icon, or the ellipses menu.', 'A few fixes at a time make the cutoff less overwhelming.'],
+      art:B.lines(8, 'Reports', 'Every few days', [[1, 'Filter and sort']]) },
+    { pre:'More reports: ', em:'Report Hub', post:'.', lines:['Main menu, then My Reports, then Report Hub.', 'My Team, Time Management, Accruals, and Schedule.'],
+      art:B.lines(9, 'Report Hub', 'Popular Solutions', [[1, 'My Reports']]) },
+    { pre:'If a deadline is ', em:'missed', post:'.', lines:['It misses that payroll. The employee may be paid late, or paid wrong.', 'The fix comes later; an off-cycle payment is payroll\'s call.'],
+      art:B.lines(10, 'Missed the deadline', 'Payroll and the employee', [[0, 'The time card or change misses that payroll'], [0, 'The employee may be paid late, or paid wrong'], [1, 'Fixed later: a retroactive adjustment, or the next scheduled paycheck'], [1, 'Off-cycle payment? You request it; payroll decides']]) }
   ],
-  out:{ pre:'Two things to ', em:'remember', post:'.', items:["The dates are on the HR/Payroll Calendar. Don't work from memory; holidays move them.", "Submitted isn't enough. A time card or transaction pays only once it's approved by its cutoff."] } });
+  out:{ pre:'Three things to ', em:'remember', post:'.', items:['Your dates are in the HCM Transaction Cutoff column of the VU Payroll Calendar.', 'Run your UKG reports every few days, especially before the deadline.', "Submitted isn't enough. A time card or transaction pays only once it's approved by its cutoff."] } });
 </script>
 </body>
 </html>
