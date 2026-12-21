@@ -1,68 +1,68 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Enter costing for a person. Cuts set from the ElevenLabs word timings. Paragraphs 9 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>). FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 17: faculty and costing reviewers' edits re-voiced from fb-*.mp3. Dec 21, 2026: FUM now said \"Fumm\" (rhymes with thumb), fumm.mp3.",
-  "script": [
-    "Enter costing for a person. Use Costing for Persons to enter or change where an assignment, or a single pay element, is charged. You need the H C M role in Oracle to enter costing. Get the C O A or Poet string from your Fumm before you start.",
-    "On the Home page, go to Our Workforce, then Costing for Persons, a quick action. A person search page opens.",
-    "Costing is date-effective, so the date you search on is the date your entry applies to. Type the person's name, select Advanced Search, open Effective As-of Date, and enter the date. Use the Pay Period Begin Date, from the payroll calendar, of the period the costing should start. Then select OK, and search.",
-    "Select the person. Select the assignment or element on the left to see its costing. Then select History, at the top right, to see every past, current, and future costing period before you change anything.",
-    "To cost the assignment, select the assignment, then Actions above the tree, then Create, then Create Costing. Check the Effective Start Date above the costing lines.",
-    "To cost an element, select Actions, then Create, and add the element with Create Costing of Element. Pick the Element Name ending in Earnings Results, for example, BON Earnings Results. For an element, enter the account: five one one zero for faculty, five one two zero for staff, or five one three zero for students.",
-    "To change existing costing, select Edit, then the action. Update, for a current or future change. Correct, to fix a previous costing for its whole period. End Date, to stop it. Or Delete Record, to remove it. Check the Effective Start Date before you save.",
-    "Enter each costing line. Each line is one costing string and a percentage, and percentages must total one hundred percent. For assignment costing, leave the Account field blank. Segments don't default to zeros, so enter zeros when a segment isn't used. Oracle does not validate the strings, so check every value against what your Fumm gave you. For a Poet, enter the payroll clearing C O A, then the Project Number, Organization, Expenditure Type, and Task. Leave Allocation Type blank, always.",
-    "Select Submit. If you see a warning that percentages are under one hundred percent, select Cancel and fix them. There's no approval workflow, so you won't get a notification. After you submit, Oracle returns you to the Home page.",
-    "Run the H C M Cost Allocation Verification Plan report, in the Departmental Playbook. It lists entries with common costing errors, such as lines that don't total one hundred percent. If one of yours appears, correct it before the payroll deadline. Left uncorrected, it could affect the employee's paycheck, or send the charge to a suspense account.",
-    "Three things to remember. Costing applies to a full pay period; Oracle does not prorate. Enter current and future changes by the H C M Transaction Cutoff. And when salary was already charged to the wrong source, submit a retro. It goes to Research Finance only when a grant is affected. A retro is also needed when salary moves between C O As, or between non-sponsored projects."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Enter costing for a person. Cuts set from the ElevenLabs word timings. Paragraphs 9 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read. Paragraphs re-read on Dec 16, 2026 so F U M is said as letters (-fum<N>). FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 17: faculty and costing reviewers' edits re-voiced from fb-*.mp3. Dec 21, 2026: FUM now said \"Fumm\" (rhymes with thumb), fumm.mp3.",
+ "script": [
+  "Enter costing for a person. Use Costing for Persons to enter or change where an assignment, or a single pay element, is charged. You need the H C M role in Oracle to enter costing. Get the C O A or Poet string from your Fumm before you start.",
+  "On the Home page, go to Our Workforce, then Costing for Persons, a quick action. A person search page opens.",
+  "Costing is date-effective, so the date you search on is the date your entry applies to. Type the person's name, select Advanced Search, open Effective As-of Date, and enter the date. Use the Pay Period Begin Date, from the payroll calendar, of the period the costing should start. Then select OK, and search.",
+  "Select the person. Select the assignment or element on the left to see its costing. Then select History, at the top right, to see every past, current, and future costing period before you change anything.",
+  "To cost the assignment, select the assignment, then Actions above the tree, then Create, then Create Costing. Check the Effective Start Date above the costing lines.",
+  "To cost an element, select Actions, then Create, and add the element with Create Costing of Element. Pick the Element Name ending in Earnings Results, for example, BON Earnings Results. For an element, enter the account: five one one zero for faculty, five one two zero for staff, or five one three zero for students.",
+  "To change existing costing, select Edit, then the action. Update, for a current or future change. Correct, to fix a previous costing for its whole period. End Date, to stop it. Or Delete Record, to remove it. Check the Effective Start Date before you save.",
+  "Enter each costing line. Each line is one costing string and a percentage, and percentages must total one hundred percent. For assignment costing, leave the Account field blank. Segments don't default to zeros, so enter zeros when a segment isn't used. Oracle does not validate the strings, so check every value against what your Fumm gave you. For a Poet, enter the payroll clearing C O A, then the Project Number, Organization, Expenditure Type, and Task. Leave Allocation Type blank, always.",
+  "Select Submit. If you see a warning that percentages are under one hundred percent, select Cancel and fix them. There's no approval workflow, so you won't get a notification. After you submit, Oracle returns you to the Home page.",
+  "Run the H C M Cost Allocation Verification Plan report, in the Departmental Playbook. It lists entries with common costing errors, such as lines that don't total one hundred percent. If one of yours appears, correct it before the payroll deadline. Left uncorrected, it could affect the employee's paycheck, or send the charge to a suspense account.",
+  "Three things to remember. Costing applies to a full pay period; Oracle does not prorate. Enter current and future changes by the H C M Transaction Cutoff. And when salary was already charged to the wrong source, submit a retro. It goes to Research Finance only when a grant is affected. A retro is also needed when salary moves between C O As, or between non-sponsored projects."
+ ],
+ "clips": [
+  [
+   65.35,
+   82.19,
+   "fumm.mp3"
   ],
-  "clips": [
-    [
-      65.35,
-      82.19,
-      "fumm.mp3"
-    ],
-    [
-      18.66,
-      27.24
-    ],
-    [
-      27.24,
-      48.82
-    ],
-    [
-      48.82,
-      63.16
-    ],
-    [
-      63.16,
-      75.32
-    ],
-    [
-      75.32,
-      99.6
-    ],
-    [
-      99.6,
-      118.88
-    ],
-    [
-      82.97,
-      117.16,
-      "fumm.mp3"
-    ],
-    [
-      146.92,
-      162.0
-    ],
-    [
-      211.27,
-      236.14,
-      "fb-costing.mp3"
-    ],
-    [
-      236.56,
-      262.43,
-      "fb-costing.mp3"
-    ]
+  [
+   18.66,
+   27.24
   ],
-  "locked": true
+  [
+   27.24,
+   48.82
+  ],
+  [
+   48.82,
+   63.16
+  ],
+  [
+   63.16,
+   75.32
+  ],
+  [
+   75.32,
+   99.6
+  ],
+  [
+   99.6,
+   118.88
+  ],
+  [
+   82.97,
+   117.16,
+   "fumm.mp3"
+  ],
+  [
+   146.92,
+   162.0
+  ],
+  [
+   212.01,
+   234.18,
+   "fb-costing.mp3"
+  ],
+  [
+   234.37,
+   262.18,
+   "fb-costing.mp3"
+  ]
+ ],
+ "locked": true
 }

@@ -240,13 +240,19 @@ VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, 
   '<div class="einfo" style="top:262px"><div class="ecard" id="ec" style="width:600px"><h4>Salary</h4><dl><dt>Salary Basis</dt><dd>VU Annual Salary Basis</dd><dt>Annual Salary</dt><dd>62,000.00 USD</dd><dt>Effective</dt><dd>12/1/2026</dd></dl></div></div>'));
 VIDEO.addCard(blk('intro', 'HCM Academy · Payroll &amp; Compensation', '<h1>Get pay right: your role, the rules, and the common <em>errors</em></h1>', "HCMs don't run payroll. Your job is getting records and time cards right so payroll can run cleanly."));
 VIDEO.addCard(blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', "<ol><li>HCMs can't run or rerun payroll. That is payroll's job.</li><li>Pending approvals do not pay. A change still waiting at cutoff misses that payroll.</li><li>Found an error after payroll ran? Bring payroll the facts. Don't correct the pay yourself.</li></ol>"));
+VIDEO.addCard(blk('sA', 'Get pay right · Section 1 of 5', '<h1>Your <em>role</em></h1>', 'What you own, so payroll can pay.'));
+VIDEO.addCard(blk('sB', 'Get pay right · Section 2 of 5', '<h1>Pay <em>rules</em></h1>', 'Who they apply to, overtime, holidays and shift differentials, on-call time, and your weekly review.'));
+VIDEO.addCard(blk('sC', 'Get pay right · Section 3 of 5', '<h1>How pay is <em>processed</em></h1>', 'How a change you make in Oracle becomes a paycheck.'));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-var curB = null;
-function showB(s){ if (curB === s) return; card('b' + s); wait(.3); if (curB) card('b' + curB, false); else card('intro', false); curB = s; }
+var curB = null, curS = null;
+function showB(s){ if (curB === s) return; card('b' + s); wait(.3); if (curB) card('b' + curB, false); else card('intro', false); if (curS){ card(curS, false); curS = null; } curB = s; }
+/* section intros (Dec 21 notes): a title card and one spoken line before each section that has no lead-in of its own */
+function secIntro(s){ seg(); cap(0, ''); card('s' + s); wait(.3); if (curB){ card('b' + curB, false); curB = null; } else card('intro', false); curS = 's' + s; wait(2); hold(-.3); }
 function hideB(){ if (curB) card('b' + curB, false); curB = null; }
+var SECI = { A:1, B:5, C:10 };
 DATA.forEach(function(d){
-  var k = d.k; capS(k, d.cap);
+  var k = d.k; if (SECI[d.sec] === k) secIntro(d.sec); capS(k, d.cap);
   if (!d.o){ showB(d.sec); stepTo(k, 28); wait(3.2); mark(k); hold(-.7); return; }
   stepTo(k, 28); hideB();
   if (k === 11){ scene('cbm'); wait(.6); hl('#r-tx'); wait(.6); flag('ee-on'); wait(.8); cam('#r-tx', 1.2, 200, 80); mark(11, '#r-tx'); wait(.6); hl(null); }

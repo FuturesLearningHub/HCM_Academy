@@ -1,50 +1,50 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Reporting 301. Cuts set from the ElevenLabs word timings. Dec 18, 2026: paragraph 7 re-voiced (qa-dec18.mp3) after independent QA.",
-  "script": [
-    "Build your own analysis. When no existing report answers your question, you can build an O T B I analysis from a subject area. Start from the smallest set of columns that answers the question, and test it against records you know.",
-    "In Reports and Analytics, choose Create, then Analysis. Pick the Oracle H C M subject area that matches your question. Oracle H C M subject areas end in Real Time, for example, Workforce Management, Worker Assignment Real Time.",
-    "On the Criteria tab, add only the columns you need. Expand folders in the Subject Areas pane, and drag columns to Selected Columns. Use one subject area when you can; combining areas works only when they share dimensions such as Worker or Business Unit.",
-    "Add filters to limit rows, from the Filters pane or a column's menu, such as assignment status or business unit. Check whether filters combine with AND or OR.",
-    "If others will run it for different values, add prompts. On the Prompts tab, add prompts so users can pick a department or date at run time, instead of editing filters.",
-    "Check results against known records. Open the Results tab, and spot-check several people against Employment Info before you rely on the numbers.",
-    "Save the analysis in My Folders. Only you can see it. Reports for others to use belong in Shared Folders, Custom, which needs the right permissions.",
-    "Two things to remember. Hiding a column is not security: data security comes from Oracle roles, and every viewer sees only what their roles allow. And if you do not see Create, Analysis, you may not have a B I author role."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Reporting 301. Cuts set from the ElevenLabs word timings. Dec 18, 2026: paragraph 7 re-voiced (qa-dec18.mp3) after independent QA.",
+ "script": [
+  "Build your own analysis. When no existing report answers your question, you can build an O T B I analysis from a subject area. Start from the smallest set of columns that answers the question, and test it against records you know.",
+  "In Reports and Analytics, choose Create, then Analysis. Pick the Oracle H C M subject area that matches your question. Oracle H C M subject areas end in Real Time, for example, Workforce Management, Worker Assignment Real Time.",
+  "On the Criteria tab, add only the columns you need. Expand folders in the Subject Areas pane, and drag columns to Selected Columns. Use one subject area when you can; combining areas works only when they share dimensions such as Worker or Business Unit.",
+  "Add filters to limit rows, from the Filters pane or a column's menu, such as assignment status or business unit. Check whether filters combine with AND or OR.",
+  "If others will run it for different values, add prompts. On the Prompts tab, add prompts so users can pick a department or date at run time, instead of editing filters.",
+  "Check results against known records. Open the Results tab, and spot-check several people against Employment Info before you rely on the numbers.",
+  "Save the analysis in My Folders. Only you can see it. Reports for others to use belong in Shared Folders, Custom, which needs the right permissions.",
+  "Two things to remember. Hiding a column is not security: data security comes from Oracle roles, and every viewer sees only what their roles allow. And if you do not see Create, Analysis, you may not have a B I author role."
+ ],
+ "clips": [
+  [
+   0,
+   15.48
   ],
-  "clips": [
-    [
-      0,
-      15.48
-    ],
-    [
-      15.48,
-      33.4
-    ],
-    [
-      33.4,
-      51.48
-    ],
-    [
-      51.52,
-      63.08
-    ],
-    [
-      63.08,
-      74.36
-    ],
-    [
-      74.44,
-      84.24
-    ],
-    [
-      84.24,
-      95.64
-    ],
-    [
-      93.48,
-      108.8,
-      "qa-dec18.mp3"
-    ]
+  [
+   15.48,
+   33.4
   ],
-  "locked": true
+  [
+   33.4,
+   51.48
+  ],
+  [
+   51.52,
+   63.08
+  ],
+  [
+   62.91,
+   74.02
+  ],
+  [
+   74.33,
+   83.72
+  ],
+  [
+   84.24,
+   95.64
+  ],
+  [
+   93.48,
+   108.8,
+   "qa-dec18.mp3"
+  ]
+ ],
+ "locked": true
 }

@@ -1,55 +1,55 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts.",
-  "script": [
-    "Background checks. Most hires need a background check before they can start. For staff on a requisition, it runs through recruiting automatically. Your part is setting it up correctly on the requisition, and waiting for clearance before you convert.",
-    "Set it up on the requisition. In Details, mark Fingerprint Required if the role needs it. In Configuration, in the background check section, click Add, set Partner Name to HireRight, and User Account to V A N zero zero zero for anywhere except New York, or V A N zero nine for New York. Then click Select.",
-    "New York has its own order. New York requires non-criminal checks before any conditional offer. New York requisitions use the New York candidate selection process, because its workflow has application statuses the standard one doesn't, and the account V A N zero nine.",
-    "The recruiter picks the packages at the offer. Which checks run depends on the person. For example, an existing employee may only need a motor vehicle record check. So when the packages pop-up opens, close it without picking a package, and save.",
-    "The pre-employment background check team, PEBC, marks the check cleared. That creates the pending worker, and PEBC emails you that the person is clear to start.",
-    "Then convert the pending worker. Only convert after the clear to start email. P E B C also records citizenship, which you'll need during conversion: the video link in the clearance email shows where to find it in Oracle.",
-    "Not on a requisition? For populations hired without a requisition, request the background check through the Compliance Request Form.",
-    "Three things to remember. Marking works with minors doesn't start a protection of minors check by itself. For a current employee, submit the Compliance Request Form; for a new hire, the recruiter selects the package. If you're not sure where a candidate stands, ask central recruiting before you create a direct hire. And to convert a pending worker who isn't in your Pending Workers list yet, contact P E B C."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts.",
+ "script": [
+  "Background checks. Most hires need a background check before they can start. For staff on a requisition, it runs through recruiting automatically. Your part is setting it up correctly on the requisition, and waiting for clearance before you convert.",
+  "Set it up on the requisition. In Details, mark Fingerprint Required if the role needs it. In Configuration, in the background check section, click Add, set Partner Name to HireRight, and User Account to V A N zero zero zero for anywhere except New York, or V A N zero nine for New York. Then click Select.",
+  "New York has its own order. New York requires non-criminal checks before any conditional offer. New York requisitions use the New York candidate selection process, because its workflow has application statuses the standard one doesn't, and the account V A N zero nine.",
+  "The recruiter picks the packages at the offer. Which checks run depends on the person. For example, an existing employee may only need a motor vehicle record check. So when the packages pop-up opens, close it without picking a package, and save.",
+  "The pre-employment background check team, PEBC, marks the check cleared. That creates the pending worker, and PEBC emails you that the person is clear to start.",
+  "Then convert the pending worker. Only convert after the clear to start email. P E B C also records citizenship, which you'll need during conversion: the video link in the clearance email shows where to find it in Oracle.",
+  "Not on a requisition? For populations hired without a requisition, request the background check through the Compliance Request Form.",
+  "Three things to remember. Marking works with minors doesn't start a protection of minors check by itself. For a current employee, submit the Compliance Request Form; for a new hire, the recruiter selects the package. If you're not sure where a candidate stands, ask central recruiting before you create a direct hire. And to convert a pending worker who isn't in your Pending Workers list yet, contact P E B C."
+ ],
+ "clips": [
+  [
+   0.0,
+   14.52
   ],
-  "clips": [
-    [
-      0.0,
-      17.02
-    ],
-    [
-      0,
-      24.36,
-      "background-checks-g1.mp3"
-    ],
-    [
-      24.4,
-      43.06,
-      "background-checks-g1.mp3"
-    ],
-    [
-      43.06,
-      59.72,
-      "background-checks-g1.mp3"
-    ],
-    [
-      66.22,
-      77.57
-    ],
-    [
-      59.72,
-      74.44,
-      "background-checks-g1.mp3"
-    ],
-    [
-      74.44,
-      82.52,
-      "background-checks-g1.mp3"
-    ],
-    [
-      82.52,
-      110.06,
-      "background-checks-g1.mp3"
-    ]
+  [
+   0.0,
+   24.06,
+   "background-checks-g1.mp3"
   ],
-  "locked": true
+  [
+   24.4,
+   43.06,
+   "background-checks-g1.mp3"
+  ],
+  [
+   43.06,
+   59.72,
+   "background-checks-g1.mp3"
+  ],
+  [
+   66.22,
+   77.57
+  ],
+  [
+   59.72,
+   74.44,
+   "background-checks-g1.mp3"
+  ],
+  [
+   74.44,
+   82.52,
+   "background-checks-g1.mp3"
+  ],
+  [
+   82.52,
+   110.06,
+   "background-checks-g1.mp3"
+  ]
+ ],
+ "locked": true
 }

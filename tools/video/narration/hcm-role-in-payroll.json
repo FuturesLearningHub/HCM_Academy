@@ -3,15 +3,18 @@
  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Payroll essentials: your role, pay rules, and common errors. Cuts set from the ElevenLabs word timings. Paragraphs 4 and 20 to 30 were re-voiced on Dec 15, 2026 (hcm-role-in-payroll-g3.mp3). Paragraph 7 re-voiced Dec 16, 2026 to add the state and local overtime rule, in hcm-role-in-payroll-ot.mp3 (same voice and model; whole file is the paragraph). Paragraphs 24 and 25 re-voiced Dec 16, 2026 to point to the course Add additional compensation, in hcm-role-in-payroll-ac1.mp3 and -ac2.mp3 (whole file is the paragraph). Dec 18 (payroll comment): paragraph 22 added for the monthly report Employee Assignments not paid in 90 days, voiced in hcm-role-in-payroll-90d.mp3. Dec 21, 2026: restructured per reviewer notes: pay rules grouped into four steps, \"ask payroll\" moved to a closing Questions step (payroll@vanderbilt.edu), a transition before Common errors, and the calendar named VU Payroll Calendar (gpr-dec21.mp3).",
  "script": [
   "Get pay right: your role, the rules, and the common errors. H C Ms don't run payroll. Payroll runs payroll. Your job is getting records and time cards right so payroll can run cleanly. This course covers what you own and what payroll owns, the pay rules that change non-exempt pay, which paycheck a change will hit, and the errors that most often cause a late or wrong paycheck.",
+  "First, your role: what you own, so payroll can pay.",
   "All new hires: you own the hire. Pay starts with the hire record. If an element is missing or the hire is converted incorrectly, the first paycheck is wrong, and payroll can only pay what the record says. Process the hire correctly. Confirm every payroll element is on the record.",
   "Exempt staff: you act only when something extra is paid or something goes wrong. Exempt staff are paid a salary on the monthly or semi-monthly payroll, from the salary on the record. Add individual compensation when needed, such as a lump sum. Individual compensation is Oracle's term for pay in addition to salary or an hourly rate. Work an issue with payroll when one comes up.",
   "Weekly and biweekly employees: check time cards every week. Hourly pay depends on submitted, approved time cards. A missing time card means a missing or short paycheck, so this is the one recurring payroll task that is yours. Confirm every time card is submitted. Follow up with line managers on missing or late time cards. Payroll usually notifies the line manager when a time card isn't approved. Escalate errors you can't resolve to payroll.",
   "Errors: you fix the record, and work with payroll when you need more information. Fixing an error means correcting the record so retro processing can run. It doesn't mean calculating a correction and adding it as a lump sum. Work with payroll when you need information only payroll has, such as an overpayment amount. When a correction needs an off-cycle payment, you submit the off-cycle request, and payroll approves or denies it.",
+  "Next, the pay rules: who they apply to, overtime, holidays and shift differentials, on-call time, and your weekly review.",
   "Pay rules: start with who they apply to. Weekly and biweekly, non-exempt, employees are paid from approved time cards, so these rules apply to them. Monthly, exempt, employees are paid a salary. Do not decide exempt or non-exempt status yourself; Compensation does.",
   "Overtime: more than forty hours worked in one workweek. Federal law requires at least one and one-half times the regular rate. Count each workweek on its own. Hours aren't averaged across two weeks, so thirty hours one week and fifty the next is ten overtime hours. And count hours worked, not hours paid. P T O, a holiday, or sick time doesn't count toward the forty. Weekend or holiday work by itself isn't overtime under federal law. Where state or local rules give greater protections, we follow them.",
   "Holidays and shift differentials are both set by policy. Federal law doesn't require holiday pay, or extra pay for working a holiday. That comes from the employer's policy, so the pay code on the time card matters. A shift differential isn't required either. But when one is paid, it's part of the regular rate, so overtime is figured on pay that includes it.",
   "On-call time and unapproved overtime can both count as hours worked. On call at the work site counts. At home and free to use the time generally doesn't. Called in to work, the time spent working counts. And work an employee was allowed to do counts, even if no one asked for it. The manager handles unapproved overtime through scheduling and coaching, never by leaving hours off the time card.",
   "In your weekly review, check three things: totals over forty, holiday weeks, and unusual pay codes.",
+  "Then, how pay is processed: how a change you make in Oracle becomes a paycheck.",
   "The salary basis decides how pay is stored. Each salary basis points to a base pay element. Annual or monthly salaries are stored as an amount and converted to the period amount; hourly pay is stored as a rate that payroll multiplies by approved hours, for non-exempt staff, from U K G.",
   "Saving a salary change writes the person's element entry. When the change is approved, Oracle updates the base pay element entry. Payroll uses the entry that is active in the payroll period it is calculating. Track the approval in Created by Me.",
   "The effective date says when the pay is earned; the cutoff says when it is paid. Each payroll has its own H C M Transaction Cutoff on the V U Payroll Calendar. A change approved before the cutoff can pay in that period; after it, the change waits for the next run. Check the payroll calendar, not memory.",
@@ -39,6 +42,11 @@
    28.44
   ],
   [
+   0.0,
+   4.3,
+   "gpr-sections-dec21.mp3"
+  ],
+  [
    28.68,
    49.88
   ],
@@ -54,6 +62,11 @@
    0,
    27.88,
    "hcm-role-in-payroll-g3.mp3"
+  ],
+  [
+   4.92,
+   14.08,
+   "gpr-sections-dec21.mp3"
   ],
   [
    137.18,
@@ -78,6 +91,11 @@
    87.1,
    94.34,
    "gpr-dec21.mp3"
+  ],
+  [
+   14.67,
+   20.24,
+   "gpr-sections-dec21.mp3"
   ],
   [
    311.9,
