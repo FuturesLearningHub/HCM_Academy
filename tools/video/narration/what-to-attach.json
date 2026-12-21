@@ -1,29 +1,28 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "clips[i] plays when segment i of the scene starts. One read (Dec 17, 2026), after the Payroll-Impacting Documentation Requirements one-pager and the HCM recording \"Example of New Document Attachment Process for Payroll Changes\", cut at its paragraph pauses by tools/video/align.py. FUM and PCB are written as spoken so the voice reads them as letters. FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 18, 2026: paragraph 10 re-voiced (qa-dec18.mp3) after independent QA. Dec 21, 2026: follows the Payroll-Impacting Documentation Requirements one-pager. Paragraphs 9 to 13 are re-read in wta-pdf-dec21.mp3: attach in Comments and Attachments, submit, then load the same document to Document Records. The in-transaction Document Records steps and the 26D note are removed.",
+  "note": "clips[i] plays when segment i of the scene starts. One read (Dec 17, 2026), after the Payroll-Impacting Documentation Requirements one-pager and the HCM recording \"Example of New Document Attachment Process for Payroll Changes\", cut at its paragraph pauses by tools/video/align.py. FUM and PCB are written as spoken so the voice reads them as letters. FUM is said as the word Fuum: those paragraphs are re-read in fuum.mp3 (Dec 17, 2026), named by the third element. Dec 18, 2026: paragraph 10 re-voiced (qa-dec18.mp3) after independent QA. Dec 21, 2026: follows the Payroll-Impacting Documentation Requirements one-pager. Paragraphs 9 to 13 are re-read in wta-pdf-dec21.mp3: attach in Comments and Attachments, submit, then load the same document to Document Records. The in-transaction Document Records steps and the 26D note are removed. Dec 21, 2026 (later): rebuilt from the Dec 17 recording with the course owner and their notes. Two places, both inside the transaction (its Document Records section and Comments and Attachments); no separate upload afterward; only if approved does it flow into the employee's Document Records. Starts in any transaction, not only Change Salary. New lines in wta-rec-dec21.mp3.",
   "script": [
-    "Know what to attach. Supporting documentation is required whenever a transaction changes an employee's pay or payroll schedule. One document goes in two required places. Here is when, what, and where.",
+    "Know what to attach. Supporting documentation is required whenever a transaction changes an employee's pay or payroll schedule. It goes in two places, and you load both at the same time, inside the transaction.",
     "When is a document required? Whenever a transaction changes an employee's pay or payroll schedule. That means compensation, an increase or decrease in salary or hourly rate. Additional pay, one time or recurring. A change to the payroll frequency, such as weekly, biweekly, semi monthly, or monthly. A change to the payroll basis, such as VU Hourly or VU Annual Salary Basis. And other pay impacts, such as retroactive changes or updates to the amount or timing of pay.",
     "The document must support the approved amount, the effective date, and the transaction details you enter in Oracle. Get the required approvals before you submit. And use the final, signed copy. A draft is not the record.",
-    "One document, two required locations. Attach it to the transaction, in Comments and Attachments. Then load the same document to the employee's Document Records. Both are required. Attaching to the transaction does not replace Document Records.",
-    "Here's how it works in Oracle, shown on Change Salary.",
-    "Under Our Workforce, select Show More. Under Compensation, select Change Salary.",
-    "Search for the person by name or person number, and select them.",
-    "On When and Why, enter the date the salary change starts. For the action, choose Change Salary. Then choose the reason, here Pay Increase, Annual Increase, and select Continue.",
-    "On Salary Details, choose the salary basis, here VU Annual Salary Basis. Enter the new salary amount. Oracle calculates the adjustment and the new annual salary. Select Continue.",
-    "Continue to Comments and Attachments. Say what is changing and why, and attach the approved document. Attach it here, before you submit the transaction.",
-    "Then select Submit. That's the first location.",
-    "Now the second location. Load the same approved document to the employee's Document Records, for retention in the personnel file. Under Our Workforce, select Show More. Under Document Records, select Document Records, and find the person.",
-    "Select Add, and choose the document type. Letters about pay are Compensation Letters. Then upload the same approved document.",
-    "Name it with the naming convention, for example Annual Increase Letter. Enter the From Date and the Issued On date, and select Add. Both locations are required. Attaching to the transaction does not replace Document Records.",
+    "Here's what's new, and it makes this easier. Every payroll transaction now has its own Document Records section. You add the document there, and attach it in Comments and Attachments, all inside the transaction. You no longer go back to the employee's Document Records afterward to upload it again. Adding it within the transaction replaces that step.",
+    "This applies to any payroll-impacting transaction, not just one. Regardless of what you're submitting, if it changes pay or the payroll schedule, these are the requirements. To see when a document is required, use the Payroll-Impacting Documentation Requirements guide in this module.",
+    "Here's how it looks in Oracle.",
+    "Initiate the transaction you need to submit, and update the necessary changes to the assignment.",
+    "Now there's a section for Document Records. Select Add, and choose your document type, just as you would when adding a document to the employee's Document Records. For a pay letter, that's Compensation Letters. Then drag and drop the document that needs to be attached.",
+    "Name the document using the naming convention. Enter the From Date and the Issued On date. You can add comments if you need them in Document Records afterward. Select Add. Now the document is part of the transaction itself.",
+    "Continue to Comments and Attachments. Enter your regular comments, and attach the same document. That way, the team reviewing the approval can see it in both places.",
+    "Select Submit. Once the transaction is approved, and only if it's approved, the document flows into the employee's Document Records. If the transaction is rejected, it won't appear there.",
+    "After approval, this is where you'll find it: Our Workforce, Show More, Document Records. Search for the person, and the document is there. There's nothing to upload.",
     "For every other transaction, use the table. It lists the document each course names, by category, and its status today. When it says To confirm, ask your Fuum, your financial unit manager, or your P C B consultant before you submit.",
-    "Three things to remember. A change to pay or the payroll schedule needs a supporting document. Put it in both places, the transaction and Document Records. And make sure it is final, signed, approved, and matches what you enter in Oracle."
+    "Three things to remember. A change to pay or the payroll schedule needs a supporting document. Add it in the transaction, in Document Records and in Comments and Attachments. And make sure it is final, signed, approved, and matches what you enter in Oracle."
   ],
   "locked": true,
   "clips": [
     [
       0.0,
-      14.97
+      12.99,
+      "wta-rec-dec21.mp3"
     ],
     [
       15.52,
@@ -34,53 +33,49 @@
       66.25
     ],
     [
-      66.79,
-      83.66
+      13.25,
+      36.92,
+      "wta-rec-dec21.mp3"
     ],
     [
-      84.2,
-      87.58
+      37.38,
+      55.24,
+      "wta-rec-dec21.mp3"
     ],
     [
-      88.07,
-      94.68
+      55.75,
+      57.19,
+      "wta-rec-dec21.mp3"
     ],
     [
-      95.13,
-      98.78
+      57.7,
+      62.88,
+      "wta-rec-dec21.mp3"
     ],
     [
-      99.25,
-      111.39
+      63.24,
+      79.42,
+      "wta-rec-dec21.mp3"
     ],
     [
-      111.64,
-      125.66
+      79.8,
+      94.53,
+      "wta-rec-dec21.mp3"
     ],
     [
-      0.0,
-      10.24,
-      "wta-pdf-dec21.mp3"
+      94.94,
+      105.21,
+      "wta-rec-dec21.mp3"
     ],
     [
-      10.63,
-      14.04,
-      "wta-pdf-dec21.mp3"
+      105.62,
+      117.69,
+      "wta-rec-dec21.mp3"
     ],
     [
-      14.45,
-      30.59,
-      "wta-pdf-dec21.mp3"
-    ],
-    [
-      30.99,
-      39.86,
-      "wta-pdf-dec21.mp3"
-    ],
-    [
-      40.24,
-      55.04,
-      "wta-pdf-dec21.mp3"
+      118.13,
+      128.92,
+      "wta-rec-dec21.mp3"
     ],
     [
       172.44,
@@ -88,8 +83,9 @@
       "fuum.mp3"
     ],
     [
-      227.72,
-      245.16
+      129.53,
+      146.88,
+      "wta-rec-dec21.mp3"
     ]
   ]
 }

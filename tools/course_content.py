@@ -1008,4 +1008,5 @@ videos_truth_dec18.apply(COURSES, VERIFY)   # last: step titles are the video ca
 import qa_round3_dec18
 qa_round3_dec18.apply(COURSES, VERIFY)   # final QA: toggle wording without colors, payroll Error: steps, step 1 wording (Dec 18, 2026)
 import what_to_attach_dec21
-what_to_attach_dec21.apply(COURSES, VERIFY)   # What to attach follows the payroll documentation one-pager: attach, submit, then Document Records (Dec 21, 2026)
+what_to_attach_dec21.apply(COURSES, VERIFY)   # What to attach: attach once, Oracle places it in Document Records; spotlight only (Dec 21, 2026)
+what_to_attach_dec21.reword_table(COURSES)
