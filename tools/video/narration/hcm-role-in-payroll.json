@@ -1,6 +1,6 @@
 {
  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
- "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Payroll essentials: your role, pay rules, and common errors. Cuts set from the ElevenLabs word timings. Paragraphs 4 and 20 to 30 were re-voiced on Dec 15, 2026 (hcm-role-in-payroll-g3.mp3). Paragraph 7 re-voiced Dec 16, 2026 to add the state and local overtime rule, in hcm-role-in-payroll-ot.mp3 (same voice and model; whole file is the paragraph). Paragraphs 24 and 25 re-voiced Dec 16, 2026 to point to the course Add additional compensation, in hcm-role-in-payroll-ac1.mp3 and -ac2.mp3 (whole file is the paragraph). Dec 18 (payroll comment): paragraph 22 added for the monthly report Employee Assignments not paid in 90 days, voiced in hcm-role-in-payroll-90d.mp3.",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Payroll essentials: your role, pay rules, and common errors. Cuts set from the ElevenLabs word timings. Paragraphs 4 and 20 to 30 were re-voiced on Dec 15, 2026 (hcm-role-in-payroll-g3.mp3). Paragraph 7 re-voiced Dec 16, 2026 to add the state and local overtime rule, in hcm-role-in-payroll-ot.mp3 (same voice and model; whole file is the paragraph). Paragraphs 24 and 25 re-voiced Dec 16, 2026 to point to the course Add additional compensation, in hcm-role-in-payroll-ac1.mp3 and -ac2.mp3 (whole file is the paragraph). Dec 18 (payroll comment): paragraph 22 added for the monthly report Employee Assignments not paid in 90 days, voiced in hcm-role-in-payroll-90d.mp3. Dec 21, 2026: restructured per reviewer notes: pay rules grouped into four steps, \"ask payroll\" moved to a closing Questions step (payroll@vanderbilt.edu), a transition before Common errors, and the calendar named VU Payroll Calendar (gpr-dec21.mp3).",
  "script": [
   "Get pay right: your role, the rules, and the common errors. H C Ms don't run payroll. Payroll runs payroll. Your job is getting records and time cards right so payroll can run cleanly. This course covers what you own and what payroll owns, the pay rules that change non-exempt pay, which paycheck a change will hit, and the errors that most often cause a late or wrong paycheck.",
   "All new hires: you own the hire. Pay starts with the hire record. If an element is missing or the hire is converted incorrectly, the first paycheck is wrong, and payroll can only pay what the record says. Process the hire correctly. Confirm every payroll element is on the record.",
@@ -8,21 +8,18 @@
   "Weekly and biweekly employees: check time cards every week. Hourly pay depends on submitted, approved time cards. A missing time card means a missing or short paycheck, so this is the one recurring payroll task that is yours. Confirm every time card is submitted. Follow up with line managers on missing or late time cards. Payroll usually notifies the line manager when a time card isn't approved. Escalate errors you can't resolve to payroll.",
   "Errors: you fix the record, and work with payroll when you need more information. Fixing an error means correcting the record so retro processing can run. It doesn't mean calculating a correction and adding it as a lump sum. Work with payroll when you need information only payroll has, such as an overpayment amount. When a correction needs an off-cycle payment, you submit the off-cycle request, and payroll approves or denies it.",
   "Pay rules: start with who they apply to. Weekly and biweekly, non-exempt, employees are paid from approved time cards, so these rules apply to them. Monthly, exempt, employees are paid a salary. Do not decide exempt or non-exempt status yourself; Compensation does.",
-  "Overtime: more than forty hours worked in a workweek. Federal law requires at least one and one-half times the regular rate for hours worked over forty in a workweek. It does not require overtime only because the work fell on a weekend, a holiday, or a day off. Over forty hours worked in the workweek: overtime. Weekend or holiday work by itself: not overtime under federal law. Where state or local rules provide greater protections, such as daily overtime or double-time thresholds, we follow those requirements.",
-  "Count each workweek on its own. A workweek is a fixed, repeating period of seven days. Hours are not averaged across two weeks, even for an employee paid biweekly: thirty hours one week and fifty the next is ten overtime hours.",
-  "Count hours worked, not hours paid. Under federal law, paid time that was not worked, such as P T O, a holiday, or sick time, does not count toward the forty hours. An employer's own policy can be more generous.",
-  "Holidays: paid by policy, not by federal law. Federal law does not require pay for a holiday that is not worked, or extra pay for working one. Both come from the employer's policy, so the pay code on the time card matters.",
-  "Shift differentials: paid by policy, and they raise the overtime rate. Federal law does not require a shift differential. When one is paid, it is part of the regular rate, so overtime is figured on pay that includes it.",
-  "On-call time: it depends on how free the employee is. Tighter limits on what the employee can do while on call can make the time count as hours worked. Required to stay at the work site: hours worked. At home and free to use the time: generally not hours worked. Called in to work: the time spent working counts.",
-  "Unapproved overtime still gets paid. Work an employee was allowed to do counts as hours worked, even if no one asked for it. A manager handles unapproved overtime through scheduling and coaching, never by leaving the hours off the time card.",
-  "Check the time card, then ask payroll. In your weekly review, look at totals over forty, holiday weeks, and unusual pay codes. To ask how a rule applies at Vanderbilt, send payroll the employee's name, person number and assignment number, the pay period, what the time card shows, and which rule you're asking about.",
+  "Overtime: more than forty hours worked in one workweek. Federal law requires at least one and one-half times the regular rate. Count each workweek on its own. Hours aren't averaged across two weeks, so thirty hours one week and fifty the next is ten overtime hours. And count hours worked, not hours paid. P T O, a holiday, or sick time doesn't count toward the forty. Weekend or holiday work by itself isn't overtime under federal law. Where state or local rules give greater protections, we follow them.",
+  "Holidays and shift differentials are both set by policy. Federal law doesn't require holiday pay, or extra pay for working a holiday. That comes from the employer's policy, so the pay code on the time card matters. A shift differential isn't required either. But when one is paid, it's part of the regular rate, so overtime is figured on pay that includes it.",
+  "On-call time and unapproved overtime can both count as hours worked. On call at the work site counts. At home and free to use the time generally doesn't. Called in to work, the time spent working counts. And work an employee was allowed to do counts, even if no one asked for it. The manager handles unapproved overtime through scheduling and coaching, never by leaving hours off the time card.",
+  "In your weekly review, check three things: totals over forty, holiday weeks, and unusual pay codes.",
   "The salary basis decides how pay is stored. Each salary basis points to a base pay element. Annual or monthly salaries are stored as an amount and converted to the period amount; hourly pay is stored as a rate that payroll multiplies by approved hours, for non-exempt staff, from U K G.",
   "Saving a salary change writes the person's element entry. When the change is approved, Oracle updates the base pay element entry. Payroll uses the entry that is active in the payroll period it is calculating. Track the approval in Created by Me.",
-  "The effective date says when the pay is earned; the cutoff says when it is paid. Each payroll has its own H C M Transaction Cutoff on the H R and Payroll Calendar. A change approved before the cutoff can pay in that period; after it, the change waits for the next run. Check the payroll calendar, not memory.",
+  "The effective date says when the pay is earned; the cutoff says when it is paid. Each payroll has its own H C M Transaction Cutoff on the V U Payroll Calendar. A change approved before the cutoff can pay in that period; after it, the change waits for the next run. Check the payroll calendar, not memory.",
   "Backdated changes pay through retroactive processing. If the effective date falls in a period already paid, payroll runs Recalculate Payroll for Retroactive Changes. It recalculates past periods for retro-enabled elements and pays the difference in a later run as retro element entries.",
   "Some earnings are set to Process separately. In Oracle U S payroll, an earnings element can be set to Process separately, calculated in its own payroll action, often for tax treatment, or to pay separately. Payroll owns these settings; you only need to know a one-time payment may show as its own line or payment.",
   "Confirm the result before payday. Review the employee's salary and the effective date in Employment Info. If timing matters, for example, a promotion the employee expects this month, confirm with payroll before cutoff.",
   "Check costing with every pay change. Costing decides where the pay is charged. Review it whenever pay changes. See the course Costing essentials.",
+  "Next, the common errors. You've seen how a change becomes a paycheck. Now, the mistakes that most often make one late or wrong. Each comes with the course that covers it.",
   "Common error: a paid person set to Active no payroll. Active no payroll means no pay at all. Use it only for unpaid affiliates. See the course Convert a pending worker.",
   "Every month, run the report Employee Assignments not paid in 90 days. Payroll calls it Employees Not Paid in 90 Days. It is in the department playbook, and in the catalog under Shared Folders, Custom, Process Performance, Licensing. Save it as a favorite. For each assignment on the list, decide what it needs. If the person no longer works in that job, end the assignment or terminate. If they stay affiliated but are not paid, change it from Active, Payroll Eligible to Active, Not payroll eligible. Unpaid assignments left active bog down the payroll system.",
   "Common error: a change still pending at the cutoff. Pending approvals do not pay. Submit early and track the transaction in Created by Me. See the course The Shared Administrative Calendar.",
@@ -34,6 +31,7 @@
   "Common error: Terminate Employment used when the person keeps another job. Ending the whole work relationship stops pay for every job. The termination action lets you select only the assignment that is ending. See the course End an assignment or terminate employment, including multiple assignments.",
   "Common error: costing left as it was after a move. Costing follows the employee and does not reset. Review it after a transfer, a team change, or a funding change. See the course Costing essentials.",
   "Common error: a wrong value on a position. Position values flow to every person in the position. Fix the position before the requisition, and don't reactivate or repurpose an old one. See the course Create a position.",
+  "Questions? If you have questions about Vanderbilt's pay policies, or how to process a specific transaction, email payroll at vanderbilt dot e d u.",
   "Three things to remember. H C Ms can't run or rerun payroll. That is payroll's job. Pending approvals do not pay. A change still waiting in approvals at cutoff misses that payroll. And if you find one of these errors after payroll has run, bring payroll the facts. Do not try to correct the pay yourself."
  ],
  "clips": [
@@ -64,36 +62,23 @@
   ],
   [
    0.0,
-   37.0,
-   "hcm-role-in-payroll-ot.mp3"
+   36.45,
+   "gpr-dec21.mp3"
   ],
   [
-   185.96,
-   203.16
+   36.86,
+   59.94,
+   "gpr-dec21.mp3"
   ],
   [
-   203.16,
-   219.2
+   60.45,
+   86.54,
+   "gpr-dec21.mp3"
   ],
   [
-   219.2,
-   235.16
-  ],
-  [
-   235.28,
-   250.72
-  ],
-  [
-   250.72,
-   273.66
-  ],
-  [
-   273.66,
-   289.86
-  ],
-  [
-   289.86,
-   311.88
+   87.1,
+   94.34,
+   "gpr-dec21.mp3"
   ],
   [
    311.9,
@@ -104,8 +89,9 @@
    348.72
   ],
   [
-   348.76,
-   369.84
+   94.87,
+   115.2,
+   "gpr-dec21.mp3"
   ],
   [
    369.84,
@@ -123,6 +109,11 @@
    27.96,
    39.04,
    "hcm-role-in-payroll-g3.mp3"
+  ],
+  [
+   115.81,
+   126.99,
+   "gpr-dec21.mp3"
   ],
   [
    39.04,
@@ -178,6 +169,11 @@
    186.32,
    202.86,
    "hcm-role-in-payroll-g3.mp3"
+  ],
+  [
+   127.6,
+   137.92,
+   "gpr-dec21.mp3"
   ],
   [
    580.12,
