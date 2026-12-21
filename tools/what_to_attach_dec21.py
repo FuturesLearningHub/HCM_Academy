@@ -24,7 +24,8 @@ STEPS = [
      "sub": ["Compensation: an increase or decrease in salary or hourly rate.",
              "Additional pay: one-time or recurring additional compensation.",
              "Payroll frequency: weekly, biweekly, semi-monthly, monthly, or other changes.",
-             "Payroll basis: VU Hourly Salary Basis, VU Annual Salary Basis, or other basis changes.",
+             "Payroll basis: VU Hourly Salary Basis, VU Annual Salary Basis, VU Semimonthly Salary Basis (effective "
+                    "1/1/27), or other basis changes.",
              "Other pay impacts: retroactive changes or updates affecting amount or timing."]},
     {"t": "It must support the approved amount, effective date, and details. Approvals first.",
      "d": "The document must support the approved amount, the effective date, and the transaction details you enter "

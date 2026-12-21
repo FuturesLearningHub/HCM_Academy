@@ -1,6 +1,6 @@
 {
   "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Add Assignment, or add a work relationship?\". Cuts set from the ElevenLabs word timings. Dec 17: blank costing is an error, re-voiced from fb-blank.mp3. Dec 18: paragraph 12 re-voiced without toggle colors (Oracle toggles are charcoal).",
+  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Add Assignment, or add a work relationship?\". Cuts set from the ElevenLabs word timings. Dec 17: blank costing is an error, re-voiced from fb-blank.mp3. Dec 18: paragraph 12 re-voiced without toggle colors (Oracle toggles are charcoal). Dec 21, 2026: FUM now said \"Fumm\" (rhymes with thumb), fumm.mp3.",
   "script": [
     "Add an assignment, or a work relationship? Add Assignment is used mainly for students, who often hold more than one job. It is not for staff. Staff can't hold more than one assignment, because of A C A calculations and how primary assignments work in Oracle. In Oracle, a person has one person record, one or more work relationships, and one or more assignments inside each work relationship. The record the student already has tells you whether to add an assignment or a work relationship.",
     "Search the student in Our Workforce, then Employment Info, and look at the work relationships. Oracle uses worker type codes: E for employee, and N for nonworker. Note which relationships are active.",
@@ -19,7 +19,7 @@
     "Know what the primary flag means before you touch it. A person has one primary assignment: the one Oracle treats as their main job. A new assignment is not primary by default. Leave the existing job as primary, unless the new job is now the person's main job. Only one assignment can be primary.",
     "Review the transaction and Submit. Then open Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
     "After approval, return to Employment Info, open the new assignment, and confirm its details are right.",
-    "Add costing for the new job. Each assignment needs its own costing. Blank costing is an error; there is no default. Get the costing string from your Fuum, and add it.",
+    "Add costing for the new job. Each assignment needs its own costing. Blank costing is an error; there is no default. Get the costing string from your Fumm, and add it.",
     "Three things to remember. Adding a work relationship when an E assignment exists creates a duplicate employment relationship that is hard to unwind. Don't use Add Assignment for staff, because staff can't hold more than one assignment. And don't let a position override replace the student's real manager. Check Manager Name before you leave its toggle on."
   ],
   "clips": [
@@ -94,8 +94,8 @@
     ],
     [
       0.0,
-      11.6,
-      "fb-blank.mp3"
+      11.42,
+      "fumm.mp3"
     ],
     [
       271.22,
