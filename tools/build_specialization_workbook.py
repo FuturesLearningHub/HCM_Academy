@@ -17,7 +17,7 @@ BLACK, GOLD, CREAM = "1C1C1C", "CFAE70", "F7F3E8"
 HEAD = Font(bold=True, color="FFFFFF"); HFILL = PatternFill("solid", fgColor=BLACK)
 LINK = Font(color="1F4E79", underline="single"); THIN = Side(style="thin", color="D9D9D9")
 SEC = {1: "Finding people and reading the record in Oracle.", 2: "Positions, requisitions, and hires in Oracle.",
-       3: "Students, faculty, non-workers, and multiple assignments.", 4: "One-time and recurring payments in Individual Compensation.",
+       3: "Students, faculty, non-workers, and multiple assignments.", 4: "Off-cycle and watch list requests, and one-time and recurring payments in Individual Compensation.",
        5: "Assignments, salary, promotions, transfers, and separations.", 6: "Leave requests and absences in Oracle Absence Management.",
        7: "Costing, document records, and Oracle BI reports."}
 
