@@ -55,6 +55,23 @@ AC_NEW_SUB = ["Document Records section: Add > Document Type (for example, Compe
               "Name and Issued On > Add.",
               "Comments and Attachments: your comment, and the same document, so approvers see it."]
 
+# Change salary, step 7 mirrors its re-voiced narration (change-salary-dr-dec21.mp3); step 9's check waits for approval
+CS = "change-salary"
+CS_OLD_D = ("A salary change affects pay, so the approved document (for example, a signed retention letter or the approval "
+            "email) goes in two places. First, in this transaction's Document Records section, select Add: choose the document "
+            "type (for example, Salary Increase), attach the document, and enter a name and the Issued On date. That files it "
+            "on the employee's Document Records. Then attach the same document in Comments and Attachments (step 8). One does "
+            "not replace the other.")
+CS_NEW_D = ("Add the approved document (for example, a signed retention letter or the approval email) inside the transaction. "
+            "In this transaction's Document Records section, select Add: choose the document type (for example, Salary "
+            "Increase), attach the approved document, and enter a name and the Issued On date. In the next section, you'll "
+            "attach the same document in Comments and Attachments (step 8). That's easier than before: you don't upload it "
+            "again afterward. Once the transaction is approved, and only if it's approved, the document flows into the "
+            "employee's Document Records. If it's rejected, it doesn't.")
+CS_OLD_SUB9 = "Then check the record: Our Workforce > Show More > Document Records. The Salary Increase record shows on the employee's list."
+CS_NEW_SUB9 = ("Once it's approved, check the record: Our Workforce > Show More > Document Records. The Salary Increase record "
+               "shows on the employee's list.")
+
 # Before you submit (governance.BEFORE), and the What to attach table built from it
 DOC_REWORD = [(", attached and loaded to Document Records", ", added in the transaction (Document Records and Comments and Attachments)")]
 OLD_CHECK = "The same approved document is attached to the transaction and loaded to the employee's Document Records."
@@ -86,7 +103,7 @@ NOTES = {
                              "Document Records. No separate upload."),
     "change-salary": ("The payroll documentation watch-out and Before you submit now match the new Document Records "
                       "process: both places are inside the transaction, and the document reaches the employee's Document "
-                      "Records only once approved."),
+                      "Records only once approved. Step 7 and its video narration are re-voiced to say so."),
     "hcm-role-in-payroll": ("The payroll documentation watch-out now matches the new Document Records process: add the "
                             "document inside the transaction, with no separate upload afterward."),
     "promotions-transfers": ("The open question on promotion pay changes now uses the new Document Records process: the "
@@ -128,6 +145,14 @@ def apply(COURSES, VERIFY):
     if d:
         assert len(d["steps"]) == len(c["steps"]), AC
         row = d["steps"][15]; row["t"], row["d"], row["sub"] = s["t"], s["d"], list(s["sub"])
+    # Change salary, step 7 (and step 9's check), in steps and job aid rows
+    c = by[CS]; hit = 0
+    for s in c["steps"] + ((c.get("detailed") or {}).get("steps") or []):
+        if s.get("d") == CS_OLD_D:
+            s["d"] = CS_NEW_D; hit += 1
+        if CS_OLD_SUB9 in (s.get("sub") or []):
+            s["sub"] = [CS_NEW_SUB9 if x == CS_OLD_SUB9 else x for x in s["sub"]]
+    assert hit, "change-salary step 7 text changed"
     # quizzes
     for slug, (old, new) in QUIZ_WHY.items():
         q = [x for x in by[slug]["quiz"] if x.get("why") == old]
