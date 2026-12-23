@@ -109,9 +109,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 /* Absences and Entitlements (as in absence-records.html) */
 .ae{ position:absolute; left:150px; top:224px; width:1140px; }
 .ae .ptab{ margin-bottom:16px; }
@@ -257,7 +257,7 @@ VIDEO.add(absAppr(P, [['Absence Type', 'Vacation'], ['Start Date', '12/21/2026']
 VIDEO.add(absAdd(P, { title:'New Absence', types:[['o-vac', 'Vacation'], [null, 'Sick']], bal:[['Vacation', '12 Days']] }));
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Manage exempt time <em>off</em></h1>', 'Exempt (monthly) employees\' time off is managed in Oracle, not UKG. Only managers approve it. Search for the employee by name and work in their Absences and Entitlements.'));
-VIDEO.addCard(gold('cut', 'Before payroll', 'Finish before the exempt payroll cutoff.', [['Source of truth', 'HR/Payroll Calendar', 'Check it for the cutoff.'], ['Before the cutoff', 'Enter and follow up', 'Exempt time off in Oracle.']]));
+VIDEO.addCard(gold('cut', 'Before payroll', 'Finish before the exempt payroll cutoff.', [['Source of truth', 'VU Payroll Calendar', 'Check it for the cutoff.'], ['Before the cutoff', 'Enter and follow up', 'Exempt time off in Oracle.']]));
 VIDEO.addCard(outro(['Exempt time off belongs in Oracle.', 'Non-exempt time off belongs in UKG.', 'Check exempt status before you enter anything.']));
 
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
@@ -277,7 +277,7 @@ camTo(null, 1, .6); wait(.2); press('#b-asub', null, .7); scene('ae'); flag('new
 capS(6, "Correct mistakes in Existing Absences: edit or withdraw, don't double-enter.");
 cam('#e2', 1.2, 0, 60); press('#e2-kb', function(){ flag('e2-m'); }, .8); wait(.5); move('#e2-wd', .5); mark(6, '#e2'); hold(.4);
 click(function(){ flag('e2-m', false); flag('wd'); }); wait(.8); hold(-.3);
-capS(7, 'Finish before the exempt payroll cutoff. Check the HR/Payroll Calendar.');
+capS(7, 'Finish before the exempt payroll cutoff. Check the VU Payroll Calendar.');
 camTo(null, 1, .5); card('cut'); flag('cut-on'); wait(1.8); mark(7); hold(-.4);
 seg(); card('out'); wait(.6); card('cut', false); wait(2); hold(-2.2);
 /* system screens: start */

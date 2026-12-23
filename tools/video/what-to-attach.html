@@ -109,9 +109,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 .side ul{ top:400px; }
 .side li.dim{ color:rgba(255,255,255,.34); }
 .row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
@@ -275,7 +275,7 @@ var gcam = function(sel, s, dx, dy){ camTo(sel, s || 1.25, .8, dx === undefined 
 var setv = function(b, v){ val(b, v); flag('h-' + b, !!v); };
 var fillG = function(sel, b, text, d){ move(sel, .8); click(function(){ fset(b); flag('h-' + b); val(b, ''); }); type(b, text, d); wait(.25); fset(null); };
 var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
-var next = function(btn, sc){ camTo(null, 1, .6); wait(.1); press(btn, null, .7); scene(sc); wait(.3); };
+var next = function(btn, sc){ camTo(btn, 1, .6); wait(.1); press(btn, null, .7); scene(sc); camTo(null, 1, 0); wait(.3); };
 function more(id){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
   camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
   camTo(id, 1.3, 1.0, 120, -40); wait(.6); press(id + ' span', null, .8); camTo(null, 1, 0); }

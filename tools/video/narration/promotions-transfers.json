@@ -1,33 +1,34 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Transfers and promotions: email PEBC for clearance (Dec 16, 2026).",
-  "script": [
-    "Transfers and promotions: email P E B C for clearance. You don't process a promotion or a transfer in Oracle. When an employee is moving to a new job, your part is one email.",
-    "A promotion is a move up to a higher job, usually with a level increase and a pay change. A transfer is a move to another job or business unit: up, across, or down. For both, email P E B C, at P E B C at vanderbilt dot E D U, for clearance.",
-    "In the email, say who is moving, and to what: the employee's name and employee I D, their current job and business unit, the new job and business unit, and the date the move should take effect.",
-    "Then wait for clearance. P E B C replies when the move is cleared. Until then, don't start Promote or Transfer in Oracle, and don't tell the employee the move is final. Answer any questions P E B C sends.",
-    "Three things to remember. A promotion or a transfer starts with an email to P E B C for clearance, not a transaction in Oracle. Include the employee, their current job, the new job, and the date. And a move to a different position at the same level, in the same business unit, is Change Assignment, with the reason Position Change Within a Business Unit."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Transfers and promotions: email PEBC for clearance (Dec 16, 2026).",
+ "script": [
+  "Transfers and promotions: email P E B C for clearance. You don't process a promotion or a transfer in Oracle. When an employee is moving to a new job, your part is one email.",
+  "A promotion is a move up to a higher job, usually with a level increase and a pay change. A transfer is a move to another job or business unit: up, across, or down. For both, email P E B C, at P E B C at vanderbilt dot E D U, for clearance.",
+  "In the email, say who is moving, and to what: the employee's name and employee I D, their current job and business unit, the new job and business unit, and the date the move should take effect.",
+  "Then wait for clearance. P E B C replies when the move is cleared. Until then, don't start Promote or Transfer in Oracle, and don't tell the employee the move is final. Answer any questions P E B C sends.",
+  "Three things to remember. A promotion or a transfer starts with an email to P E B C for clearance, not a transaction in Oracle. Include the employee, their current job, the new job, and the date. And a move to a different position at the same level, in the same business unit, is Change Assignment, with the reason Position Change Within a Business Unit."
+ ],
+ "clips": [
+  [
+   0.04,
+   13.91
   ],
-  "clips": [
-    [
-      0.0,
-      13.74
-    ],
-    [
-      14.23,
-      29.42
-    ],
-    [
-      29.67,
-      44.26
-    ],
-    [
-      44.58,
-      62.07
-    ],
-    [
-      62.82,
-      87.52
-    ]
+  [
+   14.13,
+   33.82
+  ],
+  [
+   34.01,
+   46.79
+  ],
+  [
+   46.94,
+   62.23
+  ],
+  [
+   62.74,
+   87.45
   ]
+ ],
+ "locked": true
 }

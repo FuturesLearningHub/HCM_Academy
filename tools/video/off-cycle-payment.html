@@ -29,9 +29,9 @@
 .card.gold p{ color:rgba(20,20,20,.78); }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 /* Redwood fields */
 .fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
 .fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
@@ -289,7 +289,7 @@ VIDEO.add('<section class="scr light" data-screen="sr">' + brow('vanderbilt.edu/
   '<div class="srp"><h2>Search</h2><div class="sbox">' + I('search') + 'payroll</div><div class="sres">' +
   '<div class="r" id="r-pi"><b>Payroll Information | People Experience - Vanderbilt University</b><small>Vanderbilt University › payroll-information</small><p>Pay calendars, payment methods, tax and forms, and timesheets.</p></div>' +
   '<div class="r"><b>Payroll | People Experience - Vanderbilt University</b><small>Vanderbilt University › payroll</small></div>' +
-  '<div class="r"><b>HR/Payroll Calendar</b><small>Vanderbilt University › payroll-calendar</small></div></div></div></section>');
+  '<div class="r"><b>VU Payroll Calendar</b><small>Vanderbilt University › payroll-calendar</small></div></div></div></section>');
 var grp = function(id, h, ls){ return '<div id="' + id + '"><h4>' + h + '</h4>' + ls.map(function(x){ return '<a' + (x[1] ? ' id="' + x[1] + '" class="dk"' : '') + '>' + x[0] + '</a>'; }).join('') + '</div>'; };
 VIDEO.add('<section class="scr light" data-screen="pi">' + brow('hr.vanderbilt.edu/payroll-information/') + '<div class="wh wt"><img src="../../assets/img/vu-lockup-black.png" alt="" /><span class="px" style="color:#111">People Experience</span>' + nav + '</div>' +
   '<div class="pip"><h2>Payroll Information</h2><div class="pgrid">' +
@@ -380,7 +380,7 @@ move('#o-for-1', .6); click(function(){ flag('dd-for', false); flag('tipwl', fal
 capS(5, 'Off Cycle Pay shows the Off Cycle Policy. Make sure it fits, then check Policy Acknowledgement.');
 cam('#pol', 1.2, 0, 40); hl('#pol'); wait(1.6); hl(null); cam('#q-ack', 1.35, 0, -60); press('#ck-ack', function(){ flag('ack'); }, .6); wait(.3); mark(5, '#pol'); hold(-.3);
 capS(6, 'Employee name. Involuntary termination? If Yes, enter the state the employee resides in.');
-cam('#q-nm', 1.35, 0, 110); fill('#f-nm', 'nm', 'Morgan Hale', .6); pick1('inv', 0, 'Yes', function(){ flag('inv'); }); wait(.2); fill('#f-st', 'st', 'TN', .4); wait(.3); mark(6, '#q-st'); hold(-2.6);
+cam('#q-nm', 1.35, 0, 110); fill('#f-nm', 'nm', 'Morgan Hale', .6); pick1('inv', 0, 'Yes', function(){ flag('inv'); }); wait(.2); fill('#f-st', 'st', 'TN', .4); wait(.3); mark(6, '#q-st'); hold(11.1);   /* the states card comes in on "For example, California" */
 card('st'); flag('st-on'); wait(2.2); hold(-.3);
 capS(7, 'In Oracle, Our Workforce, then Person Management. Search the name, copy the Person Number.');
 camTo(null, 1, 0); scene('home'); card('st', false); wait(.5); press('#tab-wf', function(){ flag('tab-wf'); }, .8); cam('#app-pm', 1.3, -80, 80); press('#app-pm', null, .7);

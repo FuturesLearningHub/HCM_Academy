@@ -106,9 +106,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 .side ul{ top:400px; }
 .side li.dim{ color:rgba(255,255,255,.34); }
 .row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
@@ -191,7 +191,7 @@
 /* talking-point cards: two panels side by side */
 .card.gold .two{ display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:6px; }
 .card.gold .two .nd{ background:#fff; border-radius:12px; padding:30px 34px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.card.gold .two .nd .k{ font:700 19px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#7A5A1E; }
+.card.gold .two .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#7A5A1E; }
 .card.gold .two .nd b{ display:block; font:700 32px/1.2 Inter; color:#141414; margin:10px 0 16px; }
 .card.gold .two .nd ul{ margin:0; padding-left:26px; }
 .card.gold .two .nd li{ font:400 24px/1.4 Inter; color:rgba(20,20,20,.82); margin-bottom:8px; }
@@ -243,7 +243,7 @@ var gcam = function(sel, s, dx, dy){ camTo(sel, s || 1.25, .8, dx === undefined 
 var setv = function(b, v){ val(b, v); flag('h-' + b, !!v); };
 var fillG = function(sel, b, text, d){ move(sel, .8); click(function(){ fset(b); flag('h-' + b); val(b, ''); }); type(b, text, d); wait(.25); fset(null); };
 var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
-var next = function(btn, sc){ camTo(null, 1, .6); wait(.1); press(btn, null, .7); scene(sc); wait(.3); };
+var next = function(btn, sc){ camTo(btn, 1, .6); wait(.1); press(btn, null, .7); scene(sc); camTo(null, 1, 0); wait(.3); };
 /* home > Our Workforce > Change Assignment, search, select the row */
 function openCA(sid, qb, res, q, row, first){
   if (first) press('#tab-wf', function(){ flag('tab-wf'); }, .9);
@@ -289,7 +289,7 @@ flowPages('m', GM, { why:'Leave - Medical Leave', ast:'Paid Leave - Payroll Elig
 flowPages('u', GU, { why:'Leave - Medical Leave', ast:'Unpaid Leave - Payroll Eligible', bu:'Arts and Science', pos:'Web Developer I, Digital Strategy', wu:'Digital Strategy', mgr:'Dana Whitfield' });
 flowPages('p', GP, { why:'Return from Unpaid Leave', ast:'Active - Payroll Eligible', bu:'Arts and Science', pos:'Web Developer I, Digital Strategy', wu:'Digital Strategy', mgr:'Dana Whitfield' });
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Leave status <em>updates</em></h1>', 'Change a leave status in Oracle when a leave starts, after the STD waiting period, and when it ends.'));
+VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Leave status <em>updates</em></h1>', 'Change a leave status in Oracle when a leave starts, after the short-term disability (STD) waiting period, and when it ends.'));
 VIDEO.addCard('<div class="card gold" id="letter"><div class="in" style="top:200px;width:800px"><div class="e">Before you start</div><h2>The approval letter has your dates.</h2>' +
   '<p>The Leave team approves or denies the FMLA, then notifies the employee, the supervisor, and you.</p>' +
   '<div class="lnote" data-in="note-on" data-d=".1"><b>Birth or adoption</b>Some areas also require the parental leave calendar the Leave team generates.</div></div>' +
@@ -306,7 +306,7 @@ VIDEO.addCard(two('track', 'While the employee is out', 'Track the FMLA and PTO 
   ['tr2', 'Exempt employee', 'The absence record in Oracle', ['Matching entries for FMLA and PTO.', 'After the waiting period, a separate entry for the unpaid time.', 'It is the only way Payroll knows not to pay.']]]));
 VIDEO.addCard(two('cases', 'Family care and childbirth', 'Two cases go differently.', [
   ['cs1', 'Caring for a family member', 'No STD, only FMLA', ['They use their PTO first.', 'Then switch to Unpaid Leave - Payroll Eligible.']],
-  ['cs2', 'Childbirth', 'The mother uses STD', ['Paid Leave - Payroll Eligible for the 2-week hold.', 'Then Unpaid Leave - Payroll Eligible while she is on STD.']]]));
+  ['cs2', 'Childbirth', 'The mother uses STD, then parental leave', ['PTO only in the 2-week STD waiting period: Paid Leave - Payroll Eligible.', 'On STD: Unpaid Leave - Payroll Eligible.', 'Then 8 weeks of Vanderbilt parental leave.', 'Back at work: Active - Payroll Eligible.']]]));
 VIDEO.addCard(outCard(['Take the dates from the approval letter. Use Change Leave Status, not Assignment Change.', 'On STD: Paid Leave for the 2-week waiting period, then Unpaid Leave.', "Don't forget the return: back to Active - Payroll Eligible.", "Leaving or changing jobs during someone's leave? Tell the Leave team who replaces you."]));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
@@ -355,7 +355,7 @@ pickG('#f-astp', 'dd-astp', '#o-astp', function(){ setv('astp', 'Active - Payrol
 camTo(null, 1, .6); move('#s-g4p', .7); hl('#s-g4p'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('toast2'); wait(1.4); hold(-.3);
 capS(12, 'While on leave, track FMLA and PTO. Non-exempt: two UKG entries. Exempt: the absence record in Oracle.');
 card('track'); flag('tr1'); wait(.6); flag('toast2', false); wait(1.6); flag('tr2'); wait(1.6); mark(12); hold(-.4);
-capS(13, 'Caring for family: PTO, then Unpaid Leave. Childbirth: Paid Leave for the 2-week hold, then Unpaid Leave.');
+capS(13, 'Caring for family: PTO, then Unpaid Leave. Childbirth: PTO and Paid Leave for the 2-week hold, Unpaid Leave on STD, then 8 weeks of parental leave.');
 card('cases'); flag('cs1'); wait(.6); card('track', false); wait(1.6); flag('cs2'); wait(1.6); mark(13); hold(-.4);
 seg(); card('out'); wait(.6); card('cases', false); wait(2); hold(-2.2);
 

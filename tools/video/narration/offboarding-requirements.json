@@ -7,7 +7,7 @@
   "Check for other assignments. Staff can hold only one assignment, so for staff, go straight to the termination. For a student or faculty member, check Employment Info for other assignments. If they keep one, end only yours.",
   "Move any direct reports to a new manager before the termination date.",
   "Submit Terminate Employment with the right dates. Enter the notification date and the termination date. Revoke access After termination, which is standard. Use Immediately only when needed. Leave payroll eligibility as defaulted. And set Recommended for Rehire: No only when the people advisor says the person is not recommended, otherwise Yes. Not Specified is the default.",
-  "Let payroll handle final pay once the termination is in. The termination stops pay, and Oracle notifies payroll.",
+  "Let payroll handle final pay once the termination is in. The termination stops pay, and Oracle notifies payroll. When final pay is due, and whether accrued vacation is paid out, depend on the state the employee lives in. Check the state chart.",
   "For non-exempt employees, get the final U K G time card approved. Final weekly or biweekly pay depends on the approved time card. Follow up with the manager until it shows Approved.",
   "Know that costing ends with the assignment. Costing set up on the assignment ends with it, because those pay elements won't run anymore.",
   "File records in Document Records. Add any final documents, for example Performance and Discipline, to the person's Document Records.",
@@ -17,54 +17,55 @@
  ],
  "clips": [
   [
-   0.0,
-   19.38
+   0.04,
+   18.61
   ],
   [
-   19.38,
-   34.8
+   19.03,
+   34.51
   ],
   [
    0.0,
-   15.73,
+   15.59,
    "offboarding-requirements-staff1.mp3"
   ],
   [
-   43.82,
-   48.74
+   43.52,
+   48.04
   ],
   [
-   48.74,
-   76.56
+   48.34,
+   76.15
   ],
   [
-   76.56,
-   84.62
+   113.83,
+   130.18,
+   "fir-dec23-c.mp3"
   ],
   [
-   84.62,
-   97.54
+   84.42,
+   97.01
   ],
   [
-   97.54,
-   106.02
+   97.19,
+   105.44
   ],
   [
-   106.02,
-   114.94
+   105.67,
+   114.48
   ],
   [
-   69.86,
-   91.02,
+   69.76,
+   91.18,
    "r3-dec18-a.mp3"
   ],
   [
-   114.94,
-   120.54
+   114.62,
+   119.83
   ],
   [
-   120.54,
-   150.0
+   120.15,
+   149.52
   ]
  ],
  "locked": true

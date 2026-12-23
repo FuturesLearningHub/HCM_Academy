@@ -1,57 +1,57 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Dec 18, 2026: paragraphs 0, 5, 7 re-voiced (workflow-worklists-dec18.mp3): HCMs can't withdraw; contact the approver (section audit notes). Dec 18, 2026: paragraph 6 re-voiced (qa-dec18.mp3) after independent QA.",
-  "script": [
-    "Oracle HCM workflow and worklists. Most transactions you submit in Oracle don't take effect right away. They route to approvers, and each approver sees a task in their notifications. Know where to look, so transactions don't stall before the payroll cutoff.",
-    "Click the notifications bell at the top right of any Oracle page. It lists approval tasks and F Y I notifications. Notifications also come by email, so you don't have to keep checking Oracle.",
-    "To see where a transaction you submitted is, open Created by Me on the Oracle home screen. Open the transaction to see its approval history: who has approved, who it's waiting on, and any comments. A transaction is not final until all approvers have acted.",
-    "You start transactions; you're not an approver in their workflow. When H R I S finds something to fix, they usually request more information rather than reject. Open the request, correct the transaction, and submit it.",
-    "Your correction goes straight back to the person who asked for the information, not through the whole workflow again. A rejection is rare. It happens only when the wrong value can't be edited in the transaction. Then you start a new transaction, and the approval process repeats.",
-    "Need to cancel or change a transaction that's in approval? H C Ms can't withdraw a submitted transaction. Open it from Created by Me, see which approver it's waiting on, and contact that approver to cancel or change it, before the payroll cutoff.",
-    "If you also approve transactions, for example as a manager, set up delegation before planned time away, so nothing gets stuck waiting on you.",
-    "Three things to remember. Check Created by Me and your notifications before every payroll cutoff: a transaction waiting on an approver is not in payroll yet. Answer a request for more information quickly, before the cutoff. And you can't withdraw a submitted transaction. To cancel or change it, contact the approver it's waiting on."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Dec 18, 2026: paragraphs 0, 5, 7 re-voiced (workflow-worklists-dec18.mp3): HCMs can't withdraw; contact the approver (section audit notes). Dec 18, 2026: paragraph 6 re-voiced (qa-dec18.mp3) after independent QA.",
+ "script": [
+  "Oracle HCM workflow and worklists. Most transactions you submit in Oracle don't take effect right away. They route to approvers, and each approver sees a task in their notifications. Know where to look, so transactions don't stall before the payroll cutoff.",
+  "Click the notifications bell at the top right of any Oracle page. It lists approval tasks and F Y I notifications. Notifications also come by email, so you don't have to keep checking Oracle.",
+  "To see where a transaction you submitted is, open Created by Me on the Oracle home screen. Open the transaction to see its approval history: who has approved, who it's waiting on, and any comments. A transaction is not final until all approvers have acted.",
+  "You start transactions; you're not an approver in their workflow. When H R I S finds something to fix, they usually request more information rather than reject. Open the request, correct the transaction, and submit it.",
+  "Your correction goes straight back to the person who asked for the information, not through the whole workflow again. A rejection is rare. It happens only when the wrong value can't be edited in the transaction. Then you start a new transaction, and the approval process repeats.",
+  "Need to cancel or change a transaction that's in approval? H C Ms can't withdraw a submitted transaction. Open it from Created by Me, see which approver it's waiting on, and contact that approver to cancel or change it, before the payroll cutoff.",
+  "If you also approve transactions, for example as a manager, set up delegation before planned time away, so nothing gets stuck waiting on you.",
+  "Three things to remember. Check Created by Me and your notifications before every payroll cutoff: a transaction waiting on an approver is not in payroll yet. Answer a request for more information quickly, before the cutoff. And you can't withdraw a submitted transaction. To cancel or change it, contact the approver it's waiting on."
+ ],
+ "clips": [
+  [
+   0.28,
+   17.91,
+   "workflow-worklists-dec18.mp3"
   ],
-  "clips": [
-    [
-      0.0,
-      17.75,
-      "workflow-worklists-dec18.mp3"
-    ],
-    [
-      0,
-      13.56,
-      "workflow-worklists-g1.mp3"
-    ],
-    [
-      13.56,
-      31.72,
-      "workflow-worklists-g1.mp3"
-    ],
-    [
-      31.72,
-      46.46,
-      "workflow-worklists-g1.mp3"
-    ],
-    [
-      46.46,
-      63.96,
-      "workflow-worklists-g1.mp3"
-    ],
-    [
-      18.31,
-      34.39,
-      "workflow-worklists-dec18.mp3"
-    ],
-    [
-      132.41,
-      141.41,
-      "qa-dec18.mp3"
-    ],
-    [
-      35.0,
-      58.24,
-      "workflow-worklists-dec18.mp3"
-    ]
+  [
+   0.04,
+   13.16,
+   "workflow-worklists-g1.mp3"
   ],
-  "locked": true
+  [
+   13.45,
+   31.4,
+   "workflow-worklists-g1.mp3"
+  ],
+  [
+   31.61,
+   46.16,
+   "workflow-worklists-g1.mp3"
+  ],
+  [
+   46.35,
+   63.62,
+   "workflow-worklists-g1.mp3"
+  ],
+  [
+   18.2,
+   34.54,
+   "workflow-worklists-dec18.mp3"
+  ],
+  [
+   132.31,
+   141.57,
+   "qa-dec18.mp3"
+  ],
+  [
+   34.93,
+   58.16,
+   "workflow-worklists-dec18.mp3"
+  ]
+ ],
+ "locked": true
 }

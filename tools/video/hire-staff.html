@@ -20,7 +20,7 @@ var page = function(k, o){ see.k = k; return o; };
 var shot = function(where, course, step, name, z, x, y){ return '<div class="art shot"><div class="dk">In Oracle · ' + C.esc(where) + '</div>' +
   '<div style="margin-top:16px;aspect-ratio:16/11;border-radius:8px;box-shadow:0 0 0 1px rgba(28,28,28,.14);background:#F5F4F2 url(../../courses/' + course + '/img/step-' + step + '.jpg) no-repeat;background-size:' + z + '% auto;background-position:' + x + '% ' + y + '%"></div>' + see(name) + '</div>'; };
 VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Hire a staff ', em:'member', post:'.', rule:true,
-  p:'Hiring is a chain. The position feeds the requisition, the requisition feeds the pending worker, and the conversion builds the assignment and pay.', meta:'Process · From memo to day one' }));
+  p:'An overview of the whole process. The modules that follow go through each step. Hiring is a chain. The position feeds the requisition, the requisition feeds the pending worker, and the conversion builds the assignment and pay.', meta:'Overview · From memo to day one' }));
 var pages = [];
 see.k = 1; pages.push({ pre:'Get the pre-search ', em:'memo', post:'.', lines:['Email vu.compensation@vanderbilt.edu.'],
   art:C.doc({ kicker:'Step 1', title:'The memo gives you', rows:[['Job code', 'Six digits', 'st-1', .6], ['Also', 'Title, level, and assignment category', 'st-1', 1.0]], foot:see('Compensation Management: Getting the Compensation Memo') }) });

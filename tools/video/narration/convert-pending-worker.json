@@ -1,111 +1,111 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Cut points checked by hand against each sentence's pauses (the automatic cut drifted in steps 1, 2, and 9 to 13). Dec 15, 2026 audit fix: changed paragraphs re-voiced in convert-pending-worker-g2.mp3 (same voice and model).",
-  "script": [
-    "Convert a pending worker. When a candidate's background check clears, the PEBC team emails you that they're clear to start, and the person appears as a pending worker. Converting them is the hire transaction. What you enter here becomes their assignment, pay, and manager, so this is the step that decides whether the first paycheck is right.",
-    "Go to Our Workforce, then Pending Workers. Everyone in your business unit who is ready to convert is listed.",
-    "Select the three dots next to the person, then Convert. Don't use Quick Convert or Edit Pending Worker. Make every change inside Convert.",
-    "Select the sections you'll update. Check Payroll details, which Vanderbilt calls payroll relationship, Salary, and Compensation. Always include Compensation: anything added on the offer, such as a bonus, is pulled through, and if there was none, it's simply blank. Add Direct reports if they'll manage people. Then select Continue.",
-    "In When and why, use the action Hire, and the reason Employment. Hire employment is almost always right.",
-    "Check the business unit and position. The position should not change after the requisition or offer; a recruiter redrafts an offer only for a system error. Make any pre-hire corrections at this step.",
-    "In biographical info, check that there's a date of birth. It syncs from HireRight. For US citizen or permanent resident, never guess: the International Tax Office uses this field. Look up C P R, Y or N, under Background Check Information in Additional Person Info. Then select the pencil, and enter that value.",
-    "For the national ID, check that one is present. You don't enter or see the Social Security number; it loads from HireRight. If it's blank for an international hire, the International Tax Office issues a placeholder number, and Internal Talent Acquisition adds it. If it's blank for a US citizen or permanent resident, contact PEBC.",
-    "The home address must be in the United States. Anyone being paid needs a US address. If you see another country, cancel, and contact central HR to correct it.",
-    "Review the position overrides. Shaded fields, such as location and working hours, can be changed.",
-    "In Assignment, set the person type to match the assignment category. Keep the based out of location. If the person is remote, set Working at Home to Yes, instead of changing the location. Working with minors is required: set it to match the position requirements. Set the default expense account, and use the status Active payroll eligible for anyone paid.",
-    "The line manager has its own screen. Oracle sometimes defaults you, the H C M, as the manager. Select the pencil, and change it to the right line manager. In the work relationship info, choose Include in New Hire Report for every employee paid by the university.",
-    "Payroll details fill in from the offer, so validate what the recruiter entered. Salaried exempt staff are paid monthly. Hourly staff are paid biweekly or weekly, depending on whether the role is a union role. Time card fields depend on the payroll, so ask Payroll when you're not sure.",
-    "For salary, select the salary basis first. Then enter what they'll actually be paid. For a point seven five F T E at fifty-eight thousand dollars, enter fifty-eight thousand. Oracle shows the full-time equivalent for reference.",
-    "Review any compensation, such as a relocation or sign-on bonus. Attach the offer letter for your business unit approver, and submit. Approval goes to the business unit approver, then PEBC, then central HR.",
-    "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
-    "After approval, return to Employment Info, open the employee's record, and confirm the hire shows correctly on its effective date.",
-    "Four things to remember. Never Quick Convert or Edit Pending Worker; use Convert. Active no payroll means no pay at all; use it only for unpaid affiliates. If you're not sure where a hire or transfer stands, ask central recruiting before you create a direct hire. And the citizenship field doesn't look like it needs data, so click the pencil every time."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Cut points checked by hand against each sentence's pauses (the automatic cut drifted in steps 1, 2, and 9 to 13). Dec 15, 2026 audit fix: changed paragraphs re-voiced in convert-pending-worker-g2.mp3 (same voice and model).",
+ "script": [
+  "Convert a pending worker. When a candidate's background check clears, the PEBC team emails you that they're clear to start, and the person appears as a pending worker. Converting them is the hire transaction. What you enter here becomes their assignment, pay, and manager, so this is the step that decides whether the first paycheck is right.",
+  "Go to Our Workforce, then Pending Workers. Everyone in your business unit who is ready to convert is listed.",
+  "Select the three dots next to the person, then Convert. Don't use Quick Convert or Edit Pending Worker. Make every change inside Convert.",
+  "Select the sections you'll update. Check Payroll details, which Vanderbilt calls payroll relationship, Salary, and Compensation. Always include Compensation: anything added on the offer, such as a bonus, is pulled through, and if there was none, it's simply blank. Add Direct reports if they'll manage people. Then select Continue.",
+  "In When and why, use the action Hire, and the reason Employment. Hire employment is almost always right.",
+  "Check the business unit and position. The position should not change after the requisition or offer; a recruiter redrafts an offer only for a system error. Make any pre-hire corrections at this step.",
+  "In biographical info, check that there's a date of birth. It syncs from HireRight. For US citizen or permanent resident, never guess: the International Tax Office uses this field. Look up C P R, Y or N, under Background Check Information in Additional Person Info. Then select the pencil, and enter that value.",
+  "For the national ID, check that one is present. You don't enter or see the Social Security number; it loads from HireRight. If it's blank for an international hire, the International Tax Office issues a placeholder number, and Internal Talent Acquisition adds it. If it's blank for a US citizen or permanent resident, contact PEBC.",
+  "The home address must be in the United States. Anyone being paid needs a US address. If you see another country, cancel, and contact central HR to correct it.",
+  "Review the position overrides. Shaded fields, such as location and working hours, can be changed.",
+  "In Assignment, set the person type to match the assignment category. Keep the based out of location. If the person is remote, set Working at Home to Yes, instead of changing the location. Working with minors is required: set it to match the position requirements. Set the default expense account, and use the status Active payroll eligible for anyone paid.",
+  "The line manager has its own screen. Oracle sometimes defaults you, the H C M, as the manager. Select the pencil, and change it to the right line manager. In the work relationship info, choose Include in New Hire Report for every employee paid by the university.",
+  "Payroll details fill in from the offer, so validate what the recruiter entered. Salaried exempt staff are paid monthly. Hourly staff are paid biweekly or weekly, depending on whether the role is a union role. Time card fields depend on the payroll, so ask Payroll when you're not sure.",
+  "For salary, select the salary basis first. Then enter what they'll actually be paid. For a point seven five F T E at fifty-eight thousand dollars, enter fifty-eight thousand. Oracle shows the full-time equivalent for reference.",
+  "Review any compensation, such as a relocation or sign-on bonus. Attach the offer letter for your business unit approver, and submit. Approval goes to the business unit approver, then PEBC, then central HR.",
+  "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
+  "After approval, return to Employment Info, open the employee's record, and confirm the hire shows correctly on its effective date.",
+  "Four things to remember. Never Quick Convert or Edit Pending Worker; use Convert. Active no payroll means no pay at all; use it only for unpaid affiliates. If you're not sure where a hire or transfer stands, ask central recruiting before you create a direct hire. And the citizenship field doesn't look like it needs data, so click the pencil every time."
+ ],
+ "clips": [
+  [
+   0.0,
+   22.0
   ],
-  "clips": [
-    [
-      0.0,
-      21.85
-    ],
-    [
-      22.29,
-      29.54
-    ],
-    [
-      29.86,
-      39.68
-    ],
-    [
-      0,
-      22.92,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      58.27,
-      64.75
-    ],
-    [
-      22.96,
-      36.2,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      36.2,
-      58.36,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      58.4,
-      80.2,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      102.08,
-      112.39
-    ],
-    [
-      80.24,
-      87.1,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      87.1,
-      111.24,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      111.28,
-      129.0,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      129.04,
-      147.16,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      147.16,
-      162.36,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      168.59,
-      185.32
-    ],
-    [
-      162.36,
-      171.72,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      171.72,
-      180.36,
-      "convert-pending-worker-g2.mp3"
-    ],
-    [
-      180.48,
-      207.18,
-      "convert-pending-worker-g2.mp3"
-    ]
+  [
+   22.19,
+   29.57
   ],
-  "locked": true
+  [
+   29.63,
+   39.84
+  ],
+  [
+   0.0,
+   22.85,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   56.45,
+   64.91
+  ],
+  [
+   23.08,
+   35.99,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   36.21,
+   58.29,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   58.52,
+   80.13,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   98.83,
+   110.19
+  ],
+  [
+   80.33,
+   86.96,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   87.14,
+   111.18,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   111.4,
+   128.96,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   129.19,
+   146.97,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   147.16,
+   162.21,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   168.49,
+   183.45
+  ],
+  [
+   162.36,
+   171.58,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   171.77,
+   180.22,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
+   180.58,
+   206.62,
+   "convert-pending-worker-g2.mp3"
+  ]
+ ],
+ "locked": true
 }

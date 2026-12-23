@@ -99,7 +99,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7
 .pban .av{ width:50px; height:50px; font-size:17px; background:#6F6A65; }
 .pban b{ font-size:18px; font-weight:600; display:block; }
 .pban small{ font-size:13.5px; color:var(--o-ink2); }
-.secs{ position:absolute; left:150px; top:228px; width:1000px; border-top:1px solid var(--o-line); }
+.secs{ position:absolute; left:150px; top:228px; width:1090px; border-top:1px solid var(--o-line); }
 .sec{ border-bottom:1px solid var(--o-line); padding:14px 0; }
 .sh{ display:flex; align-items:center; gap:12px; height:34px; }
 .sh .n{ width:28px; height:28px; border-radius:50%; border:1.5px solid var(--o-ink); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; }

@@ -236,12 +236,12 @@ VIDEO.add(G('p11', 11, '<div id="sal"><div class="row2">' + fl({ id:'y-sb', labe
   fl({ label:'Next Salary Review Date', icon:'cal' }) + '<div></div><div></div><div class="prop" data-if="amtok">Proposed Salary and Range Info<b>21.50 USD Hourly</b></div></div></div>',
   { btns:'<span class="lk">Cancel</span><span class="pr" id="b-sub">Submit</span>' }));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Non-Workers, Interns, & Special Worker Types', '<h1>Hire a union <em>employee</em></h1>', 'Hire an Employee, with the assignment and payroll details that differ for union staff.'));
+VIDEO.addCard(blk('intro', 'HCM Academy · Non-Workers, Interns, & Special Worker Types', '<h1>Hire a union <em>worker</em></h1>', 'Hire an Employee, with the assignment and payroll details that differ for union workers.'));
 VIDEO.addCard(outCard(['Union hires are typically in dining or facilities: Business Unit Business Services.', 'Assignment: Person Type Staff - Union, Union Member Yes, and the Bargaining Unit.',
   'Payroll: Weekly, VU Weekly Time Definition, and time cards required.', 'Salary: VU Hourly Salary Basis and the agreed hourly wage.']));
 
 var gc = function(sel, dx, dy, s){ camTo(sel, s || 1.3, .8, dx === undefined ? 150 : dx, dy === undefined ? 40 : dy); wait(.3); };
-var next = function(btn, to){ camTo(null, 1, .5); press(btn, null, .7); scene(to); wait(.3); };
+var next = function(btn, to){ camTo(btn, 1, .5); press(btn, null, .7); scene(to); camTo(null, 1, 0); wait(.3); };
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 capS(1, 'Our Workforce, Quick Actions, Hire an Employee. Info to include: turn on Payroll details and Salary.');
@@ -295,7 +295,7 @@ hl('#oi'); wait(.5); mark(16, '#oi'); hold(-.8); hl(null); next('#c-p10', 'p11')
 capS(17, 'Salary: Salary Basis VU Hourly Salary Basis. Then enter the employee\'s agreed hourly wage.');
 gc('#sal', 180, 60, 1.2); pickG('#y-sb', 'dd-sb', '#o-sb', function(){ val('sb', 'VU Hourly Salary Basis'); }); fill('#y-amt', 'amt', '21.50', .5);
 val('ann', '44,720.00 USD (FTE 1)'); val('annf', '44,720.00 USD'); flag('amtok'); wait(.4); hl('#sal'); wait(.6); mark(17, '#sal'); hold(-.3); hl(null);
-capS(18, 'You are now ready to submit and hire the union employee. Submit.');
+capS(18, 'You are now ready to submit and hire the union worker. Submit.');
 camTo(null, 1, .5); move('#b-sub', .8); hl('#b-sub'); wait(.6); mark(18, '#b-sub'); hl(null); press('#b-sub', null, .4); scene('home'); flag('tab-wf'); flag('toast'); wait(1.2); hold(-.6); flag('toast', false);
 seg(); card('out'); wait(2); hold(-2.2);
 

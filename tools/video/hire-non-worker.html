@@ -185,7 +185,7 @@ function nwFlow(P){
     '<div class="icside"><div class="ct">' + RAIL.map(function(x, i){ return '<span data-if="s' + (i + 1) + '">' + (i + 1) + '</span>'; }).join('') + '<small> | 8</small></div><ul>' +
     RAIL.map(function(x, i){ return '<li data-cls="s' + (i + 1) + ':on,d' + (i + 1) + ':dn">' + x + '</li>'; }).join('') + '</ul></div>'); }
 /* move from section k to k + 1 */
-function next(k){ camTo(null, 1, .6); wait(.2); cam('#c' + k, 1.3, -200, -60); press('#c' + k, function(){ flag('s' + k, false); flag('d' + k); flag('s' + (k + 1)); }, .7); camTo(null, 1, .5); wait(.4); }
+function next(k){ camTo('#c' + k, 1, .6); wait(.1); press('#c' + k, function(){ flag('s' + k, false); flag('d' + k); flag('s' + (k + 1)); }, .7); camTo(null, 1, 0); wait(.4); }
 var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ fset(null); flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
 
 VIDEO.set({ H:1700, steps:15 });
@@ -259,7 +259,7 @@ next(7);
 capS(15, 'Add a comment and drag and drop the documents, then Submit.');
 cam('#sec8', 1.3, 0, 60); fill('#f-com', 'com', 'Visiting scholar in Physics, spring term. Not paid.', 1.2);
 press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(15, '#sec8'); hold(-.3);
-camTo(null, 1, .6); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(1.0); flag('toast', false);
+camTo('#b-sub', 1, .6); press('#b-sub', null, .7); camTo(null, 1, 0); scene('home'); flag('toast'); wait(1.0); flag('toast', false);
 seg(); card('out'); wait(2); hold(-2.2);
 
 /* system screens: start */

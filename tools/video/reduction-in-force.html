@@ -108,9 +108,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 </style>
 
 <style>
@@ -162,7 +162,7 @@ function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 function gold(id, eyebrow, h, nodes, p, top, flagFor){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
   '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + (flagFor ? flagFor(i) : id + '-on') + '" data-d="' + (flagFor ? .1 : .2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
-function outro(items){ return blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'); }
+function outro(items){ return blk('out', 'Watch-outs', '<h2>Two things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'); }
 function side(k, L){ return '<div class="side"><div class="ct">' + k + '<small> | ' + L.length + '</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
 function gflow(id, flow, P, L, k, body, btns){ return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">' + flow + '</div><div class="gh2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>' + L[k - 1] + '</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
   '<div class="gbody">' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k, L) + '</div>'); }
@@ -230,9 +230,9 @@ VIDEO.add(cbm([{ id:'r-tx', cells:['<b>Terminate Employment: Casey Lin</b>', '10
 VIDEO.add(empPage(P, [['Legal Employer', 'The Vanderbilt University'], ['Termination Date', '12/19/2026'], ['Action', 'Involuntary Termination'], ['Reason', 'Reduction in Force']],
   [['Business Title', P.title], ['Assignment Status', 'End - Payroll Eligible'], ['Last Working Day', '10/20/2026']]));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Reduction in <em>force</em></h1>', 'When a position is eliminated. A 60-day notification period, and central HR support from your EC before anything is planned.'));
+VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Reduction in <em>force</em></h1>', 'When a position is eliminated. A 60-day notification period, and central HR support from your People Advisor before anything is planned.'));
 VIDEO.addCard(gold('scen', 'Last working day', 'The separation agreement decides.', [['Non-working notice', 'The notification date', 'Paid, no work, equipment returned now.'], ['Working notice', 'Blank, or the last day', 'Finishing projects: leave blank, or the last day of the notice period.']]));
-VIDEO.addCard(outro(['The separation agreement sets the scenario. Confirm before entering.', 'Most RIFs are non-working notice.', 'Final pay and vacation payout depend on the employee\'s state. Check the state table; pay due before the next payroll needs an off-cycle request.']));
+VIDEO.addCard(outro(['The separation agreement sets the scenario. Confirm before entering.', 'Most RIFs are non-working notice.']));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 capS(1, 'Open Terminate Employment for the employee. A RIF uses the same page as any termination.');

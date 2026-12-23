@@ -1,110 +1,149 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script (Dec 16, 2026), from the HCM recording Adding Interns (Paid and Unpaid) in Oracle and the HCM direction for paid interns, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i starts. Dec 18, 2026: paragraph 6 re-voiced (qa-dec18.mp3) after independent QA.",
-  "script": [
-    "Paid and unpaid interns. You set up both in one flow: Create Work Relationship. A paid intern adds payroll details and salary, and is set up as a payroll eligible student worker instead of an affiliate.",
-    "First, will the intern be paid? A paid intern is an employee. An internship can be unpaid only when the intern, not Vanderbilt, is the primary beneficiary. That's the test in the Department of Labor's Fact Sheet seventy-one. The work can't displace paid staff, and it lasts only as long as the learning. Not sure? Treat it as paid, and ask your E C before the start date.",
-    "In Oracle, open Our Workforce, select Show More, and then Create Work Relationship.",
-    "Search for the person who will do the internship, and select them.",
-    "On Info to include, an unpaid intern needs none of these, so leave every option off. For a paid intern, turn on Payroll details and Salary. You'll complete them later from the requisition. Here, we'll follow an unpaid intern.",
-    "Worker Type is Employee. The start date is the day the internship starts.",
-    "The legal employer is The Vanderbilt University. For an unpaid intern, the way to create it is Add Employee Work Relationship, and the reason is Hire, Non-Employment Status, because they aren't paid through us.",
-    "Choose the business unit, then the position the business unit created for the intern, such as Non-Employee Affiliate Intern. Continue.",
-    "Check the name, birthday, citizenship, student I D, and Social Security number. Then continue.",
-    "On Addresses, add the intern's home address if it isn't already listed, and save.",
-    "Position override shows the position's location, working hours, and manager. If the manager defaults to you, as the H C M, turn it off. The intern reports to someone else. Continue.",
-    "On Assignment, an unpaid intern is Active, No Payroll, with Person Type Affiliate. A paid intern is Active, Payroll Eligible, as a Student Worker, not an affiliate.",
-    "Reporting Establishment is The Vanderbilt University. Location comes from the position. For an unpaid intern, the category is Affiliated Individual.",
-    "Choose Hourly, and enter the weekly working hours, such as twenty. Working with Minors: yes or no. Drives for the university: yes or no.",
-    "Enter the default expense account for the work unit the intern will be in. Then continue.",
-    "On Managers, add the manager the intern will report to. Save, and continue.",
-    "For a paid intern, two more pages come next: Payroll details and Salary. Complete them with the values on the requisition you were given.",
-    "On Work relationship info, set New Hire Status. For an unpaid intern, choose Excluded from the new hire report.",
-    "Add any comments and attachments, then submit. It goes through the approval process.",
-    "Four things to remember. Decide paid or unpaid before the start date. Unpaid is Active, No Payroll, as an affiliate. Paid turns on payroll details and salary from the requisition, as a payroll eligible student worker. And replace the default manager with the real one."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script (Dec 16, 2026), from the HCM recording Adding Interns (Paid and Unpaid) in Oracle and the HCM direction for paid interns, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i starts. Dec 18, 2026: paragraph 6 re-voiced (qa-dec18.mp3) after independent QA.",
+ "script": [
+  "Paid and unpaid interns. You set up both with Create Work Relationship. First, we'll walk through an unpaid intern from start to finish. Then we'll do the same for a paid intern.",
+  "First, will the intern be paid? A paid intern is an employee. An internship can be unpaid only when the intern, not Vanderbilt, is the primary beneficiary. That's the test in the Department of Labor's Fact Sheet seventy-one. The work can't displace paid staff, and it lasts only as long as the learning. Not sure? Treat it as paid, and ask your People Advisor before the start date.",
+  "Let's start with an unpaid intern. In Oracle, open Our Workforce, select Show More, and then Create Work Relationship.",
+  "Search for the person who will do the internship, and select them.",
+  "On Info to include, an unpaid intern needs none of these. Leave every option off, and continue.",
+  "Worker Type is Employee. The start date is the day the internship starts.",
+  "The legal employer is The Vanderbilt University. For an unpaid intern, the way to create it is Add Employee Work Relationship, and the reason is Hire, Non-Employment Status, because they aren't paid through us.",
+  "Choose the business unit, then the position the business unit created for the intern, such as Non-Employee Affiliate Intern. Continue.",
+  "Check the name, birthday, citizenship, student I D, and Social Security number. Then continue.",
+  "On Addresses, add the intern's home address if it isn't already listed, and save.",
+  "Position override shows the position's location, working hours, and manager. If the manager defaults to you, as the H C M, turn it off. The intern reports to someone else. Continue.",
+  "On Assignment, choose Active, No Payroll. For Person Type, choose Affiliate.",
+  "Reporting Establishment is The Vanderbilt University. Location comes from the position. The assignment category is Affiliated Individual.",
+  "Choose Hourly, and enter the weekly working hours, such as twenty. Working with Minors: yes or no. Drives for the university: yes or no.",
+  "Enter the default expense account for the work unit the intern will be in. Then continue.",
+  "On Managers, add the manager the intern will report to. Save, and continue.",
+  "On Work relationship info, set New Hire Status to Excluded from the new hire report.",
+  "Add any comments and attachments, then submit. It goes through the approval process. That's the unpaid intern, start to finish.",
+  "Now, a paid intern. Start the same way: Create Work Relationship, and select the person. This time, on Info to include, turn on Payroll details and Salary. Then continue.",
+  "Worker Type is Employee, and the start date is the day the internship starts. Choose the business unit, and the position on the requisition you were given. Then check the names, birthday, Social Security number, and address, as before.",
+  "On Assignment, choose Active, Payroll Eligible. For Person Type, choose Student Worker, not Affiliate. Then add the manager the intern will report to.",
+  "Next, complete Payroll details with the values on the requisition.",
+  "On Salary, enter the salary basis and the amount from the requisition.",
+  "Add your comments and attachments, and submit. It goes through the approval process.",
+  "Four things to remember. Decide paid or unpaid before the start date. Unpaid is Active, No Payroll, as an affiliate. Paid turns on payroll details and salary from the requisition, as a payroll eligible student worker. And replace the default manager with the real one."
+ ],
+ "clips": [
+  [
+   43.42,
+   55.58,
+   "fir-dec23-d.mp3"
   ],
-  "clips": [
-    [
-      0.0,
-      15.0
-    ],
-    [
-      15.1,
-      40.85
-    ],
-    [
-      40.9,
-      47.94
-    ],
-    [
-      47.94,
-      51.72
-    ],
-    [
-      51.72,
-      68.1
-    ],
-    [
-      68.12,
-      73.28
-    ],
-    [
-      141.89,
-      156.08,
-      "qa-dec18.mp3"
-    ],
-    [
-      86.55,
-      95.4
-    ],
-    [
-      95.42,
-      102.84
-    ],
-    [
-      102.86,
-      108.5
-    ],
-    [
-      108.52,
-      121.45
-    ],
-    [
-      121.47,
-      134.2
-    ],
-    [
-      134.22,
-      144.75
-    ],
-    [
-      144.77,
-      155.3
-    ],
-    [
-      155.35,
-      160.9
-    ],
-    [
-      160.95,
-      166.7
-    ],
-    [
-      166.75,
-      175.8
-    ],
-    [
-      175.81,
-      184.9
-    ],
-    [
-      184.92,
-      190.8
-    ],
-    [
-      190.85,
-      211.2
-    ]
+  [
+   55.95,
+   81.63,
+   "fir-dec23-d.mp3"
   ],
-  "locked": true
+  [
+   82.01,
+   91.14,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   47.85,
+   51.42
+  ],
+  [
+   91.35,
+   98.57,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   68.13,
+   73.14
+  ],
+  [
+   141.79,
+   156.24,
+   "qa-dec18.mp3"
+  ],
+  [
+   86.53,
+   95.22
+  ],
+  [
+   95.41,
+   102.49
+  ],
+  [
+   102.7,
+   108.11
+  ],
+  [
+   108.31,
+   121.22
+  ],
+  [
+   98.93,
+   105.14,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   105.3,
+   114.85,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   144.75,
+   155.18
+  ],
+  [
+   155.39,
+   160.78
+  ],
+  [
+   161.0,
+   166.46
+  ],
+  [
+   115.05,
+   121.4,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   121.54,
+   130.55,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   130.8,
+   144.3,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   144.52,
+   159.24,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   159.5,
+   170.78,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   171.01,
+   175.22,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   175.25,
+   179.91,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   180.06,
+   185.19,
+   "fir-dec23-d.mp3"
+  ],
+  [
+   190.82,
+   210.63
+  ]
+ ],
+ "locked": true
 }

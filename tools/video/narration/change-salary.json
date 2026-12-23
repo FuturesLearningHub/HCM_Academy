@@ -1,70 +1,72 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change salary. Cuts set from the ElevenLabs word timings. Paragraph 7 re-voiced Dec 15, 2026 for the payroll documentation rule, in change-salary-pd.mp3 (same voice and model; whole file is the paragraph, cut from its word timings).",
-  "script": [
-    "Changing a salary in Oracle HCM. Use Change Salary for salary changes outside the annual increase event: retention, reclass, market, counteroffer, equity, or an F T E change.",
-    "Go to Our Workforce, Employment Info, and search for the employee. Review the assignment information and select the right assignment. If there's more than one, check the job title and work unit. Then choose Change Salary. You can also start from Quick Actions, Change Salary.",
-    "The first section asks when the change happens and why. Pick the date the new salary starts. Oracle pays the new salary from this date. The H R and Payroll Calendar shows which payroll processes it.",
-    "In the same section, choose the action Change salary, then open the reason list and pick the reason. The reason explains why pay changed, drives reporting, and can trigger rules, such as limits on the percentage.",
-    "Click Continue. That moves you to the salary section, which shows the employee's current salary and salary basis.",
-    "Enter the new salary: either a new amount or a percentage, not both. Oracle calculates the other value and shows the change from the current salary.",
-    "Review the new amount, the percentage change, and the effective date. To change anything, edit it now, then click Continue.",
-    "File the approved document in two places. First, in this transaction's Document Records section, select Add. Choose the document type, for example Salary Increase, attach the approved document, and enter a name and the issued on date. That files it on the employee's Document Records. Then, in Comments and Attachments, attach the same document. Both are required: one doesn't replace the other.",
-    "Write a short explanation of why the change is happening, as if the approver has no backstory, so they don't have to come back with questions. Then attach the documents and select Submit.",
-    "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
-    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
-    "Three things to remember. Annual increases and union requests have their own reasons. Don't use them for changes outside the annual increase event. Direct-hire reasons appear in the list. Ignore them here. And the H R and Payroll Calendar is the source of truth for every cutoff."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change salary. Cuts set from the ElevenLabs word timings. Paragraph 7 re-voiced Dec 15, 2026 for the payroll documentation rule, in change-salary-pd.mp3 (same voice and model; whole file is the paragraph, cut from its word timings).",
+ "script": [
+  "Changing a salary in Oracle HCM. Use Change Salary for salary changes outside the annual increase event: retention, reclass, market, counteroffer, equity, or an F T E change.",
+  "Go to Our Workforce, Employment Info, and search for the employee. Review the assignment information and select the right assignment. If there's more than one, check the job title and work unit. Then choose Change Salary. You can also start from Quick Actions, Change Salary.",
+  "The first section asks when the change happens and why. Pick the date the new salary starts. Oracle pays the new salary from this date. The V U Payroll Calendar shows which payroll processes it.",
+  "In the same section, choose the action Change salary, then open the reason list and pick the reason. The reason explains why pay changed, drives reporting, and can trigger rules, such as limits on the percentage.",
+  "Click Continue. That moves you to the salary section, which shows the employee's current salary and salary basis.",
+  "Enter the new salary: either a new amount or a percentage, not both. Oracle calculates the other value and shows the change from the current salary.",
+  "Review the new amount, the percentage change, and the effective date. To change anything, edit it now, then click Continue.",
+  "Add the approved document inside the transaction. In this transaction's Document Records section, select Add. Choose the document type, for example Salary Increase, attach the approved document, and enter a name and the issued on date. In the next section, you'll attach the same document in Comments and Attachments. That's easier than before: you don't upload it again afterward. Once the transaction is approved, and only if it's approved, the document flows into the employee's Document Records. If it's rejected, it doesn't.",
+  "Write a short explanation of why the change is happening, as if the approver has no backstory, so they don't have to come back with questions. Then attach the documents and select Submit.",
+  "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
+  "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+  "Three things to remember. Annual increases and union requests have their own reasons. Don't use them for changes outside the annual increase event. Direct-hire reasons appear in the list. Ignore them here. And the V U Payroll Calendar is the source of truth for every cutoff."
+ ],
+ "clips": [
+  [
+   0.04,
+   14.95
   ],
-  "clips": [
-    [
-      0,
-      15.0
-    ],
-    [
-      15.08,
-      34.18
-    ],
-    [
-      34.18,
-      47.8
-    ],
-    [
-      47.8,
-      61.8
-    ],
-    [
-      61.8,
-      69.16
-    ],
-    [
-      69.16,
-      79.26
-    ],
-    [
-      79.26,
-      88.24
-    ],
-    [
-      0,
-      27.79,
-      "change-salary-pd.mp3"
-    ],
-    [
-      104.6,
-      116.42
-    ],
-    [
-      116.42,
-      125.64
-    ],
-    [
-      125.64,
-      134.12
-    ],
-    [
-      134.24,
-      154.3
-    ]
+  [
+   15.16,
+   33.93
   ],
-  "locked": true
+  [
+   0.0,
+   14.18,
+   "fir-dec23-c.mp3"
+  ],
+  [
+   47.72,
+   61.54
+  ],
+  [
+   61.69,
+   69.1
+  ],
+  [
+   69.25,
+   79.15
+  ],
+  [
+   79.3,
+   87.94
+  ],
+  [
+   0.0,
+   35.44,
+   "change-salary-dr-dec21.mp3"
+  ],
+  [
+   104.71,
+   116.17
+  ],
+  [
+   116.41,
+   125.57
+  ],
+  [
+   125.71,
+   134.04
+  ],
+  [
+   14.5,
+   33.94,
+   "fir-dec23-c.mp3"
+  ]
+ ],
+ "locked": true
 }

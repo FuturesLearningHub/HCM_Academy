@@ -1,67 +1,67 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py, three cut points set by hand from the pause list; locked. clips[i] plays when segment i of the scene starts. Dec 18, 2026: paragraphs [1, 2, 3, 5] re-voiced (hcm-structure-dec18.mp3) for the section audit answers. Dec 18, 2026: paragraph 2 re-voiced (qa-dec18.mp3) after independent QA.",
-  "script": [
-    "Oracle HCM structure and key concepts. At Vanderbilt, HCM means you: the person inside the business who owns the people work for your area, from hiring, pay, and time cards, to positions, leave, costing, student jobs, and records. Oracle HCM is the system you do that work in. It stores every person inside a set of structures, and each transaction you submit changes one or more of them.",
-    "Start at the top. The enterprise is Vanderbilt as a whole in Oracle. The legal employer is the organization that legally employs the person: it hires them, pays them, and reports their taxes. At Vanderbilt, the legal employer is always The Vanderbilt University.",
-    "Next, a business unit and a work unit. A business unit is a large part of Vanderbilt that does its own H R and finance processing. Your H C M access is scoped to your business unit. A work unit is a smaller group inside it, where people are organized. Work unit is the label you see on screen for a department.",
-    "A work relationship is the link between a person and a legal employer, for example as an employee or a nonworker. Each work relationship holds one or more assignments. Staff typically hold one assignment. Students, faculty, and other worker types can hold more than one.",
-    "Tell a job from a position. A job is a generic role, such as Administrative Assistant. A position is one specific instance of that job, in a business unit and work unit. People are hired into positions, and the assignment can inherit values from the position. A position's business unit can't change: for a move to another business unit, create a new position, transfer the incumbents, then inactivate the old one.",
-    "Grades are not used in Oracle. Instead, positions are identified by their growth stream and level in Vanderbilt's job architecture. A person's actual salary is recorded on the assignment.",
-    "Read the assignment. It's where the job, position, work unit, location, manager, hours, and payroll live. A person has one primary work relationship, and one primary assignment in it. Change the primary only when the main job changes.",
-    "Every person in Oracle has a unique person number. Use it to search, and to tell apart people with similar names.",
-    "Check the System Person Type before you act. Employee, nonworker, and pending worker tell Oracle and payroll how to treat the record. There's also a User Person Type, such as faculty, staff exempt, or student worker. The wrong one changes pay, benefits, and reporting.",
-    "Two things to remember. Changes to a position can flow into every incumbent's assignment, so know which fields the position controls before you edit it. And never repurpose a position. Inactivate one that's no longer used, and create a new one, with a pre-search memo or email approval from your E C."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py, three cut points set by hand from the pause list; locked. clips[i] plays when segment i of the scene starts. Dec 18, 2026: paragraphs [1, 2, 3, 5] re-voiced (hcm-structure-dec18.mp3) for the section audit answers. Dec 18, 2026: paragraph 2 re-voiced (qa-dec18.mp3) after independent QA.",
+ "script": [
+  "Oracle HCM structure and key concepts. At Vanderbilt, HCM means you: the person inside the business who owns the people work for your area, from hiring, pay, and time cards, to positions, leave, costing, student jobs, and records. Oracle HCM is the system you do that work in. It stores every person inside a set of structures, and each transaction you submit changes one or more of them.",
+  "Start at the top. The enterprise is Vanderbilt as a whole in Oracle. The legal employer is the organization that legally employs the person: it hires them, pays them, and reports their taxes. At Vanderbilt, the legal employer is always The Vanderbilt University.",
+  "Next, a business unit and a work unit. A business unit is a large part of Vanderbilt that does its own H R and finance processing. Your H C M access is scoped to your business unit. A work unit is a smaller group inside it, where people are organized. Work unit is the label you see on screen for a department.",
+  "A work relationship is the link between a person and a legal employer, for example as an employee or a nonworker. Each work relationship holds one or more assignments. Staff typically hold one assignment. Students, faculty, and other worker types can hold more than one.",
+  "Tell a job from a position. A job is a generic role, such as Administrative Assistant. A position is one specific instance of that job, in a business unit and work unit. People are hired into positions, and the assignment can inherit values from the position. A position's business unit can't change: for a move to another business unit, create a new position, transfer the incumbents, then inactivate the old one.",
+  "Grades are not used in Oracle. Instead, positions are identified by their growth stream and level in Vanderbilt's job architecture. A person's actual salary is recorded on the assignment.",
+  "Read the assignment. It's where the job, position, work unit, location, manager, hours, and payroll live. A person has one primary work relationship, and one primary assignment in it. Change the primary only when the main job changes.",
+  "Every person in Oracle has a unique person number. Use it to search, and to tell apart people with similar names.",
+  "Check the System Person Type before you act. Employee, nonworker, and pending worker tell Oracle and payroll how to treat the record. There's also a User Person Type, such as faculty, staff exempt, or student worker. The wrong one changes pay, benefits, and reporting.",
+  "Two things to remember. Changes to a position can flow into every incumbent's assignment, so know which fields the position controls before you edit it. And never repurpose a position. Inactivate one that's no longer used, and create a new one, with a pre-search memo or email approval from your People Advisor."
+ ],
+ "clips": [
+  [
+   0.0,
+   30.19
   ],
-  "clips": [
-    [
-      0.0,
-      30.18
-    ],
-    [
-      0.0,
-      18.79,
-      "hcm-structure-dec18.mp3"
-    ],
-    [
-      0.0,
-      20.99,
-      "qa-dec18.mp3"
-    ],
-    [
-      44.32,
-      63.06,
-      "hcm-structure-dec18.mp3"
-    ],
-    [
-      20.4,
-      49.64,
-      "hcm-structure-g1.mp3"
-    ],
-    [
-      63.55,
-      76.32,
-      "hcm-structure-dec18.mp3"
-    ],
-    [
-      61.4,
-      79.24,
-      "hcm-structure-g1.mp3"
-    ],
-    [
-      130.34,
-      137.62
-    ],
-    [
-      79.48,
-      99.6,
-      "hcm-structure-g1.mp3"
-    ],
-    [
-      99.66,
-      120.22,
-      "hcm-structure-g1.mp3"
-    ]
+  [
+   0.03,
+   18.95,
+   "hcm-structure-dec18.mp3"
   ],
-  "locked": true
+  [
+   0.0,
+   21.14,
+   "qa-dec18.mp3"
+  ],
+  [
+   44.22,
+   63.22,
+   "hcm-structure-dec18.mp3"
+  ],
+  [
+   20.55,
+   49.56,
+   "hcm-structure-g1.mp3"
+  ],
+  [
+   63.45,
+   76.23,
+   "hcm-structure-dec18.mp3"
+  ],
+  [
+   61.67,
+   79.19,
+   "hcm-structure-g1.mp3"
+  ],
+  [
+   130.24,
+   137.78
+  ],
+  [
+   79.83,
+   99.04,
+   "hcm-structure-g1.mp3"
+  ],
+  [
+   63.09,
+   84.11,
+   "fir-dec23-b.mp3"
+  ]
+ ],
+ "locked": true
 }

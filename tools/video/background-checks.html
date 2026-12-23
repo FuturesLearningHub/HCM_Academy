@@ -8,6 +8,7 @@
      Names are fictional. The Compliance Request Form is outside Oracle, so that step is a card. Every caption and narration line comes
      from the course "Background checks". -->
 <link rel="stylesheet" href="engine/engine.css" />
+<link rel="stylesheet" href="engine/redwood.css" />
 <style>
 /* black title and closing cards, with the Vanderbilt logo */
 .card.blk{ background:#000; color:#F5F3EF; }
@@ -32,16 +33,17 @@
 .card.gold p{ color:rgba(20,20,20,.78); }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 </style>
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script src="req-pages.js"></script>
-<script src="convert-pages.js"></script>
+<script src="engine/redwood.js"></script>
+<script src="convert-flow.js"></script>
 <script>
 /* house cards (as in staff-supplement.html): black title and closing cards, gold cards */
 function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
@@ -52,15 +54,11 @@ function outCard(h, items, meta){ return '<div class="card blk" id="out"><div cl
   items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (meta ? '<div class="meta" style="position:static;margin-top:40px">' + meta + '</div>' : '') + '</div>' +
   '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
 VIDEO.set({ H:2000, steps:6 });
-var person = { name:'Casey Rivera', wtype:'Employee', start:'12/7/2026', pos:'300051104 Program Coordinator',
-  ban:{ ini:'CR', c:'#6F6A65', name:'Casey Rivera', sub:'Pending worker · Program Coordinator · Proposed start 12/7/2026' } };
-var X = function(k){ return convertSection(k, { pos:person.pos, hours:'30', ptype:'Staff exempt', whySum:'Hire · Employment',
-  asgSum:'', mgrSum:'' }); };
-convertPages({ person:person, toast:'',
-  sections:[['pay', 'Payroll Details (payroll relationship)'], ['sal', 'Salary']], flow:['why', 'bio', 'att'].map(X) });
+VIDEO.add(C.home());
+convertFlow();
 reqCommon();
-reqPage({ id:'a', title:'Program Coordinator', loc:'Nashville', sum3:'Standard · Vanderbilt University · Nashville', csp:'Standard', acct:'VAN000' });
-reqPage({ id:'n', title:'Research Coordinator (New York)', loc:'New York', sum3:'Standard · Vanderbilt University · New York', csp:'New York', acct:'VAN09' });
+reqPage({ id:'a', pkgTop:920 });
+reqPage({ id:'n' });
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Hiring', '<h1>Clear the background <em>check</em> first</h1>', 'Most hires need a background check before they can start. For staff on a requisition, it runs through recruiting automatically. Your part: set it up right, and wait for clearance before you convert.'));
 VIDEO.addCard(gold('form', 'Outside Oracle', 'No requisition? Request it manually.', [['No requisition', 'Nothing carries the check', 'For populations hired without a requisition.'], ['Compliance Request Form', 'Manual request', 'Request the background check through the Compliance Request Form.']]));
@@ -68,31 +66,31 @@ VIDEO.addCard(outCard('Three things to remember.', ["Marking Works with minors d
 
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
 card('intro', false);
-capS(1, 'Details: mark Fingerprint Required if the role needs it. Configuration: + Add, Partner Name HireRight, User Account VAN000.');
+capS(1, 'Details: mark Fingerprint Required if the role needs it. Screening Services: + Add, Partner Name HireRight, User Account VAN000.');
 wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#app-hiring', null, .9); scene('hiring'); wait(.3);
-press('#h-reqs span', null, .8); scene('reqs'); wait(.3); press('#b-create', function(){ reqAt('a', 4); }, .8); scene('a'); wait(.3);
-camTo('#as4', 1.15, .9, 55, 100); wait(.4);
-press('#af-fp', function(){ val('afp', 'No'); }, .6); hl('#af-fp'); wait(.6); hl(null);
-press('#ac4', function(){ reqAt('a', 8); }); camTo('#as8', 1.15, .9, 55, 120); wait(.4);
-pick('#af-csp', 'add-csp', '#ao-cstd', 'acsp', 'Standard'); press('#ab-add', function(){ flag('abc'); }, .7); wait(.3);
-press('#af-ven', function(){ val('aven', 'HireRight'); }, .6);
+press('#h-reqs span', null, .8); scene('reqs'); wait(.3); press('#b-create', function(){ reqAt('a', 5); }, .8); scene('a'); wait(.3);
+camTo('#as5', 1.15, .9, 0, 90); wait(.4);
+pick('#af-fp', 'add-fp', '#ao-fpn', 'afp', 'No'); hl('#af-fp'); wait(.6); hl(null);
+press('#ac5', function(){ reqAt('a', 10); }); camTo('#as10', 1.15, .9, 0, 90); wait(.4);
+pick('#af-csp', 'add-csp', '#ao-cstd', 'acsp', 'Standard - Standard_CSP'); press('#ac10', function(){ reqAt('a', 11); }, .6); camTo('#as11', 1.15, .7, 0, 90); wait(.2); press('#ab-add', function(){ flag('abc'); }, .7); wait(.3);
+pick('#af-ven', 'add-ven', '#ao-hr', 'aven', 'HireRight');
 move('#af-acct', .8); click(function(){ flag('add-acct'); }); wait(.9); move('#ao-a0', .5); click(function(){ flag('add-acct', false); val('aacct', 'VAN000'); }); wait(.2);
 mark(1); hold(-.3);
 capS(2, 'New York: the New York candidate selection process (New_York_CSP) and User Account VAN09.');
-camTo(null, 1, .5); scene('n'); reqAt('n', 8); wait(.3); camTo('#ns8', 1.15, .9, 55, 120); wait(.4);
-pick('#nf-csp', 'ndd-csp', '#no-cny', 'ncsp', 'New York'); press('#nb-add', function(){ flag('nbc'); }, .6); press('#nf-ven', function(){ val('nven', 'HireRight'); }, .5);
+camTo(null, 1, .5); scene('n'); reqAt('n', 10); wait(.3); camTo('#ns10', 1.15, .9, 0, 90); wait(.4);
+pick('#nf-csp', 'ndd-csp', '#no-cny', 'ncsp', 'New York - New_York_CSP'); press('#nc10', function(){ reqAt('n', 11); }, .6); camTo('#ns11', 1.15, .7, 0, 90); wait(.2); press('#nb-add', function(){ flag('nbc'); }, .6); pick('#nf-ven', 'ndd-ven', '#no-hr', 'nven', 'HireRight');
 pick('#nf-acct', 'ndd-acct', '#no-a9', 'nacct', 'VAN09'); mark(2); hold(-.3);
 capS(3, "The recruiter picks the packages at the offer. When the packages pop-up opens, close it without picking one.");
-camTo(null, 1, .5); scene('a'); reqAt('a', 8); flag('abc'); val('aacct', 'VAN000'); val('aven', 'HireRight'); val('acsp', 'Standard'); wait(.4);
+camTo(null, 1, .5); scene('a'); reqAt('a', 11); flag('abc'); val('aacct', 'VAN000'); val('aven', 'HireRight'); camTo('#as11', 1.15, .6, 0, 90); wait(.4);
 press('#ab-sel', function(){ flag('apkg'); }); wait(.6); mark(3, '#apkg'); hold(-1.2);
 press('#ab-pkg', function(){ flag('apkg', false); }); press('#ab-save'); hold(-.2);
 capS(4, 'PEBC clears the check. That creates the pending worker, and PEBC emails you clear to start.');
-scene('home'); flag('tab-wf'); wait(.6); press('#qa-pending span', null, .9); scene('pw'); wait(.4);
+camTo(null, 1, 0); scene('home'); flag('tab-wf'); wait(.6); press('#qa-pending span', null, .9); scene('pw'); wait(.4);
 hl('#r-p'); wait(1.2); mark(4, '#r-p'); hold(-.3); hl(null);
 capS(5, 'Convert only after the clear to start email. PEBC records citizenship; the email links a video showing where it is.');
-press('#kb', function(){ flag('m-kb'); }); wait(.3); press('#m-conv', function(){ flag('m-kb', false); }, .6); scene('pick'); wait(.3);
-press('#b-pick', function(){ flag('conv'); flag('xwhy-done'); }); scene('conv'); wait(.3); camTo('#xbio', 1.15, .9, 55, 120); wait(.4);
-press('#f-cit', function(){ flag('dd-cit'); }); press('#o-yes', function(){ flag('dd-cit', false); val('cit', 'Yes'); }, .5); mark(5, '#f-cit'); hold(-.3);
+press('#kb', function(){ flag('m-kb'); }); wait(.3); press('#m-conv', function(){ flag('m-kb', false); }, .6); scene('pick'); wait(.5);
+camTo('#c-pick', 1, .5); press('#c-pick', null, .6); scene('xbio'); camTo(null, 1, 0); wait(.3); camTo('#f-dob', 1.25, .8, 0, 60); wait(.3);
+press('#f-cit', function(){ flag('citf'); }); pick('#f-citv', 'dd-cit', '#o-yes', 'cit', 'Yes'); mark(5, '#g-cit'); hold(-.3);
 capS(6, 'Not on a requisition? Request the background check through the Compliance Request Form.');
 card('form'); flag('form-on'); wait(2.8); mark(6); hold(-.6);
 seg(); card('out'); wait(.6); card('form', false); camTo(null, 1, 0); wait(1.4); hold(-2.2);

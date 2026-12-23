@@ -24,6 +24,16 @@
 .card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
 .card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
 .card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* time reporting codes card */
+.card.gold .codes{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px 16px; margin-top:4px; }
+.card.gold .codes .cd{ background:#fff; border-radius:10px; padding:12px 18px; box-shadow:0 6px 18px rgba(0,0,0,.10); display:flex; flex-direction:column; justify-content:center; min-height:62px; }
+.card.gold .codes .cd b{ font-size:22px; line-height:1.15; color:#141414; }
+.card.gold .codes .cd small{ font-size:15px; color:rgba(20,20,20,.62); margin-top:3px; }
+.card.gold .codes .cd.hr{ background:#141414; }
+.card.gold .codes .cd.hr b{ color:#fff; }
+.card.gold .codes .cd.hr small{ color:var(--gold); }
+.card.gold .codes-key{ margin-top:16px; font-size:19px; color:rgba(20,20,20,.75); }
+.card.gold .codes-key i{ display:inline-block; width:16px; height:16px; border-radius:4px; background:#141414; vertical-align:-2px; margin-right:8px; }
 /* gold cards */
 .card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
 .card.gold .vmark{ display:none; }
@@ -33,9 +43,9 @@
 .card.gold p{ color:rgba(20,20,20,.78); }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 .chainx .nd.both{ background:#141414; color:#fff; }
 .chainx .nd.both .k{ color:var(--gold); }
 .chainx .nd.both p{ color:rgba(255,255,255,.75); }
@@ -234,7 +244,7 @@
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script>
-VIDEO.set({ H:1700, steps:9 });
+VIDEO.set({ H:1700, steps:10 });
 var I = C.I, E = C.esc;
 var slug = function(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
 
@@ -400,6 +410,29 @@ VIDEO.addCard(gold('two', 'Non-exempt leave', 'Two systems, two jobs.', [['UKG',
   'A non-exempt employee is paid from their UKG timesheet.'));
 VIDEO.addCard(gold('cmp', 'Exempt or non-exempt', 'Where the hours go.', [['Exempt', 'Time off in Oracle', 'Entered in Oracle Absences.'], ['Non-exempt', 'Leave hours in UKG', 'On the UKG timesheet, day by day.'],
   ['Both', 'Leave status in Oracle', 'The same for both: Change Assignment.', 'both']]));
+VIDEO.addCard('<div class="card gold" id="codes"><div class="in" style="top:70px;width:1700px"><div class="e">UKG · Time reporting codes (updated 6/1/24)</div><h2 style="font-size:62px;margin:14px 0 22px">Pick the code that matches the leave.</h2><div class="codes">' +
+  '<div class="cd hr" data-in="codes-on" data-d="0.10"><b>FMLA</b><small>Staff / Temp · HR approval first</small></div>' +
+  '<div class="cd hr" data-in="codes-on" data-d="0.15"><b>FMLA Military Caregiver</b><small>Staff / Temp · HR approval first</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.20"><b>Holiday</b><small>Staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.25"><b>Holiday Alternative</b><small>Staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.30"><b>Bereavement</b><small>Staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.35"><b>Jury Duty</b><small>Staff / Temp</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.40"><b>Legacy Sick</b><small>Staff, hired before 7/1/2014</small></div>' +
+  '<div class="cd hr" data-in="codes-on" data-d="0.45"><b>Military Leave</b><small>Staff · HR approval first</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.50"><b>Paid Administrative Leave</b><small>Staff / Temp</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.55"><b>Paid Time Off</b><small>Staff</small></div>' +
+  '<div class="cd hr" data-in="codes-on" data-d="0.60"><b>Parental Leave</b><small>Staff · HR approval first</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.65"><b>Personal Leave / Non-Medical</b><small>Staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.70"><b>Unpaid Time Off</b><small>Staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.75"><b>Bi-Weekly / On Call</b><small>Bi-weekly staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.80"><b>FacilitiesUnion / Call Back (2 hrs)</b><small>Union staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.85"><b>FacilitiesUnion / Call Back (3 hrs)</b><small>Union staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.90"><b>FacilitiesUnion / On Call</b><small>Union staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="0.95"><b>VUPD / On Call</b><small>VUPD staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="1.00"><b>VUPD / Special Events</b><small>VUPD staff</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="1.05"><b>2nd Shift</b><small>Staff, Union, VUPD</small></div>' +
+  '<div class="cd" data-in="codes-on" data-d="1.10"><b>3rd Shift</b><small>Staff, Union, VUPD, students</small></div>' +
+  '</div><div class="codes-key"><i></i>HR approval needed before use. Not every code is available for general use.</div></div></div>');
 VIDEO.addCard(outCard('Three things to remember.', ['Enter every day out, on the right assignment, in every pay period.', 'Save in an open period. Submit each payroll cycle.', 'Exempt hours go in Oracle. Non-exempt hours go in UKG.']));
 
 /* ---------- timeline helpers ---------- */
@@ -408,7 +441,7 @@ var gcam = function(sel, s, dx, dy){ camTo(sel, s || 1.25, .8, dx === undefined 
 var setv = function(b, v){ val(b, v); flag('h-' + b, !!v); };
 var fillG = function(sel, b, text, d){ move(sel, .8); click(function(){ fset(b); flag('h-' + b); val(b, ''); }); type(b, text, d); wait(.25); fset(null); };
 var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
-var next = function(btn, sc){ camTo(null, 1, .6); wait(.1); press(btn, null, .7); scene(sc); wait(.3); };
+var next = function(btn, sc){ camTo(btn, 1, .6); wait(.1); press(btn, null, .7); scene(sc); camTo(null, 1, 0); wait(.3); };
 /* UKG: pick a Time Off pay code on Monday's line n, then 8 hours */
 var hours = function(n){ press('#u-l' + n + '-amt', function(){ fset('a' + n); }, .6); type('a' + n, '8', .3); wait(.15); fset(null); val('a' + n, '8.00'); val('r' + n, '8.00 hrs'); wait(.3); };
 var code = function(n, opt, v){ press('#u-l' + n + '-toff', function(){ flag('pk' + n); }, .7); wait(.4); move(opt, .6); hl(opt); wait(.3); click(function(){ hl(null); flag('pk' + n, false); val('p' + n, v); }); wait(.3); };
@@ -432,29 +465,32 @@ press('#u-plus2', function(){ flag('m2'); }, .8); press('#u-l2-toff', function()
 press('#u-ps2', function(){ fset('ps2'); }, .6); type('ps2', 'Paid Parental Leave', 1.0); flag('pf2'); wait(.4); fset(null);
 move('#u-pk2-paid-parental-leave', .6); hl('#u-pk2-paid-parental-leave'); wait(.5); click(function(){ hl(null); flag('pk2', false); val('p2', 'Paid Parental Leave'); }); wait(.3); hours(2);
 hl('#u-mon'); wait(.6); mark(4, '#u-mon'); hold(-.3); hl(null);
-capS(5, 'Do it for every day out, in every pay period. Save.');
+capS(5, 'Pick the time reporting code that matches the leave. FMLA, Military, and Parental Leave need HR approval first.');
+card('codes'); flag('codes-on'); wait(4); mark(5); hold(-.4);
+capS(6, 'Do it for every day out, in every pay period. Save.');
+card('codes', false); wait(.6);
 camTo('#u-d3', 1, 1.0, 0, 60); wait(.5);
 flag('fd2'); wait(.5); flag('fd3'); wait(.5); flag('fd4'); wait(.5); flag('fd5'); wait(.6);
-camTo(null, 1, .8); wait(.2); hl('#u-per'); wait(.9); move('#u-save', .8); hl('#u-save'); wait(.4); click(function(){ hl(null); flag('saved'); }); wait(.6); mark(5, '#u-save'); hold(-.3);
-capS(6, 'Each payroll cycle, submit the timesheet for the employee.');
+camTo(null, 1, .8); wait(.2); hl('#u-per'); wait(.9); move('#u-save', .8); hl('#u-save'); wait(.4); click(function(){ hl(null); flag('saved'); }); wait(.6); mark(6, '#u-save'); hold(-.3);
+capS(7, 'Each payroll cycle, submit the timesheet for the employee.');
 scene('ts'); flag('saved', false); flag('later'); wait(.5); hl('#u-due'); wait(1.0); hl(null);
 press('#u-r1-cb', function(){ flag('u-r1-sel'); flag('acts'); }, .8); wait(.3); move('#u-b1', .7); hl('#u-b1'); wait(.4); click(function(){ hl(null); flag('subd'); flag('usub'); }); wait(.6);
-hl('#u-r1'); wait(.7); mark(6, '#u-r1'); hold(-.3); hl(null);
-capS(7, 'Then Oracle: Change Assignment, and change the leave status.');
+hl('#u-r1'); wait(.7); mark(7, '#u-r1'); hold(-.3); hl(null);
+capS(8, 'Then Oracle: Change Assignment, and change the leave status.');
 scene('sso'); flag('usub', false); wait(.4); move('#sso-oc', .9); hl('#sso-oc'); wait(.4); click(function(){ hl(null); }); scene('home'); wait(.4);
 press('#tab-wf', function(){ flag('tab-wf'); }, .8); camTo('#qa-ca', 1.3, .8, 120, -60); wait(.2); hl('#qa-ca'); wait(.5); press('#qa-ca span', function(){ hl(null); }, .6); camTo(null, 1, 0); scene('cas'); wait(.3);
 cam('#ei-q', 1.4, 200, 60); fillG('#ei-q', 'eiq', 'Elena Brooks', .8); flag('eires'); wait(.3); camTo(null, 1, .7); wait(.3); hl('#r-p'); wait(.6); hl(null); press('#r-p-n', null, .7); scene('g1'); wait(.4);
 next('#c-g1', 'g2');
 gcam('#g-when', 1.35, 150, 20); fillG('#f-when', 'when', '12/21/2026', .8); wait(.2);
 pickG('#f-way', 'dd-way', '#o-way', function(){ setv('way', 'Change Leave Status'); });
-pickG('#f-why', 'dd-why', '#o-why', function(){ setv('why', 'Leave - Parental Leave'); }); wait(.4); mark(7, '#g-when');
+pickG('#f-why', 'dd-why', '#o-why', function(){ setv('why', 'Leave - Parental Leave'); }); wait(.4); mark(8, '#g-when');
 next('#c-g2', 'g3'); wait(.6); next('#c-g3', 'g4'); val('st', 'Active - Payroll Eligible'); hold(-.3);
-capS(8, 'On paid leave, the employee stays payroll eligible. Then Submit.');
+capS(9, 'On paid leave, the employee stays payroll eligible. Then Submit.');
 gcam('#g-asg', 1.3, 150, 10); pickG('#f-st', 'dd-st', '#o-st', function(){ val('st', 'Paid Leave - Payroll Eligible'); }); wait(.3);
-hl('#f-st'); wait(.8); mark(8, '#f-st'); hl(null);
+hl('#f-st'); wait(.8); mark(9, '#f-st'); hl(null);
 next('#c-g4', 'g5'); wait(.4); move('#s-g5', .7); hl('#s-g5'); wait(.3); click(function(){ hl(null); }); scene('home'); flag('toast'); wait(1.4); hold(-.3);
-capS(9, 'Exempt or non-exempt, the Oracle side is the same. What differs is where the hours go.');
-card('cmp'); flag('cmp-on'); wait(.6); flag('toast', false); wait(2); mark(9); hold(-.4);
+capS(10, 'Exempt or non-exempt, the Oracle side is the same. What differs is where the hours go.');
+card('cmp'); flag('cmp-on'); wait(.6); flag('toast', false); wait(2); mark(10); hold(-.4);
 seg(); card('out'); wait(.6); card('cmp', false); wait(2); hold(-2.2);
 /* system screens: start */
 /* where the narration names Oracle or UKG, show its screen (house rule) */

@@ -1,69 +1,71 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Reduction in force (RIF). Cuts set from the ElevenLabs word timings. Paragraphs 3, 11 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
-  "script": [
-    "Processing a reduction in force in Oracle HCM. Use this when a position is eliminated. A RIF never happens without central HR support, so engage your E C, your people advisor, before anything is planned. RIFs carry a sixty-day notification period, and the separation agreement decides how the last working day is entered.",
-    "Open Terminate Employment for the employee. On the Home page, open Our Workforce, then Show More, and select Terminate Employment. Then select the employee. A RIF uses the same page as any termination.",
-    "For the notification date, use the day they were notified: the date on the RIF notice. This starts the sixty-day notice clock.",
-    "The termination date is the end of the sixty-day notice. Count sixty days from the notification date. For example, notified October twentieth, last day December nineteenth. Replace any date Oracle fills in. The employee stays on payroll through this date.",
-    "For the action, choose Involuntary Termination, and for the reason, Reduction in Force. The reason separates RIFs from other involuntary terminations in reporting.",
-    "Click Continue, then set Revoke User Access. It offers Immediately or After termination. Confirm the timing with your P C B consultant and department leadership. With non-working notice, access often ends when the employee returns equipment.",
-    "Leave payroll eligibility as defaulted. Payroll needs it to pay through the notice period and process final pay.",
-    "The last working day records when work actually stops, which can differ from the termination date. The separation agreement tells you which scenario applies. For non-working notice, paid, no work, and equipment returned now, the last working day is the notification date. For working notice, finishing projects, leave it blank, or enter the last day of the notice period.",
-    "Click Submit. Payroll is notified once it's processed. Separation pay set by the agreement is paid separately, with its own element: S V R in the award compensation guide.",
-    "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
-    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
-    "Three things to remember. The separation agreement sets which scenario applies, so confirm before entering. Most RIFs are non-working notice. And final pay timing and vacation payout depend on the state the employee lives in. Check the state table, and if pay is due before the next regular payroll, submit an off-cycle request."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Reduction in force (RIF). Cuts set from the ElevenLabs word timings. Paragraphs 3, 11 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
+ "script": [
+  "Processing a reduction in force in Oracle H C M. Use this when a position is eliminated. A RIF never happens without central H R support, so engage your People Advisor before anything is planned. RIFs carry a sixty-day notification period, and the separation agreement decides how the last working day is entered.",
+  "Open Terminate Employment for the employee. On the Home page, open Our Workforce, then Show More, and select Terminate Employment. Then select the employee. A RIF uses the same page as any termination.",
+  "For the notification date, use the day they were notified: the date on the RIF notice. This starts the sixty-day notice clock.",
+  "The termination date is the end of the sixty-day notice. Count sixty days from the notification date. For example, notified October twentieth, last day December nineteenth. Replace any date Oracle fills in. The employee stays on payroll through this date.",
+  "For the action, choose Involuntary Termination, and for the reason, Reduction in Force. The reason separates RIFs from other involuntary terminations in reporting.",
+  "Click Continue, then set Revoke User Access. It offers Immediately or After termination. Confirm the timing with your P C B consultant and department leadership. With non-working notice, access often ends when the employee returns equipment.",
+  "Leave payroll eligibility as defaulted. Payroll needs it to pay through the notice period and process final pay.",
+  "The last working day records when work actually stops, which can differ from the termination date. The separation agreement tells you which scenario applies. For non-working notice, paid, no work, and equipment returned now, the last working day is the notification date. For working notice, finishing projects, leave it blank, or enter the last day of the notice period.",
+  "Click Submit. Payroll is notified once it's processed. Separation pay set by the agreement is paid separately, with its own element: S V R in the award compensation guide.",
+  "Track the approval in Created by Me on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
+  "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+  "Two things to remember. The separation agreement sets which scenario applies, so confirm before entering. And most RIFs are non-working notice."
+ ],
+ "clips": [
+  [
+   84.52,
+   107.22,
+   "fir-dec23-b.mp3"
   ],
-  "clips": [
-    [
-      0.0,
-      23.88
-    ],
-    [
-      23.88,
-      39.76
-    ],
-    [
-      39.76,
-      48.36
-    ],
-    [
-      48.36,
-      67.86
-    ],
-    [
-      67.86,
-      79.38
-    ],
-    [
-      79.38,
-      96.56
-    ],
-    [
-      96.56,
-      103.86
-    ],
-    [
-      103.86,
-      128.2
-    ],
-    [
-      128.2,
-      140.74
-    ],
-    [
-      140.74,
-      149.94
-    ],
-    [
-      149.94,
-      158.56
-    ],
-    [
-      158.56,
-      182.98
-    ]
+  [
+   24.04,
+   39.67
   ],
-  "locked": true
+  [
+   39.94,
+   48.2
+  ],
+  [
+   48.8,
+   67.43
+  ],
+  [
+   67.93,
+   79.18
+  ],
+  [
+   79.41,
+   96.34
+  ],
+  [
+   96.58,
+   103.67
+  ],
+  [
+   103.9,
+   128.06
+  ],
+  [
+   128.24,
+   140.55
+  ],
+  [
+   140.74,
+   149.89
+  ],
+  [
+   150.06,
+   158.31
+  ],
+  [
+   107.55,
+   118.63,
+   "fir-dec23-b.mp3"
+  ]
+ ],
+ "locked": true
 }

@@ -1,60 +1,60 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change Working Hours. Cuts set from the ElevenLabs word timings. Dec 18, 2026: paragraph 9 re-voiced (qa-dec18.mp3) after independent QA.",
-  "script": [
-    "Changing working hours in Oracle HCM. Changing working hours changes F T E, and it can also affect salary, benefits, and P T O. There are two ways to do it: working hours only, or working hours and salary together.",
-    "First, decide which scenario you're in. If only the hours or F T E change and pay stays as it is, it's working hours only. If the salary also has to change, it's working hours and salary.",
-    "Working hours only. Go to Our Workforce, Employment Information, and search for the employee. Select the three-dot menu, then Change Working Hours.",
-    "Enter the effective date and the new weekly hours, for example, thirty. Standard working hours stay at forty, so F T E recalculates: thirty of forty is zero point seven five. Submit. Then open Created by Me on the Oracle home screen to see where it is in approval.",
-    "Working hours and salary. Open Employment Information, search for the employee, and select Change Assignment. Select the Salary and Comments and Attachments sections. Add Payroll Details when the change moves the person to a different payroll, for example from exempt, monthly, to non-exempt, biweekly. Then Continue.",
-    "Enter the effective date, then Assignment Change and the action reason. Working Hours Change doesn't appear as a reason in this path. Ask H R I S which reason to use.",
-    "Enter the new weekly hours, and F T E recalculates. Oracle prorates the salary to the new F T E. If the agreed salary is different, enter the agreed amount.",
-    "Add comments and documents. Say what is changing and why, and attach the approval or agreement before you submit. Track it from Created by Me on the Oracle home screen.",
-    "Either way, after approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
-    "Three things to remember. Change Salary with the reason Change in Work Hours changes only the salary. The hours need their own transaction, so when both change, use Change Assignment with Salary. And an F T E change can affect benefits and P T O, not only pay."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change Working Hours. Cuts set from the ElevenLabs word timings. Dec 18, 2026: paragraph 9 re-voiced (qa-dec18.mp3) after independent QA.",
+ "script": [
+  "Changing working hours in Oracle HCM. Changing working hours changes F T E, and it can also affect salary, benefits, and P T O. There are two ways to do it: working hours only, or working hours and salary together.",
+  "First, decide which scenario you're in. If only the hours or F T E change and pay stays as it is, it's working hours only. If the salary also has to change, it's working hours and salary.",
+  "Working hours only. Go to Our Workforce, Employment Information, and search for the employee. Select the three-dot menu, then Change Working Hours.",
+  "Enter the effective date and the new weekly hours, for example, thirty. Standard working hours stay at forty, so F T E recalculates: thirty of forty is zero point seven five. Submit. Then open Created by Me on the Oracle home screen to see where it is in approval.",
+  "Working hours and salary. Open Employment Information, search for the employee, and select Change Assignment. Select the Salary and Comments and Attachments sections. Add Payroll Details when the change moves the person to a different payroll, for example from exempt, monthly, to non-exempt, biweekly. Then Continue.",
+  "Enter the effective date, then Assignment Change and the action reason. Working Hours Change doesn't appear as a reason in this path. Ask H R I S which reason to use.",
+  "Enter the new weekly hours, and F T E recalculates. Oracle prorates the salary to the new F T E. If the agreed salary is different, enter the agreed amount.",
+  "Add comments and documents. Say what is changing and why, and attach the approval or agreement before you submit. Track it from Created by Me on the Oracle home screen.",
+  "Either way, after approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+  "Three things to remember. Change Salary with the reason Change in Work Hours changes only the salary. The hours need their own transaction, so when both change, use Change Assignment with Salary. And an F T E change can affect benefits and P T O, not only pay."
+ ],
+ "clips": [
+  [
+   0.04,
+   17.25
   ],
-  "clips": [
-    [
-      0,
-      17.46
-    ],
-    [
-      17.46,
-      31.56
-    ],
-    [
-      31.8,
-      43.74
-    ],
-    [
-      43.74,
-      64.28
-    ],
-    [
-      64.32,
-      87.32
-    ],
-    [
-      87.36,
-      99.32
-    ],
-    [
-      99.32,
-      110.84
-    ],
-    [
-      110.88,
-      122.76
-    ],
-    [
-      122.8,
-      132.76
-    ],
-    [
-      176.77,
-      193.27,
-      "qa-dec18.mp3"
-    ]
+  [
+   17.46,
+   31.51
   ],
-  "locked": true
+  [
+   32.12,
+   43.62
+  ],
+  [
+   43.76,
+   63.79
+  ],
+  [
+   64.41,
+   87.25
+  ],
+  [
+   87.5,
+   99.15
+  ],
+  [
+   99.34,
+   110.78
+  ],
+  [
+   110.99,
+   122.7
+  ],
+  [
+   122.91,
+   132.26
+  ],
+  [
+   174.84,
+   194.7,
+   "qa-dec18.mp3"
+  ]
+ ],
+ "locked": true
 }

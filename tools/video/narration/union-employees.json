@@ -2,7 +2,7 @@
  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
  "note": "Script from the course Hiring union employees, after the HCM guide and recording Configuring Hiring and Payroll Details for Union Employees (Dec 18, 2026). Voiced Dec 18 in union-employees.mp3, union-employees-b.mp3 (paragraphs 12 and 13) and union-employees-c.mp3 (14 and 15, Managers and Work relationship info); clips[i] plays when segment i starts.",
  "script": [
-  "Hire a union employee in Oracle H C M. You use Hire an Employee, as for any hire. The main differences for union staff are on the Assignment and Payroll details pages, and in the salary basis.",
+  "Hire a union worker in Oracle H C M. You use Hire an Employee, as for any hire. The main differences for union workers are on the Assignment and Payroll details pages, and in the salary basis.",
   "Under Our Workforce, in Quick Actions, select Hire an Employee. On Info to include, choose the sections to complete. Turn on Payroll details and Salary.",
   "On When and why, enter the hire date. Choose The Vanderbilt University as the Legal Employer, Hire as the way to hire, and Hire, Employment as the reason.",
   "Then select the business unit the employee will reside in. Union workers are typically in dining or facilities, which is part of Business Services.",
@@ -20,93 +20,96 @@
   "Payroll details is the other difference. Set Payroll to Weekly, instead of biweekly, or monthly for exempt staff. Set the Overtime Period for Payroll to V U Weekly Time Definition, and Time Card Required for Payroll to Yes. Then Save.",
   "Under Other Info, set the Overtime Period for Assignment to V U Weekly Time Definition, and Time Card Required for Assignment to Yes. The time card is required. Select Continue.",
   "On Salary, choose the salary basis V U Hourly Salary Basis. Then enter the employee's agreed upon hourly wage.",
-  "You're now ready to submit and hire the union employee. Select Submit.",
+  "You're now ready to submit and hire the union worker. Select Submit.",
   "Four things to remember. Union hires are typically in dining or facilities, so the business unit is Business Services. On Assignment, choose Person Type Staff, Union, set Union Member to Yes, and fill in the Bargaining Unit. Payroll is Weekly, with the V U Weekly Time Definition, and time cards are required. And the salary basis is V U Hourly Salary Basis, with the agreed hourly wage."
  ],
  "clips": [
   [
-   0.0,
-   13.87
+   79.37,
+   93.22,
+   "fir-dec23-c.mp3"
   ],
   [
-   14.48,
-   26.21
+   14.38,
+   26.37
   ],
   [
-   26.73,
-   35.54
+   26.62,
+   38.57
   ],
   [
-   35.93,
-   47.66
+   38.84,
+   47.82
   ],
   [
-   48.15,
-   56.57
+   48.05,
+   56.74
   ],
   [
-   57.18,
-   65.11
+   57.07,
+   65.26
   ],
   [
-   65.63,
-   73.44
+   65.52,
+   73.61
   ],
   [
-   74.09,
-   82.31
+   73.99,
+   80.89
   ],
   [
-   82.58,
-   86.93
+   81.23,
+   87.09
   ],
   [
-   87.53,
-   95.51
+   87.43,
+   95.67
   ],
   [
-   96.16,
-   108.81
+   96.06,
+   108.97
   ],
   [
-   0.0,
-   12.63,
+   0.04,
+   12.79,
    "union-employees-b.mp3"
   ],
   [
-   13.13,
-   20.72,
+   13.02,
+   20.62,
    "union-employees-b.mp3"
   ],
   [
    0.0,
-   10.01,
+   10.17,
    "union-employees-c.mp3"
   ],
   [
-   10.57,
-   25.04,
+   10.46,
+   24.94,
    "union-employees-c.mp3"
   ],
   [
-   126.54,
-   142.93
+   123.87,
+   141.31
   ],
   [
-   143.15,
-   154.67
+   141.66,
+   154.84
   ],
   [
-   155.29,
-   163.71
+   155.18,
+   163.88
   ],
   [
-   164.15,
-   168.85
+   93.37,
+   98.25,
+   "fir-dec23-c.mp3"
   ],
   [
-   169.7,
-   198.48
+   169.63,
+   198.4
   ]
- ]
+ ],
+ "locked": true
 }
