@@ -108,9 +108,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 </style>
 
 <style>
@@ -226,7 +226,7 @@ var pages = [
   { pre:'Check for other ', em:'assignments', post:'.', lines:['Students and faculty only. Staff hold one.'], art:C.doc({ kicker:'Step 2', title:'Employment Info', rows:[['Staff', 'One assignment only', 'st-2', .4], ['Students and faculty', 'Check for others', 'st-2', .7], ['Keeps one', 'End only yours', 'st-2', 1.0]] }) },
   { pre:'Move direct reports ', em:'first', post:'.', lines:['To a new manager.'], art:C.doc({ kicker:'Step 3', title:'Direct reports', rows:[['Move to', 'A new manager', 'st-3', .6], ['When', 'Before the termination date', 'st-3', 1.0]] }) },
   { pre:'Submit Terminate ', em:'Employment', post:'.', lines:['With the right dates.'], art:C.doc({ kicker:'Step 4', title:'Terminate Employment', rows:[['Dates', 'Notification and termination', 'st-4', .5], ['Revoke access', 'After termination (standard)', 'st-4', .8], ['Payroll eligibility', 'Leave as defaulted', 'st-4', 1.1], ['Recommended for Rehire', 'No only if the people advisor says so', 'st-4', 1.4]] }) },
-  { pre:'Payroll handles final ', em:'pay', post:'.', lines:['Once the termination is in.'], art:C.doc({ kicker:'Step 5', title:'Final pay', rows:[['Termination', 'Stops pay', 'st-5', .6], ['Oracle', 'Notifies payroll', 'st-5', 1.0]] }) },
+  { pre:'Payroll handles final ', em:'pay', post:'.', lines:['Once the termination is in.', 'When it is due, and whether accrued vacation is paid out, depend on the state.'], art:C.doc({ kicker:'Check the state chart', title:'Final pay due, by state', rows:[['Tennessee', '21 days or next scheduled payday, whichever is later', 'st-5', .6], ['New York', 'Next scheduled payday', 'st-5', 1.0], ['California', 'Immediately, if terminated by employer', 'st-5', 1.4], ['Every state', 'Final pay and accrued vacation: see the full chart in this module', 'st-5', 1.8]] }) },
   { pre:'Final UKG time ', em:'card', post:'.', lines:['For non-exempt employees.'], art:C.doc({ kicker:'Step 6', title:'UKG time card', rows:[['Final pay', 'Depends on it', 'st-6', .6], ['Follow up', 'Until it shows Approved', 'st-6', 1.0]] }) },
   { pre:'Costing ends with the ', em:'assignment', post:'.', lines:['Those pay elements won\'t run anymore.'], art:C.doc({ kicker:'Step 7', title:'Costing', rows:[['Set up on the assignment', 'Ends with it', 'st-7', .6]] }) },
   { pre:'File in Document ', em:'Records', post:'.', lines:['Add any final documents.'], art:C.doc({ kicker:'Step 8', title:'Document Records', rows:[['For example', 'Performance and Discipline', 'st-8', .6]] }) },
@@ -235,12 +235,12 @@ var pages = [
 ];
 VIDEO.addCard(blk('intro', 'HCM Academy · Separations &amp; Offboarding', '<h1>Close out every <em>exit</em></h1>', 'The termination stops pay, notifies payroll, and ends access. Everything around it still needs you.'));
 VIDEO.addCard(C.board({ id:'board', steps:['Exit type', 'Other jobs', 'Reports', 'Terminate', 'Final pay', 'Time card', 'Costing', 'Records', 'Computer', 'Close out'], pages:pages }));
-VIDEO.addCard(outro(["Don't terminate someone who keeps another job. End only your assignment.", 'A termination can be reversed. Fix it fast so pay is not affected.', 'Final pay and vacation payout depend on the employee\'s state. Check the state table; pay due before the next payroll needs an off-cycle request.']));
+VIDEO.addCard(outro(["Don't terminate someone who keeps another job. End only your assignment.", 'A termination can be reversed. Fix it fast so pay is not affected.', 'Final pay and vacation payout depend on the employee\'s state. Check the state chart; pay due before the next payroll needs an off-cycle request.']));
 var CAPS = ["Confirm the type of exit. Misconduct: documentation from the people advisor first. A RIF needs 60 days' notice.",
   'Staff hold only one assignment. For students and faculty, check Employment Info for others, and end only yours if they keep one.',
   'Move direct reports to a new manager before the termination date.',
   'Submit Terminate Employment with the right dates. Access: After termination is standard.',
-  'Termination stops pay, and Oracle notifies payroll.',
+  'Termination stops pay, and Oracle notifies payroll. When final pay is due depends on the state: check the state chart.',
   'Non-exempt: get the final UKG time card approved.',
   'Costing set up on the assignment ends with it.',
   'File final documents in Document Records.',
@@ -256,7 +256,6 @@ seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2);
 /* where the narration names Oracle or UKG, show its screen (house rule) */
 VIDEO.shot("intro", "quick-actions-person-info--01", "Home page", 125, 0, 0);
 VIDEO.shot("board:2", "quick-actions-person-info--04", "Our Workforce", 125, 0, 0);
-VIDEO.shot("board:5", "voluntary-termination--03", "Terminate Employment", 125, 0, 0);
 VIDEO.shot("board:6", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
 VIDEO.shot("board:8", "add-document-record--12", "Document Records", 125, 0, 0);
 VIDEO.shot("out", "quick-actions-person-info--01", "Home page", 125, 0, 0);

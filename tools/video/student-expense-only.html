@@ -271,7 +271,7 @@ VIDEO.addCard(outCard(['Only for a student with no active employment work relati
   'No I-9 and no background check, and excluded from the new hire report. Paid for work? Use the Student Workers setup.']));
 
 var gc = function(sel, dx, dy, s){ camTo(sel, s || 1.3, .8, dx === undefined ? 150 : dx, dy === undefined ? 40 : dy); wait(.3); };
-var next = function(btn, to){ camTo(null, 1, .5); press(btn, null, .7); scene(to); wait(.3); };
+var next = function(btn, to){ camTo(btn, 1, .5); press(btn, null, .7); scene(to); camTo(null, 1, 0); wait(.3); };
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 capS(1, 'Our Workforce, then Employment Info. Search for the student and select them.');

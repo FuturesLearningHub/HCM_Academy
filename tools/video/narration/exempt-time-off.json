@@ -9,50 +9,51 @@
   "Only managers approve exempt time off, from their notifications. You don't approve it. If a request is still awaiting approval as the cutoff nears, follow up with the manager.",
   "When needed, enter time off for someone. On Existing Absences, select Add. Pick the absence type, and enter the start and end dates. Exempt time off is entered only in full days, eight hours, or half days, four hours. Add a reason or attachment if the type requires it, and submit.",
   "Correct mistakes in Existing Absences. Edit or withdraw, but don't double-enter. Open the absence and edit the dates, or withdraw it if it should not exist. Then confirm the status in Existing Absences.",
-  "Finish before the exempt payroll cutoff. Check the H R Payroll Calendar for the cutoff. It's the source of truth.",
+  "Finish before the exempt payroll cutoff. Check the V U Payroll Calendar for the cutoff. It's the source of truth.",
   "Three things to remember. Exempt time off belongs in Oracle. Non-exempt time off belongs in U K G. And check exempt status before you enter anything."
  ],
  "clips": [
   [
-   48.84,
-   71.41,
+   48.73,
+   71.57,
    "r2-dec18-1.mp3"
   ],
   [
-   72.2,
-   86.82,
+   72.11,
+   86.97,
    "r2-dec18-1.mp3"
   ],
   [
-   86.79,
-   104.04,
+   87.17,
+   104.33,
    "r2-dec18-1.mp3"
   ],
   [
-   53.31,
-   65.58
+   53.65,
+   65.73
   ],
   [
-   50.03,
-   61.62,
+   50.15,
+   61.79,
    "exempt-time-off-dec18.mp3"
   ],
   [
-   104.39,
-   125.66,
+   104.61,
+   125.85,
    "r2-dec18-1.mp3"
   ],
   [
-   93.53,
-   107.77
+   93.76,
+   108.07
   ],
   [
-   108.7,
-   116.58
+   34.1,
+   41.69,
+   "fir-dec23-c.mp3"
   ],
   [
-   116.58,
-   129.22
+   116.69,
+   129.12
   ]
  ],
  "locked": true

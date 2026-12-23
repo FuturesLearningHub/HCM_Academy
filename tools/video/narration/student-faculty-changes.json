@@ -8,43 +8,44 @@
   "To end an assignment, use Terminate Employment. Select the assignment you want to end, and make sure it isn't the primary assignment. Then choose to end only that assignment, or to terminate the whole work relationship. At term end, end only the assignment, with the last day of the term. Terminate the work relationship only when all assignments end, and the person no longer works for Vanderbilt.",
   "To move a student to another position in the same business unit, use Change Assignment, with the reason Position Change Within a Business Unit, and enter the new position number. For faculty, update the position name in Workforce Structures instead. Use a transfer only to move someone outside your business unit. When a staff member is promoted or takes a new position, P C B processes the transfer.",
   "Review costing, and the fields that do not flow from the position. After a position reclassification, person type, location, working hours, and hourly salary do not flow from the position. Costing follows an employee who transfers business units, so review it.",
-  "Submit before payroll cutoff, and track approval in Created by Me. Created by Me, on the Oracle home screen, lists the transactions you submitted and shows where each one is in approval. Check the H R and Payroll Calendar for the cutoff. Then return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+  "Submit before payroll cutoff, and track approval in Created by Me. Created by Me, on the Oracle home screen, lists the transactions you submitted and shows where each one is in approval. Check the V U Payroll Calendar for the cutoff. Then return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
   "Three things to remember. An assignment left open past term end keeps a student or faculty member active and payable. End an assignment through Terminate Employment, and choose to end only that assignment. And use a transfer only outside your business unit. P C B processes staff promotions and new positions."
  ],
  "clips": [
   [
-   0,
-   19.98
-  ],
-  [
-   19.98,
-   29.98
-  ],
-  [
-   29.98,
-   48.52
-  ],
-  [
    0.0,
-   26.29,
+   19.61
+  ],
+  [
+   19.99,
+   29.61
+  ],
+  [
+   30.0,
+   48.45
+  ],
+  [
+   0.04,
+   26.45,
    "fb-assign.mp3"
   ],
   [
-   26.76,
-   52.98,
+   26.65,
+   53.13,
    "fb-assign.mp3"
   ],
   [
-   93.06,
-   111.16
+   93.18,
+   111.08
   ],
   [
-   111.4,
-   135.72
+   41.89,
+   65.7,
+   "fir-dec23-c.mp3"
   ],
   [
-   53.55,
-   75.31,
+   53.48,
+   75.47,
    "fb-assign.mp3"
   ]
  ],

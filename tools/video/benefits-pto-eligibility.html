@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Benefits and PTO eligibility explainer</title>
+<!-- Explainer video source (HCM Academy kit, tools/video/engine). Dec 23, 2026: new short module from the "Benefits Eligibility" document (final internal review).
+     Eligibility rules are talking points, on cards. Oracle and UKG show where time off is tracked. Names, numbers, and dates are fictional. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+/* gold title cards, after the recording */
+.card.gold{ background:linear-gradient(118deg,#C4A46A 0%,#DCC79F 26%,#F1E9DB 55%,#FBF9F6 100%); color:#141414; }
+.card.gold .vmark{ display:none; }
+.card.gold .e{ color:#5E4614; }
+.card.gold h1,.card.gold h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#141414; margin:28px 0 30px; }
+.card.gold h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.gold h1 em,.card.gold h2 em{ font-family:Inter; font-style:normal; color:#141414; }
+.card.gold p{ color:rgba(20,20,20,.78); }
+.card.gold ol li{ color:#141414; }
+.card.gold ol li::before{ color:#7A5A1E; }
+.card.gold .meta{ color:rgba(20,20,20,.6); }
+.vsq{ position:absolute; right:110px; bottom:100px; width:232px; height:232px; background:#000; display:flex; align-items:center; justify-content:center; }
+.vsq img{ width:150px; }
+/* black title and closing cards, with the Vanderbilt logo */
+.card.blk{ background:#000; color:#F5F3EF; }
+.card.blk .vmark{ display:none; }
+.card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 112px/1.02 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; }
+.card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); }
+.card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; }
+.card.blk ol li::before{ color:var(--gold); }
+.card.blk .meta{ color:rgba(245,243,239,.6); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; }
+.card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+/* step 1, outside Oracle */
+.mail{ position:absolute; right:150px; top:250px; width:660px; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.18); padding:30px 34px; font-size:19px; color:#1c1c1c; }
+.mail .hd{ display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d8; }
+.mail .hd .av{ width:44px; height:44px; font-size:16px; }
+.mail .hd small{ display:block; color:#777; font-size:15px; }
+.mail p{ margin:18px 0 0; line-height:1.45; }
+.mail .clip{ display:flex; gap:10px; align-items:center; margin-top:20px; padding:12px 14px; border:1px solid #e5e0d8; border-radius:8px; font-size:17px; }
+.mail .clip svg{ width:22px; height:22px; color:#946E24; }
+.mail .kv{ display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin-top:18px; font-size:17px; }
+.mail .kv span:nth-child(odd){ color:#777; }
+/* Terminate Employment search */
+.tbar{ position:absolute; left:0; top:86px; width:1440px; height:72px; background:#3a3a3a; color:#fff; }
+.tbar .tt{ position:absolute; left:110px; top:20px; font-size:20px; font-weight:600; display:flex; gap:10px; align-items:center; }
+.tbar .tt svg{ width:20px; height:20px; }
+.tsearch{ position:absolute; left:110px; top:176px; width:620px; }
+.tfil{ position:absolute; left:110px; top:228px; display:flex; gap:18px; font-size:12.5px; color:var(--o-ink2); }
+.tres{ position:absolute; left:110px; top:268px; width:1220px; }
+/* Redwood guided flow */
+.gf{ position:absolute; left:0; top:86px; width:1440px; height:914px; background:#EDEBE9; }
+.sheet{ position:absolute; left:190px; top:0; width:720px; height:914px; background:#FBFAF9; }
+.side{ position:absolute; left:910px; top:0; width:330px; height:914px; background:#5A5856; color:#fff; }
+.side .ct{ position:absolute; left:32px; top:36px; font:400 34px 'Libre Caslon Text'; }
+.side .ct small{ font-size:22px; color:#cfcfcf; }
+.side ul{ position:absolute; left:32px; right:28px; top:560px; margin:0; padding:0; list-style:none; }
+.side li{ padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); font-size:14.5px; color:rgba(255,255,255,.62); position:relative; }
+.side li.on{ color:#fff; font-weight:600; }
+.side li.on::before{ content:''; position:absolute; left:-40px; top:15px; border:8px solid transparent; border-left-color:#fff; }
+.side li.help{ color:#fff; border-bottom:0; }
+.gk{ position:absolute; left:48px; top:28px; font-size:14px; font-weight:600; }
+.gh2{ position:absolute; left:48px; top:56px; display:flex; gap:14px; align-items:center; }
+.gh2 .bx{ width:52px; height:52px; border-radius:4px; background:#4E7A5C; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; }
+.gh2 h3{ margin:0; font:400 30px 'Libre Caslon Text'; }
+.gh2 small{ display:block; font-size:13.5px; font-weight:600; margin-top:2px; }
+.gbody{ position:absolute; left:48px; top:140px; width:624px; }
+.fl{ position:relative; height:54px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:7px 40px 0 14px; }
+.fl.ro{ background:#F3F1EF; border-color:#E2DED9; }
+.fl.focus{ border:2px solid #312D2A; padding:6px 39px 0 13px; }
+.fl .lb{ font-size:11.5px; color:var(--o-ink2); }
+.fl .v{ font-size:16px; margin-top:2px; white-space:nowrap; }
+.fl .ph{ color:rgba(22,21,19,.5); }
+.fl.empty .lb{ font-size:15px; margin-top:9px; }
+.fl > svg{ position:absolute; right:12px; top:16px; width:20px; height:20px; color:#555; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin-bottom:18px; }
+.ginfo{ border:1px solid #DCD8D3; background:#fff; border-radius:6px; padding:12px 16px; font-size:13.5px; margin-bottom:18px; }
+.ginfo b{ color:#312D2A; display:block; margin-bottom:3px; }
+.gq{ font-size:13px; color:var(--o-ink2); margin:4px 0 8px; }
+.grad{ display:flex; gap:10px; align-items:center; font-size:15px; margin-bottom:22px; }
+.grad i{ width:18px; height:18px; border-radius:50%; border:5px solid #312D2A; }
+.gle{ font-size:17px; font-weight:600; margin:0 0 12px; }
+.gasg{ display:flex; gap:12px; align-items:center; border-top:1px solid #DCD8D3; border-bottom:1px solid #DCD8D3; padding:14px 18px; font-weight:600; font-size:15px; margin-bottom:22px; }
+.gasg svg{ width:18px; height:18px; }
+.gdd{ position:absolute; left:0; top:58px; min-width:100%; background:#fff; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.2); border:1px solid #DCD8D3; z-index:6; padding:4px 0; }
+.gdd.up{ top:auto; bottom:58px; }
+.gdd div{ padding:11px 16px; font-size:14.5px; display:flex; justify-content:space-between; gap:30px; white-space:nowrap; }
+.gdd div small{ color:var(--o-ink2); font-size:12.5px; }
+.gdd div.hov{ background:#EFEDEA; }
+.gdd .gh3{ font-weight:600; font-size:12.5px; color:var(--o-ink2); }
+.gbtn{ position:absolute; right:48px; bottom:42px; display:flex; gap:10px; }
+.gbtn span{ padding:9px 18px; border-radius:6px; font-size:14.5px; font-weight:600; }
+.gbtn .lk{ color:#312D2A; }
+.gbtn .sc{ border:1px solid #8F8A85; background:#fff; }
+.gbtn .pr{ background:#312D2A; color:#fff; }
+.gbtn .pr.off{ background:#E4E1DD; color:#a9a49e; }
+.sen{ border-top:1px solid #DCD8D3; padding:18px 0; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; font-size:15px; }
+.sen b{ font-weight:600; } .sen small{ display:block; color:var(--o-ink2); font-size:12.5px; }
+.gta{ height:120px; border:1px solid #8F8A85; border-radius:6px; background:#fff; padding:12px 14px; font-size:15.5px; line-height:1.45; margin-bottom:20px; }
+.gta.focus{ border:2px solid #312D2A; }
+.gatt{ display:flex; gap:10px; align-items:center; border:1px dashed #8F8A85; border-radius:6px; padding:18px; font-size:15px; color:var(--o-ink2); }
+.gatt svg{ width:20px; height:20px; }
+.gfile{ display:flex; gap:10px; align-items:center; margin-top:12px; padding:12px 14px; border:1px solid #DCD8D3; border-radius:6px; background:#fff; font-size:15px; }
+.gfile svg{ width:20px; height:20px; color:#946E24; }
+.chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
+.chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
+/* Absences and Entitlements (as in absence-records.html) */
+.ae{ position:absolute; left:150px; top:224px; width:1140px; }
+.ae .ptab{ margin-bottom:16px; }
+.ae .bar{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.ae .bar .field{ width:300px; }
+.ae .bar .clr{ font-size:13.5px; color:#312D2A; font-weight:500; margin-left:4px; }
+.ae .bar .sp{ flex:1; }
+.ae .bar .btn svg{ width:16px; height:16px; margin-right:6px; }
+.ae .otab{ overflow:visible; }
+.ae .otab .tr{ position:relative; font-size:13.5px; min-height:48px; }
+.ae .otab .tr small{ display:block; color:var(--o-ink2); font-size:12px; }
+.ae .otab .omenu{ right:10px; top:44px; }
+</style>
+
+<style>
+.side ul{ top:470px; }
+.row2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .fl .v{ overflow:hidden; text-overflow:ellipsis; }
+.grad.off i{ border:2px solid #8F8A85; }
+.grad{ cursor:default; }
+.gnote{ margin-top:6px; padding:12px 16px; background:#FBF6EA; border:1px dashed #B08A3E; border-radius:6px; font-size:14.5px; color:#6E5318; }
+/* Oracle Absence pages, Redwood look */
+.abs{ position:absolute; left:150px; top:236px; width:1140px; display:flex; gap:26px; align-items:flex-start; }
+.aform{ width:700px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:24px 28px 26px; }
+.aform .gatt{ padding:14px 18px; }
+.bal{ width:410px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:20px 24px; }
+.bal h4{ margin:0 0 10px; font-size:16px; font-weight:600; }
+.bal .br{ display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-top:1px solid #E6E2DD; font-size:14.5px; }
+.bal .br b{ font-size:18px; font-weight:600; }
+.bal small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:8px; }
+.alist{ position:absolute; left:150px; top:236px; width:1140px; }
+.arow{ position:relative; display:grid; grid-template-columns:1.3fr 1.5fr .8fr 1.5fr 36px; align-items:center; gap:14px; background:#fff; border:1px solid #DCD8D3; border-radius:8px; padding:15px 20px; margin-bottom:12px; font-size:15px; }
+.arow small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-top:2px; }
+.arow b{ font-weight:600; }
+.st{ display:inline-block; padding:4px 12px; border-radius:14px; font-size:13px; font-weight:600; background:#F1EFED; color:#312D2A; white-space:nowrap; }
+.st.ok{ background:#E3EFE0; color:#2F6127; } .st.wait{ background:#FBF1DC; color:#7A5514; } .st.x{ background:#ECE9E5; color:#6b6762; }
+.arow .omenu{ right:10px; top:54px; }
+.kv2{ display:grid; grid-template-columns:200px 1fr; row-gap:14px; font-size:15px; margin:0; }
+.kv2 dt{ color:var(--o-ink2); } .kv2 dd{ margin:0; font-weight:500; }
+.apanel{ position:absolute; left:150px; top:236px; width:760px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:22px 26px; }
+.apanel h4{ margin:0 0 14px; font-size:17px; font-weight:600; }
+.agrid{ position:absolute; left:150px; top:236px; width:1140px; background:#fff; border:1px solid #DCD8D3; border-radius:10px; padding:22px 26px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px 24px; }
+.agrid div small{ display:block; color:var(--o-ink2); font-size:12.5px; margin-bottom:3px; } .agrid div{ font-size:15.5px; }
+.agrid h4{ grid-column:1 / -1; margin:0; font-size:17px; font-weight:600; }
+.mail .to{ font-size:15px; color:#777; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+var I = C.I, E = C.esc;
+/* a Redwood floating-label field: {id, label, bind, value, icon, ro, dd:[[id, text, small]], ddIf, up, head, wrap} */
+function fl(o){
+  var v = o.bind ? '<span data-bind="' + o.bind + '"></span><span class="caret" data-caret="' + o.bind + '"></span>' + (o.value ? '<span data-ph="' + o.bind + '">' + E(o.value) + '</span>' : '') : E(o.value || '');
+  var dd = o.dd ? '<div class="gdd' + (o.up ? ' up' : '') + '" data-if="' + o.ddIf + '">' + (o.head ? '<div class="gh3"><span>' + o.head[0] + '</span><span>' + o.head[1] + '</span></div>' : '') +
+    o.dd.map(function(x){ return '<div' + (x[0] ? ' id="' + x[0] + '" class="hov"' : '') + '><span>' + E(x[1]) + '</span>' + (x[2] ? '<small>' + E(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '';
+  return '<div style="position:relative"' + (o.wrap ? ' data-if="' + o.wrap + '"' : '') + '><div class="fl' + (o.ro ? ' ro' : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.bind ? ' data-focus="' + o.bind + '"' : '') + '>' +
+    '<div class="lb">' + E(o.label) + '</div><div class="v">' + v + '</div>' + (o.icon ? I(o.icon) : '') + '</div>' + dd + '</div>';
+}
+function blk(id, eyebrow, h, p, extra){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:1100px"><div class="e">' + eyebrow + '</div>' + h + (p ? '<p>' + p + '</p>' : '') + '<div class="rule"></div>' + (extra || '') + '</div>' +
+  '<img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; }
+function gold(id, eyebrow, h, nodes, p, top, flagFor){ return '<div class="card gold" id="' + id + '"><div class="in" style="top:' + (top || 200) + 'px;width:1500px"><div class="e">' + eyebrow + '</div><h2>' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '') + '</div>' +
+  '<div class="chainx">' + nodes.map(function(n, i){ return '<div class="nd" data-in="' + (flagFor ? flagFor(i) : id + '-on') + '" data-d="' + (flagFor ? .1 : .2 + .4 * i) + '"><div class="k">' + n[0] + '</div><b>' + n[1] + '</b><p>' + n[2] + '</p></div>'; }).join('') + '</div></div>'; }
+function outro(items){ return blk('out', 'Watch-outs', '<h2>Three things to remember.</h2>', '', '<ol>' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'); }
+function side(k, L){ return '<div class="side"><div class="ct">' + k + '<small> | ' + L.length + '</small></div><ul>' + L.map(function(t, i){ return '<li' + (i + 1 === k ? ' class="on"' : '') + '>' + t + '</li>'; }).join('') + '<li class="help">Need help? Contact us.</li></ul></div>'; }
+function gflow(id, flow, P, L, k, body, btns){ return C.page(id, '<div class="gf"><div class="sheet"><div class="gk">' + flow + '</div><div class="gh2"><div class="bx" style="background:' + P.c + '">' + P.ini + '</div><div><h3>' + L[k - 1] + '</h3><small>' + P.name + ', ' + P.title + '</small></div></div>' +
+  '<div class="gbody">' + body + '</div><div class="gbtn">' + btns + '</div></div>' + side(k, L) + '</div>'); }
+function search(id, title, rows, cols, head){ return C.page(id, '<div class="tbar"><div class="tt">' + I('back') + title + '</div></div>' +
+  '<div class="tsearch"><div class="field" id="t-search" data-focus="ts">' + I('search') + '<span class="grow"><span data-bind="ts"></span><span class="caret" data-caret="ts"></span><span class="ph" data-ph="ts">Search by name, work email, or person number</span></span></div></div>' +
+  '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
+  '<div class="tres" data-if="res">' + C.table({ cols:cols || '1.3fr 1.6fr .9fr 1fr 1.3fr .8fr', head:head || ['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:rows }) + '</div>'); }
+function cbm(rows){ return C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
+  C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:rows }) + '</div>'); }
+var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.35, .9, dx || 0, dy || 0); wait(.3); };
+var bcam = function(sel){ camTo(sel, 1.25, .7, -260, -280); wait(.3); };
+var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
+function wfMore(id, dx){ press('#tab-wf', function(){ flag('tab-wf'); }, .9);
+  camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
+  camTo(id, 1.4, .9, dx || 0, -40); wait(.4); press(id + ' span', null, .8); camTo(null, 1, 0); }
+/* Terminate Employment: search, When and why, Work relationship termination info */
+var TL = ['When and why', 'Work relationship termination info', 'Seniority dates', 'Comments and attachments'];
+function termPages(P, o){
+  VIDEO.add(search('search', 'Terminate Employment', [{ id:'r-p', cells:['<b id="n-p">' + P.name + '</b>', P.title, P.num, 'E' + P.num, 'Active - Payroll Eligible', 'Employee'] }]));
+  VIDEO.add(gflow('p1', 'Terminate Employment', P, TL, 1,
+    '<div class="row2" id="dates">' + fl({ id:'f-nd', label:'Termination Notification Date', bind:'nd', icon:'cal' }) + fl({ id:'f-td', label:'Termination Date', bind:'td', icon:'cal' }) + '</div>' +
+    '<div id="what"><p class="gq">What are you terminating?</p><div class="grad" id="f-wr" data-cls="asg:off"><i></i>Work relationship</div>' + (o.asg ? '<div class="grad off" id="f-asg" data-cls="!asg:off"><i></i>Assignment</div>' : '') + '</div>' +
+    '<p class="gle">The Vanderbilt University</p><div class="gasg">' + I('back', 'transform:rotate(180deg)') + P.title + '</div>' +
+    '<div class="row2">' + fl({ id:'f-act', label:'Termination Action', bind:'act', icon:'down', ddIf:'dd-act', dd:o.acts }) + fl({ label:'Termination Type', bind:'typ', ro:true }) +
+    fl({ id:'f-rsn', label:'Termination Reason', bind:'rsn', icon:'down', ddIf:'dd-rsn', up:true, dd:o.rsns }) + '</div>',
+    '<span class="lk">Cancel</span><span class="sc" id="b-cont">Continue</span><span class="pr off">Submit</span>'));
+  VIDEO.add(gflow('p2', 'Terminate Employment', P, TL, 2,
+    '<div class="row2" id="g2">' + fl({ id:'f-rua', label:'Revoke User Access', bind:'rua', value:'After termination', icon:'down', ddIf:'dd-rua', dd:[['o-after', 'After termination'], ['o-imm', 'Immediately']] }) +
+    fl({ id:'f-rfr', label:'Recommended for Rehire', bind:'rfr', value:'Not Specified', icon:'down', ddIf:'dd-rfr', dd:[['o-no', 'No'], ['o-ns', 'Not Specified'], ['o-yes', 'Yes']] }) +
+    fl({ id:'f-rab', label:'Recommendation Authorized By', icon:'down' }) +
+    fl({ id:'f-aspt', label:'Assignment Status Post Termination', value:'End - Payroll Eligible', icon:'down' }) +
+    fl({ id:'f-lwd', label:'Last Working Day', bind:'lwd', icon:'cal' }) + '</div>' + (o.p2extra || ''),
+    '<span class="lk">Cancel</span><span class="lk">Skip</span><span class="sc" id="b-cont2">Continue</span><span class="pr" id="b-sub2">Submit</span>'));
+}
+function empPage(P, wr, asg){ return C.page('emp', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:'Employee · ' + P.title + ' · Person Number ' + P.num }) +
+  '<div class="einfo" style="top:262px"><div class="ecard" id="wr"><h4>Work Relationship</h4><dl>' + wr.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>' +
+  '<div class="ecard"><h4>Assignment</h4><dl>' + asg.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div></div>'); }
+/* home page with a hit area over the header bell (svg has no offsetParent) */
+function homeB(o){ return C.home(o).replace(/<\/section>$/, '<div id="bellhit" style="position:absolute;left:1346px;top:25px;width:36px;height:36px;border-radius:4px"></div></section>'); }
+/* Our Workforce > Absences: the home with an id on that tile (it opens a person search, then the person's Absences and Entitlements) */
+function homeAbs(h){ var k = h.lastIndexOf('<div class="tile"><svg class="i"><use href="#i-absence"/></svg>Absences'); return h.slice(0, k) + '<div class="tile" id="app-abs">' + h.slice(k + 18); }
+/* the person's Absences and Entitlements: Existing Absences and Plans tabs, Add on Existing Absences */
+function aeRow(r){ return { id:r.id, if:r.if, cells:[r.st, r.dates, '<b>' + r.type + '</b>' + (r.small ? '<small>' + r.small + '</small>' : ''), r.dur, 'Vanderbilt University', P.title,
+  r.kb ? '<span class="kebab" id="' + r.id + '-kb">' + I('kebab') + '</span><div class="omenu" data-if="' + r.id + '-m"><div id="' + r.id + '-edit">Edit</div><div id="' + r.id + '-wd" class="hov">Withdraw</div></div>' : ''] }; }
+function absAE(P, rows, plans){ return C.page('ae', C.title('Absences and Entitlements') + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="ae" id="ae"><div class="ptab" id="ae-tabs"><span id="tab-exist" data-cls="!plans:on">Existing Absences</span><span id="tab-plans" data-cls="plans:on">Plans</span><span>Entitlement Agreements</span></div>' +
+  '<div data-if="!plans"><div class="bar" id="ae-bar"><div class="field">' + I('search') + '<span class="grow"><span class="ph">Search by type</span></span></div>' +
+  '<span class="chip">Time Period ' + I('down', 'width:14px;height:14px') + '</span><span class="chip">Status ' + I('down', 'width:14px;height:14px') + '</span><span class="clr">Clear</span>' +
+  '<span class="sp"></span><span class="btn sec" id="b-add">' + I('plus') + 'Add</span></div>' +
+  '<div id="alist">' + C.table({ cols:'1.5fr 1.7fr 1.1fr .8fr 1.3fr 1.2fr .4fr', head:['Absence Status', 'Dates', 'Absence Type', 'Duration', 'Employer', 'Business Title', ''], rows:rows.map(aeRow) }) + '</div></div>' +
+  '<div data-if="plans" id="baltab">' + C.table({ cols:'1.6fr 1fr 1fr 1fr', head:['Plan', 'Balance', 'Used This Year', 'As-of Date'], rows:plans }) + '</div></div>'); }
+/* Oracle Absence pages */
+function absAdd(P, o){ return C.page('add', C.title(o.title || 'Add Absence') + '<div class="fbtns"><span class="btn sec">Cancel</span><span class="btn cta" id="b-asub">Submit</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="abs"><div class="aform" id="aform"><div class="row2" id="atop">' +
+  fl({ id:'f-type', label:'Absence Type', bind:'atype', icon:'down', ddIf:'dd-type', dd:o.types }) + fl({ id:'f-arsn', label:'Absence Reason', bind:'arsn', icon:'down' }) + '</div>' +
+  '<div class="row2" id="adates">' + fl({ id:'f-start', label:'Start Date', bind:'astart', icon:'cal' }) + fl({ id:'f-end', label:'End Date', bind:'aend', icon:'cal' }) +
+  fl({ id:'f-dur', label:'Duration', bind:'adur' }) + fl({ id:'f-acom', label:'Comments', bind:'acom' }) + '</div>' +
+  '<div id="aatt"><p class="gq">Attachments</p><div class="gatt" id="f-att">' + I('up') + 'Drag and drop files here or <u>add a file</u></div><div class="gfile" data-in="att1">' + I('clip') + 'Supporting document.pdf</div></div></div>' +
+  '<div class="bal" id="bal" data-if="bal"><h4>Balance</h4>' + o.bal.map(function(r){ return '<div class="br"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '<small>' + (o.balNote || 'For the plans in this absence type') + '</small></div></div>'); }
+function absRow(r){ return '<div class="arow" id="' + r.id + '"' + (r.if ? ' data-if="' + r.if + '"' : '') + '><span><b>' + r.type + '</b><small>' + (r.small || '') + '</small></span><span>' + r.dates + '</span><span>' + r.dur + '</span><span>' + r.st + '</span>' +
+  (r.kb ? '<span class="kebab" id="' + r.id + '-kb">' + I('kebab') + '</span><div class="omenu" data-if="' + r.id + '-m"><div id="' + r.id + '-edit">Edit</div><div id="' + r.id + '-wd" class="hov">Withdraw</div></div>' : '<span></span>') + '</div>'; }
+function absExist(P, rows){ return C.page('exist', C.title('Existing Absences') + '<div class="fbtns"><span class="btn sec">Add</span></div>' + C.pban({ ini:P.ini, c:P.c, name:P.name, sub:P.title + ' · Person Number ' + P.num }) +
+  '<div class="alist" id="alist">' + rows.map(absRow).join('') + '</div>'); }
+function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.name, { sub:'Assigned to you · Absence approval' }) + '<div class="fbtns" id="appr-btns"><span class="btn sec" id="b-pb">Push Back</span><span class="btn sec">Reject</span><span class="btn cta" id="b-appr">Approve</span></div>' +
+  '<div class="apanel" id="apanel" style="top:200px"><h4>Absence details</h4><dl class="kv2">' + kv.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>'); }
+
+VIDEO.set({ H:1700, steps:8 });
+var P = { ini:'QH', c:'#7A5C2E', name:'Quinn Harper', title:'Senior Accountant', num:'106517' };
+VIDEO.add(absAE(P, [
+  { id:'e1', type:'Vacation', small:'Approved', dates:'12/21/2026 to 12/22/2026', dur:'2 Days', st:'<span class="st ok">Scheduled</span>' },
+  { id:'e3', type:'Sick', small:'Approved', dates:'11/9/2026', dur:'1 Day', st:'<span class="st ok">Completed</span>' }],
+  [{ id:'b-vac', cells:['<b>Vacation</b>', '<b>12 Days</b>', '6 Days', '12/14/2026'] }, { cells:['<b>Sick</b>', '<b>8 Days</b>', '2 Days', '12/14/2026'] }]));
+
+VIDEO.addCard(blk('intro', 'HCM Academy · Leave Administration', '<h1>Benefits and PTO <em>eligibility</em></h1>', 'The Leave team decides leave. Line managers approve PTO. You know who is eligible, so time off is tracked correctly.'));
+VIDEO.addCard(gold('full', 'Fully benefits eligible', 'Position type, then hours.', [['Position', 'Regular or term', 'Regular faculty or staff, or a term position of six months or more.'], ['Hours', '30 or more a week', 'Regularly scheduled, at least 75 percent of full time.'], ['Not fully eligible', 'Students and temporary', 'Enrolled students and temporary employees.']]));
+VIDEO.addCard(gold('fullb', 'What they can take part in', 'Fully eligible benefits.', [['Health', 'Health, dental, vision', 'And flexible spending accounts.'], ['Protection', 'Life and disability', 'Faculty are not eligible for short-term disability.'], ['Retirement', '403(b) plan', 'The retirement plan.'], ['Time off', 'PTO and holidays', 'Faculty and postdocs follow their manuals.']], 'New hires enroll in My VU Benefits within 30 days of their hire date.'));
+VIDEO.addCard(gold('part', 'Partially benefits eligible', 'Fewer hours, or an average of 30.', [['Regular faculty', 'Under 30 hours', 'Regular faculty on a part-time schedule.'], ['Non-exempt staff', '20 to under 30 hours', 'Regular and term, regularly scheduled.'], ['On average', '30 or more hours', 'Temporary faculty, VTS and flex staff, and student workers.']]));
+VIDEO.addCard(gold('partb', 'What they can take part in', 'Partially eligible benefits.', [['Benefits', 'Health, dental, vision', 'And the 403(b) retirement plan.'], ['Health plan', 'Spouses are not covered', 'Children and other qualified dependents can be.'], ['Enrollment', 'Not automatic', 'The employee has to choose it.']]));
+VIDEO.addCard(gold('pto', 'PTO and holidays', 'Who gets paid time off?', [['Eligible', 'Regular and term staff', 'Fully or partially benefits eligible.'], ['Not eligible', 'Temporary and flex', 'No PTO and no holidays.'], ['Their manuals', 'Faculty and postdocs', 'Follow their own manuals for leave time.']]));
+VIDEO.addCard(gold('fmla', 'FMLA', 'The Leave team decides.', [['Hours worked', '1,250 hours', 'In the last 12 months.'], ['Employed', '12 months', 'At Vanderbilt, at least.'], ['Decision', 'The Leave team', 'Reviews the information and decides.']]));
+VIDEO.addCard(gold('leave', 'Benefits while on leave', 'Benefits continue.', [['Paid leave', 'Deductions continue', 'Nothing changes for the employee.'], ['Unpaid leave', 'The employee pays Empyrean', 'The health premium, directly. This includes short-term disability.']]));
+VIDEO.addCard(gold('ukg', 'Non-exempt employees', 'Time off is in UKG.', [['Exempt', 'Oracle', 'Absences and Entitlements.'], ['Non-exempt', 'UKG', 'On the timesheet.']]));
+VIDEO.addCard(outro(['Check the position type and the scheduled hours first.', "Temporary and flex employees don't get PTO or holidays.", "You don't decide leave. Send leave questions to the Leave team."]));
+
+seg(); card('intro'); wait(3.5); hold(-.4);
+capS(1, 'Fully benefits eligible: a regular position, or a term of six months or more, at 30 or more hours a week.');
+card('full'); wait(.6); card('intro', false); flag('full-on'); wait(2.2); mark(1); hold(-.4);
+capS(2, 'What fully eligible employees get. New hires enroll in My VU Benefits within 30 days.');
+card('fullb'); wait(.6); card('full', false); flag('fullb-on'); wait(2.6); mark(2); hold(-.4);
+capS(3, 'Partially benefits eligible: fewer scheduled hours, or an average of 30 or more hours a week.');
+card('part'); wait(.6); card('fullb', false); flag('part-on'); wait(2.2); mark(3); hold(-.4);
+capS(4, 'What partially eligible employees get. Spouses are not covered, and enrollment is not automatic.');
+card('partb'); wait(.6); card('part', false); flag('partb-on'); wait(2.2); mark(4); hold(-.4);
+capS(5, 'PTO and holidays: regular and term staff are eligible. Temporary and flex employees are not.');
+card('pto'); wait(.6); card('partb', false); flag('pto-on'); wait(2.2); mark(5); hold(-.4);
+capS(6, 'FMLA: 1,250 hours worked in the last 12 months, and 12 months employed. The Leave team decides.');
+card('fmla'); wait(.6); card('pto', false); flag('fmla-on'); wait(2.2); mark(6); hold(-.4);
+capS(7, 'Benefits continue on leave. On unpaid leave, the employee pays Empyrean directly.');
+card('leave'); wait(.6); card('fmla', false); flag('leave-on'); wait(1.8); mark(7); hold(-.4);
+capS(8, 'Track it in the right place: exempt time off in Oracle, non-exempt time off in UKG.');
+scene('ae'); card('leave', false); wait(.6); hl('#alist'); wait(5.6); mark(8, '#alist'); hold(3.4); hl(null);
+card('ukg'); flag('ukg-on'); wait(1.4); hold(-.4);
+seg(); card('out'); wait(.6); card('ukg', false); wait(2); hold(-2.2);
+/* system screens: start */
+/* where the narration names Oracle or UKG, show its screen (house rule) */
+VIDEO.shot("intro", "exempt-time-off--01", "Absences and Entitlements", 125, 0, 0);
+VIDEO.shot("ukg", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+/* system screens: end */
+VIDEO.run();
+</script>
+</body>
+</html>

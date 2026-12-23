@@ -8,9 +8,12 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
   const dur = await p.evaluate(() => window.__dur), n = Math.ceil(dur * FPS);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-r', String(FPS), out], { stdio:['pipe', 'inherit', 'inherit'] });
+  let buf = null, held = 0;
   for (let i = 0; i < n; i++){
-    await p.evaluate(t => window.__seek(t), i / FPS);
-    const buf = await p.screenshot({ type:'jpeg', quality:95 });
+    /* nothing on the page changed since the last frame (a hold): send the same picture again instead of taking a new one */
+    const same = await p.evaluate(t => { window.__seek(t); const h = document.body.outerHTML, k = h === window.__last; window.__last = h; return k; }, i / FPS);
+    held = same ? held + 1 : 0;   /* text sharpens for a few frames after a camera move, so keep taking pictures until it settles */
+    if (held < 12 || held % 30 === 0) buf = await p.screenshot({ type:'jpeg', quality:95 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 300 === 0) console.log('frame', i, 'of', n);
   }

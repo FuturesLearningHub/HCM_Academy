@@ -1,58 +1,58 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "Original read cut at the pauses between paragraphs; segments changed by the November 2026 SME review come from <scene>-r1.mp3 (third element names the file). Cut points set by hand from the pause list; locked so align.py leaves them. clips[i] plays when segment i of the scene starts.",
-  "script": [
-    "Update a position. Update a position when the role changes: its name, a reclassification with a new job code, its assignment category, its work unit, for example when expenses are tracked differently, or its work location. Some changes reach the incumbent's assignment automatically once approved. Others don't, so plan a second transaction for those.",
-    "Open the position. Go to Our Workforce, then Show More, then Positions, under Workforce Structures. Search for the position, and open it.",
-    "Choose Update, and enter the effective date: the date the change takes effect. For example, September first for a reclassification.",
-    "Pick the action reason that matches the change. Updates have more reasons than new positions, for example a reclassification to a higher range, an assignment category change, or a work unit or location change. The reason drives reporting.",
-    "Change the fields that changed. For a reclassification, enter the new six-digit job code from Compensation's reclass memo, the new name, and the new assignment category if it changed. Fix anything else that's wrong while you're there, such as headcount type.",
-    "Attach the reclass memo, add comments, and submit. Approval follows the same path as a new position.",
-    "Track the approval in Created by Me. Open Created by Me on the Oracle home screen: it lists the transactions you submitted, and shows where each one is in approval.",
-    "After approval, update the incumbent's assignment for what didn't flow. Approved position changes sync many, not all, fields, so check each incumbent's assignment. Person type, location, working hours, and hourly salary don't sync from the position. Open the employee's Employment Info, and use Change Assignment, position change within business unit, to update them.",
-    "Two things to remember. Position changes never reach an existing requisition; it keeps the position as it was when submitted. And reclassifications need Compensation's reclass memo before you update the position."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "Original read cut at the pauses between paragraphs; segments changed by the November 2026 SME review come from <scene>-r1.mp3 (third element names the file). Cut points set by hand from the pause list; locked so align.py leaves them. clips[i] plays when segment i of the scene starts.",
+ "script": [
+  "Update a position. Update a position when the role changes: its name, a reclassification with a new job code, its assignment category, its work unit, for example when expenses are tracked differently, or its work location. Some changes reach the incumbent's assignment automatically once approved. Others don't, so plan a second transaction for those.",
+  "Open the position. Go to Our Workforce, then Show More, then Positions, under Workforce Structures. Search for the position, and open it.",
+  "Choose Update, and enter the effective date: the date the change takes effect. For example, September first for a reclassification.",
+  "Pick the action reason that matches the change. Updates have more reasons than new positions, for example a reclassification to a higher range, an assignment category change, or a work unit or location change. The reason drives reporting.",
+  "Change the fields that changed. For a reclassification, enter the new six-digit job code from Compensation's reclass memo, the new name, and the new assignment category if it changed. Fix anything else that's wrong while you're there, such as headcount type.",
+  "Attach the reclass memo, add comments, and submit. Approval follows the same path as a new position.",
+  "Track the approval in Created by Me. Open Created by Me on the Oracle home screen: it lists the transactions you submitted, and shows where each one is in approval.",
+  "After approval, update the incumbent's assignment for what didn't flow. Approved position changes sync many, not all, fields, so check each incumbent's assignment. Person type, location, working hours, and hourly salary don't sync from the position. Open the employee's Employment Info, and use Change Assignment, position change within business unit, to update them.",
+  "Two things to remember. Position changes never reach an existing requisition; it keeps the position as it was when submitted. And reclassifications need Compensation's reclass memo before you update the position."
+ ],
+ "clips": [
+  [
+   0.25,
+   24.42,
+   "update-position-r1.mp3"
   ],
-  "clips": [
-    [
-      0.0,
-      24.42,
-      "update-position-r1.mp3"
-    ],
-    [
-      19.93,
-      30.05
-    ],
-    [
-      30.49,
-      39.11
-    ],
-    [
-      24.74,
-      41.44,
-      "update-position-r1.mp3"
-    ],
-    [
-      53.91,
-      70.14
-    ],
-    [
-      70.63,
-      77.71
-    ],
-    [
-      0,
-      11.4,
-      "update-position-g1.mp3"
-    ],
-    [
-      11.48,
-      37.5,
-      "update-position-g1.mp3"
-    ],
-    [
-      95.42,
-      109.79
-    ]
+  [
+   19.82,
+   30.21
   ],
-  "locked": true
+  [
+   30.39,
+   39.28
+  ],
+  [
+   24.68,
+   41.33,
+   "update-position-r1.mp3"
+  ],
+  [
+   53.81,
+   70.29
+  ],
+  [
+   70.53,
+   77.87
+  ],
+  [
+   0.04,
+   11.34,
+   "update-position-g1.mp3"
+  ],
+  [
+   11.66,
+   37.03,
+   "update-position-g1.mp3"
+  ],
+  [
+   95.32,
+   109.66
+  ]
+ ],
+ "locked": true
 }

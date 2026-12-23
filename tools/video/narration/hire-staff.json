@@ -2,7 +2,7 @@
  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
  "note": "Original read cut at the pauses between paragraphs; segment 2 changed with the November 2026 SME review and comes from review-r2.mp3 (third element names the file). Locked so align.py leaves the cut points. clips[i] plays when segment i of the scene starts. Dec 15, 2026 audit fix: changed paragraphs re-voiced in hire-staff-g2.mp3 (same voice and model). Dec 17: blank costing is an error, re-voiced from fb-blank.mp3.",
  "script": [
-  "Hiring a staff member is a chain. The position feeds the requisition, the requisition feeds the pending worker, and the conversion builds the assignment and pay. Bad data in, bad data out. Here's the map.",
+  "Hiring a staff member, from start to finish. This is an overview of the whole process. The modules that follow go through each step in detail. Hiring is a chain: the position feeds the requisition, the requisition feeds the pending worker, and the conversion builds the assignment and pay. Here's the map.",
   "First, get the pre-search memo from Compensation. Email V U dot compensation at Vanderbilt dot E D U. The memo gives the six-digit job code, title, level, and assignment category.",
   "Next, create the position, or update one that fits. Use the memo's job code, standard working hours of forty, the real location, and attach the memo. Don't repurpose a position built for another worker type, and reuse an inactive position only if it meets current guidelines.",
   "Then create the requisition from the approved position. The requisition copies the position, so fix the position first. Location drives whether a pay range must be posted.",
@@ -14,43 +14,44 @@
  ],
  "clips": [
   [
-   0.0,
-   13.99
+   129.97,
+   151.19,
+   "fir-dec23-a.mp3"
   ],
   [
-   14.44,
-   27.87
+   14.36,
+   28.02
   ],
   [
-   24.46,
-   44.16,
+   24.51,
+   44.08,
    "review-r2.mp3"
   ],
   [
-   45.03,
-   56.15
+   44.93,
+   56.31
   ],
   [
-   0,
-   16.86,
+   0.04,
+   16.37,
    "hire-staff-g2.mp3"
   ],
   [
-   72.63,
-   86.07
+   69.1,
+   84.08
   ],
   [
-   86.47,
-   102.6
+   84.44,
+   101.58
   ],
   [
-   12.11,
-   24.1,
+   12.02,
+   24.26,
    "fb-blank.mp3"
   ],
   [
-   112.6,
-   128.13
+   112.5,
+   127.98
   ]
  ],
  "locked": true

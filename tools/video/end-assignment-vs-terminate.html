@@ -109,9 +109,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 </style>
 
 <style>
@@ -221,7 +221,7 @@ function absExist(P, rows){ return C.page('exist', C.title('Existing Absences') 
 function absAppr(P, kv){ return C.page('appr', C.title('Absence Request: ' + P.name, { sub:'Assigned to you · Absence approval' }) + '<div class="fbtns" id="appr-btns"><span class="btn sec" id="b-pb">Push Back</span><span class="btn sec">Reject</span><span class="btn cta" id="b-appr">Approve</span></div>' +
   '<div class="apanel" id="apanel" style="top:200px"><h4>Absence details</h4><dl class="kv2">' + kv.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl></div>'); }
 
-VIDEO.set({ H:1700, steps:12 });
+VIDEO.set({ H:1700, steps:11 });
 var P = { ini:'AS', c:'#8A5A3C', name:'Avery Stone', title:'Research Assistant', num:'105318' };
 var P2 = { ini:'AS', c:'#8A5A3C', name:'Avery Stone', title:'Library Assistant', num:'105318' };
 VIDEO.add(C.home({ toast:'You submitted the end of the Research Assistant assignment for approval.' }));
@@ -252,7 +252,6 @@ VIDEO.addCard('<div class="card gold" id="coord"><div class="in" style="top:250p
   '<div class="mail" data-in="coord-on" data-d=".3"><div class="hd"><div class="av" style="background:#4F4F4F">JA</div><div><b>Jordan Avery</b><small>To: Robin Yates, HCM for the Library</small></div></div>' +
   '<p>Avery Stone is ending the Research Assistant job and keeping the Library Assistant job.</p><div class="kv"><span>End date</span><span><b>1/15/2027</b></span><span>I will submit</span><span>End Assignment</span></div></div></div>');
 VIDEO.addCard(gold('sub', 'Submit with the right dates', 'End one job, or end them all.', [['End Assignment', 'Confirm the entry point', 'Ask HRIS which entry point to use.'], ['Terminate Employment', 'Notification and termination dates', 'Revoke access After termination. Leave payroll eligibility as defaulted.']]));
-VIDEO.addCard(gold('ukg', 'Non-exempt employee', 'Confirm their hours are in UKG.', [['Before you end it', 'All hours entered', 'Confirm the employee entered all of their hours in UKG.'], ['Once it ends', 'Gone from UKG', 'The assignment disappears from the UKG dropdown.'], ['Hours still due?', 'Work with VUIT', 'To re-add the assignment for the time card.']]));
 VIDEO.addCard(outro(['Terminating someone who keeps another job stops pay for that job too.', 'Move direct reports on the ending assignment to a new manager first.', 'Make the job they keep primary before you end the old one.']));
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
@@ -277,21 +276,18 @@ capS(9, 'Your job is primary? Change Assignment on the kept job: Primary Assignm
 camTo(null, 1, 0); scene('home'); card('coord', false); wait(.5); camTo('#qa-ca', 1.3, .8, 120, 60); wait(.3); press('#qa-ca span', null, .8); camTo(null, 1, 0); scene('ca'); wait(.3);
 cam('#g-ca', 1.4, 120, 120); pickG('#f-prim', 'dd-prim', '#o-py', function(){ val('primv', 'Yes'); }); hl('#ca-note'); wait(.9); hl(null); mark(9, '#f-prim'); hold(-.3);
 bcam('#b-ca'); press('#b-ca', function(){ flag('prim'); }, .8); camTo(null, 1, 0);
-capS(10, 'Non-exempt? Before you end the assignment, confirm the employee entered all of their hours in UKG.');
-card('ukg'); flag('ukg-on'); wait(1.8); mark(10); hold(-.4);
-capS(11, 'Terminate Employment: pick the assignment that is not primary, then Assignment. Ending everything? Work relationship.');
-scene('home'); card('ukg', false); wait(.3); wfMore('#more-employment-terminate-employment'); scene('search'); val('ts', P.name); flag('res'); wait(.4); hl('#r-p'); wait(.6); hl(null);
+capS(10, 'Terminate Employment: pick the assignment that is not primary, then Assignment. Ending everything? Work relationship.');
+scene('home'); wait(.3); wfMore('#more-employment-terminate-employment'); scene('search'); val('ts', P.name); flag('res'); wait(.4); hl('#r-p'); wait(.6); hl(null);
 press('#n-p', null, .7); scene('p1'); wait(.3); cam('#dates', 1.3, 160, 60); fill('#f-nd', 'nd', '1/5/2027', .6); val('td', '1/15/2027'); wait(.3);
-cam('#what', 1.35, 160, 20); hl('#f-which'); wait(.9); hl(null); press('#f-asg', function(){ flag('asg'); }, .6); wait(.4); hl('#f-wr'); wait(.7); hl(null); mark(11, '#what'); hold(-.3);
+cam('#what', 1.35, 160, 20); hl('#f-which'); wait(.9); hl(null); press('#f-asg', function(){ flag('asg'); }, .6); wait(.4); hl('#f-wr'); wait(.7); hl(null); mark(10, '#what'); hold(-.3);
 camTo(null, 1, .5); scene('home'); flag('toast'); wait(1); hold(-.3);
-capS(12, 'Confirm in Employment Info: the remaining job is primary and active payroll eligible.');
-scene('asg'); flag('toast', false); flag('done'); wait(.6); cam('#asgs', 1.2, 0, -80); hl('#a2'); wait(1.2); mark(12, '#asgs'); hold(-.3); hl(null);
+capS(11, 'Confirm in Employment Info: the remaining job is primary and active payroll eligible.');
+scene('asg'); flag('toast', false); flag('done'); wait(.6); cam('#asgs', 1.2, 0, -80); hl('#a2'); wait(1.2); mark(11, '#asgs'); hold(-.3); hl(null);
 seg(); camTo(null, 1, .5); card('out'); wait(2); hold(-2.2);
 /* system screens: start */
 /* where the narration names Oracle or UKG, show its screen (house rule) */
 VIDEO.shot("intro", "end-assignment-vs-terminate--01", "End Assignment", 125, 0, 0);
-VIDEO.shot("rules", "create-position--10", "New Position", 125, 0, 0);
-VIDEO.shot("ukg", "ukg-time-cards--05", "UKG \u00b7 Timesheet Edit", 125, 0, 0);
+VIDEO.shot("rules", "voluntary-termination--03", "Terminate Employment", 125, 0, 0);
 /* system screens: end */
 VIDEO.run();
 </script>

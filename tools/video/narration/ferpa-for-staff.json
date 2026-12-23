@@ -3,7 +3,7 @@
  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts.",
  "script": [
   "FERPA for staff. FERPA, the Family Educational Rights and Privacy Act, protects the privacy of student education records. As an HCM, you see student information when you hire and pay student workers, so you need to know what you may see, and what you may share.",
-  "Know what an education record is: records directly related to a student and kept by the school, such as transcripts, class schedules, grades, and disciplinary records. Those live in YES, Vanderbilt's student system, not in Oracle. What you do see in Oracle, such as student employee assignments and personal information, needs the same care.",
+  "Know what an education record is: records directly related to a student and kept by the school, such as transcripts, class schedules, grades, and disciplinary records. Student records live outside Oracle, in the student system.",
   "Access requires a legitimate educational interest. You may see education records only when you need them to do your job. Curiosity doesn't qualify.",
   "Student worker records may be education records. Records about someone employed because they're a student, such as work-study, generally are. Treat student worker files with FERPA care.",
   "Directory information has limits. It includes the student's name, email address, major, and dates of attendance, for example, and may be released unless the student has asked the University Registrar to withhold it. Grades, G P A, and class schedules are not directory information.",
@@ -13,37 +13,37 @@
  ],
  "clips": [
   [
-   0.0,
-   18.62
+   0.04,
+   18.78
   ],
   [
-   0.0,
-   23.92,
-   "ferpa-for-staff-g1.mp3"
+   52.48,
+   68.11,
+   "fir-dec23-a.mp3"
   ],
   [
-   43.65,
-   54.14
+   43.91,
+   54.42
   ],
   [
-   54.86,
-   67.04
+   54.76,
+   67.2
   ],
   [
-   67.67,
-   86.48
+   67.57,
+   86.65
   ],
   [
-   86.59,
-   95.18
+   86.84,
+   95.48
   ],
   [
    95.63,
-   104.76
+   105.0
   ],
   [
-   24.56,
-   49.02,
+   24.68,
+   48.55,
    "ferpa-for-staff-g1.mp3"
   ]
  ],

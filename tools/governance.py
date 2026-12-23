@@ -56,13 +56,13 @@ def owner_first(c):
 # ───────────── Cutoffs ─────────────
 PENDING = "Pending approvals do not pay. A change still waiting in approvals at the cutoff misses that payroll."
 CUTOFF = {
-    "monthly": "Monthly (exempt) pay: the change must be fully approved by the HCM Transaction Cutoff, the 18th in most months and earlier in December. Check the HR/Payroll Calendar. " + PENDING,
+    "monthly": "Monthly (exempt) pay: the change must be fully approved by the HCM Transaction Cutoff, the 18th in most months and earlier in December. Check the VU Payroll Calendar. " + PENDING,
     "hire": "No pay starts until the hire is approved. Check the payroll calendar for the cutoff that applies to the person's pay cycle. " + PENDING,
-    "time": "Weekly and biweekly pay: time cards are due at noon on the Monday after the pay period ends, and holiday weeks move that. Check the HR/Payroll Calendar. After payroll signs off, an approval can't be removed unless payroll removes the sign-off first.",
-    "term": "Submit before the HCM Transaction Cutoff so pay stops on time. For monthly pay it is the 18th in most months; check the HR/Payroll Calendar.",
+    "time": "Weekly and biweekly pay: time cards are due at noon on the Monday after the pay period ends, and holiday weeks move that. Check the VU Payroll Calendar. After payroll signs off, an approval can't be removed unless payroll removes the sign-off first.",
+    "term": "Submit before the HCM Transaction Cutoff so pay stops on time. For monthly pay it is the 18th in most months; check the VU Payroll Calendar.",
     "costing": "Current and future changes: enter by the HCM Transaction Cutoff. Prior periods: send the Retro Costing Request Form (Salary) to the Research Finance Team by the Retro Change Cutoff, usually two business days earlier.",
     "position": "No payroll cutoff applies to a position. It must be approved and active before it can be posted or used, so date it today.",
-    "offcycle": "Off-cycle runs are on the HR/Payroll Calendar, with a cutoff of noon two days before each one. Payroll can't run the off-cycle payment until the Oracle transaction is approved. If the request does not meet the criteria on the form, the amount pays in the next regular payroll.",
+    "offcycle": "Off-cycle runs are on the VU Payroll Calendar, with a cutoff of noon two days before each one. Payroll can't run the off-cycle payment until the Oracle transaction is approved. If the request does not meet the criteria on the form, the amount pays in the next regular payroll.",
     "leave": "To confirm: how leave entries line up with the payroll cutoffs. Vanderbilt's leave process is pending review by the Leave SME.",
 }
 
@@ -261,7 +261,7 @@ BEFORE = {
             "The lines total 100%.",
             "The COA or POET string came from your FUM.",
             "You ran the HCM Cost Allocation Verification Plan report afterward."],
-    confirm="Where the Retro Change Cutoff is published. It is not on the HR/Payroll Calendar.",
+    confirm="Where the Retro Change Cutoff is published. It is not on the VU Payroll Calendar.",
     cutoff="costing", submits="You. Entering costing needs the HCM role in Oracle; get the costing string from your FUM", approves=CHAIN,
     then="Oracle uses the costing in effect on the Pay Period End Date and does not prorate."),
  "change-existing-costing": dict(tx="Change existing costing",
@@ -271,7 +271,7 @@ BEFORE = {
             "The action is right: Update, Correct, End Date, or Delete Record.",
             "End Date ends everything from that date forward.",
             "The lines total 100%, and you ran the verification report afterward."],
-    confirm="Where the Retro Change Cutoff is published. It is not on the HR/Payroll Calendar.",
+    confirm="Where the Retro Change Cutoff is published. It is not on the VU Payroll Calendar.",
     cutoff="costing", submits="You. Entering costing needs the HCM role in Oracle; get the costing string from your FUM", approves=CHAIN,
     then="Costing results post to the General Ledger after payroll runs."),
  "fmla-tmla-transactions": dict(tx="FMLA or TMLA absence",
@@ -369,21 +369,21 @@ _FUM = "Wording: says FUM (financial unit manager), Vanderbilt's term, where it 
 for _s in ("change-salary", "sign-on-bonus", "staff-supplement", "costing-impacts", "what-to-attach", "enter-edit-costing"):
     EXTRA_CHANGES[_s] = [(REVIEWED_ON, _FUM)] + EXTRA_CHANGES.get(_s, [])
 
-# Changes made on Nov 13, 2026 from Vanderbilt's own published pages: the HR/Payroll Calendar for 2026 and 2027
+# Changes made on Nov 13, 2026 from Vanderbilt's own published pages: the VU Payroll Calendar for 2026 and 2027
 # (People Experience, Pay Calendar page) and the Vanderbilt Student Privacy Statement (University Registrar).
-_MONTHLY_FIX = "Monthly cutoff corrected from the published HR/Payroll Calendar: the 18th in most months, earlier in December."
-_TIME_FIX = "Added when time cards are due, from the published HR/Payroll Calendar: noon on the Monday after the pay period ends."
+_MONTHLY_FIX = "Monthly cutoff corrected from the published VU Payroll Calendar: the 18th in most months, earlier in December."
+_TIME_FIX = "Added when time cards are due, from the published VU Payroll Calendar: noon on the Monday after the pay period ends."
 PUBLISHED = {
-    "shared-calendar": "Rewritten from Vanderbilt's published HR/Payroll Calendar for 2026 and 2027: where it is, each cutoff, when time cards are due, and off-cycle runs.",
+    "shared-calendar": "Rewritten from Vanderbilt's published VU Payroll Calendar for 2026 and 2027: where it is, each cutoff, when time cards are due, and off-cycle runs.",
     "ferpa-for-staff": "Added Vanderbilt's directory information list and the University Registrar as the contact, from the Vanderbilt Student Privacy Statement.",
-    "comp-impacts-payroll": "Cutoffs corrected from the published HR/Payroll Calendar: the 18th in most months for monthly pay, and the Friday a week before payday for weekly and biweekly pay.",
+    "comp-impacts-payroll": "Cutoffs corrected from the published VU Payroll Calendar: the 18th in most months for monthly pay, and the Friday a week before payday for weekly and biweekly pay.",
     "exempt-time-off": _MONTHLY_FIX, "change-salary": _MONTHLY_FIX,
     "weekly-time-card-check": _TIME_FIX, "ukg-for-managers": _TIME_FIX,
-    "off-cycle-payment": "Added the off-cycle schedule from the published HR/Payroll Calendar: noon, two days before each run.",
+    "off-cycle-payment": "Added the off-cycle schedule from the published VU Payroll Calendar: noon, two days before each run.",
     "hire-staff": "Course names corrected to match the catalog.",
-    "pay-rules": "Added the pay period days from the published HR/Payroll Calendar to the open item on the workweek.",
+    "pay-rules": "Added the pay period days from the published VU Payroll Calendar to the open item on the workweek.",
 }
-_BLOCK_FIX = "Cutoff in Before you submit updated from the published HR/Payroll Calendar."
+_BLOCK_FIX = "Cutoff in Before you submit updated from the published VU Payroll Calendar."
 
 def learner_watch(c):
     """Watch-outs a learner sees: internal open items and undecided scope notes stay on the reviewer workbooks only (Dec 15, 2026 audit)."""
@@ -402,11 +402,15 @@ def fold_items(items):
     return [x for x in items if x in keep]
 
 def changes(c):
-    """What changed on a course, newest first: (date, text)."""
+    """What changed on a course, newest first: (date, text), in today's names (VU Payroll Calendar, People Advisor)."""
+    from feedback_dec23 import _word
+    return [(d, _word(t)) for d, t in _all_changes(c)]
+
+def _all_changes(c):
     import reviews
     s = c["slug"]
-    import audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11, jobaid_images_dec14, early_faculty_hire_dec14, videos_dec14, term_laws_dec14, staff_supplement_dec14, off_cycle_dec14, ui_nav_dec14, ui_comp_dec14, involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15, audit_dec15_g1, audit_dec15_g4, audit_dec15_g3, audit_dec15_g2, payroll_docs_dec15, overtime_state_dec16, faculty_dec16, tracker_dec16, create_position_dec16, steps_follow_videos_dec16, video_edits_dec16, create_position_faculty_dec16, additional_compensation_dec16, interns_dec16, retire_individual_comp_dec16, promotions_transfers_dec16, leave_courses_dec17, what_to_attach_dec17, service_free_stipend_dec18, ukg_time_cards_dec18, section_audit_dec18, workbook_answers_dec18, union_employees_dec18, feedback_dec18b, qa_fixes_dec18, videos_truth_dec18, payroll_90days_dec18, qa_round3_dec18, what_to_attach_dec21, get_pay_right_dec21, ukg_time_cards_dec21, payroll_cadence_dec21, leave_dec21, timing_dec21
-    return sum(([(L.CHANGED_ON, L.NOTES[s])] if s in L.NOTES else [] for L in (timing_dec21, leave_dec21, payroll_cadence_dec21, ukg_time_cards_dec21, get_pay_right_dec21, what_to_attach_dec21, qa_round3_dec18, payroll_90days_dec18, videos_truth_dec18, qa_fixes_dec18, feedback_dec18b, union_employees_dec18, section_audit_dec18, workbook_answers_dec18, ukg_time_cards_dec18, service_free_stipend_dec18, what_to_attach_dec17, leave_courses_dec17, promotions_transfers_dec16, retire_individual_comp_dec16, interns_dec16, additional_compensation_dec16, create_position_faculty_dec16, video_edits_dec16, steps_follow_videos_dec16, create_position_dec16, tracker_dec16, faculty_dec16, overtime_state_dec16, payroll_docs_dec15, audit_dec15_g1, audit_dec15_g4, audit_dec15_g3, audit_dec15_g2, involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15)), []) + \
+    import feedback_dec23, document_records_dec21, audit_nov23, consistency_nov24, students_dec02, feedback_dec03, resignation_dec11, direct_reports_dec11, document_record_dec11, ferdc_dec11, jobaid_images_dec14, early_faculty_hire_dec14, videos_dec14, term_laws_dec14, staff_supplement_dec14, off_cycle_dec14, ui_nav_dec14, ui_comp_dec14, involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15, audit_dec15_g1, audit_dec15_g4, audit_dec15_g3, audit_dec15_g2, payroll_docs_dec15, overtime_state_dec16, faculty_dec16, tracker_dec16, create_position_dec16, steps_follow_videos_dec16, video_edits_dec16, create_position_faculty_dec16, additional_compensation_dec16, interns_dec16, retire_individual_comp_dec16, promotions_transfers_dec16, leave_courses_dec17, what_to_attach_dec17, service_free_stipend_dec18, ukg_time_cards_dec18, section_audit_dec18, workbook_answers_dec18, union_employees_dec18, feedback_dec18b, qa_fixes_dec18, videos_truth_dec18, payroll_90days_dec18, qa_round3_dec18, what_to_attach_dec21, get_pay_right_dec21, ukg_time_cards_dec21, payroll_cadence_dec21, leave_dec21, timing_dec21
+    return sum(([(L.CHANGED_ON, L.NOTES[s])] if s in L.NOTES else [] for L in (feedback_dec23, document_records_dec21, timing_dec21, leave_dec21, payroll_cadence_dec21, ukg_time_cards_dec21, get_pay_right_dec21, what_to_attach_dec21, qa_round3_dec18, payroll_90days_dec18, videos_truth_dec18, qa_fixes_dec18, feedback_dec18b, union_employees_dec18, section_audit_dec18, workbook_answers_dec18, ukg_time_cards_dec18, service_free_stipend_dec18, what_to_attach_dec17, leave_courses_dec17, promotions_transfers_dec16, retire_individual_comp_dec16, interns_dec16, additional_compensation_dec16, create_position_faculty_dec16, video_edits_dec16, steps_follow_videos_dec16, create_position_dec16, tracker_dec16, faculty_dec16, overtime_state_dec16, payroll_docs_dec15, audit_dec15_g1, audit_dec15_g4, audit_dec15_g3, audit_dec15_g2, involuntary_termination_dec15, non_worker_dec15, student_expense_only_dec15, executive_search_dec15)), []) + \
         ([(ui_comp_dec14.CHANGED_ON, ui_comp_dec14.NOTES[s])] if s in ui_comp_dec14.NOTES else []) + \
         ([(ui_nav_dec14.CHANGED_ON, ui_nav_dec14.NOTES[s])] if s in ui_nav_dec14.NOTES else []) + \
         ([(off_cycle_dec14.CHANGED_ON, off_cycle_dec14.NOTES[s])] if s in off_cycle_dec14.NOTES else []) + \

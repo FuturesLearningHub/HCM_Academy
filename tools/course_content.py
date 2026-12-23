@@ -966,6 +966,8 @@ import ukg_time_cards_dec21
 ukg_time_cards_dec21.apply(COURSES, VERIFY)   # UKG time cards: VU Payroll Calendar, correcting time cards shown in three steps (Dec 21, 2026)
 import feedback_dec18b
 feedback_dec18b.apply_video_steps(COURSES, VERIFY, skip={"what-is-an-hcm"})   # reworked videos' steps, so the caption check sees them (Dec 18, 2026)
+import feedback_dec23
+feedback_dec23.early(COURSES, VERIFY)   # final internal review: steps added, removed or reordered to match the new videos (Dec 23, 2026)
 import steps_follow_videos_dec16
 steps_follow_videos_dec16.apply(COURSES)   # the video is the source of truth: step titles are its captions (Dec 16, 2026)
 import retire_individual_comp_dec16
@@ -991,6 +993,7 @@ for _c in COURSES:
     if _t.get("title", "").startswith("What to attach"): _t["rows"] = _G.docs_rows()
 what_to_attach_dec17.regroup_table(COURSES)   # pay and payroll documents first, by category (Dec 17, 2026)
 import modules
+feedback_dec23.add_benefits(COURSES, VERIFY)   # Benefits and PTO eligibility (Dec 23, 2026)
 modules.apply(COURSES)   # sections and modules from the content restructure (Dec 11, 2026)
 
 import faculty_feedback_dec17
@@ -1009,6 +1012,7 @@ import payroll_90days_dec18
 payroll_90days_dec18.apply(COURSES, VERIFY)   # payroll comment: run Employee Assignments not paid in 90 days monthly (Dec 18, 2026)
 import leave_dec21
 leave_dec21.apply(COURSES, VERIFY)   # Leave section: STD spelled out, parental leave after STD, time reporting codes chart (Dec 21, 2026)
+feedback_dec23.early(COURSES, VERIFY)   # again: a layer above restores saved steps
 import videos_truth_dec18
 videos_truth_dec18.apply(COURSES, VERIFY)   # last: step titles are the video captions, job aid rows repeat their steps (Dec 18, 2026)
 import qa_round3_dec18
@@ -1018,3 +1022,6 @@ what_to_attach_dec21.apply(COURSES, VERIFY)   # What to attach: attach once, Ora
 what_to_attach_dec21.reword_table(COURSES)
 import get_pay_right_dec21
 get_pay_right_dec21.apply(COURSES, VERIFY)   # Get pay right: pay rules regrouped, transition, Questions step (Dec 21, 2026)
+import document_records_dec21
+document_records_dec21.apply(COURSES, VERIFY)   # the document goes inside the transaction, everywhere it is taught (Dec 21, 2026)
+feedback_dec23.apply(COURSES, VERIFY)   # final internal review (Dec 23, 2026)

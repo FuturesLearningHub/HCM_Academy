@@ -1,96 +1,96 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Non-Workers (Adding Non-Workers in Oracle, Dec 15, 2026). Cuts set from the ElevenLabs word timings. Dec 15, 2026 audit fix: changed paragraphs re-voiced in hire-non-worker-g2.mp3 (same voice and model).",
-  "script": [
-    "Add a non-worker in Oracle H C M. Some people need Oracle access but aren't paid, such as visitors, contractors, and some students. You add them with Add a Nonworker, a guided flow. Most nonworkers are Not Managed by H R and Active, No Payroll, so they stay out of payroll.",
-    "On the Oracle home page, go to Our Workforce. Under Quick Actions, select Show More. Under New Person, select Add a Nonworker. A nonworker is never a pending worker. A pending worker is someone about to become an employee. One exception: R P O recruiters are added as a direct hire through Hire an Employee, because they need employee access to create offers.",
-    "On Info to include, always turn on Comments and attachments. Turn on Communication info to add an email or phone number, and Addresses to add an address. Turn on Work relationship info or Additional assignment info only when the situation needs it, for example when the person has another assignment. Then click Continue.",
-    "For When and why, enter the date the nonworker is supposed to start. For Legal Employer, the only option is The Vanderbilt University.",
-    "Why are you adding a nonworker? It depends on the situation. Select the most applicable reason: Add Contractor or Visitor, or Add Student Non-Worker.",
-    "Select the business unit the nonworker will be under. Then select the position the nonworker is associated with, such as a Non-Employee Affiliate position.",
-    "For Nonworker Type, most nonworkers are not managed by H R, but it depends on the reason for the nonworker. Once everything is entered, click Continue.",
-    "On Personal details, the person number is generated automatically. Enter the last name and first name. If they have a preferred first name or a previous last name, enter it too. Select the gender and enter the date of birth.",
-    "Click National identifiers. Select the country and the National I D Type, such as a Social Security number or an individual taxpayer identification number. A contractor sometimes gives you a placeholder number, which usually starts with a nine. Enter the number and click Save. Use the eye icon to view it and the pencil icon to edit it. If everything looks correct, click Continue.",
-    "For Communication info, if they gave you a phone number, add it in Phone details. For an email, click Email details, select the type, such as Home Email, enter the email, and click Save. Then click Continue.",
-    "For Addresses, click Address. Select the country and the type of address, such as Home Address. Start typing the address in Address Search, and select the match. Check the preview, click Save, then click Continue.",
-    "Position override shows the values that come from the position. Leave a switch on to keep the position's value, or turn it off to set it yourself. If the location on the position is where they will work, leave it on. The working hours are here too, and you can adjust them later.",
-    "Manager Name defaults to you, the H C M entering the person. If you are not going to be their manager, turn Manager Name off and make that change later in the process. Then click Continue.",
-    "On Assignment, the status defaults to Active, Payroll Eligible. For most nonworkers it should be Active, No Payroll, but it depends on the scenario. For Person Type, select the one that matches, such as Affiliate, Not Managed by H R.",
-    "For Reporting Establishment, select The Vanderbilt University. Update the location if needed. The other fields come from the position and can't be changed. Enter the working hours, such as twenty, and the working hours frequency, such as Weekly. There's nothing to enter for Overtime Period. Click Continue.",
-    "In Comments and attachments, enter a comment, and drag and drop any documentation. Then click Submit.",
-    "Four things to remember. Never use Active, No Payroll for someone who should be paid. They won't be. Most nonworkers are Not Managed by H R and Active, No Payroll, but it depends on why you add them. The manager defaults to you, so turn Manager Name off if you are not their manager. And affiliates on campus need a background check, but not an I nine."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Non-Workers (Adding Non-Workers in Oracle, Dec 15, 2026). Cuts set from the ElevenLabs word timings. Dec 15, 2026 audit fix: changed paragraphs re-voiced in hire-non-worker-g2.mp3 (same voice and model).",
+ "script": [
+  "Add a non-worker in Oracle H C M. Some people need Oracle access but aren't paid, such as visitors, contractors, and some students. You add them with Add a Nonworker, a guided flow. Most nonworkers are Not Managed by H R and Active, No Payroll, so they stay out of payroll.",
+  "On the Oracle home page, go to Our Workforce. Under Quick Actions, select Show More. Under New Person, select Add a Nonworker. A nonworker is never a pending worker. A pending worker is someone about to become an employee. One exception: R P O recruiters are added as a direct hire through Hire an Employee, because they need employee access to create offers.",
+  "On Info to include, always turn on Comments and attachments. Turn on Communication info to add an email or phone number, and Addresses to add an address. Turn on Work relationship info or Additional assignment info only when the situation needs it, for example when the person has another assignment. Then click Continue.",
+  "For When and why, enter the date the nonworker is supposed to start. For Legal Employer, the only option is The Vanderbilt University.",
+  "Why are you adding a nonworker? It depends on the situation. Select the most applicable reason: Add Contractor or Visitor, or Add Student Non-Worker.",
+  "Select the business unit the nonworker will be under. Then select the position the nonworker is associated with, such as a Non-Employee Affiliate position.",
+  "For Nonworker Type, most nonworkers are not managed by H R, but it depends on the reason for the nonworker. Once everything is entered, click Continue.",
+  "On Personal details, the person number is generated automatically. Enter the last name and first name. If they have a preferred first name or a previous last name, enter it too. Select the gender and enter the date of birth.",
+  "Click National identifiers. Select the country and the National I D Type, such as a Social Security number or an individual taxpayer identification number. A contractor sometimes gives you a placeholder number, which usually starts with a nine. Enter the number and click Save. Use the eye icon to view it and the pencil icon to edit it. If everything looks correct, click Continue.",
+  "For Communication info, if they gave you a phone number, add it in Phone details. For an email, click Email details, select the type, such as Home Email, enter the email, and click Save. Then click Continue.",
+  "For Addresses, click Address. Select the country and the type of address, such as Home Address. Start typing the address in Address Search, and select the match. Check the preview, click Save, then click Continue.",
+  "Position override shows the values that come from the position. Leave a switch on to keep the position's value, or turn it off to set it yourself. If the location on the position is where they will work, leave it on. The working hours are here too, and you can adjust them later.",
+  "Manager Name defaults to you, the H C M entering the person. If you are not going to be their manager, turn Manager Name off and make that change later in the process. Then click Continue.",
+  "On Assignment, the status defaults to Active, Payroll Eligible. For most nonworkers it should be Active, No Payroll, but it depends on the scenario. For Person Type, select the one that matches, such as Affiliate, Not Managed by H R.",
+  "For Reporting Establishment, select The Vanderbilt University. Update the location if needed. The other fields come from the position and can't be changed. Enter the working hours, such as twenty, and the working hours frequency, such as Weekly. There's nothing to enter for Overtime Period. Click Continue.",
+  "In Comments and attachments, enter a comment, and drag and drop any documentation. Then click Submit.",
+  "Four things to remember. Never use Active, No Payroll for someone who should be paid. They won't be. Most nonworkers are Not Managed by H R and Active, No Payroll, but it depends on why you add them. The manager defaults to you, so turn Manager Name off if you are not their manager. And affiliates on campus need a background check, but not an I nine."
+ ],
+ "clips": [
+  [
+   0.04,
+   21.85
   ],
-  "clips": [
-    [
-      0,
-      22.1
-    ],
-    [
-      0,
-      28.2,
-      "hire-non-worker-g2.mp3"
-    ],
-    [
-      40.2,
-      63.0
-    ],
-    [
-      63.08,
-      73.0
-    ],
-    [
-      73.12,
-      84.2
-    ],
-    [
-      84.28,
-      94.6
-    ],
-    [
-      94.68,
-      105.68
-    ],
-    [
-      105.68,
-      120.84
-    ],
-    [
-      120.88,
-      147.96
-    ],
-    [
-      147.96,
-      163.16
-    ],
-    [
-      163.24,
-      178.52
-    ],
-    [
-      178.52,
-      195.56
-    ],
-    [
-      195.6,
-      208.6
-    ],
-    [
-      208.64,
-      225.64
-    ],
-    [
-      225.64,
-      245.72
-    ],
-    [
-      245.76,
-      253.32
-    ],
-    [
-      28.24,
-      54.86,
-      "hire-non-worker-g2.mp3"
-    ]
+  [
+   0.0,
+   27.71,
+   "hire-non-worker-g2.mp3"
   ],
-  "locked": true
+  [
+   40.14,
+   62.95
+  ],
+  [
+   63.27,
+   72.95
+  ],
+  [
+   73.32,
+   84.17
+  ],
+  [
+   84.45,
+   94.57
+  ],
+  [
+   94.88,
+   105.4
+  ],
+  [
+   105.76,
+   120.75
+  ],
+  [
+   121.05,
+   147.51
+  ],
+  [
+   147.9,
+   163.11
+  ],
+  [
+   163.45,
+   178.44
+  ],
+  [
+   178.48,
+   195.44
+  ],
+  [
+   195.61,
+   208.46
+  ],
+  [
+   208.69,
+   225.5
+  ],
+  [
+   225.67,
+   245.59
+  ],
+  [
+   245.82,
+   253.17
+  ],
+  [
+   28.27,
+   54.38,
+   "hire-non-worker-g2.mp3"
+  ]
+ ],
+ "locked": true
 }

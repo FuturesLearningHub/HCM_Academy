@@ -5,8 +5,8 @@
   "Who owns what. Many pay problems are handoff problems: each person assumed someone else had it. Here's your part as the HCM, who else acts, and what happens next.",
   "You own the record. You enter hires, changes, and terminations for your area, and you check time cards every week. Payroll can only pay what the record says.",
   "Compensation owns the job behind the pay. They pick the job code and level, and issue the pre-search and reclass memos. Don't decide exempt or non-exempt status yourself.",
-  "Compensation and the People Advisors create requisitions. They work to create the requisition, then pass it to you, the H C M, to create the position and the transactions that follow.",
-  "Employees and managers own the hours. The employee submits their time card, the manager approves it, and payroll locks it to process pay. You don't do these tasks, but you make sure employees and managers are held accountable for them.",
+  "Requisitions start with the facts. Compensation and the People Advisors give you the documentation you need first, such as the compensation and the role. Then you, the H C M, create and submit the requisition.",
+  "Employees and managers own the hours. The employee submits the time card, the manager approves it, and payroll locks it to process pay. You can also edit, submit, and approve time cards. So step in to make sure managers do it by the deadline, or complete it for them if they can't.",
   "Fumms, financial unit managers, own the funding. Get the costing string from your Fumm. In many areas, the Fumm also enters costing, so confirm who owns it in your department.",
   "Payroll owns the payroll run, and every correction. Never try to correct pay yourself by editing the assignment, a salary or pay rate, or individual compensation. Send payroll a request with what happened, the outcome you need, and the details, so payroll can decide the corrective action.",
   "Track your transaction until it's approved. Open Created by Me on the Oracle home screen to see where each transaction you submitted is in approval. Check it before the cutoff: a transaction that's still pending doesn't pay.",
@@ -14,45 +14,45 @@
  ],
  "clips": [
   [
-   0.0,
-   13.26
+   0.03,
+   13.48
   ],
   [
-   13.71,
-   25.0
+   13.76,
+   25.19
   ],
   [
-   26.03,
-   37.14
+   25.5,
+   37.57
   ],
   [
-   0.0,
-   12.0,
-   "who-owns-what-dec18.mp3"
+   0.03,
+   14.54,
+   "fir-dec23-a.mp3"
   ],
   [
-   20.4,
-   36.16,
-   "who-owns-what-g1.mp3"
+   14.86,
+   34.27,
+   "fir-dec23-a.mp3"
   ],
   [
-   159.86,
-   172.0,
+   159.78,
+   171.91,
    "fumm.mp3"
   ],
   [
-   36.16,
-   55.32,
+   36.2,
+   55.26,
    "who-owns-what-g1.mp3"
   ],
   [
-   55.33,
-   70.24,
+   55.64,
+   70.29,
    "who-owns-what-g1.mp3"
   ],
   [
-   70.53,
-   95.72,
+   70.84,
+   95.91,
    "who-owns-what-g1.mp3"
   ]
  ],

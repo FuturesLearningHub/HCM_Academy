@@ -1,94 +1,94 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Involuntary termination (misconduct), rebuilt Dec 15, 2026 from the HCM guide and recording Processing Involuntary Terminations Using Oracle. Cuts set from the ElevenLabs word timings. Paragraphs 16 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
-  "script": [
-    "Processing an involuntary termination in Oracle H C M. Use this when an employee is terminated involuntarily, for example for performance, misconduct, or job abandonment.",
-    "First, get the documentation. For an involuntary termination, get documentation from the people advisor and the hiring manager. For example, if someone wasn't meeting certain requirements, the documentation should include the hiring manager, the line manager, and the people advisor involved. Once you have it, follow the same process as any termination.",
-    "On the Oracle home page, go to Our Workforce. Under Quick Actions, select Show More. Then, under Employment, select Terminate Employment.",
-    "In the search bar, search for the person's name or person number. Click the name in the results. It takes you directly to When and why.",
-    "Under When and why, enter the termination notification date. If their last day is also today, leave the Termination Date as today's date.",
-    "Termination Action always populates as Resignation, so it needs to be changed. If you select Termination, it's still considered voluntary. Select Involuntary Termination. Termination Type then shows Involuntary.",
-    "For Termination Reason, choose the reason that most aligns with why the person is being involuntarily terminated, such as performance, misconduct, or job abandonment.",
-    "Click Continue. This moves you to Work relationship termination info.",
-    "Enter the last working day. If their last day is today, enter today's date.",
-    "Revoke User Access defaults to After termination. For an involuntary termination whose last day is today, select Immediately. You want to make sure they no longer have access to Vanderbilt systems.",
-    "Recommended for Rehire. If the people advisor has stated the person is not recommended for rehire, select No. If they made no mention of it, or say it's fine, the person can still be rehire eligible, so select Yes. Not Specified is the default.",
-    "Click Continue, and check Seniority dates. It shows the worker seniority date and length of service. Then click Continue.",
-    "In comments and attachments, add a comment, and attach the documentation from the people advisor and the hiring manager.",
-    "Click Submit. The termination goes to the manager, then through all the necessary approvals. Then it is processed in the system.",
-    "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
-    "After approval, return to Employment Info, open the employee's record, and confirm the termination shows correctly on its effective date.",
-    "Four things to remember. Get the documentation from the people advisor and the hiring manager first, and attach it. Termination Action starts as Resignation. Change it to Involuntary Termination, because Termination is still voluntary. When the last day is today, set Revoke User Access to Immediately, and select No for Recommended for Rehire only when the people advisor says so. And final pay timing and vacation payout depend on the state the employee lives in. Check the state table, and if pay is due before the next regular payroll, submit an off-cycle request."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Involuntary termination (misconduct), rebuilt Dec 15, 2026 from the HCM guide and recording Processing Involuntary Terminations Using Oracle. Cuts set from the ElevenLabs word timings. Paragraphs 16 re-voiced Dec 15, 2026 (audit fixes) and spliced into the earlier read.",
+ "script": [
+  "Processing an involuntary termination in Oracle H C M. Use this when an employee is terminated involuntarily, for example for performance, misconduct, or job abandonment.",
+  "First, get the documentation. For an involuntary termination, get documentation from the people advisor and the hiring manager. For example, if someone wasn't meeting certain requirements, the documentation should include the hiring manager, the line manager, and the people advisor involved. Once you have it, follow the same process as any termination.",
+  "On the Oracle home page, go to Our Workforce. Under Quick Actions, select Show More. Then, under Employment, select Terminate Employment.",
+  "In the search bar, search for the person's name or person number. Click the name in the results. It takes you directly to When and why.",
+  "Under When and why, enter the termination notification date. If their last day is also today, leave the Termination Date as today's date.",
+  "Termination Action always populates as Resignation, so it needs to be changed. If you select Termination, it's still considered voluntary. Select Involuntary Termination. Termination Type then shows Involuntary.",
+  "For Termination Reason, choose the reason that most aligns with why the person is being involuntarily terminated, such as performance, misconduct, or job abandonment.",
+  "Click Continue. This moves you to Work relationship termination info.",
+  "Enter the last working day. If their last day is today, enter today's date.",
+  "Revoke User Access defaults to After termination. For an involuntary termination whose last day is today, select Immediately. You want to make sure they no longer have access to Vanderbilt systems.",
+  "Recommended for Rehire. If the people advisor has stated the person is not recommended for rehire, select No. If they made no mention of it, or say it's fine, the person can still be rehire eligible, so select Yes. Not Specified is the default.",
+  "Click Continue, and check Seniority dates. It shows the worker seniority date and length of service. Then click Continue.",
+  "In comments and attachments, add a comment, and attach the documentation from the people advisor and the hiring manager.",
+  "Click Submit. The termination goes to the manager, then through all the necessary approvals. Then it is processed in the system.",
+  "Track the approval in Created by Me, on the Oracle home screen. It lists the transactions you submitted, and shows where each one is in approval.",
+  "After approval, return to Employment Info, open the employee's record, and confirm the termination shows correctly on its effective date.",
+  "Four things to remember. Get the documentation from the people advisor and the hiring manager first, and attach it. Termination Action starts as Resignation. Change it to Involuntary Termination, because Termination is still voluntary. When the last day is today, set Revoke User Access to Immediately, and select No for Recommended for Rehire only when the people advisor says so. And final pay timing and vacation payout depend on the state the employee lives in. Check the state table, and if pay is due before the next regular payroll, submit an off-cycle request."
+ ],
+ "clips": [
+  [
+   0.04,
+   13.37
   ],
-  "clips": [
-    [
-      0.0,
-      13.56
-    ],
-    [
-      13.56,
-      37.28
-    ],
-    [
-      37.28,
-      49.2
-    ],
-    [
-      49.2,
-      58.3
-    ],
-    [
-      58.3,
-      67.68
-    ],
-    [
-      67.68,
-      83.8
-    ],
-    [
-      83.8,
-      94.96
-    ],
-    [
-      94.96,
-      100.32
-    ],
-    [
-      100.32,
-      106.0
-    ],
-    [
-      106.0,
-      120.36
-    ],
-    [
-      120.36,
-      138.96
-    ],
-    [
-      138.96,
-      147.82
-    ],
-    [
-      147.82,
-      155.2
-    ],
-    [
-      155.2,
-      164.32
-    ],
-    [
-      164.32,
-      173.88
-    ],
-    [
-      173.88,
-      183.2
-    ],
-    [
-      183.2,
-      223.62
-    ]
+  [
+   13.8,
+   37.11
   ],
-  "locked": true
+  [
+   37.56,
+   48.9
+  ],
+  [
+   49.28,
+   57.93
+  ],
+  [
+   58.4,
+   67.38
+  ],
+  [
+   67.78,
+   83.58
+  ],
+  [
+   84.08,
+   94.86
+  ],
+  [
+   95.12,
+   100.14
+  ],
+  [
+   100.52,
+   105.84
+  ],
+  [
+   106.22,
+   120.15
+  ],
+  [
+   120.59,
+   138.65
+  ],
+  [
+   139.05,
+   147.46
+  ],
+  [
+   147.89,
+   155.1
+  ],
+  [
+   155.34,
+   164.02
+  ],
+  [
+   164.38,
+   173.78
+  ],
+  [
+   173.8,
+   182.59
+  ],
+  [
+   183.02,
+   223.2
+  ]
+ ],
+ "locked": true
 }

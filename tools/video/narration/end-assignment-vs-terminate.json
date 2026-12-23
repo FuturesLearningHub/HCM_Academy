@@ -12,71 +12,65 @@
   "Ask: is the person leaving all jobs, or only yours? If they keep any job, you end only your assignment, with End Assignment. If they are leaving all jobs, Terminate Employment ends them all.",
   "Coordinate with the H C M who owns the other assignment. Tell them the date, and what you plan to submit. Agree on who submits a full termination, and on the date, so both jobs end correctly.",
   "If your job is primary and they keep another, change primary first. Use Change Assignment on the job they keep, and set Primary Assignment to Yes, effective on or before the end date. Oracle will not end a primary assignment otherwise.",
-  "Non-exempt employee? Before you end the assignment, confirm the employee has entered all of their hours in U K G. When the assignment is ended, it disappears from the U K G dropdown. If they still need to log or submit hours, you would have to work with V U I T to re-add the assignment for the time card.",
   "Then submit it, in Terminate Employment. Select the person, and on When and why, choose what you're terminating. To end one job, choose Assignment, for the assignment that isn't primary. To end everything, choose Work relationship. Enter the notification date and the termination date. On the next page, revoke access After termination, which is standard, and leave payroll eligibility as defaulted.",
   "After approval, confirm the result in Employment Info. Check that only the intended assignments are inactive, and the remaining one is primary, and still active payroll eligible.",
   "Three things to remember. Terminating someone who keeps another job stops pay for that job too, so check assignments before you terminate. Move any direct reports on the ending assignment to a new manager before it ends. And make the job they keep primary before you end the old one."
  ],
  "clips": [
   [
-   0.0,
-   25.16
+   0.03,
+   25.01
   ],
   [
-   0.0,
-   21.79,
+   0.04,
+   21.68,
    "end-assignment-vs-terminate-staff1.mp3"
   ],
   [
-   37.14,
-   49.94
+   37.16,
+   49.7
   ],
   [
-   75.87,
-   88.81,
+   75.77,
+   88.97,
    "fb-assign.mp3"
   ],
   [
-   60.8,
-   71.86
+   60.93,
+   71.58
   ],
   [
-   71.86,
-   84.96
+   71.92,
+   84.77
   ],
   [
-   84.96,
-   95.14
+   85.39,
+   94.54
   ],
   [
-   95.14,
-   108.86
+   95.18,
+   108.71
   ],
   [
-   108.86,
-   121.9
+   109.02,
+   121.56
   ],
   [
-   121.9,
-   139.6
+   122.36,
+   138.95
   ],
   [
-   92.03,
-   111.5,
-   "r3-dec18-a.mp3"
-  ],
-  [
-   89.23,
-   116.92,
+   89.12,
+   116.77,
    "fb-assign.mp3"
   ],
   [
-   160.9,
-   172.74
+   161.04,
+   172.47
   ],
   [
-   172.74,
-   191.46
+   172.85,
+   191.37
   ]
  ],
  "locked": true

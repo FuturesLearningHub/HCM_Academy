@@ -7,51 +7,25 @@
      Convert follow standard Oracle and the course text (see the course's Screen check). Names, numbers, and addresses are fictional.
      Every caption and narration line comes from the course "Convert a pending worker". -->
 <link rel="stylesheet" href="engine/engine.css" />
+<link rel="stylesheet" href="engine/redwood.css" />
 </head>
 <body>
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script src="engine/house.js"></script>
-<script src="convert-pages.js"></script>
+<script src="engine/redwood.js"></script>
+<script src="convert-flow.js"></script>
 <script>
 VIDEO.set({ H:2000, steps:16 });
-var person = { name:'Casey Rivera', wtype:'Employee', start:'12/7/2026', pos:'BIO-PC-01 Program Coordinator',
-  ban:{ ini:'CR', c:'#6F6A65', name:'Casey Rivera', sub:'Pending worker · Program Coordinator · Proposed start 12/7/2026' } };
-var X = function(k){ var s = convertSection(k, { pos:person.pos, hours:'30', ptype:'Staff exempt', whySum:'Hire · Employment',
-  asgSum:'Staff exempt · Nashville Main Campus · Working at Home: No · Minors: No · Active - Payroll Eligible', mgrSum:'Manager Morgan Ellis · Include in the new hire report' });
-  var F = C.field;
-  /* this course's own versions of the shared sections (the course text is the source; convert-pages.js is shared with other scenes) */
-  if (k === 'nid') s.body = '<div class="fld3">' + F({ label:'Country', ro:'United States' }) + F({ label:'National ID Type', ro:'Social Security Number' }) +
-    F({ id:'f-ssn', label:'National ID', ro:'XXX-XX-4821' }) + '</div><p class="hint">Loads from HireRight; you don\'t enter it. Blank for an international hire? The International Tax Office issues a placeholder and Internal Talent Acquisition adds it. Blank for a US citizen or permanent resident? Contact PEBC.</p>';
-  if (k === 'ovr') { s.body = '<div class="fld3">' + F({ id:'f-oloc', label:'Location', value:'Nashville Main Campus', icon:'search' }) + F({ id:'f-owh', label:'Working Hours', value:'30' }) + '</div><p class="hint">Shaded fields, such as location and working hours, can be changed.</p>'; }
-  if (k === 'asg') s.body = '<div class="fld3">' +
-      F({ id:'f-ptype', label:'Person Type', bind:'ptype', ph:'Select a value', icon:'down', ddIf:'dd-ptype', dd:[{ id:'o-ptype', t:'Staff exempt' }] }) +
-      F({ id:'f-aloc', label:'Location', value:'Nashville Main Campus', icon:'search', hint:'Keep the based out of location.' }) +
-      F({ id:'f-wah', label:'Working at Home', bind:'wah', ph:'No', icon:'down', hint:'Remote? Set this to Yes instead of changing the location.' }) +
-      F({ id:'f-min', label:'Working With Minors', bind:'min', ph:'Required', icon:'down', ddIf:'dd-min', dd:[{ id:'o-no', t:'No' }, { t:'Yes', s:'Match the position requirements' }] }) +
-      F({ id:'f-exp', label:'Default Expense Account', bind:'exp', ph:'For business expenses, not pay costing', icon:'search' }) +
-      F({ id:'f-stat', label:'Assignment Status', bind:'stat', ph:'Select a value', icon:'down', ddIf:'dd-stat', dd:[{ id:'o-pe', t:'Active - Payroll Eligible', s:'Anyone paid' }, { id:'o-np', t:'Active - No Payroll', s:'Only for affiliates. They are not paid.' }] }) + '</div>';
-  if (k === 'mgr') s.body = '<div class="fld3">' +
-      '<div class="fw"><p class="flabel">Line Manager</p><div class="field" id="f-mgr"><span class="grow"><span data-bind="mgr"></span><span class="ph" data-ph="mgr">None</span></span>' + C.I('pen') + '</div><p class="hint">Oracle may default you, the HCM. Change it to the line manager.</p></div>' +
-      F({ id:'f-nhr', label:'New Hire Report', bind:'nhr', ph:'Select a value', icon:'down', ddIf:'dd-nhr', dd:[{ id:'o-inc', t:'Include in New Hire Report', s:'Every employee paid by the university' }, { id:'o-exc', t:'Exclude', s:'Affiliates and contractors' }] }) + '</div>';
-  if (k === 'pay') s.body = '<div class="fld3">' +
-      F({ id:'f-pay', label:'Payroll', bind:'pay', ph:'Select a value', icon:'down', ddIf:'dd-pay', dd:[{ id:'o-mon', t:'Monthly', s:'Salaried exempt staff' }, { t:'Biweekly or Weekly', s:'Hourly staff, by union role' }] }) +
-      '</div><p class="hint">Fills in from the offer: validate what the recruiter entered. Time card fields depend on the payroll; ask Payroll if you\'re not sure.</p>';
-  if (k === 'sal') s.body = '<div class="fld3">' +
-      F({ id:'f-basis', label:'Salary Basis', bind:'basis', ph:'Select first', icon:'down' }) +
-      F({ id:'f-sal', label:'Salary Amount (Annual)', bind:'sal', ph:'' }) + F({ label:'FTE', ro:'0.75' }) +
-      '<div class="fw"><p class="flabel">Full-Time Equivalent</p><div class="field ro"><span class="grow" data-bind="fte"></span>' + C.I('calcx') + '</div><p class="hint">For reference only.</p></div></div>';
-  return s; };
-convertPages({ person:person, toast:'You submitted the hire of Casey Rivera for approval.',
-  sections:[['pay', 'Payroll Details (payroll relationship)'], ['sal', 'Salary'], ['comp', 'Compensation'], ['dr', 'Direct Reports']],
-  flow:['why', 'bu', 'bio', 'nid', 'addr', 'ovr', 'asg', 'mgr', 'pay', 'sal', 'att'].map(X) });
+VIDEO.add(C.home({ toast:'You submitted the hire of Casey Rivera for approval.' }));
+convertFlow();
 VIDEO.add(C.page('cbm', C.title('Created by Me', { sub:'Transactions you submitted' }) + '<div class="lp" style="top:190px">' +
   C.table({ cols:'1.7fr 1fr 1.2fr 1.4fr', head:['Transaction', 'Submitted', 'Status', 'Waiting on'], rows:[
     { id:'r-tx', cells:['<b>Hire: Casey Rivera</b>', '12/1/2026', 'Pending approval', 'Business unit approver'] },
     { cells:['Change Working Hours: Sam Patel', '11/24/2026', 'Approved', 'Complete'] }] }) +
   '<p class="hint" style="margin-top:18px">Approval: business unit approver, then PEBC, then central HR.</p></div>'));
 VIDEO.add(C.page('emp', C.title('Employment Info') + C.pban({ ini:'CR', c:'#6F6A65', name:'Casey Rivera', sub:'Employee · Program Coordinator · Person Number 3104417' }, { style:'top:150px' }) +
-  '<div class="einfo" style="top:262px"><div class="ecard" id="mg" style="width:620px"><h4>Assignment</h4><dl><dt>Position</dt><dd>BIO-PC-01 Program Coordinator</dd><dt>Person Type</dt><dd>Staff exempt</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd><dt>Manager</dt><dd>Morgan Ellis</dd><dt>Salary</dt><dd>$58,000 annual, 0.75 FTE</dd><dt>Effective</dt><dd>12/7/2026</dd></dl></div></div>'));
+  '<div class="einfo" style="top:262px"><div class="ecard" id="mg" style="width:620px"><h4>Assignment</h4><dl><dt>Position</dt><dd>Program Coordinator (300051104)</dd><dt>Person Type</dt><dd>Staff exempt</dd><dt>Assignment Status</dt><dd>Active - Payroll Eligible</dd><dt>Manager</dt><dd>Morgan Ellis</dd><dt>Salary</dt><dd>$58,000 annual, 0.75 FTE</dd><dt>Effective</dt><dd>12/7/2026</dd></dl></div></div>'));
 
 VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Convert a pending ', em:'worker', post:'.', rule:true,
   p:"Converting is the hire transaction. What you enter here becomes the person's assignment, pay, and manager, so this step decides whether the first paycheck is right.", meta:'Oracle HCM · Pending Workers' }));
@@ -60,41 +34,41 @@ VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Four things to ', em
   'Not sure where a hire or transfer stands? Ask central recruiting before you create a direct hire.',
   "The citizenship field doesn't look like it needs data. Click the pencil every time."], meta:'Questions: pcb@vanderbilt.edu' }));
 
-var cont = function(k, after){ press('#c-x' + k, function(){ flag('x' + k + '-done'); if (after) after(); }); };
-var cam = function(k, dy){ camTo('#x' + k, 1.15, .9, 55, dy === undefined ? 120 : dy); wait(.3); };
+var next = function(id, to){ camTo('#c-' + id, 1, .5); press('#c-' + id, null, .6); scene(to); camTo(null, 1, 0); wait(.3); };
+var cam = function(sel, dx, dy, z){ camTo(sel, z || 1.25, .8, dx || 0, dy || 0); wait(.2); };
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
 card('intro', false);
 capS(1, 'Our Workforce, then Pending Workers. Everyone ready to convert is listed.');
 wait(.4); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#qa-pending span', null, .9); scene('pw'); wait(.4); hl('#r-p'); wait(.8); mark(1, '#r-p'); hold(-.2); hl(null);
 capS(2, 'Select the three dots next to the person, then Convert. Never Quick Convert or Edit Pending Worker.');
 press('#kb', function(){ flag('m-kb'); }); wait(.3); move('#m-conv', .6); hl('#m-conv'); wait(.5); mark(2); hold(.2); click(function(){ hl(null); flag('m-kb', false); }); scene('pick'); hold(-.2);
-capS(3, 'Check Payroll details, Salary, and always Compensation. Add Direct reports if they manage people.');
-press('#k-pay', function(){ flag('k-pay'); }); press('#k-sal', function(){ flag('k-sal'); }, .5); press('#k-comp', function(){ flag('k-comp'); }, .5); wait(.4); mark(3); hold(.6);
-press('#b-pick', function(){ flag('conv'); }); scene('conv'); hold(-.2);
+capS(3, 'Info to Include: turn on Payroll details, Salary, and always Compensation. Add Direct reports if they manage people.');
+press('#k-pay .tgs', function(){ flag('k-pay'); }); press('#k-sal .tgs', function(){ flag('k-sal'); }, .5); press('#k-comp .tgs', function(){ flag('k-comp'); }, .5); wait(.4); mark(3); hold(.6);
+next('pick', 'xwhy'); hold(-.2);
 capS(4, 'When and why: action Hire, reason Employment.');
-cam('why', 80); pick('#f-act', 'dd-act', '#o-hire', 'act', 'Hire'); pick('#f-rsn', 'dd-rsn', '#o-emp', 'rsn', 'Employment'); mark(4, '#f-rsn'); hold(.8); cont('why'); hold(-.2);
+cam('#f-act', 150, 20); pick('#f-act', 'dd-act', '#o-hire', 'act', 'Hire'); pick('#f-rsn', 'dd-rsn', '#o-emp', 'rsn', 'Employment'); mark(4, '#f-rsn'); hold(.8); next('xwhy', 'xbu'); hold(-.2);
 capS(5, 'Check the business unit and position against the offer. Make any pre-hire corrections here.');
-cam('bu'); hl('#f-pos'); wait(1.2); mark(5, '#f-pos'); hold(.8); hl(null); cont('bu'); hold(-.2);
+cam('#f-pos', -40, 40); hl('#f-pos'); wait(1.2); mark(5, '#f-pos'); hold(.8); hl(null); next('xbu', 'xbio'); hold(-.2);
 capS(6, 'Confirm date of birth. Citizenship: never guess. Look up C/PR Y or N in Additional Person Info, then use the pencil.');
-cam('bio'); hl('#f-dob'); wait(.8); hl(null); press('#f-cit', function(){ flag('dd-cit'); }); press('#o-yes', function(){ flag('dd-cit', false); val('cit', 'Yes'); }, .5); mark(6, '#f-cit'); hold(.8); cont('bio'); hold(-.2);
+cam('#f-dob', 0, 60); hl('#f-dob'); wait(.8); hl(null); press('#f-cit', function(){ flag('citf'); }); pick('#f-citv', 'dd-cit', '#o-yes', 'cit', 'Yes'); mark(6, '#g-cit'); hold(.8); next('xbio', 'xnid'); hold(-.2);
 capS(7, 'National ID: check that one is present. It loads from HireRight; you don\'t enter it.');
-cam('nid'); hl('#f-ssn'); wait(1.0); mark(7, '#f-ssn'); hold(.8); hl(null); cont('nid'); hold(-.2);
+cam('#f-ssn', 0, 60); hl('#f-ssn'); wait(1.0); mark(7, '#f-ssn'); hold(.8); hl(null); next('xnid', 'xaddr'); hold(-.2);
 capS(8, 'The home address must be in the United States.');
-cam('addr'); hl('#f-ctry'); wait(1.0); mark(8, '#f-ctry'); hold(.8); hl(null); cont('addr'); hold(-.2);
+cam('#f-addr', 0, 60); hl('#f-ctry'); wait(1.0); mark(8, '#f-ctry'); hold(.8); hl(null); next('xaddr', 'xovr'); hold(-.2);
 capS(9, 'Position overrides: shaded fields like location and working hours can change. Review and continue.');
-cam('ovr'); hl('#f-oloc'); wait(1.0); hl('#f-owh'); wait(1.0); mark(9); hold(.8); hl(null); cont('ovr'); hold(-.2);
+cam('#f-oloc', 150, 40); hl('#f-oloc'); wait(1.0); hl('#f-owh'); wait(1.0); mark(9); hold(.8); hl(null); next('xovr', 'xasg'); hold(-.2);
 capS(10, 'Assignment: person type, keep the location (remote: Working at Home, Yes), minors, expense account, status.');
-cam('asg', 150); pick('#f-ptype', 'dd-ptype', '#o-ptype', 'ptype', 'Staff exempt'); hl('#f-wah'); wait(.9); hl(null); val('wah', 'No'); pick('#f-min', 'dd-min', '#o-no', 'min', 'No');
-press('#f-exp', function(){ val('exp', '11-2400-560100 Biological Sciences'); }, .7); pick('#f-stat', 'dd-stat', '#o-pe', 'stat', 'Active - Payroll Eligible'); mark(10); hold(.8); cont('asg'); hold(-.2);
+cam('#f-aloc', 150, 20); pick('#f-ptype', 'dd-ptype', '#o-ptype', 'ptype', 'Staff exempt'); hl('#f-wah'); wait(.9); hl(null); val('wah', 'No'); pick('#f-min', 'dd-min', '#o-no', 'min', 'No');
+press('#f-exp', function(){ val('exp', '11-2400-560100 Biological Sciences'); }, .7); pick('#f-stat', 'dd-stat', '#o-pe', 'stat', 'Active - Payroll Eligible'); mark(10); hold(.8); next('xasg', 'xmgr'); hold(-.2);
 capS(11, 'Oracle may default you as manager: change it to the line manager. Paid hire: Include in New Hire Report.');
-val('mgr', 'Jordan Avery (you)'); cam('mgr', 80); hl('#f-mgr'); wait(.8); hl(null); press('#f-mgr', function(){ val('mgr', 'Morgan Ellis'); }); pick('#f-nhr', 'dd-nhr', '#o-inc', 'nhr', 'Include in New Hire Report'); mark(11); hold(.8); cont('mgr'); hold(-.2);
+val('mgr', 'Jordan Avery (you)'); cam('#f-mgrr', 0, 60); hl('#f-mgrr'); wait(.8); hl(null); press('#f-mgr', function(){ val('mgr', 'Morgan Ellis'); }); wait(.4); next('xmgr', 'xwr'); cam('#f-nhr', 150, 40); pick('#f-nhr', 'dd-nhr', '#o-inc', 'nhr', 'Include in New Hire Report'); mark(11); hold(.8); next('xwr', 'xpay'); hold(-.2);
 capS(12, 'Payroll fills in from the offer: validate it. Salaried exempt: Monthly. Hourly: Biweekly or Weekly.');
-cam('pay', 80); pick('#f-pay', 'dd-pay', '#o-mon', 'pay', 'Monthly'); mark(12, '#f-pay'); hold(.8); cont('pay'); hold(-.2);
+cam('#f-pay', 150, 40); pick('#f-pay', 'dd-pay', '#o-mon', 'pay', 'Monthly'); mark(12, '#f-pay'); hold(.8); next('xpay', 'xsal'); hold(-.2);
 capS(13, "Salary basis first, then what they'll actually be paid. For 0.75 FTE at $58,000, enter $58,000.");
-cam('sal', 80); press('#f-basis', function(){ val('basis', 'Annual Salary'); }, .7); fill('#f-sal', 'sal', '58,000', .6); val('fte', '77,333.33'); wait(.3); hl('#f-sal'); wait(.8); mark(13); hold(.8); hl(null); cont('sal'); hold(-.2);
+cam('#f-basis', 150, 40); press('#f-basis', function(){ val('basis', 'VU Annual Salary Basis'); }, .7); fill('#f-sal', 'sal', '58,000', .6); val('fte', '77,333.33'); wait(.3); hl('#f-sal'); wait(.8); mark(13); hold(.8); hl(null); next('xsal', 'xcomp'); hold(-.2);
 capS(14, 'Review compensation, attach the offer letter, and Submit.');
-cam('att', 120); press('#f-att', function(){ flag('att1'); }); wait(.4); mark(14); cont('att', function(){ flag('can-submit'); }); camTo(null, 1, .8); wait(.5);
-move('#b-submit', .8); hl('#b-submit'); wait(.3); hold(.3); click(function(){ hl(null); }); scene('home'); flag('tab-wf'); flag('toast'); wait(.8); hold(-.6);
+hl('#g-comp'); wait(1.0); hl(null); next('xcomp', 'xatt'); cam('#f-att', 0, -40); press('#f-att', function(){ flag('att1'); }); wait(.4); mark(14, '#f-att'); camTo('#b-submit', 1, .6); wait(.5);
+move('#b-submit', .8); hl('#b-submit'); wait(.3); hold(.3); click(function(){ hl(null); }); camTo(null, 1, 0); scene('home'); flag('tab-wf'); flag('toast'); wait(.8); hold(-.6);
 capS(15, 'Track the approval in Created by Me on the Oracle home screen.');
 flag('toast', false); scene('cbm'); wait(.6); hl('#r-tx'); wait(1.0); mark(15, '#r-tx'); hold(-.3); hl(null);
 capS(16, 'After approval, check the record in Employment Info on its effective date.');

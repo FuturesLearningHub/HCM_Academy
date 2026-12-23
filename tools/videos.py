@@ -19,7 +19,7 @@ VIDEOS = {
     "workflow-worklists": dict(title="Approvals and worklists in Oracle HCM", aid="Workflow and worklists, step by step", source=SIM),
     "who-owns-what": dict(title="Who owns what", aid="Who owns what, team by team", source=BOARD),
     "quick-actions-person-info": dict(title="Find a person in Oracle HCM", aid="Finding a person and reading their record, step by step", source=SIM),
-    "shared-calendar": dict(title="Working to the HR/Payroll Calendar", aid="Reading the HR/Payroll Calendar, step by step", source=BOARD),
+    "shared-calendar": dict(title="Working to the VU Payroll Calendar", aid="Reading the VU Payroll Calendar, step by step", source=BOARD),
     "ferpa-for-staff": dict(title="FERPA for staff", aid="FERPA, point by point", source=BOARD),
     "i9-background-by-worker-type": dict(title="I-9 and background checks by worker type", aid="I-9 and background checks, step by step", source=BOARD),
     "employee-vs-contractor": dict(title="Employee or independent contractor?", aid="Classifying a worker, step by step", source=BOARD),

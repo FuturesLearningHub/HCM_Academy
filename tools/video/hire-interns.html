@@ -181,8 +181,10 @@ function G(id, L, k, body, o){ o = o || {};
 var cam = function(sel, s, dx, dy){ camTo(sel, s || 1.3, .9, dx || 0, dy || 0); wait(.3); };
 var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
 
-VIDEO.set({ H:1700, steps:18 });
+VIDEO.set({ H:1700, steps:23 });
 var P = { ini:'TM', name:'Theo Marsh', num:'4207731' };
+var PD = { ini:'PD', name:'Paige Dunn', num:'4210958' };
+var GP = function(){ var p = P; P = PD; try { return G.apply(null, arguments); } finally { P = p; } };
 var BU = 'People, Culture and Belonging', POS = 'Non-Employee Affiliate Intern', DEPT = '18200 - People, Culture and Belonging';
 VIDEO.add(C.home({ toast:'You submitted the work relationship for approval.' }));
 VIDEO.add(C.more());
@@ -192,7 +194,9 @@ VIDEO.add(C.page('search', '<div class="tbar"><div class="tt">' + I('back') + 'C
   '<div class="tfil"><span>Business Title</span><span>Assignment Status</span><span>Effective As-of Date</span><span>Include Terminated Work Relationships</span><span>Worker Type</span><span>Filters</span></div>' +
   '<div class="tres" data-if="res">' + C.table({ cols:'1.2fr 2fr .9fr 1fr 1.3fr .9fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:[
     { id:'r-s', cells:[nm('n-s', P.name), 'Enrolled Student', P.num, 'N' + P.num, 'Active - No Payroll', 'Nonworker'] },
-    { cells:[nm(null, 'Theo Marshall'), 'Lab Technician', '3318820', 'E3318820', 'Active - Payroll Eligible', 'Employee'] }] }) + '</div>'));
+    { cells:[nm(null, 'Theo Marshall'), 'Lab Technician', '3318820', 'E3318820', 'Active - Payroll Eligible', 'Employee'] }] }) + '</div>' +
+  '<div class="tres" data-if="resp">' + C.table({ cols:'1.2fr 2fr .9fr 1fr 1.3fr .9fr', head:['Name', 'Business Title', 'Person Number', 'Assignment Number', 'Assignment Status', 'Worker Type'], rows:[
+    { id:'r-pd', cells:[nm('n-pd', PD.name), 'Enrolled Student', PD.num, 'N' + PD.num, 'Active - No Payroll', 'Nonworker'] }] }) + '</div>'));
 /* 1 Info to include */
 var kc = function(t, d, id){ return '<div class="kc"' + (id ? ' id="k-' + id + '" data-cls="' + id + ':hot"' : '') + '><b>' + t + '</b>' + d + '<span class="tg"' + (id ? ' data-cls="' + id + ':on"' : '') + '></span></div>'; };
 VIDEO.add(G('p1', L11, 1, '<div class="ksel" id="ks">' + kc('Phone details', 'Add or update phone details.') + kc('Email details', 'Add or update email details.') +
@@ -260,9 +264,25 @@ VIDEO.add(G('p9', L11, 9, '<span class="addb" id="b-madd">' + I('plus') + 'Add</
   '<span class="act">Active</span><div><small>Manager Type</small>Line manager</div>' + I('pen').replace('class="i"', 'class="i pen"') + '</div>'));
 /* paid intern: Salary page */
 var L13 = ['Info to include', 'When and why', 'Names', 'Biographical info', 'National identifiers', 'Addresses', 'Position override', 'Assignment', 'Managers', 'Payroll details', 'Salary', 'Work relationship info', 'Comments and attachments'];
-VIDEO.add(G('psal', L13, 11, '<div class="ginfo" id="sal-note">Paid intern only. Complete Payroll details and Salary with the values on the requisition.</div><div class="row2" id="sal">' +
+VIDEO.add(GP('psal', L13, 11, '<div class="ginfo" id="sal-note">Use the values on the requisition.</div><div class="row2" id="sal">' +
   fl({ label:'Salary Basis', value:'Student Hourly', icon:'down' }) + fl({ id:'s-amt', label:'Salary Amount', bind:'samt' }) +
   fl({ label:'Annual Salary', value:'USD 16,640.00', ro:true }) + fl({ label:'Next Salary Review Date', icon:'cal' }) + '</div>'));
+VIDEO.add(GP('q1', L13, 1, '<div class="ksel" id="q-ks">' + kc('Phone details', 'Add or update phone details.') + kc('Email details', 'Add or update email details.') +
+  kc('Payroll details', 'Add details about overtime period, time card required and so on.', 'qpay') + kc('Salary', 'Add details about salary basis, salary amount, next salary review date and so on.', 'qsal') +
+  kc('Compensation', 'Add details about spot bonus, sign on bonus, retention bonus, or car allowance.') + kc('Direct reports', 'Add direct reports and other report types.') + '</div>'));
+VIDEO.add(GP('q2', L13, 2, '<div id="q-when"><div class="row2">' + fl({ id:'q-wt', label:'Worker Type', value:'Employee', icon:'down', req:true }) + fl({ id:'q-sd', label:'When is the work relationship start date?', bind:'qsd', icon:'cal' }) +
+  fl({ label:'Legal Employer', value:'The Vanderbilt University', icon:'down' }) + fl({ label:"What's the way to create the work relationship?", value:'Add Employee Work Relationship', icon:'down', req:true }) +
+  fl({ id:'q-bu', label:'Business Unit', value:BU, icon:'down', req:true }) + fl({ id:'q-pos', label:'Position', bind:'qpos', icon:'down' }) + '</div></div>'));
+VIDEO.add(GP('q8', L13, 8, '<div class="row2" id="q-r1">' + fl({ id:'q-as', label:'Assignment Status', value:'Active - Payroll Eligible', icon:'down', req:true }) +
+  fl({ id:'q-pt', label:'Person Type', bind:'qpt', value:'Employee', icon:'down', req:true, ddIf:'dd-qpt', dd:[['', 'Affiliate'], ['', 'Employee'], ['o-qsw', 'Student Worker']] }) + '</div>' +
+  '<div class="row2">' + fl({ label:'Business Unit', value:BU, ro:true }) + fl({ label:'Position', value:'Student Intern', ro:true }) + fl({ label:'Reporting Establishment', value:'The Vanderbilt University', icon:'down', req:true }) + fl({ label:'Location', value:'Baker Building 10th Floor', icon:'down' }) +
+  fl({ label:'Hourly Paid or Salaried', value:'Hourly', icon:'down', req:true }) + fl({ label:'Working with Minors', value:'No', icon:'down', req:true }) + '</div>'));
+VIDEO.add(GP('q9', L13, 9, '<span class="addb" id="b-qadd">' + I('plus') + 'Add</span><div class="mrow" id="q-mgr" data-if="qmgr"><div class="av" style="background:#6F6A65">RC</div><div><b>Renee Calloway</b><small>Director, People Operations</small><small>E4472915</small></div>' +
+  '<span class="act">Active</span><div><small>Manager Type</small>Line manager</div>' + I('pen').replace('class="i"', 'class="i pen"') + '</div>'));
+VIDEO.add(GP('q10', L13, 10, '<div class="row2" id="q-pay">' + fl({ label:'Payroll', value:'Regular Biweekly', icon:'down', req:true }) + fl({ label:'Time Card Required', value:'Yes', icon:'down' }) + fl({ label:'Tax Reporting Unit', value:'The Vanderbilt University', icon:'down', req:true }) + fl({ label:'Overtime Period', icon:'down' }) + '</div>'));
+VIDEO.add(GP('q13', L13, 13, '<div id="qcm"><p class="gq">Comments</p><div class="gta" id="q-com" data-focus="qcom"><span data-bind="qcom"></span><span class="caret" data-caret="qcom"></span></div>' +
+  '<div class="gatt" id="q-att">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="att2">' + I('doc') + 'Requisition - Paige Dunn.pdf</div></div>',
+  { btns:'<span class="lk">Cancel</span><span class="pr" id="b-qsub">Submit</span>' }));
 /* 10 Work relationship info */
 VIDEO.add(G('p10', L11, 10, '<div class="row2">' + fl({ label:'Legal Employer Seniority Date', icon:'cal' }) + fl({ label:'Enterprise Seniority Date', value:'1/11/27', icon:'cal' }) +
   fl({ label:'I-9 Status', icon:'down' }) + fl({ label:'E-Verify Status', icon:'down' }) + fl({ label:'I-9 Expiration', icon:'cal' }) +
@@ -274,29 +294,28 @@ VIDEO.add(G('p11', L11, 11, '<div id="cm"><p class="gq">Comments</p><div class="
   '<div class="gfile" data-in="att1">' + I('doc') + 'Internship agreement - Theo Marsh.pdf</div></div>',
   { btns:'<span class="lk">Cancel</span><span class="pr" id="b-sub">Submit</span>' }));
 
-VIDEO.addCard(blk('intro', 'HCM Academy · Special Employee Populations', '<h1>Paid and unpaid <em>interns</em></h1>', 'One flow for both: Create Work Relationship. A paid intern adds payroll and salary, and is a payroll-eligible student worker.'));
-VIDEO.addCard(blk('test', 'Before you start', '<h2>Will the intern be paid?</h2>', '', '<ol><li>Paid: the intern is an employee, paid like any other worker of their type.</li><li>Unpaid only when the intern, not Vanderbilt, is the primary beneficiary (DOL Fact Sheet #71).</li><li>The work must not displace paid staff, and lasts only as long as the learning.</li><li>Unsure? Treat it as paid, and ask your EC before the start date.</li></ol>'));
-VIDEO.addCard(outCard(['Decide paid or unpaid before the start date. Unsure? Ask your EC.', 'Unpaid: Active - No Payroll, Affiliate, Hire - Non-Employment Status.', 'Paid: turn on Payroll details and Salary, use the requisition, and set Student Worker, Payroll Eligible.', 'Turn off the position manager if it defaults to you, and add the real manager.'], 'your engagement consultant (EC)'));
+VIDEO.addCard(blk('intro', 'HCM Academy · Special Employee Populations', '<h1>Paid and unpaid <em>interns</em></h1>', 'First an unpaid intern, start to finish. Then a paid intern. Both use Create Work Relationship.'));
+VIDEO.addCard(blk('test', 'Before you start', '<h2>Will the intern be paid?</h2>', '', '<ol><li>Paid: the intern is an employee, paid like any other worker of their type.</li><li>Unpaid only when the intern, not Vanderbilt, is the primary beneficiary (DOL Fact Sheet #71).</li><li>The work must not displace paid staff, and lasts only as long as the learning.</li><li>Unsure? Treat it as paid, and ask your People Advisor before the start date.</li></ol>'));
+VIDEO.addCard(outCard(['Decide paid or unpaid before the start date. Unsure? Ask your People Advisor.', 'Unpaid: Active - No Payroll, Affiliate, Hire - Non-Employment Status.', 'Paid: turn on Payroll details and Salary, use the requisition, and set Student Worker, Payroll Eligible.', 'Turn off the position manager if it defaults to you, and add the real manager.']));
 
 var gc = function(sel, dx, dy, s){ camTo(sel, s || 1.3, .8, dx === undefined ? 150 : dx, dy === undefined ? 40 : dy); wait(.3); };
-var next = function(btn, to){ camTo(null, 1, .5); press(btn, null, .7); scene(to); wait(.3); };
+var next = function(btn, to){ camTo(btn, 1, .5); press(btn, null, .7); scene(to); camTo(null, 1, 0); wait(.3); };
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
-capS(1, 'First, will the intern be paid? Unpaid only when the intern is the primary beneficiary. Unsure? Treat it as paid and ask your EC.');
+capS(1, 'First, will the intern be paid? Unpaid only when the intern is the primary beneficiary. Unsure? Treat it as paid and ask your People Advisor.');
 card('test'); wait(.6); card('intro', false); wait(4); mark(1); hold(-.6); card('test', false); wait(.4);
-capS(2, 'Our Workforce, Show More, then Create Work Relationship.');
+capS(2, 'Unpaid intern: Our Workforce, Show More, then Create Work Relationship.');
 press('#tab-wf', function(){ flag('tab-wf'); }, .9); camTo('#qa-more', 1.3, .8, 120, -120); wait(.3); press('#qa-more span', null, .8); camTo(null, 1, 0); scene('more'); wait(.3);
 camTo('#more-employment-create-work-relationship', 1.3, 1.0, 120, -40); wait(.4); hl('#more-employment-create-work-relationship'); wait(.6); mark(2, '#more-employment-create-work-relationship'); hold(-.4); hl(null);
 press('#more-employment-create-work-relationship span', null, .7); camTo(null, 1, 0); scene('search'); wait(.3);
 capS(3, 'Search for the intern and select them.');
 cam('#t-search', 1.25, 200, 120); fill('#t-search', 'ts', P.name, .8); flag('res'); wait(.4); camTo('#r-s', 1.1, .7, 0, 60); wait(.3); hl('#r-s'); wait(.6); mark(3, '#r-s'); hold(-.3); hl(null);
 press('#n-s', null, .7); camTo(null, 1, 0); scene('p1'); wait(.4);
-capS(4, 'Info to include. Unpaid intern: leave every option off. Paid intern: turn on Payroll details and Salary.');
-gc('#ks', 160, -50, 1.2); hl('#ks'); wait(1.2); hl(null); press('#k-kpay .tg', function(){ flag('kpay'); }, .6); press('#k-ksal .tg', function(){ flag('ksal'); }, .6); wait(.5); mark(4, '#ks'); hold(-1.6);
-press('#k-kpay .tg', function(){ flag('kpay', false); }, .4); press('#k-ksal .tg', function(){ flag('ksal', false); }, .4); next('#c-p1', 'p2');
+capS(4, 'Unpaid intern, Info to include: leave every option off. Continue.');
+gc('#ks', 160, -50, 1.2); hl('#ks'); wait(1.4); hl(null); mark(4, '#ks'); hold(-.8); next('#c-p1', 'p2');
 capS(5, 'Worker Type: Employee. Start date: the day the internship starts.');
 gc('#w-wt', 250, 80); pickG('#w-wt', 'dd-wt', '#o-emp', function(){ val('wt', 'Employee'); val('le', 'The Vanderbilt University'); }); fill('#w-sd', 'sd', '1/11/27', .7); wait(.3); mark(5, '#w-sd'); hold(-.3);
-capS(6, 'Legal Employer: The Vanderbilt University. Unpaid intern: Add Employee Work Relationship, reason Hire - Non-Employment Status.');
+capS(6, 'Legal Employer: The Vanderbilt University. Add Employee Work Relationship, reason Hire - Non-Employment Status.');
 gc('#w-le', 250, 60); hl('#w-le'); wait(.7); hl(null); pickG('#w-way', 'dd-way', '#o-way', function(){ val('way', 'Add Employee Work Relationship'); });
 pickG('#w-rsn', 'dd-rsn', '#o-rsn', function(){ val('rsn', 'Hire - Non-Employment Status'); }); mark(6, '#g-why'); hold(-.3);
 capS(7, 'Business Unit, then the intern position the business unit created. Continue.');
@@ -311,10 +330,10 @@ fill('#a-srch', 'asrch', '2301 Vanderbilt Pl', .8); flag('dd-as'); wait(.4); mov
 press('#a-save', function(){ flag('af', false); flag('asaved'); }, .6); wait(.2); hl('#asaved'); wait(.7); mark(9, '#asaved'); hold(-.8); hl(null); next('#c-p6', 'p7');
 capS(10, 'Position override: if the manager defaults to you, turn it off. Continue.');
 gc('#ovt', 160, -40, 1.2); hl('#ovt'); wait(.8); hl(null); hl('#o-mgr'); wait(.6); press('#o-mgr .sw2', function(){ flag('mgroff'); }, .6); wait(.4); mark(10, '#o-mgr'); hold(-.8); hl(null); next('#c-p7', 'p8');
-capS(11, 'Unpaid: Active - No Payroll, Person Type Affiliate. Paid: Active - Payroll Eligible, Student Worker.');
+capS(11, 'Assignment: Active - No Payroll, and Person Type Affiliate.');
 gc('#s-as', 250, 100); pickG('#s-as', 'dd-as2', '#o-anp', function(){ val('as', 'Active - No Payroll'); });
-move('#s-pt', .7); click(function(){ flag('dd-pt'); }); wait(.4); hl('#o-sw'); wait(1.2); hl(null); move('#o-aff', .5); click(function(){ flag('dd-pt', false); val('pt', 'Affiliate'); }); wait(.3); mark(11, '#r-1'); hold(-.3);
-capS(12, 'Reporting Establishment: The Vanderbilt University. Location: from the position. Unpaid: Affiliated Individual.');
+pickG('#s-pt', 'dd-pt', '#o-aff', function(){ val('pt', 'Affiliate'); }); mark(11, '#r-1'); hold(-.3);
+capS(12, 'Reporting Establishment: The Vanderbilt University. Location: from the position. Category: Affiliated Individual.');
 gc('#s-re', -60, 120); pickG('#s-re', 'dd-re', '#o-re', function(){ val('re', 'The Vanderbilt University'); }); hl('#s-loc'); wait(.6); hl(null);
 gc('#s-ac', 250, 60); pickG('#s-ac', 'dd-ac', '#o-ac', function(){ val('ac', 'Affiliated Individual with no employment relationship'); }); mark(12, '#s-ac'); hold(-.3);
 capS(13, 'Hourly, and the weekly working hours. Working with Minors and Drives for University: Yes or No.');
@@ -328,13 +347,27 @@ press('#b-apply', function(){ flag('combo', false); val('dea', '300.10.18200.671
 gc('#c-p8', -300, -200, 1.1); press('#c-p8', null, .6); camTo(null, 1, 0); scene('p9'); wait(.3);
 capS(15, 'Managers: add the manager the intern will report to. Save, then Continue.');
 gc('#b-madd', 260, 120); press('#b-madd', function(){ flag('mgr'); }, .7); wait(.3); hl('#mgr'); wait(.9); mark(15, '#mgr'); hold(-.8); hl(null); camTo(null, 1, .5); wait(.3);
-capS(16, 'Paid intern: complete Payroll details and Salary with the values on the requisition.');
-scene('psal'); wait(.4); gc('#sal', 160, 20, 1.2); hl('#sal-note'); wait(.8); hl(null); fill('#s-amt', 'samt', '16.00', .6); val('samt', 'USD 16.00 Hourly'); wait(.3); mark(16, '#sal'); hold(-.6); camTo(null, 1, .5); scene('p10'); wait(.3);
-capS(17, 'Work relationship info. Unpaid intern: New Hire Status, Excluded from the new hire report.');
-gc('#w-nhs', -20, 20); pickG('#w-nhs', 'dd-nhs', '#o-nhs', function(){ val('nhs', 'Excluded from the new hire report'); }); mark(17, '#w-nhs'); hold(-.8); next('#c-p10', 'p11');
-capS(18, 'Add comments and attachments, then Submit. It goes through approval.');
-gc('#cm', 180, 60, 1.2); fill('#f-com', 'com', 'Unpaid internship with People, Culture and Belonging, 1/11/27 to 5/7/27. Internship agreement attached.', 1.6);
-press('#f-att', function(){ flag('att1'); }, .7); wait(.5); mark(18, '#cm'); hold(-1.2); camTo(null, 1, .5); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(1.2); flag('toast', false);
+scene('p10');
+capS(16, 'Work relationship info. New Hire Status: Excluded from the new hire report.');
+gc('#w-nhs', -20, 20); pickG('#w-nhs', 'dd-nhs', '#o-nhs', function(){ val('nhs', 'Excluded from the new hire report'); }); mark(16, '#w-nhs'); hold(-.8); next('#c-p10', 'p11');
+capS(17, 'Add comments and attachments, then Submit. The unpaid intern is done.');
+gc('#cm', 180, 60, 1.2); fill('#f-com', 'com', 'Unpaid internship with People, Culture and Belonging, 1/11/27 to 5/7/27. Internship agreement attached.', 1.2);
+press('#f-att', function(){ flag('att1'); }, .7); wait(.4); mark(17, '#cm'); hold(-1.2); camTo(null, 1, .5); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(.8); flag('toast', false);
+/* the paid intern, start to finish (Dec 23, 2026) */
+capS(18, 'Paid intern: Create Work Relationship, select the person, then turn on Payroll details and Salary.');
+scene('search'); val('ts', PD.name); flag('res', false); flag('resp'); wait(.6); hl('#r-pd'); wait(1.6); hl(null); press('#n-pd', null, .7); scene('q1'); wait(.3);
+gc('#q-ks', 160, -50, 1.2); press('#k-qpay .tg', function(){ flag('qpay'); }, .6); press('#k-qsal .tg', function(){ flag('qsal'); }, .6); wait(.4); mark(18, '#q-ks'); hold(-.8); next('#c-q1', 'q2');
+capS(19, 'Employee, the start date, the business unit, and the position on the requisition. Then check the personal details.');
+gc('#q-wt', 250, 60, 1.2); hl('#q-wt'); wait(.5); hl(null); fill('#q-sd', 'qsd', '1/11/27', .6); hl('#q-bu'); wait(.6); hl(null); fill('#q-pos', 'qpos', 'Student Intern', .7); wait(.3); mark(19, '#q-when'); hold(-.3);
+capS(20, 'Assignment: Active - Payroll Eligible, and Person Type Student Worker. Then add the manager.');
+camTo(null, 1, .4); scene('q8'); wait(.3); gc('#q-as', 250, 80); hl('#q-as'); wait(.8); hl(null); pickG('#q-pt', 'dd-qpt', '#o-qsw', function(){ val('qpt', 'Student Worker'); }); mark(20, '#q-r1'); wait(.4);
+camTo(null, 1, .4); scene('q9'); wait(.2); press('#b-qadd', function(){ flag('qmgr'); }, .6); hl('#q-mgr'); wait(.6); hl(null); hold(-.3);
+capS(21, 'Payroll details: the values on the requisition.');
+scene('q10'); wait(.3); gc('#q-pay', 160, 20, 1.2); hl('#q-pay'); wait(.9); hl(null); mark(21, '#q-pay'); hold(-.3);
+capS(22, 'Salary: the salary basis and the amount on the requisition.');
+camTo(null, 1, .3); scene('psal'); wait(.3); gc('#sal', 160, 20, 1.2); fill('#s-amt', 'samt', '16.00', .6); val('samt', 'USD 16.00 Hourly'); wait(.3); mark(22, '#sal'); hold(-.3);
+capS(23, 'Add comments and attachments, then Submit.');
+camTo(null, 1, .3); scene('q13'); wait(.3); gc('#qcm', 180, 60, 1.2); fill('#q-com', 'qcom', 'Paid internship, 1/11/27 to 5/7/27. Requisition attached.', .9); press('#q-att', function(){ flag('att2'); }, .5); mark(23, '#qcm'); hold(-1.0); camTo(null, 1, .4); press('#b-qsub', null, .5); scene('home'); flag('toast'); wait(.5); flag('toast', false);
 seg(); card('out'); wait(2); hold(-2.2);
 
 VIDEO.run();

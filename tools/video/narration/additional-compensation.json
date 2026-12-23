@@ -7,7 +7,7 @@
   "Open Individual Compensation: Our Workforce, then Quick Actions. Set the effective as-of date first, so you can pick an earlier start date. Then search the employee, and pick their assignment.",
   "Select Show prior compensation, to see what's already on the record.",
   "Click Add. The Plan list has the four plans. Pick the one that matches what you're paying.",
-  "For a bonus or another one-time payment, pick Add One-Time or Recurring Payment. Then the option is the payment type. Not sure which option? Ask your Fuum.",
+  "For a bonus or another one-time payment, pick Add One-Time or Recurring Payment. Then the option is the payment type. Not sure which option? Ask your Fumm.",
   "A sign-on bonus usually goes on the offer, when the recruiter creates it. Add it here only if it was missed, or for a direct hire with no requisition.",
   "Relocation is the relocation allowance. It's taxable, and taxed like a bonus. The executive relocation vendor program isn't entered here: no money goes to the employee. Separation Pay is for a severance package. Enter it before you submit the termination.",
   "Here, a five hundred dollar holiday bonus. For a one-time payment, the start date is the first day of the payroll month. Show the end date field, and enter the end date.",
@@ -18,92 +18,94 @@
   "The start date is the date you enter it. No known end? Leave Ongoing on, and set a reminder to end it. Known end? Turn Ongoing off, and enter the end date. Periodicity is Periodically. Here, two hundred fifty dollars a month. Save.",
   "Annual Base Benefit Rate is the A B B R. Use it for someone in an active or leave status with no salary.",
   "Record Taxable Item is for something taxable the employee received that isn't cash, such as a ten dollar gift card. Pick the matching option, here Taxable Gift, and enter its value.",
-  "Click Continue. Add a comment, attach the approved supporting document, and submit. Then load the same document to the employee's Document Records. Both places are required.",
+  "Click Continue. This transaction now has its own Document Records section. Select Add, choose the document type, for example Compensation Letters, and drag and drop the approved document. Name it, enter the issued on date, and select Add. Then continue to Comments and Attachments. Add a comment, attach the same document, and submit. That's easier than before: you don't upload it again afterward. Once the transaction is approved, and only if it's approved, the document flows into the employee's Document Records. If it's rejected, it doesn't.",
   "Approval goes to the Business Officer, then H R I S, then payroll. Track it in Created by Me.",
   "After approval, open Employment Info, and check that each payment shows correctly on its effective date.",
-  "Three things to remember. Amount is gross, and Net is take-home: never fill in both. Ongoing supplements keep paying until someone ends them. And attach the approved document, then load it to Document Records."
+  "Three things to remember. Amount is gross, and Net is take-home: never fill in both. Ongoing supplements keep paying until someone ends them. And add the approved document inside the transaction, in Document Records and in Comments and Attachments."
  ],
  "clips": [
   [
-   0.0,
-   18.13
+   0.04,
+   18.29
   ],
   [
-   18.65,
-   39.23
+   18.55,
+   39.39
   ],
   [
-   39.75,
-   52.92
+   39.65,
+   53.07
   ],
   [
-   53.32,
-   57.46
+   53.22,
+   57.62
   ],
   [
-   57.91,
-   63.69
+   57.8,
+   63.85
   ],
   [
-   0.0,
-   11.07,
-   "fuum.mp3"
+   0.03,
+   11.0,
+   "ac-fumm-dec21.mp3"
   ],
   [
-   75.61,
-   84.65
+   75.5,
+   84.82
   ],
   [
-   85.17,
-   102.5
+   85.07,
+   101.9
   ],
   [
-   102.74,
-   112.82
+   102.07,
+   112.98
   ],
   [
-   113.29,
-   126.18
+   113.18,
+   126.34
   ],
   [
-   126.53,
-   135.78
+   126.51,
+   135.86
   ],
   [
-   135.85,
-   143.2
+   136.06,
+   143.39
   ],
   [
-   143.73,
-   157.68
+   143.64,
+   157.84
   ],
   [
-   158.0,
-   175.48
+   157.99,
+   175.4
   ],
   [
-   175.5,
-   183.95
+   175.41,
+   183.62
   ],
   [
-   184.0,
-   196.8
+   183.92,
+   196.62
   ],
   [
-   196.61,
-   208.58
+   0.03,
+   38.11,
+   "ac-dr-dec21.mp3"
   ],
   [
-   208.73,
-   216.28
+   208.97,
+   216.36
   ],
   [
-   216.63,
-   222.9
+   216.53,
+   223.06
   ],
   [
-   223.47,
-   238.92
+   38.44,
+   56.58,
+   "ac-dr-dec21.mp3"
   ]
  ],
  "locked": true

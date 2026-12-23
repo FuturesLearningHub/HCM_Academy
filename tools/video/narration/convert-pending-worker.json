@@ -24,86 +24,86 @@
  "clips": [
   [
    0.0,
-   21.85
+   22.0
   ],
   [
-   22.29,
-   29.54
+   22.19,
+   29.57
   ],
   [
-   29.86,
-   39.68
+   29.63,
+   39.84
   ],
   [
    0.0,
-   22.66,
+   22.85,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   56.11,
-   64.82
+   56.45,
+   64.91
   ],
   [
-   22.96,
-   36.2,
+   23.08,
+   35.99,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   36.2,
-   58.36,
+   36.21,
+   58.29,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   58.33,
-   79.88,
+   58.52,
+   80.13,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   98.65,
-   110.18
+   98.83,
+   110.19
   ],
   [
-   80.07,
-   86.8,
+   80.33,
+   86.96,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   87.1,
-   111.24,
+   87.14,
+   111.18,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   111.28,
-   129.0,
+   111.4,
+   128.96,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   129.04,
+   129.19,
+   146.97,
+   "convert-pending-worker-g2.mp3"
+  ],
+  [
    147.16,
+   162.21,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   147.16,
+   168.49,
+   183.45
+  ],
+  [
    162.36,
+   171.58,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   168.19,
-   183.18
-  ],
-  [
-   162.11,
-   171.34,
+   171.77,
+   180.22,
    "convert-pending-worker-g2.mp3"
   ],
   [
-   171.72,
-   180.36,
-   "convert-pending-worker-g2.mp3"
-  ],
-  [
-   180.48,
-   207.18,
+   180.58,
+   206.62,
    "convert-pending-worker-g2.mp3"
   ]
  ],

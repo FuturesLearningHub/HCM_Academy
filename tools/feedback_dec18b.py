@@ -32,7 +32,7 @@ def apply(COURSES, VERIFY):
     NOTES[c["slug"]] = "Semi-monthly pay for exempt employees outside Tennessee."
 
     # Rehires: the topic is removed; the termination courses say how rehire eligibility is decided
-    for slug, n in (("voluntary-termination", 7), ("involuntary-termination", 10)):
+    for slug, n in (("voluntary-termination", 8), ("involuntary-termination", 10)):
         c = by[slug]; x = c["steps"][n - 1]
         assert "Rehire" in x["t"], (slug, x["t"])
         x["sub"] = (x.get("sub") or []) + [REHIRE]

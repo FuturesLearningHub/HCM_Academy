@@ -1,52 +1,53 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Student Workers\". Cuts set from the ElevenLabs word timings. Dec 15, 2026 audit fix: changed paragraphs re-voiced in student-workers-g2.mp3 (same voice and model). Dec 18, 2026: paragraph 5 re-voiced (qa-dec18.mp3) after independent QA.",
-  "script": [
-    "Hiring student workers. Student workers are students paid for work they perform. They need an I nine but no background check. Under federal wage law, most students working for a college are non-exempt and covered by minimum wage and overtime rules, so their pay runs from approved U K G time cards. Student workers are never full time. Graduate student workers can work up to twenty nine and a half hours a week, and undergraduate student workers up to nineteen.",
-    "Search the student in Our Workforce, then Employment Info, and look at the work relationships listed. Oracle reuses the existing person record. You add to it, rather than creating a new person.",
-    "Add the employment work relationship or an assignment. In Employment Info, open the student's record, and select the three dots. If the student has only an enrolled student, N, record, choose Create Work Relationship. If they already have an employee, E, assignment, choose Add Assignment. Pick the legal employer, worker type Employee, and the start date.",
-    "Enter the position and assignment details, including the end date. Pick the student position. Student jobs aren't in the job architecture and don't need a six-digit job code. Never reactivate an inactive position, or repurpose a position. Enter the projected or actual end date that matches the student's work period.",
-    "Set hire reason Hire employment, and status Active payroll eligible. Paid students also need a U S home address. If the student has no S S N, request a placeholder number from the International Tax Office, at I T O at Vanderbilt dot E D U.",
-    "Make sure the I nine is complete within three business days of the first paid day. There's no background check. P C B Operations completes Section 2, not the H C M, and virtual options are available. International students on F one or M one visas follow the same three-day window. Check the M two seven four for their documents.",
-    "Submit, then open Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval. After approval, confirm the assignment and its costing in Employment Info. Make sure the student appears in U K G, and that the manager approves time cards each pay period.",
-    "Three things to remember. An end date that does not match the work period keeps a student active and payable after they stop working. Review end dates at every term change. And graduate teaching and research assistants may be treated differently under the F L S A. Don't decide exemption yourself. Ask Compensation."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course \"Student Workers\". Cuts set from the ElevenLabs word timings. Dec 15, 2026 audit fix: changed paragraphs re-voiced in student-workers-g2.mp3 (same voice and model). Dec 18, 2026: paragraph 5 re-voiced (qa-dec18.mp3) after independent QA.",
+ "script": [
+  "Hiring student workers. Student workers are students paid for work they perform. They need an I nine but no background check. Under federal wage law, most students working for a college are non-exempt and covered by minimum wage and overtime rules, so their pay runs from approved U K G time cards. Student workers are never full time. Graduate student workers can work up to twenty nine and a half hours a week, and undergraduate student workers up to nineteen.",
+  "Search the student in Our Workforce, then Employment Info, and look at the work relationships listed. Oracle reuses the existing person record. You add to it, rather than creating a new person.",
+  "Add the employment work relationship or an assignment. In Employment Info, open the student's record, and select the three dots. If the student has only an enrolled student, N, record, choose Create Work Relationship. If they already have an employee, E, assignment, choose Add Assignment. Pick the legal employer, worker type Employee, and the start date.",
+  "Enter the position and assignment details, including the end date. Pick the student position. Student jobs aren't in the job architecture and don't need a six-digit job code. Never reactivate an inactive position, or repurpose a position. Enter the projected or actual end date that matches the student's work period.",
+  "Set hire reason Hire employment, and status Active payroll eligible. Paid students also need a U S home address. If the student has no S S N, request a placeholder number from the International Tax Office, at I T O at Vanderbilt dot E D U.",
+  "Make sure the I nine is complete within three business days of the first paid day. There's no background check. P C B Operations completes Section 2, not the H C M, and virtual options are available. International students on F one or M one visas follow the same three-day window. Check the M two seven four for their documents.",
+  "Submit, then open Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval. After approval, confirm the assignment and its costing in Employment Info. Make sure the student appears in U K G, and that the manager approves time cards each pay period.",
+  "Three things to remember. An end date that does not match the work period keeps a student active and payable after they stop working. Review end dates at every term change. And graduate teaching and research assistants may be treated differently under the Fair Labor Standards Act. Don't decide exemption yourself. Ask Compensation."
+ ],
+ "clips": [
+  [
+   0.03,
+   31.21
   ],
-  "clips": [
-    [
-      0,
-      31.58
-    ],
-    [
-      31.58,
-      45.16
-    ],
-    [
-      0,
-      26.28,
-      "student-workers-g2.mp3"
-    ],
-    [
-      71.04,
-      92.26
-    ],
-    [
-      92.26,
-      111.48
-    ],
-    [
-      109.22,
-      132.03,
-      "qa-dec18.mp3"
-    ],
-    [
-      26.32,
-      48.22,
-      "student-workers-g2.mp3"
-    ],
-    [
-      157.44,
-      179.42
-    ]
+  [
+   31.54,
+   45.1
   ],
-  "locked": true
+  [
+   0.04,
+   26.1,
+   "student-workers-g2.mp3"
+  ],
+  [
+   71.14,
+   92.0
+  ],
+  [
+   93.68,
+   111.03
+  ],
+  [
+   109.11,
+   132.18,
+   "qa-dec18.mp3"
+  ],
+  [
+   26.16,
+   47.73,
+   "student-workers-g2.mp3"
+  ],
+  [
+   118.98,
+   141.19,
+   "fir-dec23-b.mp3"
+  ]
+ ],
+ "locked": true
 }

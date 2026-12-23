@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <title>Create a requisition explainer</title>
 <!-- Explainer video source (HCM Academy kit, tools/video/engine). Our Workforce follows Vanderbilt's screens; the Hiring and
-     requisition pages follow standard Oracle Recruiting and the course text (see the course's Screen check). Names are fictional.
+     requisition pages follow Vanderbilt's own recording of Create Job Requisition (req-pages.js). Names are fictional.
      Every caption and narration line comes from the course "Create a requisition". -->
 <link rel="stylesheet" href="engine/engine.css" />
 </head>
@@ -12,67 +12,15 @@
 <div id="stage"><div id="cam"></div></div>
 <script src="engine/engine.js"></script>
 <script src="engine/house.js"></script>
+<script src="req-pages.js"></script>
 <script>
 VIDEO.set({ H:2000, steps:15 });
-var F = C.field;
-var yn = function(id, label, bind){ return F({ id:id, label:label, bind:bind, ph:'Select a value', icon:'down' }); };
 VIDEO.add(C.home());
 VIDEO.add(C.page('positions', C.title('Positions') +
   '<div class="lp" style="top:160px">' + C.table({ id:'ptab', cols:'1.4fr .8fr 1.6fr 1.2fr 1.3fr 1.2fr', head:['Name', 'Code', 'Job', 'Work Unit', 'Location', 'Assignment Category'], rows:[
     { id:'r-pc', cells:['Program Coordinator', '300051104', '104221 Program Coordinator', 'Biological Sciences', 'Nashville Main Campus', 'Professional exempt'] } ] }) + '</div>'));
-VIDEO.add(C.page('hiring', C.title('Hiring') + '<div class="lp" style="top:160px;width:520px"><div class="otab">' +
-  ['Create Job Requisition', 'Job Offers', 'Job Requisitions', 'Manage Shared Interview Schedules', 'Recruiting Activity Center'].map(function(t){
-    return '<div class="tr" style="grid-template-columns:28px 1fr"' + (t === 'Job Requisitions' ? ' id="h-reqs"' : '') + '>' + C.I('doc') + '<span>' + t + '</span></div>'; }).join('') + '</div></div>'));
-VIDEO.add(C.page('reqs', C.title('Job Requisitions') + C.btns([{ t:'Create', cta:true, id:'b-create' }]) + '<div class="lp" style="top:160px">' +
-  C.table({ cols:'.8fr 1.6fr 1fr 1.3fr .8fr', head:['Requisition', 'Title', 'Status', 'Hiring Manager', 'Openings'], rows:[
-    { cells:['2611', 'Lab Manager', 'Open', 'Morgan Ellis', '1'] }, { cells:['2598', 'Research Analyst', 'Filled', 'Morgan Ellis', '1'] } ] }) + '</div>'));
-VIDEO.add(C.page('create', C.title('How to Start') + '<div class="lp" style="top:160px"><div class="fld2" style="margin-bottom:18px;grid-template-columns:420px">' +
-  F({ id:'f-rt', label:'Requisition Type', bind:'rt', ph:'Select a value', icon:'down', ddIf:'dd-rt', dd:[{ id:'o-rt', t:'Standard', s:'Always choose Standard' }, { t:'Pipeline', s:'Reserved for recruiters' }] }) +
-  '</div><p class="flabel">Create Requisition Using</p>' +
-  '<div class="radio" id="r-std" data-cls="std:on"><span class="rd"></span><div>Position<small>Recruit for an active position.</small></div></div>' +
-  '<div class="radio"><span class="rd"></span><div>Job<small>Not used for staff requisitions.</small></div></div><div class="fld2" style="margin-top:18px;grid-template-columns:420px 520px">' +
-  F({ id:'f-bu', label:'Business Unit', bind:'bu', ph:'Select a value', icon:'down', ddIf:'dd-bu', dd:[{ id:'o-bu', t:'Arts and Science', s:'Filters to its active positions' }] }) +
-  F({ id:'f-pos', label:'Position', bind:'pos', ph:'Search', icon:'search', ddIf:'dd-pos', dd:[{ id:'o-pos', t:'300051104 Program Coordinator', s:'Biological Sciences · Nashville Main Campus' }] }) +
-  '</div><div style="margin-top:20px"><span class="btn cta" id="b-cont">Continue</span></div></div>'));
-
-var secs = [
-  { id:'s1', title:'Basic Information', sum:'Program Coordinator (Hybrid) · New Position · Limited, 1 opening', body:'<div class="fld3">' +
-    F({ id:'f-title', label:'Requisition Title', bind:'title' }) +
-    F({ id:'f-just', label:'Justification', bind:'just', ph:'Select a value', icon:'down', ddIf:'dd-just', dd:[{ id:'o-new', t:'New Position' }, { t:'Replacement' }] }) +
-    '<div class="fw"><p class="flabel">Number of Openings</p><div class="seg2" id="f-open"><span data-cls="lim:on">Limited</span><span>Unlimited</span></div> <div class="field" style="display:inline-flex;width:80px;vertical-align:top;margin-left:8px" id="f-n" data-focus="n"><span class="grow"><span data-bind="n"></span><span class="caret" data-caret="n"></span></span></div></div></div>' + C.cont('c1') },
-  { id:'s2', title:'Hiring Team', sum:'Hiring manager Morgan Ellis · Recruiter Vanderbilt Recruiter · Collaborator Jordan Avery', body:'<div class="fld3">' +
-    F({ id:'f-hm', label:'Hiring Manager', bind:'hm', ph:'Search', icon:'search', ddIf:'dd-hm', dd:[{ id:'o-hm', t:'Morgan Ellis', s:'Director · Biological Sciences' }] }) +
-    F({ id:'f-rec', label:'Recruiter (optional)', value:'Vanderbilt Recruiter', icon:'search' }) +
-    F({ id:'f-col', label:'Collaborators', bind:'col', ph:'Search', icon:'search', ddIf:'dd-col', dd:[{ id:'o-col', t:'Jordan Avery', s:'HCM · Biological Sciences' }] }) + '</div>' + C.cont('c2') },
-  { id:'s3', title:'Requisition Structure', sum:'Standard · Vanderbilt University · Nashville', body:'<div class="fld3">' +
-    F({ id:'f-type', label:'Recruiting Type', bind:'rtype', ph:'Select a value', icon:'down', ddIf:'dd-type', dd:[{ id:'o-std', t:'Standard', s:'The full recruiting process' }, { t:'Abbreviated', s:'You already have a candidate' }, { t:'Executive search', s:'External search firm: the model agreed with internal TA' }, { t:'Pipeline', s:'Recruiters only' }] }) +
-    F({ label:'Job Family', ro:'Administrative Support' }) + F({ label:'Job Function', ro:'Program Coordination' }) +
-    F({ id:'f-org', label:'Organization', bind:'org', icon:'down' }) +
-    F({ id:'f-loc', label:'Primary Location', bind:'loc', ph:'Search', icon:'search', ddIf:'dd-loc', dd:[{ id:'o-loc', t:'Nashville' }, { t:'New York' }, { t:'California' }, { t:'West Palm Beach' }] }) + '</div>' + C.cont('c3') },
-  { id:'s4', title:'Details', sum:'Funding internal · No driving · Not replacing a RIF role · No fingerprint required', body:'<div class="fld3">' +
-    F({ id:'f-fund', label:'Funding Source', bind:'fund', ph:'Select a value', icon:'down', ddIf:'dd-fund', dd:[{ id:'o-int', t:'Internal' }, { t:'External' }, { t:'Both' }] }) +
-    yn('f-drive', 'Driving Required', 'drive') + yn('f-rif', "Replacing a Recently RIF'd Role", 'rif') + yn('f-fp', 'Fingerprint Required', 'fp') +
-    F({ id:'f-sal', label:'Minimum Salary (optional)', bind:'sal', ph:'Optional' }) + F({ id:'f-tier', label:'Tier', ph:'Leave blank' }) + '</div>' + C.cont('c4') },
-  { id:'s5', title:'Position Description', sum:'Internal and external descriptions added', body:
-    '<p class="flabel">Internal Description</p><div class="ta" id="f-int" style="height:64px"><span data-bind="int"></span></div>' +
-    '<p class="flabel" style="margin-top:14px">External Description</p><div class="ta" id="f-ext" style="height:64px"><span data-bind="ext"></span></div>' + C.cont('c5') },
-  { id:'s6', title:'Offer Information', sum:'Hybrid', body:'<div class="fld2"><div class="fw"><p class="flabel">Workplace Type</p><div class="seg2" id="f-wp"><span>On site</span><span id="wp-h" data-cls="hyb:on">Hybrid</span><span>Remote</span></div></div>' +
-    F({ label:'Primary Work Location', ro:'Nashville Main Campus' }) + '</div>' + C.cont('c6') },
-  { id:'s7', title:'Attachments', sum:'Position description and pre-search memo', body:'<div class="drop" id="f-att" style="margin-top:0">' + C.I('up') + 'Drag and drop files here or <u>add a file</u></div>' +
-    '<div class="att" data-in="att1">' + C.I('clip') + 'Position description.pdf</div><div class="att" data-in="att2">' + C.I('clip') + 'Pre-search memo.pdf</div>' + C.cont('c7') },
-  { id:'s8', title:'Configuration', sum:'Standard process · HireRight · VAN000', body:'<div class="fld3">' +
-    F({ id:'f-csp', label:'Candidate Selection Process', bind:'csp', ph:'Select a value', icon:'down', ddIf:'dd-csp', dd:[{ id:'o-csp', t:'Standard', s:'Standard_CSP' }, { t:'New York', s:'New_York_CSP' }] }) + '</div>' +
-    '<p class="flabel" style="margin-top:14px">Background Check <span class="btn sec" id="b-add" style="margin-left:12px">+ Add</span></p><div class="fld3" data-if="bc">' +
-    F({ id:'f-ven', label:'Partner Name', bind:'ven', ph:'Select a value', icon:'down' }) +
-    F({ id:'f-acct', label:'User Account', bind:'acct', ph:'Select a value', icon:'down', ddIf:'dd-acct', dd:[{ id:'o-acct', t:'VAN000', s:'Anywhere except New York' }, { t:'VAN09', s:'New York' }] }) +
-    '<div style="padding-top:18px"><span class="btn sec" id="b-sel">Select</span></div></div>' + C.cont('c8') }
-];
-var html = '<div class="secs" style="top:160px">' + secs.map(function(x, i){
-  return C.sec({ id:x.id, n:i + 1, title:x.title, sum:x.sum, done:x.id + '-done', open:(i ? secs[i - 1].id + '-done ' : '') + '!' + x.id + '-done', later:i ? '!' + secs[i - 1].id + '-done' : null, body:x.body });
-}).join('') + '</div>';
-VIDEO.add(C.page('req', C.title('Create Job Requisition: Program Coordinator') + C.btns([{ t:'Save', id:'b-save' }, { t:'Submit', cta:true, id:'b-submit', off:'can-submit' }]) + html +
-  '<div class="scrim" data-if="pkg"></div><div class="modal" data-if="pkg" id="pkg"><h3>Background Check Packages</h3><p style="font-size:14.5px;color:rgba(22,21,19,.7);margin:0 0 18px">Select packages for this requisition.</p>' +
-  '<div style="text-align:right"><span class="btn sec" id="b-pkg">Close</span></div></div>'));
+reqCommon();
+reqPage({ id:'req' });
 VIDEO.add(C.home({ toast:'You submitted requisition Program Coordinator (Hybrid) for approval.' }).replace('data-screen="home"', 'data-screen="done"'));
 
 VIDEO.addCard(C.card({ id:'intro', h:'big', eyebrow:'HCM Academy · Hiring', pre:'Create a ', em:'requisition', post:'.', rule:true,
@@ -83,7 +31,9 @@ VIDEO.addCard(C.card({ id:'pay', theme:'cream', eyebrow:'Before you create it ·
 VIDEO.addCard(C.card({ id:'out', eyebrow:'Watch-outs', pre:'Five things to ', em:'remember', post:'.', items:[
   'May reach candidates in New York or California? Post a good faith pay range that matches your budget.', 'Never select Unlimited openings.', 'Never use United States as the location.', 'New York: the New York (New_York_CSP) process and account VAN09, every time.', 'Using an external search firm? Contact internal TA before you create the PO or the requisition.'], meta:'Questions: pcb@vanderbilt.edu' }));
 
-var cont = function(n){ press('#c' + n, function(){ flag('s' + n + '-done'); }); };
+var cont = function(n){ press('#c' + n, function(){ reqAt('', n + 1); }); };
+/* bring an open section into view, as the page scrolls in Oracle */
+var at = function(n, dy){ camTo('#s' + n, 1.15, .9, 0, dy === undefined ? 90 : dy); wait(.3); };
 seg(); card('intro'); scene('positions'); wait(3.5); hold(-.5);
 card('intro', false);
 capS(1, 'Check the position first: six-digit job code, the right location, and the right category.');
@@ -92,44 +42,44 @@ capS(2, 'Before you start: pay transparency. Tennessee does not require it. New 
 card('pay'); wait(4); mark(2); hold(-.6);
 capS(3, 'Our Workforce, Hiring, Job Requisitions, then Create.');
 scene('home'); card('pay', false); wait(.3); press('#tab-wf', function(){ flag('tab-wf'); }, .9); press('#app-hiring', null, .9); scene('hiring'); wait(.3);
-press('#h-reqs span', null, .8); scene('reqs'); wait(.3); move('#b-create', .8); hl('#b-create'); wait(.4); mark(3); hold(.2); click(function(){ hl(null); }); scene('create'); hold(-.2);
-capS(4, 'How to Start: Requisition Type is always Standard. Create using Position, then pick the business unit and the position.');
-pick('#f-rt', 'dd-rt', '#o-rt', 'rt', 'Standard'); wait(.3);
-press('#r-std', function(){ flag('std'); }); pick('#f-bu', 'dd-bu', '#o-bu', 'bu', 'Arts and Science'); move('#f-pos', .8); click(function(){ fset('pos'); }); type('pos', 'Program', .5); flag('dd-pos'); wait(.3);
-press('#o-pos', function(){ flag('dd-pos', false); val('pos', '300051104 Program Coordinator'); fset(null); }, .5); mark(4); hold(.6);
-press('#b-cont', function(){ val('title', 'Program Coordinator'); val('org', 'Vanderbilt University'); }); scene('req'); hold(-.2);
+press('#h-reqs span', null, .8); scene('reqs'); wait(.3); move('#b-create', .8); hl('#b-create'); wait(.4); mark(3); hold(.2); click(function(){ hl(null); reqAt('', 1); }); scene('req'); hold(-.2);
+capS(4, 'How to Start: Requisition Type is always Standard. Create Requisition Using: Position. Then the business unit and the position.');
+at(1); pick('#f-rt', 'dd-rt', '#o-rt', 'rt', 'Standard'); wait(.3);
+pick('#f-use', 'dd-use', '#o-use', 'use', 'Position'); pick('#f-bu', 'dd-bu', '#o-bu', 'bu', 'Arts and Science'); move('#f-pos', .8); click(function(){ fset('pos'); }); type('pos', 'Program', .5); flag('dd-pos'); wait(.3);
+press('#o-pos', function(){ flag('dd-pos', false); val('pos', 'Program Coordinator'); fset(null); }, .5); mark(4); hold(.6);
+press('#c1', function(){ val('title', 'Program Coordinator'); reqAt('', 2); }); hold(-.2);
 capS(5, 'Requisition title: the posting title. Make it something candidates understand.');
-camTo('#s1', 1.15, .9, 55, 80); wait(.4);
+at(2);
 move('#f-title', .8); click(function(){ fset('title'); }); type('title', 'Program Coordinator (Hybrid)', .5); wait(.2); fset(null); mark(5, '#f-title'); hold(-.2);
 capS(6, 'Justification: New Position or Replacement. Openings: Limited, with the exact number. Never Unlimited.');
-pick('#f-just', 'dd-just', '#o-new', 'just', 'New Position'); press('#f-open span', function(){ flag('lim'); }); fill('#f-n', 'n', '1', .3); mark(6); hold(.8); cont(1); hold(-.2);
+pick('#f-just', 'dd-just', '#o-new', 'just', 'New Position'); pick('#f-open', 'dd-open', '#o-lim', 'open', 'Limited'); fill('#f-n', 'n', '1', .3); mark(6); hold(.8); cont(2); hold(-.2);
 capS(7, 'Add the hiring manager. Recruiter is optional: leave Vanderbilt Recruiter if you don\'t know yours. Add collaborators.');
-camTo('#s2', 1.15, .9, 55, 60); wait(.3);
+at(3);
 move('#f-hm', .8); click(function(){ fset('hm'); }); type('hm', 'Morgan', .5); flag('dd-hm'); wait(.3); press('#o-hm', function(){ flag('dd-hm', false); val('hm', 'Morgan Ellis'); fset(null); }, .5);
-move('#f-col', .8); click(function(){ fset('col'); }); type('col', 'Jordan', .5); flag('dd-col'); wait(.3); press('#o-col', function(){ flag('dd-col', false); val('col', 'Jordan Avery'); fset(null); }, .5); hl('#f-rec'); wait(.8); hl(null); mark(7); hold(.8); cont(2); hold(-.2);
+pick('#f-ctype', 'dd-ctype', '#o-hcm', 'ctype', 'HCM Specialist'); flag('colrow'); wait(.2); move('#f-col', .8); click(function(){ fset('col'); }); type('col', 'Jordan', .5); flag('dd-col'); wait(.3); press('#o-col', function(){ flag('dd-col', false); val('col', 'Jordan Avery'); fset(null); }, .5); hl('#f-rec'); wait(.8); hl(null); mark(7); hold(.8); cont(3); hold(-.2);
 capS(8, 'Requisition Structure, Recruiting Type: Standard is the full process. Abbreviated means you already have a candidate.');
-camTo('#s3', 1.15, .9, 55, 100); wait(.3);
+at(4);
 pick('#f-type', 'dd-type', '#o-std', 'rtype', 'Standard'); mark(8, '#f-type'); hold(-.2);
 capS(9, 'Organization is always Vanderbilt University. Pick the specific primary location, never United States.');
-hl('#f-org'); wait(.8); hl(null); pick('#f-loc', 'dd-loc', '#o-loc', 'loc', 'Nashville'); mark(9, '#f-loc'); hold(.8); cont(3); hold(-.2);
+hl('#f-org'); wait(.8); hl(null); pick('#f-loc', 'dd-loc', '#o-loc', 'loc', 'Nashville, TN, United States'); mark(9, '#f-loc'); hold(.8); cont(4); hold(-.2);
 capS(10, 'Details: Funding Source, Driving Required, Replacing a RIF\'d role, Fingerprint Required. Leave Tier blank.');
-camTo('#s4', 1.15, .9, 55, 120); wait(.3);
-pick('#f-fund', 'dd-fund', '#o-int', 'fund', 'Internal'); press('#f-drive', function(){ val('drive', 'No'); }, .6); press('#f-rif', function(){ val('rif', 'No'); }, .5);
-press('#f-fp', function(){ val('fp', 'No'); }, .5); hl('#f-tier'); wait(.7); hl(null); mark(10); hold(.8); cont(4); hold(-.2);
+at(5);
+pick('#f-fund', 'dd-fund', '#o-int', 'fund', 'Internally Funded'); press('#f-drive', function(){ val('drive', 'No'); }, .6); press('#f-rif', function(){ val('rif', 'No'); }, .5);
+press('#f-fp', function(){ val('fp', 'No'); }, .5); hl('#f-tier'); wait(.7); hl(null); mark(10); hold(1.6); cont(5); wait(.3); press('#c6', function(){ reqAt('', 7); }, .6); hold(-.2);
 capS(11, 'Paste the position description so the recruiter can post it. They can\'t post from an attachment.');
-camTo('#s5', 1.15, .9, 55, 120); wait(.3);
-press('#f-int', function(){ val('int', 'Coordinates lab programs, schedules, and events for the department. (Pasted from the position description.)'); }, .8);
-press('#f-ext', function(){ val('ext', 'Join our lab team as Program Coordinator. Hybrid. (Pasted from the position description.)'); }, .6); mark(11); hold(.8); cont(5); hold(-.2);
-capS(12, 'Offer info: pick On site, Hybrid, or Remote. Leave Primary work location as it is.');
-camTo('#s6', 1.15, .9, 55, 120); wait(.3);
-press('#wp-h', function(){ flag('hyb'); }); mark(12, '#f-wp'); hold(.8); cont(6); hold(-.2);
+at(7);
+press('#f-int', function(){ val('int', 'The Program Coordinator plans and runs lab programs, schedules, and events for the department of Biological Sciences.'); }, .8);
+press('#f-ext', function(){ val('ext', 'Duties and Responsibilities: coordinate program calendars, support faculty and lab staff, and track program budgets. Qualifications: a bachelor\'s degree and two years of related experience.'); }, .6); hl('#f-same'); wait(.7); hl(null); mark(11); hold(.8); cont(7); hold(-.2);
+capS(12, 'Offer info, Workplace: pick On site, Hybrid, or Remote. Leave Primary work location as it is.');
+at(8);
+pick('#f-wp', 'dd-wp', '#o-hyb', 'wp', 'Hybrid'); hl('#f-pwl'); wait(.6); hl(null); mark(12, '#f-wp'); hold(.8); cont(8); hold(-.2);
 capS(13, 'Attach the position description and the pre-search memo.');
-camTo('#s7', 1.15, .9, 55, 120); wait(.3);
-press('#f-att', function(){ flag('att1'); }); wait(.2); press('#f-att', function(){ flag('att2'); }, .4); mark(13); hold(.8); cont(7); hold(-.2);
-capS(14, 'Configuration: Standard process. Background check: + Add, HireRight, VAN000, Select. New York: its own process and VAN09.');
-camTo('#s8', 1.15, .9, 55, 120); wait(.3);
-pick('#f-csp', 'dd-csp', '#o-csp', 'csp', 'Standard'); press('#b-add', function(){ flag('bc'); }, .7); press('#f-ven', function(){ val('ven', 'HireRight'); }, .6);
-pick('#f-acct', 'dd-acct', '#o-acct', 'acct', 'VAN000'); press('#b-sel', function(){ flag('pkg'); }, .6); wait(.5); press('#b-pkg', function(){ flag('pkg', false); }); mark(14); hold(.8); cont(8); hold(-.2);
+at(9);
+press('#f-att', function(){ flag('att1'); }); wait(.2); press('#f-att', function(){ flag('att2'); }, .4); mark(13); hold(.8); cont(9); hold(-.2);
+capS(14, 'Configuration: Standard process. Screening Services: + Add, HireRight, VAN000, Select. New York: its own process and VAN09.');
+at(10);
+pick('#f-csp', 'dd-csp', '#o-cstd', 'csp', 'Standard - Standard_CSP'); press('#c10', function(){ reqAt('', 11); }, .6); at(11); press('#b-add', function(){ flag('bc'); }, .7); pick('#f-ven', 'dd-ven', '#o-hr', 'ven', 'HireRight');
+pick('#f-acct', 'dd-acct', '#o-a0', 'acct', 'VAN000'); press('#b-sel', function(){ flag('pkg'); }, .6); wait(.5); press('#b-pkg', function(){ flag('pkg', false); }); mark(14); hold(.5); flag('s11-done'); flag('s11-open', false); hold(-.2);
 capS(15, 'Save, then Submit. Approval: hiring manager, BU-E approver, then central recruiting.');
 camTo(null, 1, .8); wait(.4); press('#b-save', function(){ flag('can-submit'); }); move('#b-submit', .8); hl('#b-submit'); wait(.4); mark(15, '#b-submit'); click(function(){ hl(null); });
 wait(.2); scene('done'); flag('tab-wf'); flag('toast'); wait(.8); hold(-.6);

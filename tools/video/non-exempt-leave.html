@@ -43,9 +43,9 @@
 .card.gold p{ color:rgba(20,20,20,.78); }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 .chainx .nd.both{ background:#141414; color:#fff; }
 .chainx .nd.both .k{ color:var(--gold); }
 .chainx .nd.both p{ color:rgba(255,255,255,.75); }
@@ -441,7 +441,7 @@ var gcam = function(sel, s, dx, dy){ camTo(sel, s || 1.25, .8, dx === undefined 
 var setv = function(b, v){ val(b, v); flag('h-' + b, !!v); };
 var fillG = function(sel, b, text, d){ move(sel, .8); click(function(){ fset(b); flag('h-' + b); val(b, ''); }); type(b, text, d); wait(.25); fset(null); };
 var pickG = function(sel, dd, opt, after){ move(sel, .8); click(function(){ flag(dd); }); wait(.5); move(opt, .6); click(function(){ flag(dd, false); if (after) after(); }); wait(.3); };
-var next = function(btn, sc){ camTo(null, 1, .6); wait(.1); press(btn, null, .7); scene(sc); wait(.3); };
+var next = function(btn, sc){ camTo(btn, 1, .6); wait(.1); press(btn, null, .7); scene(sc); camTo(null, 1, 0); wait(.3); };
 /* UKG: pick a Time Off pay code on Monday's line n, then 8 hours */
 var hours = function(n){ press('#u-l' + n + '-amt', function(){ fset('a' + n); }, .6); type('a' + n, '8', .3); wait(.15); fset(null); val('a' + n, '8.00'); val('r' + n, '8.00 hrs'); wait(.3); };
 var code = function(n, opt, v){ press('#u-l' + n + '-toff', function(){ flag('pk' + n); }, .7); wait(.4); move(opt, .6); hl(opt); wait(.3); click(function(){ hl(null); flag('pk' + n, false); val('p' + n, v); }); wait(.3); };

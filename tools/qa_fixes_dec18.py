@@ -57,7 +57,6 @@ FIX = {
         ("Use it for planned time away so transactions are not stuck waiting on you.", "If you also approve transactions, for example as a manager, use it before planned time away so nothing is stuck waiting on you."),
     ],
     "hire-interns": [
-        ("The legal employer is Vanderbilt.", "The legal employer is The Vanderbilt University."),
         ("Open item: confirm category with your EC", "To confirm: the category, with your EC."),
     ],
     "early-faculty-hire": [

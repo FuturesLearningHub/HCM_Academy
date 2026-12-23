@@ -260,18 +260,18 @@ VIDEO.add(C.page('emp', '<div class="ebar">' + I('back').replace('class="i"', 'c
 VIDEO.add(G('p1', 1, '<div class="row2" id="g-w1">' + fl({ id:'w-sd', label:'When does the assignment start?', bind:'sd', icon:'cal', req:true }) +
   fl({ id:'w-act', label:'What action are you taking?', value:'Add Assignment', ro:true }) +
   fl({ id:'w-rsn', label:'Why are you adding an assignment?', bind:'rsn', icon:'down', ddIf:'dd-rsn', head:['Action Reason'], dd:[['', 'Additional Job'], ['', 'New Position'], ['o-rsn', 'Service-Free Award']] }) + '<div></div></div>' +
-  '<div class="row2">' + fl({ id:'w-bu', label:'Business Unit', bind:'bu', icon:'down', req:true, ddIf:'dd-bu', dd:[['', 'Graduate and Professional Programs'], ['o-bu', 'Graduate Education'], ['', 'Graduate School Administration']] }) + '<div></div></div>' +
+  '<div class="row2">' + fl({ id:'w-bu', label:'Business Unit', bind:'bu', icon:'down', req:true, ddIf:'dd-bu', dd:[['', 'Athletics and Student Recreation'], ['o-bu', 'College of Arts and Science'], ['', 'School of Engineering']] }) + '<div></div></div>' +
   '<div class="row2">' + fl({ id:'w-pos', label:'Position', bind:'pos', icon:'down', off:'!posok', ddIf:'dd-pos', wide:true, head:['Name', 'Code', 'Job Name', 'Department Name'], dd:[
-    ['o-pos', 'Service Free Stipend GLI', '300071204', 'Service Free Stipend', '31000 - Graduate School'],
-    ['', 'Service-Free Stipend PhD Award', '300071211', 'Service Free Stipend', '31000 - Graduate School'],
-    ['', 'Service-Free Stipend NSF', '300071219', 'Service Free Stipend', '31000 - Graduate School']] }) + '<div></div></div>'));
+    ['o-pos', 'Service Free Stipend GLI', '300071204', 'Service Free Stipend', '24510 - Chemistry'],
+    ['', 'Service-Free Stipend PhD Award', '300071211', 'Service Free Stipend', '24510 - Chemistry'],
+    ['', 'Service-Free Stipend NSF', '300071219', 'Service Free Stipend', '24510 - Chemistry']] }) + '<div></div></div>'));
 /* 2 Position override */
 var orow = function(a, p){ return '<div class="r"><span class="tg on" style="margin:0"></span><span>' + a + '</span><span>' + p + '</span><span>-</span></div>'; };
 VIDEO.add(G('p2', 2, '<p class="gq" style="margin-bottom:16px">On: the assignment takes the value from the position.</p><div class="ovt" id="ovt"><div class="r h"><span></span><span>Attributes</span><span>Position</span><span>Assignment</span></div>' +
-  orow('Job', 'Service Free Stipend') + orow('Department', '31000 - Graduate School') + orow('Location', 'Alumni Hall') + orow('Regular or Temporary', 'Temporary') + orow('Full Time or Part Time', 'Part time') + orow('Manager', 'Casey Ward') + '</div>'));
+  orow('Job', 'Service Free Stipend') + orow('Department', '24510 - Chemistry') + orow('Location', 'Alumni Hall') + orow('Regular or Temporary', 'Temporary') + orow('Full Time or Part Time', 'Part time') + orow('Manager', 'Casey Ward') + '</div>'));
 /* 3 Assignment */
-VIDEO.add(G('p3', 3, '<div class="row2">' + fl({ label:'Business Unit', value:'Graduate Education', ro:true }) + fl({ label:'Position', value:'Service Free Stipend GLI', ro:true }) +
-  fl({ label:'Department', value:'31000 - Graduate School', ro:true }) + fl({ label:'Location', value:'Alumni Hall', icon:'down' }) + '</div>' +
+VIDEO.add(G('p3', 3, '<div class="row2">' + fl({ label:'Business Unit', value:'College of Arts and Science', ro:true }) + fl({ label:'Position', value:'Service Free Stipend GLI', ro:true }) +
+  fl({ label:'Department', value:'24510 - Chemistry', ro:true }) + fl({ label:'Location', value:'Alumni Hall', icon:'down' }) + '</div>' +
   '<div class="row2" id="r-re">' + fl({ id:'s-re', label:'Reporting Establishment', bind:'re', icon:'down', req:true, ddIf:'dd-re', dd:[['o-re', 'The Vanderbilt University']] }) +
   '<div id="s-hs">' + fl({ label:'Hourly Paid or Salaried', value:'Salaried', icon:'down' }) + '</div></div>' +
   '<div class="row2">' + fl({ label:'Assignment Status', value:'Active - Payroll Eligible', ro:true }) + fl({ label:'Working Hours', value:'0' }) + '</div>' +
@@ -279,9 +279,9 @@ VIDEO.add(G('p3', 3, '<div class="row2">' + fl({ label:'Business Unit', value:'G
   fl({ id:'s-dea', label:'Default Expense Account', bind:'dea', value:'.....000.000.0.0', icon:'dots' }) + '</div>'));
 /* 4 Managers */
 VIDEO.add(G('p4', 4, '<span class="addb">' + I('plus') + 'Add</span><div class="mrow" id="mgr"><div class="av" data-if="!mok" style="background:#8A5A3C">CW</div><div class="av" data-if="mok" style="background:#5E6B3A">MH</div>' +
-  '<div data-if="!mok"><b>Casey Ward</b><small>Program Coordinator</small><small>E3308145</small></div><div data-if="mok"><b>Morgan Hale</b><small>Graduate School</small><small>E2217604</small></div>' +
+  '<div data-if="!mok"><b>Casey Ward</b><small>Program Coordinator</small><small>E3308145</small></div><div data-if="mok"><b>Morgan Hale</b><small>Chemistry</small><small>E2217604</small></div>' +
   '<span class="act">Active</span><div><small>Manager Type</small>Line manager</div><span id="m-pen" style="position:absolute;right:0;top:18px">' + I('pen').replace('class="i"', 'class="i pen" style="position:static"') + '</span></div>' +
-  '<div class="mform" data-if="medit" id="mform">' + fl({ id:'f-mgr', label:'Manager Name', bind:'mgr', icon:'search', ddIf:'dd-mgr', dd:[['o-mgr', 'Morgan Hale', 'Graduate School']] }) +
+  '<div class="mform" data-if="medit" id="mform">' + fl({ id:'f-mgr', label:'Manager Name', bind:'mgr', icon:'search', ddIf:'dd-mgr', dd:[['o-mgr', 'Morgan Hale', 'Chemistry']] }) +
   '<div class="ab"><span>Cancel</span><span id="m-save">Save</span></div></div>'));
 /* 5 Payroll details */
 VIDEO.add(G('p5', 5, '<div id="pay"><div class="row2">' + fl({ id:'p-fr', label:'Payroll', bind:'fr', icon:'down', req:true, ddIf:'dd-fr', dd:[['', 'Regular Biweekly'], ['o-fr', 'Regular Monthly']] }) +
@@ -298,7 +298,7 @@ VIDEO.add(G('p6', 6, '<span class="addb" id="b-cadd">' + I('plus') + 'Add</span>
   '<div class="crow2" id="csaved" data-if="csaved"><div><small>Plan and option</small>Service Free Stipends</div><div><small>Amount</small>1,000.00</div><div><small>Processing Type</small>Recurring</div><div><small>Dates</small>1/1/27 - 1/31/27</div>' + I('pen') + '</div>'));
 /* 7 Comments and attachments */
 VIDEO.add(G('p7', 7, '<div id="cm"><p class="gq">Comments</p><div class="gta" id="f-com" data-focus="com"><span data-bind="com"></span><span class="caret" data-caret="com"></span></div>' +
-  '<div class="gatt">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div></div>',
+  '<div class="gatt" id="f-satt">' + I('up') + '<b style="color:#161513">Drag and Drop</b>&nbsp;Select or drop files here.</div><div class="gfile" data-in="satt">' + I('doc') + 'Stipend request with amount details - Lena Marsh.pdf</div></div>',
   { btns:'<span class="lk">Cancel</span><span class="pr" id="b-sub">Submit</span>' }));
 
 /* Costing for Persons */
@@ -329,7 +329,7 @@ VIDEO.addCard(outCard(['Service free means no work or services. Paid for work? U
   'Dates start on the first of the month. The compensation ends on the last day.', 'After approval, cost the new assignment. A 1042 scholar is set up differently.']));
 
 var gc = function(sel, dx, dy, s){ camTo(sel, s || 1.3, .8, dx === undefined ? 150 : dx, dy === undefined ? 40 : dy); wait(.3); };
-var next = function(btn, to){ camTo(null, 1, .5); press(btn, null, .7); scene(to); wait(.3); };
+var next = function(btn, to){ camTo(btn, 1, .5); press(btn, null, .7); scene(to); camTo(null, 1, 0); wait(.3); };
 function segFill(vals){ vals.forEach(function(v, i){ var k = 'e' + i; move('#b-' + k, .2); fset(k); val(k, v); wait(.05); }); fset(null); }
 
 seg(); card('intro'); scene('home'); wait(3.5); hold(-.5);
@@ -348,8 +348,8 @@ cam('#b-more', 1.25, -420, 170); press('#b-more', function(){ flag('m-more'); },
 press('#mi-aa', function(){ flag('m-more', false); }, .6); camTo(null, 1, 0); scene('p1'); wait(.4);
 capS(5, 'When and why: the start date is the first of the month. Reason: Service-Free Award.');
 gc('#w-sd', 250, 80); fill('#w-sd', 'sd', '1/1/27', .6); pickG('#w-rsn', 'dd-rsn', '#o-rsn', function(){ val('rsn', 'Service-Free Award'); }); mark(5, '#g-w1'); hold(-.3);
-capS(6, 'Business Unit: Graduate Education. Position: the Service Free Stipend for this type. Continue.');
-pickG('#w-bu', 'dd-bu', '#o-bu', function(){ val('bu', 'Graduate Education'); flag('posok'); });
+capS(6, 'Business Unit: the unit the student or faculty member will be sitting in. Then the Service Free Stipend position. Continue.');
+pickG('#w-bu', 'dd-bu', '#o-bu', function(){ val('bu', 'College of Arts and Science'); flag('posok'); });
 gc('#w-pos', 300, 90, 1.15); pickG('#w-pos', 'dd-pos', '#o-pos', function(){ val('pos', 'Service Free Stipend GLI'); }); mark(6, '#w-pos'); hold(-.8); next('#c-p1', 'p2');
 capS(7, 'Position override: let Oracle fill the assignment from the position. Continue.');
 gc('#ovt', 160, -40, 1.2); hl('#ovt'); wait(1.0); mark(7, '#ovt'); hold(-.8); hl(null); next('#c-p2', 'p3');
@@ -358,7 +358,7 @@ gc('#s-re', 250, 60); pickG('#s-re', 'dd-re', '#o-re', function(){ val('re', 'Th
 pickG('#s-wm', 'dd-wm', '#o-no', function(){ val('wm', 'No'); }); mark(8, '#r-re'); hold(-.3);
 capS(9, 'Default Expense Account: the department\'s COA, with account 6740.');
 fill('#s-dea', 'dea', COA, 1.2); hl('#s-dea'); wait(.6); mark(9, '#s-dea'); hold(-.8); hl(null); next('#c-p3', 'p4');
-capS(10, 'Managers: change the line manager to the Graduate School\'s manager. Save, then Continue.');
+capS(10, 'Managers: the manager in the initial request, or a line manager in the department they will support. Save, then Continue.');
 gc('#mgr', 200, 80); press('#m-pen', function(){ flag('medit'); }, .8); wait(.3); fill('#f-mgr', 'mgr', 'Morgan Hale', .6); flag('dd-mgr'); wait(.3);
 press('#o-mgr', function(){ flag('dd-mgr', false); val('mgr', 'Morgan Hale'); }, .5); press('#m-save', function(){ flag('medit', false); flag('mok'); }, .6); wait(.3); hl('#mgr'); wait(.6); mark(10, '#mgr'); hold(-.8); hl(null); next('#c-p4', 'p5');
 capS(11, 'Payroll details: Regular Monthly. Time Card Required: No. Tax Reporting Unit: The Vanderbilt University.');
@@ -372,8 +372,8 @@ gc('#c-sd', 250, 40); fill('#c-sd', 'csd', '1/1/27', .5); press('#c-ong', functi
 capS(14, 'Enter the amount, then Save. The processing type shows Recurring.');
 gc('#c-amt', 250, 0); fill('#c-amt', 'amt', '1,000.00', .6); press('#c-save', function(){ flag('cf', false); flag('csaved'); }, .6); wait(.3);
 gc('#csaved', 200, 40); hl('#csaved'); wait(.8); mark(14, '#csaved'); hold(-.8); hl(null); next('#c-p6', 'p7');
-capS(15, 'Comments: what, who, the department, and the month. Submit. The Chief Business Officer, then HRS.');
-gc('#cm', 180, 60, 1.2); fill('#f-com', 'com', 'GLI Travel Grant, Graduate School, January 2027. Service free stipend for Lena Marsh.', 1.6); mark(15, '#cm'); hold(-2.6);
+capS(15, 'Comments: what, who, the department, and the month. Attach the request with the amount details. Submit.');
+gc('#cm', 180, 60, 1.2); fill('#f-com', 'com', 'GLI Travel Grant, Chemistry, January 2027. Service free stipend for Lena Marsh.', 1.6); press('#f-satt', function(){ flag('satt'); }, .7); wait(.4); mark(15, '#cm'); hold(-2.6);
 camTo(null, 1, .5); press('#b-sub', null, .7); scene('home'); flag('toast'); wait(.8); flag('toast', false); wait(.3); press('#bellhit', function(){ flag('notif'); }, .8); wait(.3); cam('#n-item', 1.35, -160, 100); hl('#n-item'); wait(.8); hl(null); camTo(null, 1, .5); flag('notif', false);
 capS(16, 'After approval: Costing for Persons, Effective As-of Date the first of the month. Create Costing on the new assignment.');
 wait(.3); cam('#qa-cost', 1.4, 160, 0); press('#qa-cost span', null, .6); camTo(null, 1, 0); scene('csearch'); wait(.3);

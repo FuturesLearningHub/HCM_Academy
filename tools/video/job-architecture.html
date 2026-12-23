@@ -106,9 +106,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 .segs{ display:flex; gap:6px; align-items:flex-end; margin-top:6px; }
 .seg{ min-width:62px; height:44px; border:1px solid #CFCAC4; border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; padding:0 10px; position:relative; }
 .seg.blank{ background:#FBF6EA; border:2px dashed #B08A3E; color:#946E24; font-size:13px; }
@@ -230,7 +230,7 @@ function bstep(k){ if (k === 1){ card('board'); wait(.6); card('intro', false); 
 function boardEnd(){ seg(); card('out'); wait(.6); card('board', false); wait(2); hold(-2.2); }
 
 VIDEO.addCard(blk('intro', 'HCM Academy · Hiring &amp; Position Management', '<h1>Job architecture, <em>part 1</em></h1>',
-  "A basic HR framework: it groups jobs by the kind of work and the level of the work, so similar jobs are titled, leveled, and paid consistently."));
+  "An organizational framework: it groups jobs by the kind of work and the level of the work, so similar jobs are titled, leveled, and paid consistently."));
 VIDEO.addCard(C.board({ id:'board', steps:['Job architecture', 'Family and sub-family', 'Growth stream', 'Job level', 'Compensation matches', 'Review your positions'], pages:[
   { pre:'Job ', em:'architecture', post:'.', lines:['The framework that organizes every job by the kind of work and the level of the work.'],
     art:BD.lines(1, 'Vanderbilt', 'What it covers', [[1, 'Staff jobs'], [1, 'Temporary (VTS) roles, as Compensation moves them in'], [0, 'Faculty, union, and student roles are outside it']]) },
@@ -251,7 +251,7 @@ VIDEO.addCard(C.board({ id:'board', steps:['Job architecture', 'Family and sub-f
   { pre:'Review the positions in your ', em:'area', post:'.', lines:['See how they fit in the job architecture.', "An employee roster report or workforce position report shows each person's job code, job name, and position name."],
     art:BD.doc(6, 'Employee roster report', 'Each person shows', [['Job code', '130412'], ['Job name', 'Accountant Support SS2'], ['Position name', 'Accountant, Finance Office']]) }
 ] }));
-VIDEO.addCard(outCard(['Review the positions in your area before you build or post anything.', 'Ask Compensation or your engagement consultant for the families, growth streams, and levels.', 'Faculty, union, and student roles are outside the job architecture.']));
+VIDEO.addCard(outCard(['Review the positions in your area before you build or post anything.', 'Ask Compensation or your People Advisor for the families, growth streams, and levels.', 'Faculty, union, and student roles are outside the job architecture.']));
 boardStart(6);
 capS(1, 'Job architecture organizes every job by the kind of work and the level of the work.'); bstep(1); mark(1); hold(-.7);
 capS(2, 'Vanderbilt has 18 job families and 92 sub-families. A sub-family is a narrower group.'); bstep(2); mark(2); hold(-.7);

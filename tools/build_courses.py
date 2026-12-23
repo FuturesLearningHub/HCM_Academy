@@ -542,9 +542,9 @@ def build_changes():
       </ul>
       <p>The draft first showed the owners as Payroll and Finance and as Recruiting and Hiring, and {had_none} courses had no owner. Every course now has one.</p>
       <h3 class="rech">From Vanderbilt's published pages</h3>
-      <p>These facts were read from the HR/Payroll Calendar for 2026 and 2027 and from the Vanderbilt Student Privacy Statement. They replace guesses and close open items.</p>
+      <p>These facts were read from the VU Payroll Calendar for 2026 and 2027 and from the Vanderbilt Student Privacy Statement. They replace guesses and close open items.</p>
       <ul class="plain">
-        <li><b>The Shared Administrative Calendar</b> now follows the published calendar: where it is, each cutoff, and when time cards are due.</li>
+        <li><b>VU Payroll Calendar</b> now follows the published calendar: where it is, each cutoff, and when time cards are due.</li>
         <li><b>Monthly cutoff:</b> the 18th in most months and earlier in December. Courses that said the 15th to the 18th are corrected.</li>
         <li><b>Time cards:</b> due at noon on the Monday after the pay period ends. Holiday weeks move it.</li>
         <li><b>Off-cycle runs:</b> about two a month, with a cutoff of noon two days before.</li>

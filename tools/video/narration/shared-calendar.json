@@ -2,7 +2,7 @@
  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py, two cut points set by hand from the pause list; locked. clips[i] plays when segment i of the scene starts.",
  "script": [
-  "The shared administrative calendar. Payroll runs on fixed dates. A transaction has to be approved before its cutoff, and a time card has to be in by its deadline, or the pay waits for the next run. Vanderbilt publishes those dates in the H R Payroll Calendar.",
+  "The V U Payroll Calendar. Payroll runs on fixed dates. A transaction has to be approved before its cutoff, and a time card has to be in by its deadline, or the pay waits for the next run. Vanderbilt publishes those dates in the V U Payroll Calendar.",
   "People Experience publishes it on the Pay Calendar page of its site, under Payroll. There's one P D F for each year, with a page for each month. The 2026 and 2027 calendars are posted.",
   "Find your pay group. Each row is one payroll: weekly, biweekly, monthly, semi-monthly, academic monthly, or off cycle. The 2027 calendar adds semi-monthly pay for exempt staff in some states. For each payroll, the calendar gives the pay period, the paycheck date, the H C M Transaction Cutoff, and when time cards are due.",
   "Monthly and semi-monthly pay. Each payroll has its own H C M Transaction Cutoff. Look it up on the calendar for the month you need, instead of assuming a date, and finish on the last working day before it. Monthly and semi-monthly pay have no time cards.",
@@ -15,50 +15,51 @@
  ],
  "clips": [
   [
-   0.0,
-   17.85
+   34.39,
+   51.99,
+   "fir-dec23-a.mp3"
   ],
   [
-   18.35,
-   31.5
+   18.25,
+   31.65
   ],
   [
-   0,
-   25.4,
+   0.03,
+   25.33,
    "shared-calendar-g1.mp3"
   ],
   [
-   25.6,
-   43.68,
+   25.85,
+   43.23,
    "shared-calendar-g1.mp3"
   ],
   [
-   43.7,
-   57.88,
+   43.77,
+   57.82,
    "shared-calendar-g1.mp3"
   ],
   [
-   57.88,
-   70.76,
+   58.0,
+   70.6,
    "shared-calendar-g1.mp3"
   ],
   [
-   70.76,
-   78.76,
+   70.75,
+   78.25,
    "shared-calendar-g1.mp3"
   ],
   [
-   78.57,
-   91.36,
+   78.84,
+   91.44,
    "shared-calendar-g1.mp3"
   ],
   [
-   111.34,
-   122.88
+   111.65,
+   123.06
   ],
   [
-   92.06,
-   109.58,
+   92.22,
+   109.1,
    "shared-calendar-g1.mp3"
   ]
  ],

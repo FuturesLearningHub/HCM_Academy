@@ -15,14 +15,14 @@
    "topic": "foundations",
    "course": "shared-calendar",
    "src": "Pending approvals do not pay. A change still waiting in approvals at the cutoff misses that payroll.",
-   "q": "A transaction you submitted is still waiting on an approver when the HCM Transaction Cutoff passes. What happens?",
+   "q": "A transaction you submitted is still waiting for your business unit entity (BU-E) approver when the HCM Transaction Cutoff passes. What happens?",
    "o": [
     "It misses that payroll",
     "It pays in that payroll, since you submitted it on time",
     "Payroll approves it so it can pay on time"
    ],
    "a": 0,
-   "why": "A transaction counts only once it is fully approved, so a change still pending at the cutoff misses that payroll."
+   "why": "A transaction counts only once it is fully approved. If your BU-E approver has already approved it and it is with HR, it can still pay once both have approved it. While it still waits on the BU-E approver at the cutoff, it misses that payroll."
   },
   {
    "topic": "foundations",
@@ -92,15 +92,15 @@
   {
    "topic": "populations",
    "course": "student-hiring-process",
-   "src": "Add a Work Relationship for an N-only record; add an assignment if an E assignment exists.",
-   "q": "A student has only an enrolled student (N) record and is starting a paid campus job. What do you add?",
+   "src": "Student (N) record only: add a Work Relationship.",
+   "q": "A student has only an enrolled student (N) record and is starting a paid campus job. What do you use?",
    "o": [
     "A new person record",
-    "An assignment",
-    "The employment Work Relationship"
+    "Add Assignment",
+    "Create Work Relationship"
    ],
    "a": 2,
-   "why": "With only an N record there is no employee relationship yet, so you add the employment Work Relationship; you add an assignment only when an E assignment exists."
+   "why": "With only an N record there is no employee relationship yet, so you use Create Work Relationship. Add Assignment is only for when an E assignment exists."
   },
   {
    "topic": "populations",
@@ -131,7 +131,7 @@
   {
    "topic": "payroll",
    "course": "ukg-time-cards",
-   "src": "The employee submits their time card and the line manager approves it: the manager's approval is the sign-off.",
+   "src": "The employee submits their time card and the line manager approves it.",
    "q": "Who approves a non-exempt employee's UKG time card?",
    "o": [
     "The line manager",
@@ -223,14 +223,14 @@
    "topic": "leave",
    "course": "fmla-tmla-transactions",
    "src": "Continuous | One unbroken block of time off | One absence, start and end dates",
-   "q": "How do you enter an approved continuous FMLA leave?",
+   "q": "The Leave team approves a continuous FMLA leave. How do you enter it, and what do you do if the approved dates change later?",
    "o": [
-    "One absence with the approved start and end dates",
-    "One absence for each day the employee is out",
-    "One absence for each week of the leave"
+    "Enter one absence with the approved dates, and edit it if the Leave team changes them",
+    "Enter one absence for each day the employee is out",
+    "Wait to enter it until the employee is back and the dates are final"
    ],
    "a": 0,
-   "why": "Continuous leave is one unbroken block, so it is one absence with the start and end dates. If the dates change, edit that absence."
+   "why": "Continuous leave is one unbroken block, so it is one absence with the approved start and end dates. FMLA dates can change, so when the Leave team sends new dates, edit that absence."
   },
   {
    "topic": "leave",
@@ -248,15 +248,15 @@
   {
    "topic": "records",
    "course": "costing-fundamentals",
-   "src": "Blank costing means the work unit default is used; that is not an error.",
-   "q": "An employee's assignment has no costing entered. Where is their pay charged?",
+   "src": "Every assignment needs costing. Blank costing is an error; there is no default.",
+   "q": "An employee's assignment shows \"No data to display\" for costing. What does that mean?",
    "o": [
-    "To a suspense account until costing is added",
-    "To the work unit's default costing",
-    "Nowhere; payroll holds the pay"
+    "The work unit's default costing pays it, so nothing is needed",
+    "It is an error, so enter the costing",
+    "Payroll adds the costing when it runs"
    ],
    "a": 1,
-   "why": "Blank costing is not an error: the work unit default applies. Suspense is for a mistyped or incomplete costing string."
+   "why": "Every assignment needs costing. Blank costing is an error, and there is no default, so get the costing string from your FUM and enter it."
   },
   {
    "topic": "records",
@@ -305,12 +305,12 @@
    "src": "Look it up on the calendar for the month you need instead of assuming a date, and finish on the last working day before it.",
    "q": "A manager wants a monthly employee's raise in this month's paycheck. How do you know when it must be approved?",
    "o": [
-    "Check that payroll's cutoff on the HR/Payroll Calendar",
+    "Check that payroll's cutoff on the VU Payroll Calendar",
     "Use the same cutoff day as last month",
     "Have it approved by the paycheck date"
    ],
    "a": 0,
-   "why": "Each payroll has its own HCM Transaction Cutoff on the HR/Payroll Calendar. Dates move around holidays, so look it up instead of assuming."
+   "why": "Each payroll has its own HCM Transaction Cutoff on the VU Payroll Calendar. Dates move around holidays, so look it up instead of assuming."
   },
   {
    "topic": "foundations",
@@ -358,7 +358,7 @@
    "q": "A department wants to post a staff role using a pre-search memo issued 14 months ago. The duties haven't changed. What do you do?",
    "o": [
     "Attach the memo, since the job code still matches",
-    "Ask your EC to approve the older memo",
+    "Ask your People Advisor to approve the older memo",
     "Request a new memo from VU Compensation"
    ],
    "a": 2,
@@ -445,7 +445,7 @@
   {
    "topic": "populations",
    "course": "student-faculty-changes",
-   "src": "End Assignment: one or more assignments end, and the person keeps working on another.",
+   "src": "that assignment ends, and the person keeps working on another.",
    "q": "A student's desk job in your area ends on the last day of the spring term, but the student keeps another campus job for the summer. Your desk job is not the student's primary assignment. What do you do?",
    "o": [
     "End your assignment on the last day of the term",
@@ -458,7 +458,7 @@
   {
    "topic": "populations",
    "course": "emeritus",
-   "src": "Use the position update and Change Assignment. The only exception is a second ongoing assignment.",
+   "src": "A second ongoing assignment is the one exception: terminate both, then rehire into the Other assignment.",
    "q": "A faculty member's FERDC period ends June 30, and their Emeritus appointment is approved. They have no other assignment. What do you submit?",
    "o": [
     "Terminate June 30, then rehire as Emeritus",
@@ -479,7 +479,7 @@
     "Yes, if it lasts less than 90 days"
    ],
    "a": 1,
-   "why": "Under the primary beneficiary test, an unpaid internship is allowed only when the intern, not the employer, benefits most. A signed form doesn't decide it; talk with your EC."
+   "why": "Under the primary beneficiary test, an unpaid internship is allowed only when the intern, not the employer, benefits most. A signed form doesn't decide it; talk with your People Advisor."
   },
   {
    "topic": "payroll",
@@ -497,7 +497,7 @@
   {
    "topic": "payroll",
    "course": "hcm-role-in-payroll",
-   "src": "Hours are not averaged across two weeks, even for an employee paid biweekly: 30 hours one week and 50 the next is 10 overtime hours.",
+   "src": "Hours are never averaged across two weeks: 30 hours one week and 50 the next is 10 overtime hours.",
    "q": "Based on federal guidelines, a biweekly employee works 45 hours in week one and 35 hours in week two. How many overtime hours are owed?",
    "o": [
     "None, since the period totals 80",
@@ -614,7 +614,7 @@
   {
    "topic": "leave",
    "course": "exempt-time-off",
-   "src": "Enter time off for someone with Add Absence when needed.",
+   "src": "Enter time off: on Existing Absences, select Add.",
    "q": "A salaried exempt manager asks you to enter two vacation days she couldn't enter herself. Where do you enter them?",
    "o": [
     "In Oracle, as an absence",

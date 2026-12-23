@@ -106,9 +106,9 @@
 .gfile svg{ width:20px; height:20px; color:#946E24; }
 .chainx{ position:absolute; left:150px; right:150px; top:560px; display:flex; gap:22px; }
 .chainx .nd{ flex:1; background:#fff; border-radius:12px; padding:26px 28px; box-shadow:0 10px 30px rgba(0,0,0,.12); }
-.chainx .nd .k{ font:700 18px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
-.chainx .nd b{ display:block; font-size:28px; margin:10px 0 6px; }
-.chainx .nd p{ margin:0; font-size:18px; color:rgba(28,28,28,.7); line-height:1.35; }
+.chainx .nd .k{ font:700 22px Antonio; letter-spacing:.1em; text-transform:uppercase; color:#946E24; }
+.chainx .nd b{ display:block; font-size:31px; margin:10px 0 6px; }
+.chainx .nd p{ margin:0; font-size:24px; color:rgba(28,28,28,.7); line-height:1.35; }
 .segs{ display:flex; gap:6px; align-items:flex-end; margin-top:6px; }
 .seg{ min-width:62px; height:44px; border:1px solid #CFCAC4; border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; padding:0 10px; position:relative; }
 .seg.blank{ background:#FBF6EA; border:2px dashed #B08A3E; color:#946E24; font-size:13px; }
@@ -252,7 +252,7 @@ VIDEO.add(C.page('rec', C.title('Employment Info') + C.pban({ ini:P.ini, c:P.c, 
   '<div class="omenu" id="menu" data-if="m0" style="right:0;top:66px;width:260px"><div>Add Assignment</div><div id="mi-cwr" class="hov">Create Work Relationship</div><div>Change Assignment</div><div>Change Location</div><div>Change Manager</div></div></div></div>'));
 VIDEO.addCard(blk('intro', 'HCM Academy · Student Employment', '<h1>Hire student <em>workers</em></h1>', 'Students paid for work they perform. They need an I-9 but no background check, and their pay runs from approved UKG time cards.'));
 VIDEO.addCard(gold('i9', 'No background check', 'The I-9, within three business days.', [['Deadline', 'Three business days', 'Of the first paid day.'], ['In person', 'Original documents', 'From the Form I-9 lists, physically examined.'], ['F-1 or M-1', 'Same window', 'Check M-274 for their documents.']]));
-VIDEO.addCard(outCard(['An end date that does not match the work period keeps a student active and payable.', 'Review end dates at every term change.', 'Graduate teaching and research assistants: ask Compensation about FLSA exemption.']));
+VIDEO.addCard(outCard(['An end date that does not match the work period keeps a student active and payable.', 'Review end dates at every term change.', 'Graduate teaching and research assistants: ask Compensation about Fair Labor Standards Act (FLSA) exemption.']));
 
 var gcam = function(sel, dx, dy){ camTo(sel, 1.25, .8, dx === undefined ? 150 : dx, dy === undefined ? 30 : dy); wait(.3); };
 seg(); card('intro'); scene('home'); flag('tab-wf'); wait(3.5); hold(-.5);
@@ -264,17 +264,17 @@ click(function(){ flag('m0', false); }); camTo(null, 1, .5); scene('w1'); wait(.
 gcam('#g-when'); fill('#g-date', 'gdate', '1/11/2027', .7);
 pickG('#g-le', 'dd-le', '#o-le', function(){ val('gle', 'The Vanderbilt University'); });
 pickG('#g-wt', 'dd-wt', '#o-emp', function(){ val('gwt', 'Employee'); }); wait(.3); hold(-.3);
-camTo(null, 1, .6); press('#b-w1', null, .7); scene('w2'); wait(.3);
+camTo('#b-w1', 1, .6); press('#b-w1', null, .7); scene('w2'); camTo(null, 1, 0); wait(.3);
 capS(3, 'Pick the student position and enter the end date that matches the work period.');
 gcam('#g-emp'); move('#g-pos', .7); click(function(){ fset('gpos'); }); type('gpos', 'Student Assistant', .6); flag('dd-pos'); wait(.4);
 press('#o-pos', function(){ flag('dd-pos', false); fset(null); val('gpos', 'Student Assistant, Library'); val('gjob', 'Student Assistant'); val('gbu', 'Libraries'); val('gdep', 'Central Library'); }, .5);
 hl('#nojc'); wait(.8); hl(null); fill('#g-end', 'gend', '5/7/2027', .7); wait(.3); mark(3, '#g-emp'); hold(-.3);
-camTo(null, 1, .6); press('#b-w2', null, .7); scene('w3'); wait(.3);
+camTo('#b-w2', 1, .6); press('#b-w2', null, .7); scene('w3'); camTo(null, 1, 0); wait(.3);
 capS(4, 'Hire reason: Hire employment. Status: Active payroll eligible. A US home address.');
 gcam('#g-asg'); pickG('#g-why', 'dd-why', '#o-hire', function(){ val('gwhy', 'Hire employment'); });
-pickG('#g-st', 'dd-st', '#o-st', function(){ val('gst', 'Active - Payroll Eligible'); }); wait(.3); mark(4, '#g-asg'); hold(-1.8);
-camTo(null, 1, .6); press('#b-w3', null, .7); scene('w4'); wait(.3); gcam('#g-addr');
-fill('#g-st1', 'gst1', '2210 West End Ave', .7); fill('#g-city', 'gcity', 'Nashville, TN 37203', .7); wait(.3); hold(-.3);
+pickG('#g-st', 'dd-st', '#o-st', function(){ val('gst', 'Active - Payroll Eligible'); }); wait(.3); mark(4, '#g-asg');
+camTo('#b-w3', 1, .6); press('#b-w3', null, .7); scene('w4'); camTo(null, 1, 0); wait(.3); gcam('#g-addr');
+fill('#g-st1', 'gst1', '2210 West End Ave', .7); fill('#g-city', 'gcity', 'Nashville, TN 37203', .7); hl('#g-addr'); wait(1.0); hl(null); hold(-.4);
 capS(5, 'I-9 within three business days of the first paid day. PCB Operations completes Section 2.');
 card('i9'); flag('i9-on'); wait(1.8); mark(5); hold(-.4);
 capS(6, 'Submit and track it in Created by Me. Then confirm the costing and UKG.');

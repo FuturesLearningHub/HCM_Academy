@@ -1,81 +1,81 @@
 {
-  "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
-  "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change Assignment. Cuts set from the ElevenLabs word timings. Dec 18: paragraph 6 re-voiced without toggle colors (Oracle toggles are charcoal).",
-  "script": [
-    "Changing an assignment in Oracle HCM. Change Assignment is the transaction for broader changes to an employee's current assignment, or for several changes in one transaction. For a single change, use the direct action when one is available.",
-    "Start in Our Workforce, Employment Info, and search for the employee. Review the current assignment, job, position, location, F T E, headcount, and default expense account before you change anything.",
-    "From Employment Info, use the three-dot menu for a single direct action, such as Change Manager, Change Location, Direct Reports, or Change Working Hours. Use Change Assignment for broader changes, or when several fields need to change.",
-    "Select only the sections this transaction needs, then Continue. Use Comments and Attachments when H R I S needs supporting documentation or an explanation to review or approve the change.",
-    "Enter the effective date. That's the date the change takes effect on the assignment. The payroll cutoff is a separate date: it decides which payroll can process the change. If Oracle warns about a future-dated change, look at the future-dated entries in the employee's Employment Info history. It may be another H C M's transaction.",
-    "Choose the type of change, then the action reason. Change Assignment is the whole transaction. Assignment Change is one type of change inside it. After Assignment Change, pick the action reason, such as Position Change Within a Business Unit. Leave Status is its own type of change, with its own action reasons.",
-    "Check the Position Override toggles. They decide where a field's value comes from. When a toggle is on, the assignment synchronizes with the position. When it's off, the assignment keeps the value it has now. Location, Working Hours, and Manager Name don't sync by default.",
-    "Verify the manager before the position overrides it. The manager on the position may not be the employee's actual manager. Check who the employee really reports to before you let the position's Manager Name replace the value on the assignment.",
-    "Update only the fields that are changing, the ones that aren't grayed out. Don't change the Business Title. Oracle sets it to the job title of the job on the position.",
-    "Fill in the required assignment information, and keep it current: Working at Home, manager status, working with minors, and driving for the university.",
-    "After a position reclassification, some assignment fields may need a manual update. Check person type, location, working hours, and hourly salary.",
-    "Review the transaction and Submit. Then open Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
-    "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
-    "Three things to remember. Change Assignment is the whole transaction, and Assignment Change is one type of change inside it. Check Manager Name before you leave its position override on. And when the employee moves to another business unit, use Transfer, not Change Assignment."
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script, cut at the pauses between paragraphs by tools/video/align.py. clips[i] plays when segment i of the scene starts. Script from the course Change Assignment. Cuts set from the ElevenLabs word timings. Dec 18: paragraph 6 re-voiced without toggle colors (Oracle toggles are charcoal).",
+ "script": [
+  "Changing an assignment in Oracle HCM. Change Assignment is the transaction for broader changes to an employee's current assignment, or for several changes in one transaction. For a single change, use the direct action when one is available.",
+  "Start in Our Workforce, Employment Info, and search for the employee. Review the current assignment, job, position, location, F T E, headcount, and default expense account before you change anything.",
+  "From Employment Info, use the three-dot menu for a single direct action, such as Change Manager, Change Location, Direct Reports, or Change Working Hours. Use Change Assignment for broader changes, or when several fields need to change.",
+  "Select only the sections this transaction needs, then Continue. Use Comments and Attachments when H R I S needs supporting documentation or an explanation to review or approve the change.",
+  "Enter the effective date. That's the date the change takes effect on the assignment. The payroll cutoff is a separate date: it decides which payroll can process the change. If Oracle warns about a future-dated change, look at the future-dated entries in the employee's Employment Info history. It may be another H C M's transaction.",
+  "Choose the type of change, then the action reason. Change Assignment is the whole transaction. Assignment Change is one type of change inside it. After Assignment Change, pick the action reason, such as Position Change Within a Business Unit. Leave Status is its own type of change, with its own action reasons.",
+  "Check the Position Override toggles. They decide where a field's value comes from. When a toggle is on, the assignment synchronizes with the position. When it's off, the assignment keeps the value it has now. Location, Working Hours, and Manager Name don't sync by default.",
+  "Verify the manager before the position overrides it. The manager on the position may not be the employee's actual manager. Check who the employee really reports to before you let the position's Manager Name replace the value on the assignment.",
+  "Update only the fields that are changing, the ones that aren't grayed out. Don't change the Business Title. Oracle sets it to the job title of the job on the position.",
+  "Fill in the required assignment information, and keep it current: Working at Home, manager status, working with minors, and driving for the university.",
+  "After a position reclassification, some assignment fields may need a manual update. Check person type, location, working hours, and hourly salary.",
+  "Review the transaction and Submit. Then open Created by Me on the Oracle home screen. It lists the transactions you submitted and shows where each one is in approval.",
+  "After approval, return to Employment Info, open the employee's record, and confirm the change shows correctly on its effective date.",
+  "Three things to remember. Change Assignment is the whole transaction, and Assignment Change is one type of change inside it. Check Manager Name before you leave its position override on. And when the employee moves to another business unit, use Transfer, not Change Assignment."
+ ],
+ "clips": [
+  [
+   0.04,
+   16.29
   ],
-  "clips": [
-    [
-      0,
-      16.36
-    ],
-    [
-      16.44,
-      31.84
-    ],
-    [
-      31.84,
-      48.84
-    ],
-    [
-      48.84,
-      61.96
-    ],
-    [
-      62.04,
-      83.4
-    ],
-    [
-      83.52,
-      105.08
-    ],
-    [
-      0.0,
-      18.51,
-      "change-assignment-toggle.mp3"
-    ],
-    [
-      124.2,
-      139.4
-    ],
-    [
-      139.4,
-      149.56
-    ],
-    [
-      149.68,
-      159.56
-    ],
-    [
-      159.68,
-      170.36
-    ],
-    [
-      170.36,
-      182.44
-    ],
-    [
-      182.44,
-      191.48
-    ],
-    [
-      0,
-      19.64,
-      "change-assignment-g3.mp3"
-    ]
+  [
+   16.54,
+   31.53
   ],
-  "locked": true
+  [
+   31.9,
+   48.36
+  ],
+  [
+   48.61,
+   61.91
+  ],
+  [
+   62.22,
+   83.33
+  ],
+  [
+   83.69,
+   104.61
+  ],
+  [
+   0.0,
+   18.48,
+   "change-assignment-toggle.mp3"
+  ],
+  [
+   124.08,
+   138.99
+  ],
+  [
+   139.3,
+   149.51
+  ],
+  [
+   149.86,
+   159.5
+  ],
+  [
+   159.87,
+   170.25
+  ],
+  [
+   170.3,
+   182.2
+  ],
+  [
+   182.38,
+   190.9
+  ],
+  [
+   0.06,
+   19.51,
+   "change-assignment-g3.mp3"
+  ]
+ ],
+ "locked": true
 }
