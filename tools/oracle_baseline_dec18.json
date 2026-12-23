@@ -1,0 +1,401 @@
+{
+"01-01": {
+"section": 1,
+"place": 1,
+"title": "What is an HCM?",
+"module": "The HCM Role",
+"min": 10
+},
+"01-02": {
+"section": 1,
+"place": 2,
+"title": "The Shared Administrative Calendar",
+"module": "The HCM Role",
+"min": 5
+},
+"01-03": {
+"section": 1,
+"place": 3,
+"title": "Oracle HCM structure and data integrity",
+"module": "Oracle Foundations & Data Integrity",
+"min": 10
+},
+"01-04": {
+"section": 1,
+"place": 4,
+"title": "Working in Oracle HCM: find a person, read the record, track approvals",
+"module": "Oracle Foundations & Data Integrity",
+"min": 9
+},
+"01-05": {
+"section": 1,
+"place": 5,
+"title": "FERPA Tutorial for Staff",
+"module": "Compliance & Worker Classification",
+"min": 6
+},
+"01-06": {
+"section": 1,
+"place": 6,
+"title": "Worker types, classification, and required checks",
+"module": "Compliance & Worker Classification",
+"min": 10
+},
+"02-01": {
+"section": 2,
+"place": 1,
+"title": "Job Architecture overview, Part 1: How talent is organized and how it impacts recruiting decisions",
+"module": "Job Architecture & Position Foundations",
+"min": 4
+},
+"02-02": {
+"section": 2,
+"place": 2,
+"title": "Job Architecture overview, Part 2: How our job architecture is set up in Oracle",
+"module": "Job Architecture & Position Foundations",
+"min": 4
+},
+"02-03": {
+"section": 2,
+"place": 3,
+"title": "Compensation Management: Getting the Compensation Memo",
+"module": "Position Management",
+"min": 4
+},
+"02-04": {
+"section": 2,
+"place": 4,
+"title": "Create a position",
+"module": "Position Management",
+"min": 11
+},
+"02-05": {
+"section": 2,
+"place": 5,
+"title": "Update a position",
+"module": "Position Management",
+"min": 6
+},
+"02-06": {
+"section": 2,
+"place": 6,
+"title": "Create a requisition",
+"module": "Recruiting & Hiring Setup",
+"min": 11
+},
+"02-07": {
+"section": 2,
+"place": 7,
+"title": "Background checks",
+"module": "Recruiting & Hiring Setup",
+"min": 4
+},
+"02-08": {
+"section": 2,
+"place": 8,
+"title": "Executive and external search",
+"module": "External & Executive Search",
+"min": 8
+},
+"02-09": {
+"section": 2,
+"place": 9,
+"title": "Convert a pending worker",
+"module": "Hire & Rehire Employees",
+"min": 10
+},
+"02-10": {
+"section": 2,
+"place": 10,
+"title": "Staff",
+"module": "Hire & Rehire Employees",
+"min": 6
+},
+"03-01": {
+"section": 3,
+"place": 1,
+"title": "Student hiring process and requirements",
+"module": "Student Employment",
+"min": 5
+},
+"03-02": {
+"section": 3,
+"place": 2,
+"title": "Student Workers",
+"module": "Student Employment",
+"min": 6
+},
+"03-03": {
+"section": 3,
+"place": 3,
+"title": "Student Expense Only",
+"module": "Student Employment",
+"min": 8
+},
+"03-04": {
+"section": 3,
+"place": 4,
+"title": "Service Free Stipend",
+"module": "Student Employment",
+"min": 10
+},
+"03-05": {
+"section": 3,
+"place": 5,
+"title": "Create a position for a faculty member",
+"module": "Faculty & Academic Appointments",
+"min": 10
+},
+"03-06": {
+"section": 3,
+"place": 6,
+"title": "Hire a faculty member",
+"module": "Faculty & Academic Appointments",
+"min": 14
+},
+"03-07": {
+"section": 3,
+"place": 7,
+"title": "Early faculty hire",
+"module": "Faculty & Academic Appointments",
+"min": 9
+},
+"03-08": {
+"section": 3,
+"place": 8,
+"title": "FERDC",
+"module": "Faculty & Academic Appointments",
+"min": 8
+},
+"03-09": {
+"section": 3,
+"place": 9,
+"title": "Emeritus update",
+"module": "Faculty & Academic Appointments",
+"min": 6
+},
+"03-10": {
+"section": 3,
+"place": 10,
+"title": "Student and faculty assignment changes",
+"module": "Faculty & Academic Appointments",
+"min": 6
+},
+"03-11": {
+"section": 3,
+"place": 11,
+"title": "Non-Workers",
+"module": "Non-Workers, Interns, & Special Worker Types",
+"min": 8
+},
+"03-12": {
+"section": 3,
+"place": 12,
+"title": "Interns (Paid and Unpaid)",
+"module": "Non-Workers, Interns, & Special Worker Types",
+"min": 10
+},
+"03-13": {
+"section": 3,
+"place": 13,
+"title": "Hiring union employees",
+"module": "Non-Workers, Interns, & Special Worker Types",
+"min": 8
+},
+"03-14": {
+"section": 3,
+"place": 14,
+"title": "Add Assignment, or add a work relationship?",
+"module": "Multiple Assignments & Work Relationships",
+"min": 10
+},
+"04-01": {
+"section": 4,
+"place": 1,
+"title": "Payroll essentials: your role, pay rules, and common errors",
+"module": "Payroll & Timekeeping Fundamentals",
+"min": 15
+},
+"04-02": {
+"section": 4,
+"place": 2,
+"title": "UKG time cards: the weekly check, edits, and time off",
+"module": "Payroll & Timekeeping Fundamentals",
+"min": 13
+},
+"04-03": {
+"section": 4,
+"place": 3,
+"title": "Add additional compensation",
+"module": "Individual Compensation",
+"min": 12
+},
+"04-04": {
+"section": 4,
+"place": 4,
+"title": "Request an off-cycle payment or a watch list item",
+"module": "Individual Compensation",
+"min": 9
+},
+"05-01": {
+"section": 5,
+"place": 1,
+"title": "Change Assignment",
+"module": "Assignment Management",
+"min": 8
+},
+"05-02": {
+"section": 5,
+"place": 2,
+"title": "Change Working Hours",
+"module": "Assignment Management",
+"min": 6
+},
+"05-03": {
+"section": 5,
+"place": 3,
+"title": "Direct Reports",
+"module": "Assignment Management",
+"min": 7
+},
+"05-04": {
+"section": 5,
+"place": 4,
+"title": "Change salary",
+"module": "Promotions, Transfers, & Salary Changes",
+"min": 8
+},
+"05-05": {
+"section": 5,
+"place": 5,
+"title": "Transfers and promotions: email PEBC for clearance",
+"module": "Promotions, Transfers, & Salary Changes",
+"min": 3
+},
+"05-06": {
+"section": 5,
+"place": 6,
+"title": "Voluntary termination",
+"module": "Separations & Offboarding",
+"min": 8
+},
+"05-07": {
+"section": 5,
+"place": 7,
+"title": "Involuntary termination (misconduct)",
+"module": "Separations & Offboarding",
+"min": 7
+},
+"05-08": {
+"section": 5,
+"place": 8,
+"title": "Reduction in force (RIF)",
+"module": "Separations & Offboarding",
+"min": 7
+},
+"05-09": {
+"section": 5,
+"place": 9,
+"title": "End an assignment or terminate employment, including multiple assignments",
+"module": "Separations & Offboarding",
+"min": 8
+},
+"05-10": {
+"section": 5,
+"place": 10,
+"title": "Offboarding process requirements",
+"module": "Separations & Offboarding",
+"min": 6
+},
+"06-01": {
+"section": 6,
+"place": 1,
+"title": "Leave status updates",
+"module": "Leave Administration Fundamentals",
+"min": 6
+},
+"06-02": {
+"section": 6,
+"place": 2,
+"title": "Absence administration workflows within Oracle",
+"module": "Leave Administration Fundamentals",
+"min": 6
+},
+"06-03": {
+"section": 6,
+"place": 3,
+"title": "Entering and managing FMLA absences (continuous vs. intermittent)",
+"module": "Leave Administration Fundamentals",
+"min": 7
+},
+"06-04": {
+"section": 6,
+"place": 4,
+"title": "Managing employee absence records in Oracle",
+"module": "Managing Employee Absence Records",
+"min": 8
+},
+"06-05": {
+"section": 6,
+"place": 5,
+"title": "Managing Non-Exempt Employee Leave and Payroll in UKG and Oracle",
+"module": "Leave Processing by Employee Type",
+"min": 8
+},
+"06-06": {
+"section": 6,
+"place": 6,
+"title": "Managing Exempt Time Off in Oracle",
+"module": "Leave Processing by Employee Type",
+"min": 5
+},
+"07-01": {
+"section": 7,
+"place": 1,
+"title": "Costing essentials: what it is, why it matters, and when to update it",
+"module": "Costing Fundamentals",
+"min": 15
+},
+"07-02": {
+"section": 7,
+"place": 2,
+"title": "Enter costing for a person",
+"module": "Costing Fundamentals",
+"min": 12
+},
+"07-03": {
+"section": 7,
+"place": 3,
+"title": "Add a document record",
+"module": "Document Records & Audit Requirements",
+"min": 7
+},
+"07-04": {
+"section": 7,
+"place": 4,
+"title": "What to attach: documents by transaction",
+"module": "Document Records & Audit Requirements",
+"min": 5
+},
+"07-05": {
+"section": 7,
+"place": 5,
+"title": "Reporting basics: BI reporting, the Departmental Playbook, and running reports",
+"module": "Reporting Fundamentals",
+"min": 9
+},
+"07-06": {
+"section": 7,
+"place": 6,
+"title": "Reporting 201",
+"module": "Advanced Reporting",
+"min": 6
+},
+"07-07": {
+"section": 7,
+"place": 7,
+"title": "Reporting 301",
+"module": "Advanced Reporting",
+"min": 8
+}
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>How to enroll in HCM Academy</title>
+<!-- Explainer video source (HCM Academy kit). Oracle Learning redrawn after Vanderbilt's screens: the home page's Learning Hub tile,
+     the Learning Catalog (search, filters, results, Learning Catalog and My Learning at the bottom), a course's enrollment page
+     (status, Resume, What you'll learn, Additional info) and the course player (Save and Close). The Specialization page and
+     My Learning follow the same look and Oracle's documentation; confirm them against the live pages after the Academy is
+     published. The pages inside the player are the real SCORM pages. Names, numbers and dates are fictional. -->
+<link rel="stylesheet" href="engine/engine.css" />
+<style>
+.lrn.light{ background:#EFEDEB; } .dd3{ font-size:20px; letter-spacing:2px; font-weight:700; }
+.lrn .gh .search, .lrn .gh .ic[style*="1275"], .lrn .gh .ic[style*="1313"]{ display:none; }
+.lrn .gh .ic[style*="1236"]{ left:1300px !important; }
+.lband{ position:absolute; left:0; top:86px; width:1440px; height:232px; background:#434241; color:#fff; }
+.lband .tt{ position:absolute; left:86px; top:20px; display:flex; gap:16px; align-items:center; font-size:27px; font-weight:700; }
+.lband .tt svg{ width:22px; height:22px; }
+.lband .ty{ position:absolute; left:124px; top:58px; font-size:13.5px; font-weight:600; }
+.lband .ef{ position:absolute; left:86px; top:92px; font-size:13.5px; } .lband .ef b{ margin-left:6px; }
+.lband .r{ position:absolute; right:86px; top:18px; display:flex; gap:20px; align-items:center; } .lband .r svg{ width:22px; height:22px; }
+.lband .r span{ height:38px; padding:0 18px; border-radius:4px; font:600 14.5px Inter; display:flex; align-items:center; background:#fff; color:#161513; }
+.lband .r span.ob{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.65); }
+.lband .sb{ position:absolute; left:86px; top:66px; width:846px; height:42px; border:1px solid rgba(255,255,255,.6); border-radius:4px; background:#3A3938; display:flex; align-items:center; padding:0 14px; font-size:16px; }
+.lband .sb .grow{ flex:1; } .lband .sb .ph{ color:rgba(255,255,255,.7); } .lband .sb .caret{ background:#fff; } .lband .sb svg{ width:20px; height:20px; }
+.lband .sb.focus{ border:2px solid #fff; padding:0 13px; }
+.chips{ position:absolute; left:86px; top:117px; display:flex; gap:10px; }
+.chips span{ border:1px solid rgba(255,255,255,.45); border-radius:4px; padding:7px 9px; font-size:13.5px; color:#fff; }
+.bdg{ font-size:13px; font-weight:500; padding:4px 12px; border-radius:12px; background:#DDD8D1; color:#161513; } .bdg.ok{ background:#CFE0C4; }
+.lsheet{ position:absolute; left:40px; top:256px; width:1360px; min-height:760px; background:#FCFAF8; }
+.ltabs{ display:flex; gap:38px; padding:0 58px; height:48px; align-items:center; border-bottom:1px solid #E2DED9; font-size:15.5px; font-weight:600; color:#55514d; }
+.ltabs span{ line-height:46px; white-space:nowrap; } .ltabs .on{ color:#161513; border-bottom:3px solid #161513; }
+.hero{ margin:38px 40px 0; height:190px; background:linear-gradient(100deg,#000 0%,#3b2c12 45%,#946E24 75%,#CFAE70 100%); color:#fff; padding:52px 44px; box-sizing:border-box; }
+.hero b{ display:block; font-size:28px; margin:10px 0 6px; } .hero small{ font-size:15px; }
+.pl{ display:inline-block; font-size:12px; border-radius:10px; padding:3px 10px; background:#3E6B1E; color:#fff; }
+.lh{ margin:36px 0 0 40px; font-size:20px; font-weight:700; }
+.lcards{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding:20px 40px; }
+.lc{ height:142px; border-radius:6px; color:#fff; padding:16px 18px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(160deg,#6b655f,#1c1b1a); position:relative; overflow:hidden; }
+.lc.b2{ background:linear-gradient(160deg,#8a6a2f,#1f1a10); } .lc.b3{ background:linear-gradient(160deg,#54604e,#191c17); } .lc.b4{ background:linear-gradient(160deg,#a0636c,#2a181b); }
+.lc.va{ background:#000; } .lc.va img{ position:absolute; right:16px; top:14px; width:54px; }
+.lc small{ font-size:12.5px; font-weight:600; margin-bottom:6px; } .lc b{ font-size:16px; line-height:1.25; }
+.rhd{ display:flex; justify-content:space-between; align-items:center; padding:24px 40px 4px; font-size:15px; font-weight:600; }
+.rhd span:last-child{ border:1px solid #C9C4BE; border-radius:4px; padding:8px 12px; font-size:13.5px; font-weight:500; }
+.lbot{ position:absolute; left:0; top:752px; width:1440px; height:60px; background:#363534; color:#d5d2ce; display:flex; gap:36px; align-items:center; padding-left:26px; font-size:15.5px; z-index:4; box-sizing:border-box; }
+.lbot span{ display:flex; gap:10px; align-items:center; height:60px; border-top:3px solid transparent; box-sizing:border-box; } .lbot svg{ width:20px; height:20px; }
+.lbot .on{ color:#fff; border-top-color:#fff; }
+.dsheet{ position:absolute; left:140px; top:226px; width:1160px; background:#FCFAF8; padding:30px 62px 34px; box-sizing:border-box; }
+.dsheet h4{ margin:0 0 12px; font-size:18.5px; font-weight:700; } .dsheet p{ margin:0; font-size:14.5px; line-height:1.5; }
+.secl{ margin-top:22px; border-top:1px solid #DDD8D2; }
+.secl .s{ display:flex; align-items:center; gap:14px; min-height:43px; border-bottom:1px solid #E6E2DD; font-size:14.5px; padding:0 8px; }
+.secl .s b{ flex:1; font-weight:600; } .secl .s small{ font-size:13px; color:rgba(22,21,19,.68); } .secl .s svg{ width:17px; height:17px; }
+.secl .c{ padding-left:42px; } .secl .c b{ font-weight:500; }
+.addl{ position:absolute; left:202px; top:560px; width:1000px; } .addl h4{ margin:0 0 20px; font-size:18.5px; }
+.addl .g{ display:grid; grid-template-columns:1fr 1fr 1fr; font-size:14.5px; } .addl .g b{ display:block; font-size:12.5px; margin-bottom:3px; }
+.ply{ position:absolute; inset:0; background:#fff; } .ply .bar{ height:48px; background:#161513; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:600; position:relative; }
+.ply .bar span{ position:absolute; right:14px; top:8px; height:32px; padding:0 14px; background:#fff; color:#161513; border-radius:3px; font-size:13.5px; display:flex; align-items:center; }
+.ply img{ position:absolute; left:0; top:48px; width:1440px; }
+.ml{ display:grid; grid-template-columns:120px 1fr 150px; gap:22px; align-items:center; border:1px solid #DDD8D2; background:#fff; border-radius:6px; padding:16px 20px; margin:16px 0 0; }
+.ml .th{ height:72px; background:#000; border-radius:4px; display:flex; align-items:center; justify-content:center; } .ml .th img{ width:42px; }
+.ml b{ font-size:17px; } .ml small{ display:block; font-size:13px; color:rgba(22,21,19,.68); margin-top:3px; }
+.pbar{ height:7px; border-radius:4px; background:#E4E0DA; margin-top:10px; overflow:hidden; } .pbar i{ display:block; height:7px; background:#946E24; }
+.card.blk{ background:#000; color:#F5F3EF; } .card.blk .e{ color:var(--gold); }
+.card.blk h1,.card.blk h2{ font:800 104px/1.04 Inter; letter-spacing:-2.5px; color:#fff; margin:28px 0 30px; } .card.blk h2{ font-size:84px; letter-spacing:-1.8px; }
+.card.blk h1 em{ font-family:Inter; font-style:normal; color:var(--gold); } .card.blk p{ color:rgba(245,243,239,.78); }
+.card.blk ol li{ color:#F5F3EF; } .card.blk ol li::before{ color:var(--gold); }
+.card.blk .vbig{ position:absolute; right:150px; top:50%; transform:translateY(-50%); width:330px; } .card.blk .lock{ position:absolute; left:150px; bottom:80px; height:64px; }
+.card.blk .rule{ width:120px; height:4px; background:var(--gold); margin-top:10px; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam"></div></div>
+<script src="engine/engine.js"></script>
+<script>
+var I = C.I, V = '<img src="../../assets/img/vu-v-icon.png" alt="" />';
+var page = function(id, h){ return C.page(id, h).replace('class="scr', 'class="lrn scr'); };
+var bot = function(k){ return '<div class="lbot"><span' + (k === 'cat' ? ' class="on"' : '') + '>' + I('search') + 'Learning Catalog</span><span class="tomy' + (k === 'my' ? ' on' : '') + '">' + I('skill') + 'My Learning</span></div>'; };
+var chips = '<div class="chips">' + ['Category', 'Topic', 'Learning Type', 'Learning Format', 'Expected Effort', 'Skill', 'Skill Level', 'Qualification', 'City', 'Date', 'Language'].map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
+var catBand = function(k){ return '<div class="lband"><div class="tt">' + I('back') + 'Learning Catalog</div><div class="r">' + '<i class="dd3" style="font-style:normal">···</i>' + '<span class="ob">Topic Index</span></div>' +
+  '<div class="sb" id="sb-' + k + '" data-focus="q"><span class="grow"><span data-bind="q"></span><span class="caret" data-caret="q"></span><span class="ph" data-ph="q">Search for learning</span></span>' + I('search') + '</div>' + chips + '</div>'; };
+var lc = function(cls, type, t, id, pl){ return '<div class="lc ' + cls + '"' + (id ? ' id="' + id + '"' : '') + '>' + (cls === 'va' ? V : '') + '<small>' + (pl ? '<span class="pl">Featured</span>&nbsp; ' : '') + type + '</small><b>' + t + '</b></div>'; };
+var det = function(t, type, badge, btn, eff){ return '<div class="lband"><div class="tt">' + I('back') + t + (badge || '') + '</div><div class="ty">' + type + '</div>' + (eff ? '<div class="ef">' + eff + '</div>' : '') + '<div class="r">' + '<i class="dd3" style="font-style:normal">···</i>' + (btn || '') + '</div></div>'; };
+var LEARN = 'Everything an HCM at Vanderbilt does, in short courses: the role, Oracle HCM, UKG, and the rules behind each transaction. Each course has a narrated video, the steps, a job aid, and a check.';
+var SEC = ['Pre-Assessment', 'HCM Foundations', 'Hiring &amp; Position Management', 'Special Employee Populations', 'Payroll &amp; Compensation', 'Employee Changes', 'Leave Administration', 'Costing, Records, &amp; Reporting', 'Post-Assessment'];
+var secs = function(k, st, open){ return '<div class="secl" id="' + k + '-l">' + SEC.map(function(s, i){
+  return '<div class="s" id="' + k + '-s' + i + '">' + I('down') + '<b>' + s + '</b><small>' + (st ? st(i) : '') + '</small></div>' + (open === i ? ['What is an HCM?', 'VU Payroll Calendar', 'Oracle HCM structure and data integrity'].map(function(c, j){ return '<div class="s c" data-if="open" id="' + k + '-c' + j + '"><b>' + c + '</b><small>Course</small><small style="width:90px;text-align:right">Not Started</small></div>'; }).join('') : ''); }).join('') + '</div>'; };
+var player = function(id, title, imgs){ return C.page(id, '<div class="ply"><div class="bar">' + title + '<span id="' + id + '-sc">Save and Close</span></div>' + imgs.map(function(x){ return '<img src="shots/enroll-' + x[0] + '.jpg" alt="" data-if="' + x[1] + '" />'; }).join('') + '</div>'); };
+var course = function(id, badge, btn, eff){ return page(id, det('What is an HCM?', 'Course', badge, btn, eff) + '<div class="dsheet" style="min-height:290px"><h4>What you\'ll learn</h4><p>What the HCM role is, the work you own, and who owns the rest. 10 minutes.</p></div>' +
+  '<div class="addl"><h4>Additional info</h4><div class="g"><div><b>Enrollment Number</b>OLC00012345</div><div><b>Enrolled On</b>1/29/27</div><div><b>Enrolled By</b>Jordan Avery</div></div></div>'); };
+
+VIDEO.set({ H:1000, steps:9 });
+VIDEO.add(C.home({}));
+VIDEO.add(page('cat', catBand('a') + '<div class="lsheet"><div class="ltabs"><span class="on">Featured</span><span>Academic Affairs</span><span>Athletics &amp; Recreation</span><span>Business Strategy</span><span>Cognitive</span><span>Communication Design and Development</span></div>' +
+  '<div class="hero"><span class="pl">Featured</span><b>Interpersonal Communication</b><small>Course</small></div><div class="lh">Featured courses</div><div class="lcards">' +
+  lc('', 'Course', 'Interpersonal Communication', '', 1) + lc('b2', 'Course', 'Dare to Lead: Brave Work. Tough Conversations.', '', 1) + lc('b3', 'Course', 'Nano Tips for Charismatic Communication', '', 1) + lc('b4', 'Course', 'Leading at VU: Compliance and Supervisory Fundamentals', '', 1) + '</div></div>' + bot('cat')));
+VIDEO.add(page('res', catBand('b') + '<div class="lsheet"><div class="rhd"><span>Search results</span><span>Sort By &nbsp;<b>Relevance</b></span></div><div class="lcards">' +
+  lc('va', 'Specialization', 'HCM Academy', 'c-hcm') + lc('b2', 'Course', 'What is an HCM?') + lc('b3', 'Course', 'VU Payroll Calendar') + lc('', 'Course', 'Create a position') +
+  lc('b3', 'Course', 'Create a requisition') + lc('', 'Course', 'Hire a staff member') + lc('b2', 'Course', 'Payroll cadence') + lc('b4', 'Course', 'Change salary') + '</div></div>' + bot('cat')));
+VIDEO.add(page('spec', det('HCM Academy', 'Specialization', '', '<span id="b-enr">Enroll</span>') + '<div class="dsheet"><h4>What you\'ll learn</h4><p id="wyl">' + LEARN + '</p>' + secs('sp') + '</div>'));
+var ns = function(i){ return 'Not Started'; };
+VIDEO.add(page('enr', det('HCM Academy', 'Specialization', '<span class="bdg">Not Started</span>') + '<div class="dsheet"><h4>What you\'ll learn</h4><p>' + LEARN + '</p>' + secs('en', ns) + '</div>'));
+VIDEO.add(page('enr2', det('HCM Academy', 'Specialization', '<span class="bdg">In Progress</span>') + '<div class="dsheet"><h4>What you\'ll learn</h4><p>' + LEARN + '</p>' + secs('e2', function(i){ return i ? 'Not Started' : 'Completed'; }, 1) + '</div>'));
+VIDEO.add(page('enr3', det('HCM Academy', 'Specialization', '<span class="bdg">In Progress</span>') + '<div class="dsheet"><h4>What you\'ll learn</h4><p>' + LEARN + '</p>' + secs('e3', function(i){ return i < 8 ? 'Completed' : 'Not Started'; }) + '</div>'));
+VIDEO.add(player('ppre', 'HCM Academy Pre-Assessment', [['pre-top', '!res'], ['pre-result', 'res']]));
+VIDEO.add(course('crs', '<span class="bdg">Not Started</span>', '<span id="b-start">Start</span>'));
+VIDEO.add(course('crs2', '<span class="bdg">In Progress</span>', '<span id="b-res">Resume</span>', 'Actual Effort <b>4m</b>'));
+VIDEO.add(player('pc', 'What is an HCM?', [['course-top', 'v1'], ['course-video', 'v2'], ['course-steps', 'v3'], ['course-jobaid', 'v4'], ['course-check', 'v5'], ['course-done', 'v6']]));
+VIDEO.add(player('pc2', 'What is an HCM?', [['course-steps', 'pc-on']]));
+VIDEO.add(page('my', '<div class="lband"><div class="tt">' + I('back') + 'My Learning</div><div class="r">' + '<i class="dd3" style="font-style:normal">···</i>' + '</div></div><div class="dsheet" style="min-height:520px"><h4>Current learning</h4>' +
+  '<div class="ml" id="my-h"><div class="th">' + V + '</div><div><b>HCM Academy</b><small>Specialization</small><div class="pbar"><i style="width:22%"></i></div></div><div><span class="bdg">In Progress</span></div></div></div>' + bot('my')));
+VIDEO.add(player('ppost', 'HCM Academy Post-Assessment', [['post-top', 'post']]));
+
+var blk = function(id, e, h, x, w){ return '<div class="card blk" id="' + id + '"><div class="in" style="top:190px;width:' + (w || 1100) + 'px"><div class="e">' + e + '</div>' + h + x + '</div><img class="vbig" src="../../assets/img/vu-v-icon.png" alt="" /><img class="lock" src="../../assets/img/vu-lockup-white.png" alt="" /></div>'; };
+VIDEO.addCard(blk('intro', 'HCM Academy · Start Here', '<h1>How to <em>enroll</em>, and what to expect</h1>', '<p>Enroll once in Oracle Learning, then work through the Academy at your own pace.</p><div class="rule"></div>'));
+VIDEO.addCard(blk('out', 'Before you go', '<h2>Three things to remember.</h2>', '<ol><li>Enroll in the Academy, not in each course.</li><li>Click Save and Close before you leave a course.</li><li>Come back any time. The videos, steps, and job aids stay open to you.</li></ol>', 1150));
+
+seg(); card('intro'); scene('home'); wait(3); hold(-.5);
+capS(1, 'Sign in to Oracle Cloud. On the Me tab, select Learning Hub.');
+card('intro', false); wait(2.2); camTo('.apps .tile:nth-child(9)', 1.35, 1, 190, 0); wait(1); move('.apps .tile:nth-child(9)', 1.4); hl('.apps .tile:nth-child(9)'); wait(.1); mark(1, '.apps .tile:nth-child(9)'); hold(.5); click(); hold(-.2); hl(null);
+capS(2, 'Search for HCM Academy. Open the card labeled Specialization.');
+camTo(null, 1, 0); scene('cat'); wait(1.3); fill('#sb-a', 'q', 'HCM Academy', 1.4); scene('res'); wait(.8); move('#c-hcm', .9); hl('#c-hcm'); mark(2, '#c-hcm'); hold(-.1); click(); hl(null);
+capS(3, "Read What you'll learn, then click Enroll. You enroll once.");
+scene('spec'); wait(.4); hl('#wyl'); wait(2.6); hl('#sp-l'); wait(4.4); move('#b-enr', 1.1); hl('#b-enr'); mark(3, '#b-enr'); wait(1); click(); hl(null); scene('enr'); hold(-.3);
+capS(4, 'Start with the pre-assessment. It is not graded.');
+move('#en-s0', .8); hl('#en-s0'); wait(.5); mark(4, '#en-s0'); click(); hl(null); scene('ppre'); wait(3.4); flag('res'); hold(-.4);
+capS(5, 'Open a section, choose a course, and start it.');
+flag('res', false); scene('enr2'); wait(.6); move('#e2-s1', .9); hl('#e2-s1'); wait(1.6); click(function(){ flag('open'); }); wait(1); move('#e2-c0', .8); hl('#e2-c0'); wait(1.6); mark(5, '#e2-c0'); click(); hl(null); scene('crs'); wait(.6); move('#b-start', .9); hl('#b-start'); hold(.1); click(); hl(null);
+capS(6, 'Watch the video, follow the steps, save the job aid, answer the check.');
+flag('v1'); scene('pc'); wait(1.8); flag('v1', false); flag('v2'); wait(1.5); flag('v2', false); flag('v3'); wait(1.5); flag('v3', false); flag('v4'); wait(1.5); flag('v4', false); flag('v5'); wait(.3); mark(6); wait(2.1); flag('v5', false); flag('v6'); hold(-.4);
+capS(7, 'Save and Close keeps your place. Resume picks it back up.');
+flag('v6', false); flag('v3'); wait(.8); move('#pc-sc', 1); hl('#pc-sc'); wait(1.4); click(); hl(null); scene('crs2'); wait(2.6); move('#b-res', 1.1); hl('#b-res'); mark(7, '#b-res'); hold(1.4); click(); hl(null); flag('pc-on'); scene('pc2'); hold(-.4);
+capS(8, 'Find the Academy again under My Learning.');
+flag('v3', false); val('q', ''); scene('cat'); wait(2.4); move('[data-screen="cat"] .tomy', 1.1); hl('[data-screen="cat"] .tomy'); wait(1); click(); hl(null); scene('my'); wait(.6); hl('#my-h'); mark(8, '#my-h'); hold(-.4); hl(null);
+capS(9, 'Finish with the post-assessment: 80% to pass, one retake.');
+scene('enr3'); wait(1.4); move('#e3-s8', .9); hl('#e3-s8'); wait(.7); mark(9, '#e3-s8'); click(); hl(null); flag('post'); scene('ppost'); hold(-.4);
+seg(); card('out'); wait(2); hold(-2.2);
+
+VIDEO.run();
+</script>
+</body>
+</html>

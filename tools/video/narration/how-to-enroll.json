@@ -1,0 +1,64 @@
+{
+ "voice": "ElevenLabs voice Nhs7eitvQWFTQBsf0yiT (Sarah Explains), eleven_v4",
+ "note": "One read of the whole script (Dec 23, 2026), cut at the pauses between paragraphs by tools/video/align.py. Cuts set from word timings.",
+ "script": [
+  "How to enroll in H C M Academy, and what to expect. You enroll once in Oracle Learning, then work through the Academy at your own pace.",
+  "Sign in to Oracle Cloud with your V U net I D. On the home page, stay on the Me tab, and select Learning Hub.",
+  "The Learning Catalog opens. In Search for learning, type H C M Academy, and press Enter. Open the card labeled Specialization, not a single course.",
+  "Read What you'll learn. The Academy is a set of short courses in seven sections, with an assessment at the start and at the end. Then click Enroll. You enroll once, and that covers every course.",
+  "Start with the pre-assessment. It has twenty-one questions, and it isn't graded. Your results show you which sections to focus on.",
+  "Next, open a section and choose a course. If you're new to the role, begin with H C M Foundations. Select the course to open its page, then start it.",
+  "Every course works the same way. Watch the video, follow the steps, save the job aid, and answer the questions at the end. The course is complete when every answer is correct.",
+  "Need to stop? Click Save and Close. Oracle keeps your place. When you come back, the course says In Progress. Click Resume to continue.",
+  "To find the Academy again, go to the Learning Hub and select My Learning at the bottom of the page. Your progress shows there.",
+  "When you've finished all seven sections, take the post-assessment. It has thirty-five questions, and you need eighty percent to pass. If you don't pass the first time, you get one retake.",
+  "Three things to remember. Enroll in the Academy, not in each course. Click Save and Close before you leave a course. And come back any time, because the videos, steps, and job aids stay open to you."
+ ],
+ "clips": [
+  [
+   0.0,
+   10.16
+  ],
+  [
+   10.62,
+   18.99
+  ],
+  [
+   19.38,
+   31.2
+  ],
+  [
+   31.59,
+   45.47
+  ],
+  [
+   45.87,
+   54.16
+  ],
+  [
+   54.63,
+   65.15
+  ],
+  [
+   65.56,
+   76.88
+  ],
+  [
+   77.24,
+   87.23
+  ],
+  [
+   87.64,
+   95.59
+  ],
+  [
+   96.0,
+   107.62
+  ],
+  [
+   108.05,
+   122.89
+  ]
+ ],
+ "locked": true
+}

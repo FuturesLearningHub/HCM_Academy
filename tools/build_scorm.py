@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import governance as G  # noqa: E402
+from oracle_codes import scorm_name  # noqa: E402
 
 SRC = os.path.join(HERE, "scorm")
 # Zips go to Downloads, never into the repo under Documents (course owner, Dec 17, 2026). SCORM_OUT overrides.
@@ -349,7 +350,7 @@ def build_course(version, s, n, slug):
     man = man.replace("<title>HCM Academy (", f"<title>{html.escape(title)} (", 1)
     open(os.path.join(stage, "imsmanifest.xml"), "w", encoding="utf-8").write(man)
     subprocess.run(["xmllint", "--noout", os.path.join(stage, "imsmanifest.xml")], check=True)
-    out = os.path.join(d, f"HCM_Academy_{s['no']}-{n}_{slug}_SCORM_{tag}.zip")
+    out = os.path.join(d, scorm_name(slug, tag))
     zip_stage(stage, files, out)
     shutil.rmtree(stage)
     print(f"  {os.path.relpath(out, DIST)} ({os.path.getsize(out) / 1e6:.1f} MB, {len(pages)} pages)")

@@ -13,7 +13,7 @@ One OTBI report shows every learner in the HCM Academy Specialization with Compl
 | Part | Course code in Keywords | Done when |
 |---|---|---|
 | Section 0: Pre-Assessment | HCMA-ORA-PRE | Submitted. Not graded. |
-| Sections 1 to 7: the 57 courses | HCMA-ORA-01-01 to HCMA-ORA-07-07 | Every course's knowledge check answered right (the course's SCORM file then reports Completed) |
+| Sections 1 to 7: the 59 courses | HCMA-ORA-01-01 to HCMA-ORA-07-07 | Every course's knowledge check answered right (the course's SCORM file then reports Completed) |
 | Section 8: Post-Assessment | HCMA-ORA-POST | **Passed: 80% or higher (28 of 35)**, within two attempts |
 
 **Report on the score, not on Completed.** The post-assessment tells Oracle two things on every attempt: completed (submitted) and passed or failed (the score against 80%). A learner who scored 70% can show **Completed** with a result of **Failed**. Always filter on the score or the Passed result. Until Part 4 confirms otherwise, don't rely on the Specialization's own Completed status either.
@@ -80,7 +80,7 @@ CASE WHEN "Learning Item"."Keywords" LIKE '%HCMA-ORA-POST%'
 If your score column is scaled from 0 to 1, use **>= 0.8** in Result and multiply by 100 in Final %.
 
 ### Step D: Filter
-- **Keywords contains HCMA-ORA** (the pre-assessment, the 57 courses and the post-assessment, and nothing else in Oracle Learning).
+- **Keywords contains HCMA-ORA** (the pre-assessment, the 59 courses and the post-assessment, and nothing else in Oracle Learning).
 - Optional: Department or Business Unit, to report on one area.
 
 ### Step E: Build the two views
